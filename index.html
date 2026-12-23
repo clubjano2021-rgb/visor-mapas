@@ -399,7 +399,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
     <li>Entorno de carreteras, autovías y urbanizaciones posteriores.</li>
   </ol>
   <h3>Mapa de calor de parcelas prometedoras</h3>
-  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón. En los tres últimos <b>no descuenta el relleno</b>, porque todavía no está medido. Suma puntos donde el terreno sigue igual que en 1956 (lindes, árboles, bancales), donde hay ramblas y llanos donde las riadas han ido dejando material durante siglos (calculado con el modelo de elevaciones del IGN), cerca de cañadas, calzadas y sobre todo donde un camino cruza una rambla (vados), y donde hay nombres antiguos (venta, molino, era, aljibe…). Resta mucho cerca de carreteras actuales, pueblos, urbanizaciones e invernaderos, que es donde se acumulan latas y chapas, y en pendientes fuertes. Rojo = más prometedor. Toca el mapa con la capa activa para ver el desglose de cada sitio. En Menú → Mejores zonas tienes la lista de las más cercanas. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
+  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón. En Fuente Álamo <b>no descuenta el relleno</b>, porque todavía no está medido. Suma puntos donde el terreno sigue igual que en 1956 (lindes, árboles, bancales), donde hay ramblas y llanos donde las riadas han ido dejando material durante siglos (calculado con el modelo de elevaciones del IGN), cerca de cañadas, calzadas y sobre todo donde un camino cruza una rambla (vados), y donde hay nombres antiguos (venta, molino, era, aljibe…). Resta mucho cerca de carreteras actuales, pueblos, urbanizaciones e invernaderos, que es donde se acumulan latas y chapas, y en pendientes fuertes. Rojo = más prometedor. Toca el mapa con la capa activa para ver el desglose de cada sitio. En Menú → Mejores zonas tienes la lista de las más cercanas. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
   <h3>Comparar con más fechas</h3>
   <p>Si dudas, compara también con <b>OLISTAT 1997-98</b>, <b>PNOA 2004</b>, <b>2009</b> y <b>2013</b>: te dicen cuándo empezó el cambio. Una parcela que no cambia en ninguna fecha es la mejor candidata.</p>
   <h3>Cómo exportar tus yacimientos de Google My Maps</h3>
@@ -523,7 +523,7 @@ const OVERS=[
  {id:'m88o',n:'Mapa de 1988 encima: lindes, casas y caminos',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_CubiertaTer_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_EdiPobCons_pol,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RedViaria_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RelieveM_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_Relieve_pun,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_NomGeo_pun',f:'image/png',tr:1,v:'1.1.1',op:90,cls:'m88',a:'© CARM'},
  {id:'plano',n:'Planimetrías 1870-1950 encima',t:'wms',u:IGN_PLAN,l:'Minutas',f:'image/png',tr:1,op:55,blend:'multiply',a:A_IGN},
  {id:'lrmo',n:'Relieve LiDAR detallado encima',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:55,blend:'multiply',a:'PNOA-LiDAR © IGN'},
- {id:'relleno',n:'Riesgo de relleno (tierra echada, LiDAR): solo Cartagena y La Unión',t:'xyz',u:'tiles/relleno/{z}/{x}/{y}.png?v=2',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:70,a:'PNOA-LiDAR © IGN · cálculo propio'},
+ {id:'relleno',n:'Riesgo de relleno (tierra echada, LiDAR): falta Fuente Álamo',t:'xyz',u:'tiles/relleno/{z}/{x}/{y}.png?v=3',mz:17,minNZ:12,b:[[37.51,-1.51],[37.86,-0.68]],op:70,a:'PNOA-LiDAR © IGN · cálculo propio'},
  {id:'lidardif',n:'Tierra echada o quitada desde 2009 (LiDAR): solo Cartagena',t:'xyz',u:'tiles/lidardif/{z}/{x}/{y}.png?v=1',mz:16,minNZ:12,b:[[37.511,-1.233],[37.753,-.682]],op:75,a:'Obra derivada de MDT05-cob1 2008-2015 y MDT-COB3 CC-BY 4.0 scne.es'},
  {id:'arado',n:'Historial de arado (5 campañas, satélite)',t:'xyz',u:'tiles/arado/{z}/{x}/{y}.png?v=1',mz:15,minNZ:11,b:[[37.50,-1.32],[37.77,-0.74]],op:75,a:'Sentinel-2 © Copernicus · cálculo propio'},
  {id:'yacg',n:'Yacimientos por grado A, B y C (Carta Arqueológica CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PCU_LUP_BIENES_CULTURALES_CARM:arqueologia_arqueo_grados,PCU_LUP_BIENES_CULTURALES_CARM:arqueologia_yaciarqueologia',f:'image/png',tr:1,v:'1.1.1',op:90,on:1,a:'© CARM'},
@@ -534,7 +534,7 @@ const OVERS=[
  {id:'rn2000',n:'Red Natura 2000: LIC/ZEC y ZEPA (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:RN2000',f:'image/png',tr:1,v:'1.1.1',op:40,a:'© CARM'},
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
  {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=2',mz:16,minNZ:13,b:[[37.50,-1.32],[37.77,-0.74]],op:85,a:'Minutas © IGN · trazado propio'},
- {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=7',mz:15,minNZ:10,b:[[37.47,-1.51],[37.87,-0.74]],op:60,a:'Cálculo propio'},
+ {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=8',mz:15,minNZ:10,b:[[37.47,-1.51],[37.87,-0.74]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
  {id:'mtn25o',n:'MTN25 1ª edición encima',t:'xyz',u:WMTS('primera-edicion-mtn','mtn25-edicion1'),mz:19,op:50,blend:'multiply',a:A_IGN},
@@ -965,13 +965,13 @@ $('bGo').onclick=()=>{
 const REL_Z=15,relImg=new Map();
 function dataTile(path,k){if(!relImg.has(k))relImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>res(null);im.src=path}));return relImg.get(k)}
 async function relAt(lat,lon){const n=2**REL_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
-  const g=await dataTile(`tiles/rellenof/${REL_Z}/${x}/${y}.png?v=2`,x+'/'+y);if(!g)return null;
+  const g=await dataTile(`tiles/rellenof/${REL_Z}/${x}/${y}.png?v=3`,x+'/'+y);if(!g)return null;
   // media de 5x5 píxeles (~25 m) para no depender de un solo píxel
   const px=Math.min(253,Math.max(2,Math.floor((fx-x)*256))),py=Math.min(253,Math.max(2,Math.floor((fy-y)*256))),d=g.getImageData(px-2,py-2,5,5).data;let r=0,gg=0,b=0,m=0;
   for(let k=0;k<d.length;k+=4){if(!(d[k]|d[k+1]|d[k+2]))continue;r+=d[k];gg+=d[k+1];b+=d[k+2];m++}
   return m?{i:r/m/255,l:gg/m/255,s:b/m/255}:null}
 // municipios con el relleno medido; en los demás, no tener dato NO quiere decir que no haya relleno
-const REL_MUN=['Cartagena','La Unión'],munEn=(la,lo)=>{const z=typeof zAt==='function'&&zAt(la,lo);return z&&z.mun?z.mun.n:''},relSin=(la,lo)=>{const m=munEn(la,lo);return!!m&&!REL_MUN.includes(m)};
+const REL_MUN=['Cartagena','La Unión','Mazarrón','Torre-Pacheco'],munEn=(la,lo)=>{const z=typeof zAt==='function'&&zAt(la,lo);return z&&z.mun?z.mun.n:''},relSin=(la,lo)=>{const m=munEn(la,lo);return!!m&&!REL_MUN.includes(m)};
 function relText(v,la,lo){if(!v)return relSin(la,lo)?`<div class="small" style="color:#f2c230"><b>Relleno sin medir en este municipio</b> (${esc(munEn(la,lo))}). Puede haber tierra echada: compruébalo con 1956 y en el campo.</div>`:'<span class="small">Riesgo de relleno: sin dato LiDAR aquí.</span>';
   const why=[v.l>=.5?'superficie demasiado lisa':'',v.s>=.5?'salto de cota o talud recto en la linde':''].filter(Boolean).join(' y ');
   const c=v.i>=.7?'#e5483b':v.i>=.4?'#f08a24':v.i>=.2?'#e0c23a':'#7fb069';const lab=v.i>=.7?' · probable tierra aportada o terreno transformado':v.i>=.4?' · dudoso: compruébalo en el campo (un campo llano recién labrado también puede dar esto)':' · suelo original probable';
@@ -1222,7 +1222,7 @@ function tileUrls(maxZ){
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
   const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=7`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=7`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=2`);
+  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=8`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=8`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=3`);
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1390,7 +1390,7 @@ async function s2At(lat,lon){const p=L.CRS.EPSG3857.project(L.latLng(lat,lon)),r
 
 /* ---- por qué puntúa (mapa de calor) y mejores zonas ---- */
 const FAC_Z=12,facImg=new Map();
-function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>{facImg.delete(k);res(null)};im.src=`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=7`}));return facImg.get(k)}
+function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>{facImg.delete(k);res(null)};im.src=`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=8`}));return facImg.get(k)}
 async function facAt(lat,lon){const n=2**FAC_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy),px=Math.min(255,Math.floor((fx-x)*256)),py=Math.min(255,Math.floor((fy-y)*256));
   const [a,b]=await Promise.all([facTile('a',x,y),facTile('b',x,y)]);if(!a||!b)return null;
   const p=a.getImageData(px,py,1,1).data,q=b.getImageData(px,py,1,1).data;
@@ -1428,7 +1428,7 @@ async function loadTops(){if(typeof zLoad==='function')await zLoad();if(typeof t
 async function renderTops(){await loadTops();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
   let list=topsUsable().map(t=>({...t,d:Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lng))})).sort((a,b)=>a.d-b.d).slice(0,60);
   const rv=await Promise.all(list.map(t=>relAt(t.lat,t.lon)));list=list.map((t,i)=>({...t,sinRel:!rv[i]})).filter((t,i)=>(!rv[i]||rv[i].i<.7)).slice(0,25); // fuera lo que tiene pinta de relleno
-  const why=t=>[t.r>=.5?'rambla/riada':'',t.c>=.5?'camino antiguo':'',t.n>=.5?'nombres antiguos':'',t.t<.25?'poca basura moderna':'',t.ds!==null&&t.ds<=st.buf+100?'junto a yacimiento':'',t.sinRel?'relleno sin medir':''].filter(Boolean).join(', ');
+  const why=t=>[t.r>=.5?'rambla/riada':'',t.c>=.5?'camino antiguo':'',t.n>=.5?'nombres antiguos':'',t.t<.25?'poca basura moderna':'',t.ds!==null&&t.ds<=st.buf+100?'junto a yacimiento':'',t.sinRel?(relSin(t.lat,t.lon)?'relleno sin medir':'sin dato de relleno'):''].filter(Boolean).join(', ');
   $('topsList').innerHTML=list.length?list.map((t,i)=>`<div class="cand"><span class="dot" style="background:${t.s>=.8?'#e5483b':'#f08a24'}"></span><span class="t">Zona ${Math.round(t.s*100)} · a ${t.d<1000?Math.round(t.d)+' m':(t.d/1000).toFixed(1)+' km'}<br><span class="small">${esc(why(t)||'buen parecido con 1956')}</span></span><button data-tp="${i}">Ver</button></div>`).join(''):'<p class="small">No hay zonas calculadas cerca.</p>';
   $('topsList').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const t=list[+b.dataset.tp];follow=false;closeSheets();map.setView([t.lat,t.lon],17);setTimeout(()=>whyHere(L.latLng(t.lat,t.lon)),400)})}
 $('bTops').onclick=renderTops;
@@ -1491,10 +1491,10 @@ async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLo
   else if(hard().length&&yacCubre(ps))bien.push('Sin zonas protegidas de las que tiene la app');
   if(!hard().length){duda.push('No tienes cargado tu archivo de yacimientos: no puedo comprobarlos');tope=true}
   else if(!yacCubre(ps)){duda.push('Tu archivo de yacimientos no llega hasta aquí: carga el de toda la Región');tope=true}
-  if(R.length){const m=med(R,'i'),n=Math.round(m*100),sh=R.filter(v=>v.i>=.7).length/R.length;if(m>=.7){mal.push(`Probable tierra echada (relleno ${n}/100)`);k+=9}else if(m>=.4||sh>=.25){duda.push(sh>=.25?'Parte con probable tierra echada':`Relleno dudoso (${n}/100)`);k+=2}else bien.push(`Suelo original probable (relleno ${n}/100)`)}else falta.push(relSin(...ps[0])?'relleno (sin medir en este municipio)':'relleno');
+  if(R.length){const m=med(R,'i'),n=Math.round(m*100),sh=R.filter(v=>v.i>=.7).length/R.length;if(m>=.7){mal.push(`Probable tierra echada (relleno ${n}/100)`);k+=9}else if(m>=.4||sh>=.25){duda.push(sh>=.25?'Parte con probable tierra echada':`Relleno dudoso (${n}/100)`);k+=2}else if(F.length&&med(F,'p')<.5)duda.push(`Relleno bajo (${n}/100), pero el campo ha cambiado: en frutales plantados en caballones ese número engaña`);else bien.push(`Suelo original probable (relleno ${n}/100)`)}else falta.push(relSin(...ps[0])?'relleno (sin medir en este municipio)':'relleno');
   if(Q.length){const u=Q.filter(v=>v.d>0).length/Q.length,b=Q.filter(v=>v.d<0).length/Q.length;if(u>=.3){mal.push('El terreno subió entre 2009 y 2022');k+=9}else if(u>0){duda.push('Un trozo subió entre 2009 y 2022');k+=2}if(b>=.3){duda.push('Le quitaron tierra entre 2009 y 2022');k+=2}}
   if(F.length){const p=med(F,'p'),t=med(F,'t');
-    if(p<.33){duda.push('Ha cambiado mucho desde 1956, o es otro cultivo');k+=2}else if(p<.5){duda.push('Ha cambiado algo desde 1956');k+=1}else bien.push('Se parece a como era en 1956');
+    if(p<.33){duda.push('Ha cambiado mucho desde 1956, o es otro cultivo');k+=2}else if(p<.5){duda.push('Ha cambiado algo desde 1956');k+=['Mazarrón','Torre-Pacheco'].includes(munEn(...ps[0]))?2:1}else bien.push('Se parece a como era en 1956');
     if(t>=.66){duda.push('Mucha basura moderna probable (carretera, casas o invernaderos)');k+=2}else if(t>=.4){duda.push('Algo de basura moderna probable');k+=1}else bien.push('Poca basura moderna probable')}else falta.push('cambios desde 1956 y basura');
   if(W.length){if(med(W,'bare')>.85){duda.push('Casi siempre desnudo: camino, roca o construido');k+=2}else{const n=Math.round(med(W,'n'));bien.push(n>=3?`Se labra a menudo (${n} de 5 campañas)`:`Se labra poco (${n} de 5 campañas)`)}}else falta.push('arado');
   if(falta.length&&(!R.length||!F.length))tope=true;
