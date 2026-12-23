@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 22 de diciembre de 2026, revisión 6 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 7 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -94,6 +94,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
+<tr><td><span class="sw" style="background:#f3a0a0;border:2px solid #e5483b;height:9px"></span><br><span class="sw" style="background:#aab4ff;border:2px solid #7f8cf5;height:9px"></span><br><span class="sw" style="background:#c9f2c4;border:2px solid #8fdc84;height:9px"></span></td><td><b>Yacimientos por grado (Carta Arqueológica CARM)</b>. Rojo = <b>grado A</b>, el núcleo, máxima protección. Azul = <b>grado B</b>, hay restos en el sitio. Verde claro = <b>grado C</b>, el entorno. Punto rojo = yacimiento. No detectar en ninguno de los tres. Si cargas el archivo de yacimientos por grado, el C sale en verde azulado.</td></tr>
+<tr><td><span class="sw" style="background:#35d52b;border-radius:50%;width:12px"></span> <span class="sw" style="background:#4a5cf0;border-radius:50%;width:12px"></span> <span class="sw" style="background:#ff8a1f;border-radius:50%;width:12px"></span></td><td><b>Bienes protegidos en puntos (CARM)</b>: verde = BIC, azul = catalogado, naranja = inventariado. Molinos, castillos, baterías, escudos, iglesias y edificios.</td></tr>
+<tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
 </table>
@@ -115,8 +118,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ul>
 <li><b>PNOA máxima actualidad</b> (por defecto), <b>PNOA 2025 (CHS)</b>, <b>PNOA 2022</b>, <b>PNOA 2019</b>, <b>Campo de Cartagena 2022</b>, <b>Google Satélite</b>.</li>
 <li><b>Relieve LiDAR detallado</b>: marca eras, muros, caminos y bancales enterrados que no se ven en la foto.</li>
+<li><b>LiDAR en color (IGN)</b>: el relieve de toda España con los edificios en rojo y la vegetación en verde. Sirve para ver de un vistazo si una casa o un bancal está entre árboles, y para zonas fuera de Cartagena. En Cartagena, para eras y muros se ve mejor el <b>Relieve LiDAR detallado</b>.</li>
 <li><b>Sombreado del relieve (IGN)</b>.</li>
 </ul>
+<figure><img src="img/zz6_lidar_color.jpg" loading="lazy"><figcaption>LiDAR en color: relieve, edificios y vegetación.</figcaption></figure>
 <h3>Capas encima</h3>
 <ul>
 <li><b>Nombres y carreteras (IGN)</b>, <b>Vías pecuarias</b>, <b>Ramblas y cauces</b> (estas dos, encendidas por defecto).</li>
@@ -124,12 +129,30 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Relieve LiDAR detallado encima</b> y <b>Sombreado del relieve</b>: relieve mezclado con la foto.</li>
 <li><b>Riesgo de relleno</b> (apartado 9), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 10).</li>
 <li><b>Caminos de los mapas antiguos</b> y los puntos de <b>lo antiguo</b>: casas, pozos, ventas, eras y árboles (apartado 7).</li>
+<li><b>Capas oficiales de patrimonio, naturaleza y municipios</b>: explicadas una a una <a href="#oficiales">más abajo</a>.</li>
 <li><b>Bienes culturales protegidos (CARM)</b>: el catálogo oficial de patrimonio de la Región. Encendida por defecto.</li>
 <li><b>Espacios naturales protegidos</b>, <b>Red Natura 2000 (LIC/ZEC y ZEPA)</b> y <b>Montes públicos</b> (CARM): ahí hace falta un permiso específico o está prohibido detectar.</li>
 <li><b>Zona de seguridad alrededor de yacimientos</b>: quita o pone el dibujo de la zona roja. Los avisos al acercarte siguen funcionando aunque la quites.</li>
 <li><b>Protección arqueológica (planeamiento CARM)</b>: zonas protegidas oficiales del planeamiento urbanístico. Encendida por defecto.</li>
 <li><b>Nombres de poblaciones</b>, <b>Calzadas romanas</b> y <b>Franja de interés junto a yacimientos</b>.</li>
 </ul>
+
+<h3 id="oficiales">Capas oficiales: patrimonio, naturaleza y municipios</h3>
+<p>Son los mismos datos que enseñan los visores de la Comunidad Autónoma. Sirven para saber <b>dónde no se puede detectar</b>.</p>
+<ul>
+<li><b>Yacimientos por grado A, B y C</b> (encendida por defecto). El grado indica cuánta <b>protección</b> tiene cada parte del yacimiento. <b>A</b> es el núcleo: no se permite obra ninguna salvo la arqueológica. <b>B</b>: hay restos en el sitio y cualquier obra necesita informe previo. <b>C</b> es el entorno: puede haber restos y las obras llevan arqueólogo. No se detecta en ninguno de los tres. Necesita cobertura la primera vez que miras una zona.</li>
+<li><b>Yacimientos paleontológicos por grado</b>: fósiles, con grados A y B.</li>
+<li><b>BIC, molinos, castillos, escudos y edificios protegidos</b>: un punto por cada bien. Verde BIC, azul catalogado, naranja inventariado. La capa <b>Bienes culturales protegidos</b> dibuja el recinto y su entorno.</li>
+<li><b>Límites de municipios</b> (encendida por defecto, funciona sin cobertura): línea blanca discontinua. El cuadro de abajo dice en qué término estás, y con el GPS la app avisa al pasar de uno a otro, por ejemplo a La Unión.</li>
+<li><b>Espacios naturales, Red Natura 2000 y montes públicos</b>: andar por ellos suele estar permitido, pero no detectes sin permiso de Medio Natural.</li>
+</ul>
+<p><b>Toca el mapa</b> y sale la ficha: bien protegido, espacio natural, ZEPA, LIC, monte público y municipio de ese punto. El enlace <b>Ficha oficial</b> abre los datos de la Comunidad con el nombre, el grado y la cultura del yacimiento.</p>
+<p><b>Avisos con el GPS</b>, aunque las capas estén apagadas y sin cobertura: rojo si estás dentro de un bien cultural protegido, naranja si estás en un espacio natural, Red Natura o monte público. <b>Mejores zonas</b> ya no propone sitios dentro de ellos. Los yacimientos por grado solo avisan si cargas su archivo (apartado 5). El borde de estas zonas tiene un margen de unos 20 metros.</p>
+<figure><img src="img/zz5_capas_oficiales.jpg" loading="lazy"><figcaption>Capas oficiales en el panel Capas.</figcaption></figure>
+<figure><img src="img/zz1_grados.jpg" loading="lazy"><figcaption>Grados de protección en la ciudad de Cartagena: rojo A, azul B, verde C.</figcaption></figure>
+<figure><img src="img/zz2_bienes.jpg" loading="lazy"><figcaption>Bienes protegidos en puntos: BIC, catalogados e inventariados.</figcaption></figure>
+<figure><img src="img/zz3_municipios.jpg" loading="lazy"><figcaption>Término municipal de La Unión.</figcaption></figure>
+<figure><img src="img/zz4_espacio.jpg" loading="lazy"><figcaption>Aviso y ficha dentro de un espacio natural.</figcaption></figure>
 
 <h2 id="yac">5. Tus yacimientos y los avisos</h2>
 <p>En <kbd>Capas</kbd> → <b>Mis yacimientos</b> cargas el archivo, eliges el ancho de la <b>zona roja de bloqueo</b> (por defecto 200 m, medidos desde el borde del recinto) y enciendes o apagas cada categoría. Ocultar una categoría no quita sus avisos.</p>
@@ -142,6 +165,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/za_descripcion.jpg" loading="lazy"><figcaption>Ficha de un yacimiento de ejemplo al tocarlo.</figcaption></figure>
 <figure><img src="img/d_yacimientos.jpg" loading="lazy"><figcaption>Aviso al estar a 111 m de un yacimiento de ejemplo.</figcaption></figure>
 <figure><img src="img/s_misyac.jpg" loading="lazy"><figcaption>Ajustes de yacimientos: archivo, metros de bloqueo y categorías.</figcaption></figure>
+<h3>Archivo de yacimientos por grado</h3>
+<p>Si cargas el archivo <b>yacimientos_por_grado_Cartagena.kml</b>, la app dibuja los grados A, B y C, los avisa con el GPS y funciona sin cobertura. Cada grado sale como una categoría que puedes ocultar. Se suma a los archivos que ya tengas y se guarda solo en tu móvil.</p>
 <h3>He visto restos aquí</h3>
 <p>Si en un bancal ves teja plana romana, cerámica fina, trozos de ánfora, muros, huesos, escoria o teselas, puede ser un yacimiento sin catalogar. Menú → <kbd>He visto restos aquí: parar</kbd>: marcas lo que ves, haces una foto y <kbd>Guardar y crear zona roja de 200 m</kbd>. Se guarda en tu móvil en el archivo “Restos vistos por mí”, con aviso como cualquier yacimiento, y la foto sale al tocarlo.</p>
 <figure><img src="img/zu_restos.jpg" loading="lazy"><figcaption>“He visto restos aquí”: marcar, foto y zona roja.</figcaption></figure>

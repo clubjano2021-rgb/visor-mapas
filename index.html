@@ -251,6 +251,9 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo prometedor) a rojo (muy prometedor).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#e0c23a,#f08a24,#e5483b)"></span></td><td><b>Riesgo de relleno</b>: amarillo dudoso, naranja probable, rojo relleno seguro.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
+<tr><td><span class="sw" style="background:#f3a0a0;border:2px solid #e5483b;height:9px"></span><br><span class="sw" style="background:#aab4ff;border:2px solid #7f8cf5;height:9px"></span><br><span class="sw" style="background:#c9f2c4;border:2px solid #8fdc84;height:9px"></span></td><td><b>Yacimientos por grado (Carta Arqueológica CARM)</b>. Rojo = <b>grado A</b>, el núcleo, máxima protección. Azul = <b>grado B</b>, hay restos en el sitio. Verde claro = <b>grado C</b>, el entorno. Punto rojo = yacimiento. No detectar en ninguno de los tres. Si cargas el archivo de yacimientos por grado, el C sale en verde azulado.</td></tr>
+<tr><td><span class="sw" style="background:#35d52b;border-radius:50%;width:12px"></span> <span class="sw" style="background:#4a5cf0;border-radius:50%;width:12px"></span> <span class="sw" style="background:#ff8a1f;border-radius:50%;width:12px"></span></td><td><b>Bienes protegidos en puntos (CARM)</b>: verde = BIC, azul = catalogado, naranja = inventariado. Molinos, castillos, baterías, escudos, iglesias y edificios.</td></tr>
+<tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr><tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr><tr><td><span class="sw" style="background:#8a5a2b;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 5px rgba(229,72,59,.3)"></span></td><td><b>Documentos antiguos</b> (interruptor en Capas): punto con círculo rojo = <b>zona a evitar</b> (molinos del expediente BIC 1995, ventas, torres), con aviso del GPS. Molinos marrón, ventas ocre, pueblos de Madoz azul grisáceo, nombres medievales granate, costa de 1801 turquesa.</td></tr><tr><td><span class="sw" style="background:transparent;border:2px dashed #2f8fd8;border-radius:50%;width:14px;height:14px"></span></td><td><b>Círculo discontinuo</b>: solo se sabe el paraje, no el punto. El tamaño es el margen de error (pozos del concejo, mojones de 1499…). No vayas al centro como si fuera exacto.</td></tr><tr><td><span class="sw" style="background:#ff7f00;height:5px"></span> <span class="sw" style="background:#7a4fbf;height:5px"></span></td><td><b>Vía pecuaria</b> (naranja; gris discontinua = solo informativa) y <b>camino vecinal antiguo</b> bajo la carretera de hoy (morado). La vía es pública: lo que interesa son los bancales de al lado, con permiso del dueño. Gris muy fino a puntos = <b>camino real en esquema</b> (línea recta entre lugares, no es el trazado).</td></tr></table>
@@ -453,6 +456,7 @@ const BASES=[
  {id:'campo22',g:'ahora',n:'Campo de Cartagena 2022',t:'wms',u:IGN_HIST,l:'CampoCartagena',a:A_IGN},
  {id:'gsat',g:'ahora',n:'Google Satélite',t:'xyz',u:'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',s:'0123',a:'© Google'},
  {id:'lrm',g:'ahora',n:'Relieve LiDAR detallado (eras, muros, caminos)',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],a:'PNOA-LiDAR © IGN'},
+ {id:'lidarc',g:'ahora',n:'LiDAR en color: casas y árboles (IGN, toda España)',t:'xyz',u:'https://wmts-mapa-lidar.idee.es/lidar?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=EL.GridCoverageDSM&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png',mz:17,a:A_IGN},
  {id:'mdt',g:'ahora',n:'Sombreado del relieve (IGN)',t:'xyz',u:IDEE_REL,mz:17,a:A_IGN}
 ];
 const OVERS=[
@@ -463,6 +467,9 @@ const OVERS=[
  {id:'lrmo',n:'Relieve LiDAR detallado encima',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:55,blend:'multiply',a:'PNOA-LiDAR © IGN'},
  {id:'relleno',n:'Riesgo de relleno (tierra echada, LiDAR)',t:'xyz',u:'tiles/relleno/{z}/{x}/{y}.png?v=1',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:70,a:'PNOA-LiDAR © IGN · cálculo propio'},
  {id:'arado',n:'Historial de arado (5 campañas, satélite)',t:'xyz',u:'tiles/arado/{z}/{x}/{y}.png?v=1',mz:15,minNZ:11,b:[[37.50,-1.32],[37.77,-0.74]],op:75,a:'Sentinel-2 © Copernicus · cálculo propio'},
+ {id:'yacg',n:'Yacimientos por grado A, B y C (Carta Arqueológica CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PCU_LUP_BIENES_CULTURALES_CARM:arqueologia_arqueo_grados,PCU_LUP_BIENES_CULTURALES_CARM:arqueologia_yaciarqueologia',f:'image/png',tr:1,v:'1.1.1',op:90,on:1,a:'© CARM'},
+ {id:'paleo',n:'Yacimientos paleontológicos por grado (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PCU_LUP_BIENES_CULTURALES_CARM:paleontologia_paleo_grados,PCU_LUP_BIENES_CULTURALES_CARM:paleontologia_yacipaleo',f:'image/png',tr:1,v:'1.1.1',op:90,a:'© CARM'},
+ {id:'catal',n:'BIC, molinos, castillos, escudos y edificios protegidos: puntos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PCU_LUP_BIENES_CULTURALES_CARM:patrimonio_catalogoxy',f:'image/png',tr:1,v:'1.1.1',op:100,a:'© CARM'},
  {id:'bienes',n:'Bienes culturales protegidos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PCU_LUP_BIENES_CULTURALES_CARM:patrimonio_cultura_cbi',f:'image/png',tr:1,v:'1.1.1',op:90,on:1,a:'© CARM'},
  {id:'enp',n:'Espacios naturales protegidos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:ENP',f:'image/png',tr:1,v:'1.1.1',op:45,a:'© CARM'},
  {id:'rn2000',n:'Red Natura 2000: LIC/ZEC y ZEPA (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:RN2000',f:'image/png',tr:1,v:'1.1.1',op:40,a:'© CARM'},
@@ -515,7 +522,7 @@ const WMSOff=L.TileLayer.WMS.extend({getTileUrl(c){
   const url=L.TileLayer.prototype.getTileUrl.call(this,c);
   return url+L.Util.getParamString(this.wmsParams,url,this.options.uppercase)+(this.options.uppercase?'&BBOX=':'&bbox=')+bbox;}});
 function mk(d,pane,op){
-  const cors=/^https:\/\/(www\.ign\.es|servicios\.idee\.es|iepnb\.gob\.es)\//.test(d.u); // estos servidores permiten guardar teselas en caché
+  const cors=/^https:\/\/(www\.ign\.es|servicios\.idee\.es|wmts-mapa-lidar\.idee\.es|iepnb\.gob\.es)\//.test(d.u); // estos servidores permiten guardar teselas en caché
   const o={pane,opacity:op??1,maxZoom:21,attribution:d.a||'',className:d.cls||'',updateWhenIdle:false,keepBuffer:3,crossOrigin:cors?'anonymous':undefined};
   if(d.t==='xyz') return L.tileLayer(d.u,Object.assign(o,/^tiles\//.test(d.u)?{errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='}:{},{subdomains:d.s||'abc',maxNativeZoom:d.mz||19,minNativeZoom:d.minNZ||0},d.b?{bounds:L.latLngBounds(d.b)}:{}));
   return new WMSOff(d.u,Object.assign(o,{lid:d.id,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));
@@ -585,12 +592,14 @@ function renderOvers(){
   Object.values(ovLayers).forEach(l=>map.removeLayer(l));
   const list=allOvers();
   const zoneRow=`<div class="lay"><input type="checkbox" id="ov_zone"${st.zone!==false?' checked':''}><label for="ov_zone">Zona de seguridad alrededor de yacimientos (dibujo)</label><span class="small">los avisos siguen</span></div>`;
+  const muniRow=`<div class="lay"><input type="checkbox" id="ov_muni"${st.ov.muni!==false?' checked':''}><label for="ov_muni">Límites de municipios (La Unión, Cartagena…)</label><span class="small">sin cobertura también</span></div>`;
   const townRow=`<div class="lay"><input type="checkbox" id="ov_towns"${st.ov.towns?' checked':''}><label for="ov_towns">Nombres de poblaciones</label><span class="small">Nomenclátor IGN</span></div>`;
   const romanRow=`<div class="lay"><input type="checkbox" id="ov_roman"${st.ov.roman?' checked':''}><label for="ov_roman">Calzadas romanas (Itiner-e, trazado aproximado)</label><span class="small">± cientos de m</span></div>`;
-  $('ovList').innerHTML=list.map(o=>{const leg=o.id==='arado'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#783c1e">■</span> se labra casi todos los años &nbsp;<span style="color:#d7a05a">■</span> a veces &nbsp;<span style="color:#78966a">■</span> sin labrar / abandonado</div>`:['enp','rn2000','montes'].includes(o.id)?`<div class="small" style="margin:0 0 8px 34px">Hace falta permiso específico o está prohibido detectar.</div>`:o.id==='relleno'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e0c23a">■</span> dudoso &nbsp;<span style="color:#f08a24">■</span> probable &nbsp;<span style="color:#e5483b">■</span> relleno seguro · toca una parcela para ver el motivo</div>`:'';
+  $('ovList').innerHTML=list.map(o=>{const leg=o.id==='arado'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#783c1e">■</span> se labra casi todos los años &nbsp;<span style="color:#d7a05a">■</span> a veces &nbsp;<span style="color:#78966a">■</span> sin labrar / abandonado</div>`:o.id==='yacg'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e5483b">■</span> A: núcleo, máxima protección &nbsp;<span style="color:#7f8cf5">■</span> B: hay restos &nbsp;<span style="color:#8fdc84">■</span> C: entorno · No detectar en ninguno. Toca una zona para abrir su ficha oficial.</div>`:o.id==='catal'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#35d52b">●</span> BIC &nbsp;<span style="color:#4a5cf0">●</span> catalogado &nbsp;<span style="color:#ff8a1f">●</span> inventariado</div>`:['enp','rn2000','montes'].includes(o.id)?`<div class="small" style="margin:0 0 8px 34px">Hace falta permiso específico o está prohibido detectar.</div>`:o.id==='relleno'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e0c23a">■</span> dudoso &nbsp;<span style="color:#f08a24">■</span> probable &nbsp;<span style="color:#e5483b">■</span> relleno seguro · toca una parcela para ver el motivo</div>`:'';
     const on=st.ov[o.id]??!!o.on, op=st.ovop[o.id]??o.op??70;
     return `<div class="lay"><input type="checkbox" id="ov_${esc(o.id)}" data-id="${esc(o.id)}"${on?' checked':''}><label for="ov_${esc(o.id)}">${esc(o.n)}</label><input type="range" min="10" max="100" value="${op}" data-op="${esc(o.id)}" aria-label="Opacidad ${esc(o.n)}"></div>${leg}`;
-  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+townRow+romanRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Franja de interés junto a yacimientos (verde, de la zona roja a +100 m)</label><span class="small">Solo con tus datos</span></div>`;
+  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+muniRow+townRow+romanRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Franja de interés junto a yacimientos (verde, de la zona roja a +100 m)</label><span class="small">Solo con tus datos</span></div>`;
+  $('ov_muni').onchange=e=>{st.ov.muni=e.target.checked;persist();if(typeof drawMuni==='function')drawMuni()};
   $('ov_towns').onchange=e=>{st.ov.towns=e.target.checked;persist();if(typeof drawTowns==='function')drawTowns()};
   $('ov_s2').onchange=e=>{st.ov.s2=e.target.checked;persist();$('s2Leg').style.display=st.ov.s2?'block':'none';if(typeof s2Layer!=='undefined'){st.ov.s2?(s2Layer.addTo(map),s2Legend()):map.removeLayer(s2Layer)}};
   $('ov_zone').onchange=e=>{st.zone=e.target.checked;persist();renderSites()};
@@ -697,8 +706,8 @@ function fromUTM(x,y){
 
 /* ---- yacimientos ---- */
 const siteLayer=L.layerGroup().addTo(map);
-const CATS={bic:{n:'BIC (máxima protección)',c:'#e5483b'},cat:{n:'Catalogado',c:'#f2c230'},inv:{n:'Inventariado / otros',c:'#a564d8'},nod:{n:'Referencia 500 m (sin bloqueo)',c:'#f08a24'},prec:{n:'Precaución 1 km',c:'#f08a24'},otro:{n:'Otros',c:'#e5483b'}};
-function catOf(f){f=(f||'').toLowerCase();return/bic|m[aá]xima/.test(f)?'bic':/no\s*detectar|500\s*m/.test(f)?'nod':/precauc|1\s*km/.test(f)?'prec':/inventari|otros/.test(f)?'inv':/catalog/.test(f)?'cat':'otro'}
+const CATS={ga:{n:'Grado A: núcleo del yacimiento',c:'#e5483b'},gb:{n:'Grado B: hay restos',c:'#4f7df0'},gc:{n:'Grado C: entorno del yacimiento',c:'#1fa39a'},bic:{n:'BIC (máxima protección)',c:'#e5483b'},cat:{n:'Catalogado',c:'#f2c230'},inv:{n:'Inventariado / otros',c:'#a564d8'},nod:{n:'Referencia 500 m (sin bloqueo)',c:'#f08a24'},prec:{n:'Precaución 1 km',c:'#f08a24'},otro:{n:'Otros',c:'#e5483b'}};
+function catOf(f){f=(f||'').toLowerCase();const g=f.match(/(?:^|· )grado ([abc])$/);if(g)return'g'+g[1];return/bic|m[aá]xima/.test(f)?'bic':/no\s*detectar|500\s*m/.test(f)?'nod':/precauc|1\s*km/.test(f)?'prec':/inventari|otros/.test(f)?'inv':/catalog/.test(f)?'cat':'otro'}
 st.cats=st.cats||{};const catOn=k=>st.cats[k]!==false;
 const rend=L.canvas({padding:.5});
 let hardL=[],sGrid=new Map();const SG=.02;
@@ -822,7 +831,7 @@ function gpsStart(){
     if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:p.coords.accuracy,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
     me.setLatLng(last);meAcc.setLatLng(last).setRadius(p.coords.accuracy);
     if(follow)map.setView(last,Math.max(map.getZoom(),17));
-    checkProx();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
+    checkProx();if(typeof zMunGps==='function')zMunGps();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
   },err=>{if(err.code===1)toast('Sin permiso de ubicación: actívalo para esta web');else if(err.code===2)toast('Sin señal GPS');},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   return true;
 }
@@ -839,7 +848,9 @@ function checkProx(){
   if(!last){a.style.display='none';return}
   let d=danger(last[0],last[1]);
   if(!d&&window.__docsAvoid){for(const q of window.__docsAvoid){const dd=Math.hypot(...toXY(q.lat,q.lon,last[0],last[1]));if(dd<q.r){d={lvl:2,t:`A ${Math.round(dd)} m de ${q.n} (${q.t}, bien protegido). No detectes aquí.`};break}}}
+  if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],2);
   if(!d&&window.__antMil){for(const q of window.__antMil){const dd=Math.hypot(...toXY(q[0],q[1],last[0],last[1]));if(dd<500){d={lvl:1,t:`Cerca de ${q[2]} (${Math.round(dd)} m): puede haber munición. No toques objetos sospechosos; llama al 112.`};break}}}
+  if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],1);
   if(!d){a.style.display='none';return}
   a.className=d.lvl===2?'':'warn';a.textContent=d.t;a.style.display='block';
   if(d.lvl===2&&Date.now()-lastBuzz>15000){lastBuzz=Date.now();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}
@@ -849,7 +860,7 @@ function checkProx(){
 function showCoord(){
   const c=map.getCenter(),[x,y]=toUTM(c.lat,c.lng);
   const n=sites.length?nearest(c.lat,c.lng):null;
-  $('coord').innerHTML=`<b>${Math.round(x)}, ${Math.round(y)}</b> UTM30<br>${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}${n?` · yac. a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}`:''}`;
+  $('coord').innerHTML=`<b>${Math.round(x)}, ${Math.round(y)}</b> UTM30${window.__muniAt?window.__muniAt(c.lat,c.lng):''}<br>${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}${n?` · yac. a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}`:''}`;
   st.view=[c.lat,c.lng,map.getZoom()];persist();
 }
 map.on('moveend',showCoord);map.on('moveend',()=>{if($('sLayers').classList.contains('open'))showOff()});
@@ -905,7 +916,7 @@ function openCand(id,lat,lon){
   $('kRel').innerHTML='Mirando el LiDAR…';relAt(editing.lat,editing.lon).then(v=>{$('kRel').innerHTML=relText(v)});
   const [x,y]=toUTM(editing.lat,editing.lon);
   $('kPos').textContent=`UTM 30N ${Math.round(x)}, ${Math.round(y)} · ${editing.lat.toFixed(5)}, ${editing.lon.toFixed(5)} · ${editing.t||''}`;
-  const dg=danger(editing.lat,editing.lon),w=$('cWarn');
+  const dg=danger(editing.lat,editing.lon)||(window.__zonaAviso?window.__zonaAviso(editing.lat,editing.lon):null),w=$('cWarn');
   if(dg){w.style.display='block';w.textContent=dg.t}else w.style.display='none';
   $('kDel').style.display=c?'':'none';
   openSheet('sCand');
@@ -1288,10 +1299,10 @@ async function whyHere(ll){const [f,rv,ar]=await Promise.all([facAt(ll.lat,ll.ln
   const html=f?`<b>Puntuación ${Math.round(f.s*100)}/100</b>${f.adj?`<span class="small"> · ajustada a tus hallazgos (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}<div class="small" style="line-height:1.9;margin-top:4px">
    ${bar(f.p)}Igual que en 1956: ${lvl(f.p)}<br>${bar(f.t,false)}Basura moderna (carreteras, casas, invernaderos): ${lvl(f.t)}<br>
    ${bar(f.r)}Rambla y depósitos de riada: ${lvl(f.r)}<br>${bar(f.c)}Caminos antiguos, cañadas y bordes de rambla: ${lvl(f.c)}<br>${bar(f.n)}Sitios y nombres antiguos cerca: ${lvl(f.n)}</div>
-   ${relText(rv)}${aradoTxt(ar)}${typeof antNear==='function'?antNear(ll.lat,ll.lng):''}<div class="small">Orientativo. Confírmalo con la cortina 1956/hoy.</div>`:'<span class="small">Fuera de la zona calculada o sin conexión.</span>';
+   ${relText(rv)}${aradoTxt(ar)}${typeof antNear==='function'?antNear(ll.lat,ll.lng):''}${typeof zHtml==='function'?zHtml(ll):''}<div class="small">Orientativo. Confírmalo con la cortina 1956/hoy.</div>`:'<span class="small">Fuera de la zona calculada o sin conexión.</span>';
   const pp=L.popup({maxWidth:300}).setLatLng(ll).setContent(html+'<div class="small" id="whyS2">Estado del campo: mirando el satélite…</div>').openOn(map);
   s2At(ll.lat,ll.lng).then(t=>{const el=document.getElementById('whyS2');if(el)el.innerHTML='<b>Estado del campo ahora:</b> '+esc(t||'sin dato')})}
-map.on('click',e=>{if(tool||dragL||bDraw||measOn||st.mode==='lupa')return;if(ovLayers.calor&&map.hasLayer(ovLayers.calor))return whyHere(e.latlng);if(ovLayers.arado&&map.hasLayer(ovLayers.arado)&&!(ovLayers.relleno&&map.hasLayer(ovLayers.relleno))){aradoAt(e.latlng.lat,e.latlng.lng).then(a=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(aradoTxt(a)||'<span class="small">Sin dato de arado aquí.</span>').openOn(map));return}if(ovLayers.relleno&&map.hasLayer(ovLayers.relleno)){relAt(e.latlng.lat,e.latlng.lng).then(v=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(relText(v)).openOn(map));return}if(map.hasLayer(s2Layer)){const pp=L.popup({maxWidth:280}).setLatLng(e.latlng).setContent('<span class="small">Mirando el satélite…</span>').openOn(map);s2At(e.latlng.lat,e.latlng.lng).then(t=>pp.setContent('<b>Estado del campo</b><br>'+esc(t||'Sin conexión o sin imagen')))}});
+map.on('click',e=>{if(tool||dragL||bDraw||measOn||st.mode==='lupa')return;if(ovLayers.calor&&map.hasLayer(ovLayers.calor))return whyHere(e.latlng);if(ovLayers.arado&&map.hasLayer(ovLayers.arado)&&!(ovLayers.relleno&&map.hasLayer(ovLayers.relleno))){aradoAt(e.latlng.lat,e.latlng.lng).then(a=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(aradoTxt(a)||'<span class="small">Sin dato de arado aquí.</span>').openOn(map));return}if(ovLayers.relleno&&map.hasLayer(ovLayers.relleno)){relAt(e.latlng.lat,e.latlng.lng).then(v=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(relText(v)).openOn(map));return}if(map.hasLayer(s2Layer)){const pp=L.popup({maxWidth:280}).setLatLng(e.latlng).setContent('<span class="small">Mirando el satélite…</span>').openOn(map);s2At(e.latlng.lat,e.latlng.lng).then(t=>pp.setContent('<b>Estado del campo</b><br>'+esc(t||'Sin conexión o sin imagen')));return}if(typeof zTap==='function')zTap(e.latlng)});
 const topsLayer=L.layerGroup();let tops=[];
 // mejores zonas calculadas en el móvil con las teselas de factores (nada de listas publicadas)
 async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),out=[];
@@ -1303,8 +1314,8 @@ async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n)
       if(!mx)continue;const gx=x+(px+.5)/256,gy=y+(py+.5)/256,la=Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lo=gx/n*360-180;
       out.push([la,lo,v/255,A[k+1]/255,A[k+2]/255,B[k]/255,B[k+1]/255,B[k+2]/255])}}));
   return out}
-function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]})),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>t.ds===null||t.ds>st.buf)}
-async function loadTops(){const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');return tops}
+function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]})),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon)))}
+async function loadTops(){if(typeof zLoad==='function')await zLoad();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');return tops}
 async function renderTops(){await loadTops();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
   let list=topsUsable().map(t=>({...t,d:Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lng))})).sort((a,b)=>a.d-b.d).slice(0,60);
   const rv=await Promise.all(list.map(t=>relAt(t.lat,t.lon)));list=list.filter((t,i)=>(!rv[i]||rv[i].i<.7)&&!(window.__docsAvoid||[]).some(q=>Math.hypot(...toXY(q.lat,q.lon,t.lat,t.lon))<q.r)).slice(0,25); // fuera lo que tiene pinta de relleno
@@ -1363,7 +1374,7 @@ $('bbClose').onclick=()=>{if(!bDraw||bDraw.length<3){toast('Toca al menos 3 esqu
   bEdit={id:'b'+Date.now(),n:'',col:st.bCol,st:'pend',note:'',pts,t:new Date().toLocaleString('es-ES')};openBancSheet(true)};
 function openBanc(id){const b=bancs.find(x=>x.id===id);if(!b)return;bEdit={...b,pts:b.pts};openBancSheet(false)}
 function openBancSheet(isNew){$('bTitle').textContent=isNew?'Nuevo bancal':'Editar bancal';$('bName').value=bEdit.n;$('bState').value=bEdit.st;$('bNote').value=bEdit.note||'';
-  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1]);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
+  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1])||(window.__zonaAviso?window.__zonaAviso(ce[0],ce[1]):null);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
   $('bInfo').textContent=`${fmtA(bArea(bEdit.pts))} · ${bEdit.pts.length} esquinas · ${bEdit.t||''}`;
   $('bCols').innerHTML=BCOLS.map(c=>`<button data-col="${c}" aria-label="Color ${c}" style="flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:3px solid ${c===bEdit.col?'#fff':'#0000'}"></button>`).join('');
   $('bCols').querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{bEdit.col=x.dataset.col;$('bCols').querySelectorAll('[data-col]').forEach(y=>y.style.borderColor=y.dataset.col===bEdit.col?'#fff':'#0000')});
@@ -1546,6 +1557,42 @@ async function drawDocs(){docsG.clearLayers();if(!st.ov.docs){map.removeLayer(do
       const sty=k==='caminos_reales_esquema'?{weight:1.5,dashArray:'2 8',opacity:.8}:p.uso==='informativo'?{color:'#999',weight:3,dashArray:'6 6'}:{weight:k==='vias_pecuarias'?4:3,opacity:.85};
       L.polyline(lines.map(l=>l.map(q=>[q[1],q[0]])),Object.assign({renderer:docsR,color:c,bubblingMouseEvents:false},sty)).bindPopup(pop).addTo(docsG)}}}}
 setTimeout(()=>{docsLoad();if(st.ov.docs)drawDocs()},3000);
+
+/* -- zonas oficiales: zonas.json (municipios, espacios naturales, Red Natura, montes y bienes culturales; datos abiertos CARM). Funciona sin cobertura.
+   Los yacimientos arqueológicos NO van en el archivo: se ven en vivo del servidor de la CARM y su ficha se abre allí -- */
+let zD=null,zP=null,zMun=null;{const mp=map.createPane('muni');mp.style.zIndex=390;mp.style.pointerEvents='none'}
+const muniG=L.layerGroup(),muniR=L.canvas({padding:.3,pane:'muni'});
+function zLoad(){return zP||(zP=fetch('zonas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{for(const k in j)if(Array.isArray(j[k]))for(const o of j[k])o.b=o.g.map(p=>sbb(p[0]));zD=j;return j}).catch(()=>{zP=null;return null}))}
+const zIn=(o,la,lo)=>o.g.some((p,i)=>{const b=o.b[i];return la>=b[0]&&la<=b[2]&&lo>=b[1]&&lo<=b[3]&&inPoly([la,lo],p[0])&&!p.slice(1).some(h=>inPoly([la,lo],h))});
+function zAt(la,lo){if(!zD)return null;const f=k=>zD[k].filter(o=>zIn(o,la,lo));return{mun:f('mun')[0],bien:f('bien'),enp:f('enp'),zepa:f('zepa'),lic:f('lic'),mon:f('mon')}}
+const zBien=b=>[b.t,b.k,b.c,b.e&&b.e!=='PRINCIPAL'?b.e:''].filter(Boolean).join(' · ').toLowerCase().replace(/^bic/,'BIC').replace('parte de bic','parte de BIC');
+// nivel 2 = bien cultural (rojo) · nivel 1 = espacio natural, Red Natura o monte público (naranja) · sin nivel = lo que haya
+window.__zonaAviso=(la,lo,lvl)=>{const z=zAt(la,lo);if(!z)return null;
+  if(lvl!==1&&z.bien.length){const b=z.bien.find(x=>x.e!=='ENTORNO')||z.bien[0];return{lvl:2,t:`DENTRO de bien cultural protegido: ${b.n||'sin nombre'} (${zBien(b)}). No detectes aquí.`}}
+  if(lvl===2)return null;
+  const e=z.enp[0]?`espacio natural protegido ${z.enp[0].n}`:z.zepa[0]?`ZEPA ${z.zepa[0].n} (Red Natura 2000)`:z.lic[0]?`${z.lic[0].t} ${z.lic[0].n} (Red Natura 2000)`:z.mon[0]?`monte público ${z.mon[0].n}`:'';
+  return e?{lvl:1,t:`Estás en ${e}. No detectes sin permiso de Medio Natural.`}:null};
+window.__muniAt=(la,lo)=>{if(!zD)return'';const m=zD.mun.find(o=>zIn(o,la,lo));return m?' · '+esc(m.n):''};
+function zMunGps(){if(!last||!zD)return;const m=zD.mun.find(o=>zIn(o,last[0],last[1]));if(!m||m.n===zMun)return;const a=zMun;zMun=m.n;if(a)toast(`Has pasado al término municipal de ${m.n}. Comprueba su normativa.`)}
+function zUrl(ll,ls){const p=L.CRS.EPSG3857.project(ll),h=50*40075016.686/2**(map.getZoom()+8),l=ls.join(',');
+  return'https://mapas-gis-inter.carm.es/geoserver/ows?'+new URLSearchParams({service:'WMS',version:'1.1.1',request:'GetFeatureInfo',srs:'EPSG:3857',bbox:[p.x-h,p.y-h,p.x+h,p.y+h].map(v=>v.toFixed(2)).join(','),width:101,height:101,x:50,y:50,styles:'',layers:l,query_layers:l,info_format:'text/html',feature_count:10})}
+function zHtml(ll){const z=zAt(ll.lat,ll.lng);let t='';const uq=a=>a.filter((o,i)=>a.findIndex(q=>q.n===o.n)===i),L1=(c,x)=>`<div class="small" style="margin-top:4px;color:${c}">${x}</div>`;
+  if(z){for(const b of z.bien.slice(0,4))t+=L1('#ff8a80',`<b>${esc(b.n||'Bien protegido')}</b><br>${esc(zBien(b))}${b.i?' · n.º '+esc(b.i):''}. No detectar.`);
+    for(const o of uq(z.enp))t+=L1('#8fd694',`<b>Espacio natural:</b> ${esc(o.n)}${o.t?' ('+esc(o.t)+')':''}`);
+    for(const o of uq(z.zepa))t+=L1('#8fd694',`<b>ZEPA (aves):</b> ${esc(o.n)}`);
+    for(const o of uq(z.lic))t+=L1('#8fd694',`<b>${esc(o.t)}:</b> ${esc(o.n)}`);
+    for(const o of uq(z.mon))t+=L1('#8fd694',`<b>Monte público:</b> ${esc(o.n)}${o.t?' ('+esc(o.t)+')':''}`);
+    if(z.enp.length||z.zepa.length||z.lic.length||z.mon.length)t+=L1('#f2c230','Aquí no detectes sin permiso de Medio Natural.');
+    if(z.mun)t+=L1('inherit',`<b>Municipio:</b> ${esc(z.mun.n)}`)}
+  const on=id=>ovLayers[id]&&map.hasLayer(ovLayers[id]),P='PCU_LUP_BIENES_CULTURALES_CARM:',ls=[];
+  if(on('yacg'))ls.push(P+'arqueologia_arqueo_grados',P+'arqueologia_yaciarqueologia');if(on('paleo'))ls.push(P+'paleontologia_paleo_grados',P+'paleontologia_yacipaleo');if(on('catal'))ls.push(P+'patrimonio_catalogoxy');
+  if(ls.length&&map.getZoom()>=12)t+=`<div class="small" style="margin-top:6px"><a href="${esc(zUrl(ll,ls))}" target="_blank" rel="noopener" style="color:#f2c230">Ficha oficial de lo que hay en este punto (CARM)</a><br>Nombre, grado y cultura. Si sale vacía, no hay ninguna zona justo en ese punto.</div>`;
+  return t}
+async function zTap(ll){if(dragL||!['yacg','paleo','catal','bienes','enp','rn2000','montes'].some(id=>ovLayers[id]&&map.hasLayer(ovLayers[id])))return;await zLoad();const h=siteNote(ll.lat,ll.lng)+zHtml(ll);if(h)L.popup({maxWidth:290}).setLatLng(ll).setContent(h).openOn(map)}
+async function drawMuni(){muniG.clearLayers();if(st.ov.muni===false){map.removeLayer(muniG);return}const d=await zLoad();if(!d||st.ov.muni===false)return;muniG.clearLayers();muniG.addTo(map);
+  for(const o of d.mun){const ps=o.g.map(p=>p[0]);
+    L.polygon(ps,{renderer:muniR,color:'#1d1a16',weight:5,opacity:.55,fill:false,interactive:false}).addTo(muniG);L.polygon(ps,{renderer:muniR,color:'#fff',weight:2.5,dashArray:'10 6',fill:false,interactive:false}).addTo(muniG)}}
+zLoad().then(()=>{drawMuni();showCoord();checkProx()});
 
 /* -- 15. He visto restos: para, guarda foto y crea zona roja -- */
 $('bRestos').onclick=()=>{closeSheets();openSheet('sRestos')};
