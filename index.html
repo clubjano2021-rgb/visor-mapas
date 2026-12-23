@@ -210,8 +210,8 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <p class="small">Para ver qué campos están arados ahora: abre la imagen Sentinel-2 más reciente (cada 5 días, 10 m) del sitio que tienes en pantalla.</p>
   <div class="row"><a id="aSat" target="_blank" rel="noopener" style="flex:1"><button style="width:100%">Abrir Sentinel-2 de los últimos días</button></a></div>
   <h2>Copia de seguridad</h2>
-  <p class="small">Un archivo con tus candidatos, pasadas, hallazgos (con fotos), ajustes de desfase, capas propias y yacimientos. Guárdalo en el PC o en Drive, y cárgalo en otro móvil o tras reinstalar.</p>
-  <div class="row"><button class="acc" id="bBackup">Crear copia</button><label class="small" for="fRestore" style="flex:0 0 auto">Restaurar:</label><input type="file" id="fRestore" accept=".json"></div>
+  <p class="small">Un archivo con tus candidatos, pasadas, hallazgos (con fotos), ajustes de desfase y capas propias. Guárdalo en el PC o en Drive. En otro móvil o tras reinstalar, pulsa Restaurar copia y elige ese archivo. Los yacimientos no van en la copia: vuelve a cargar su KML.</p>
+  <div class="row"><button class="acc" id="bBackup">Crear copia</button><button class="acc" id="bRestore">Restaurar copia</button><input type="file" id="fRestore" accept="*/*" style="display:none"></div>
   <p class="small" id="bkInfo"></p>
   <h2>Candidatos</h2>
   <p class="small">Mantén pulsado el mapa o pulsa Marcar para guardar un terreno. Se guarda en este móvil.</p>
@@ -1232,9 +1232,13 @@ $('bBackup').onclick=async()=>{
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Copia Mapa detector'});save('lastBackup',Date.now());$('bkInfo').textContent='Copia compartida.';return}}catch(e){if(e.name==='AbortError')return}
   download(name,txt,'application/json');save('lastBackup',Date.now());$('bkInfo').textContent=`Copia descargada (${(txt.length/1048576).toFixed(1)} MB): ${fs.length} hallazgos, ${cands.length} candidatos, ${tracks.length} pasadas, ${marks.filter(k=>k.k!=='e').length} marcas a mano, ${bancs.length} bancales.`;
 };
+$('bRestore').onclick=()=>$('fRestore').click();
 $('fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='bancales')throw new Error('no es una copia de esta app');
-    for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.cands'||k==='bdm.tracks'||k==='bdm.marks'||k==='bdm.bancs'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id))))}else localStorage.setItem(k,v)}
+    for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.cands'||k==='bdm.tracks'||k==='bdm.marks'||k==='bdm.bancs'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id))))}
+      // los yacimientos no van en la copia: se respetan los ya cargados y los que falten quedan en la lista como pendientes de cargar
+      else if(k==='bdm.siteFiles'){const names=new Set(siteFiles.map(x=>x.name));siteFiles=siteFiles.concat(JSON.parse(v).filter(x=>!names.has(x.name)));save('siteFiles',siteFiles)}
+      else localStorage.setItem(k,v)}
     for(const h of d.hallazgos||[])await fPut(h);
     toast('Copia restaurada. Recargando…');setTimeout(()=>location.reload(),1200);
   }catch(err){toast('No se pudo restaurar: '+err.message)}e.target.value=''};
