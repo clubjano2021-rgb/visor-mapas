@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 11 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 12 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -91,6 +91,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.35"></span></td><td><b>Verde translúcido ancho</b>: tus pasadas con el detector y lo que has marcado a mano como revisado.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo prometedor) a rojo (muy prometedor).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#e0c23a,#f08a24,#e5483b)"></span></td><td><b>Riesgo de relleno</b>: amarillo dudoso, naranja probable, rojo relleno seguro.</td></tr>
+<tr><td><span class="sw" style="background:linear-gradient(90deg,#ffd21e,#ff8c00,#dc1400)"></span><br><span class="sw" style="background:linear-gradient(90deg,#5ab4ff,#0a32c8)"></span></td><td><b>Tierra echada o quitada desde 2009</b>: de amarillo a rojo, el terreno subió (de medio metro a 3 m o más). De azul claro a oscuro, bajó lo mismo. Sin color, no se ve cambio. En balsas es el agua y en zonas urbanas son edificios: no hagas caso.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
@@ -267,6 +268,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>40 a 70</b>: dudoso. Un campo llano recién labrado puede dar este valor sin relleno.</li>
 <li><b>Menos de 40</b>: suelo original probable. Menos de 15, bancales con su relieve de siempre.</li>
 </ul>
+<h3 id="lidardif">Tierra echada o quitada desde 2009</h3>
+<p>Capa <b>Tierra echada o quitada desde 2009 (LiDAR)</b>, apagada al empezar. Resta dos vuelos oficiales que midieron la altura del terreno, uno de hacia 2009 y otro de hacia 2022. No es una sospecha como el índice de arriba: es altura medida.</p>
+<ul>
+<li><span style="color:#ffb400">■</span><span style="color:#dc1400">■</span> <b>De amarillo a rojo</b>: el terreno subió, de medio metro a 3 m o más. Probable tierra echada: descártalo.</li>
+<li><span style="color:#5ab4ff">■</span><span style="color:#0a32c8">■</span> <b>De azul claro a oscuro</b>: el terreno bajó. Probable tierra quitada.</li>
+<li><b>Sin color</b>: no se ve cambio desde 2009. Lo de antes de 2009 lo mira el <b>Riesgo de relleno</b>. Un campo limpio en las dos capas es la mejor señal.</li>
+</ul>
+<p>Tócala y te dice si ahí subió o bajó. También sale en la ficha de cada candidato y de cada bancal. <b>Mejores zonas</b> ya quita sola los sitios donde el terreno subió.</p>
+<div class="box warn"><b>No hagas caso del color en balsas ni entre edificios.</b> En una balsa lo que cambia es el nivel del agua, y en polígonos y zonas urbanas son obras. Un relleno de menos de medio metro no se ve, ni los trozos de menos de 200 m². En pendientes suaves (8 a 15 grados) hace falta casi un metro para que salga, y en laderas más fuertes no se mide: ahí, sin color no quiere decir limpio.</div>
+<figure><img src="img/zzf_lidardif.jpg" loading="lazy"><figcaption>Las dos manchas grandes del centro no son tierra echada: son balsas de agua que ya estaban en la foto de 2011. Apaga la capa un momento y mira la foto antes de decidir.</figcaption></figure>
+<p class="small">Obra derivada de MDT05-cob1 2008-2015 y MDT-COB3 CC-BY 4.0 scne.es. Solo cubre la zona de Cartagena.</p>
+
 <p>En el campo, confírmalo con la lista “¿Le han echado tierra encima?” de cada candidato (apartado 11).</p>
 <figure><img src="img/f_relleno.jpg" loading="lazy"><figcaption>Capa de relleno y su explicación al tocar.</figcaption></figure>
 
@@ -405,7 +418,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/ly_mucho.jpg" loading="lazy"><figcaption>Mal: todo encendido a la vez. No se sabe qué color es de qué capa.</figcaption></figure>
 <ol>
 <li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales.</li>
-<li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
+<li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
 <li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien.</li>
 <li><b>Buscar el “porqué” histórico.</b> Enciende solo las capas de <b>lo antiguo</b> que te interesen: caminos muertos en morado fuerte, casas y ventas desaparecidas, pozos, paradas y eras. Un bancal pegado a un camino muerto o a una casa que ya no está vale más que uno igual sin nada.</li>
 <li><b>Filtro final.</b> Comprueba <b>Yacimientos</b> (que no esté en rojo), <b>Espacios protegidos</b>, vertederos y zonas militares, y mira <b>Estado del campo ahora</b>: si está recién labrado, sube al primer puesto.</li>
