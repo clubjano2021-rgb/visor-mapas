@@ -1,5 +1,5 @@
 // Bancales 1956: guarda la app y las teselas de los mapas para que carguen rápido y sin cobertura
-const C='bancales-v28',T='tiles-v1',MAXT=8000,TO='tiles-opq',MAXO=1500; // TO: mapas sin CORS (CARM, Google), que el móvil cuenta como más pesados
+const C='bancales-v29',T='tiles-v1',MAXT=8000,TO='tiles-opq',MAXO=1500; // TO: mapas sin CORS (CARM, Google), que el móvil cuenta como más pesados
 const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable.png','roman.geojson','toponimos.json','antiguo.json','docs.json','zonas.json','tierras1873.json','monedas.json','playas.json','prensa.json','guia/','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'];
 const TILE=/^https:\/\/(www\.ign\.es\/(wms|wmts)\/|iepnb\.gob\.es\/|servicios\.idee\.es\/|wmts-mapa-lidar\.idee\.es\/|ortofotos-gis\.carm\.es\/|mapas-gis-inter\.carm\.es\/|www\.chsegura\.es\/server\/services\/|mt\d\.google\.com\/|sentinel\.arcgis\.com\/.*\/exportImage)|\/tiles\/(mtn50c|lrm|calor|fac|relleno|rellenof|arado|aradof|caminos|lidardif)\//;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting())));

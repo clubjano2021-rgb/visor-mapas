@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 15 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 16 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -66,7 +66,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><kbd>Capas</kbd> abre todas las capas y ajustes (ver apartado 4).</li>
 </ul>
 <h3 id="botfases">Botones por fases</h3>
-<p>Los cuatro botones de la segunda fila. Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
+<p>Los cuatro primeros botones de la fila de arriba (el quinto, <kbd>Años</kbd>, está explicado justo después). Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
 <ul>
 <li><kbd>Buscar</kbd>: mapa de calor sobre la foto de hoy.</li>
 <li><kbd>Relleno</kbd>: riesgo de relleno y tierra echada o quitada desde 2009.</li>
@@ -74,6 +74,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><kbd>Campo</kbd>: solo la foto de hoy, y enciende el GPS.</li>
 </ul>
 <p>Tus yacimientos y los avisos no se apagan nunca. Si no has cargado tu archivo, los botones encienden la capa oficial de yacimientos.</p>
+<h3 id="anos">Años: la máquina del tiempo</h3>
+<p>Pulsa <kbd>Años</kbd> y sale una barra abajo. Muévela con el dedo y todo el mapa pasa de 1929 a 2025, fundiendo una foto con la siguiente. Al soltar se queda en el año más cercano. Con <kbd>◀</kbd> y <kbd>▶</kbd> vas de uno en uno, y con <kbd>✕</kbd> vuelves a lo que tenías.</p>
+<ul>
+<li>Años que hay: 1929, 1945, 1956, 1977, 1981, 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025. El mapa de 1988 no está porque son líneas, no una foto; lo tienes en la Cronología.</li>
+<li>Puedes mover y acercar el mapa sin cerrar la barra.</li>
+<li>La primera vez cada año tarda unos segundos en cargar. Si un trozo sale oscuro, ese año no tiene foto ahí (pasa en 1929) o falta conexión.</li>
+<li>Gasta datos: cada año es un mapa distinto. Mejor en casa con wifi.</li>
+</ul>
+<p>Fíjate en las lindes, los árboles y las casas: el año en que cambian es el año en que se tocó el terreno.</p>
+<figure><img src="img/zzl_anos.jpg" loading="lazy"><figcaption>La barra de años, en 1956.</figcaption></figure>
 <figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Fase Buscar. Las capturas más antiguas de esta guía no tienen esta fila de botones.</figcaption></figure>
 <h3>Abajo</h3>
 <ul>
@@ -87,7 +97,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="ruta">Ir viendo por dónde pasas</h3>
 <p>Pulsa <kbd>GPS</kbd> (o <kbd>Campo</kbd>) y ve en coche o andando:</p>
 <ul>
-<li>El mapa se mueve solo y la <b>cruz</b> queda siempre en tu posición. En marcha, una flecha azul señala hacia dónde vas. El norte sigue arriba.</li>
+<li>Tu punto azul se queda en el centro, sobre la <b>cruz</b>, y el mapa se desliza por debajo a tu velocidad, como en un navegador. En marcha, una flecha señala hacia dónde vas. El norte sigue arriba.</li>
 <li>Puedes acercar o alejar el mapa y te sigue igual.</li>
 <li>Si mueves el mapa con el dedo, deja de seguirte y el botón pasa a decir <kbd>Centrar</kbd>. Púlsalo y vuelve contigo. Con el botón en <kbd>GPS</kbd>, otro toque lo apaga.</li>
 <li>Abajo sale el <b>veredicto</b> de lo que tienes a unos 60 m <b>a tu izquierda</b> y <b>a tu derecha</b>. Parado, el de donde estás. Toca uno y ves los motivos. Mientras grabas una pasada no sale.</li>

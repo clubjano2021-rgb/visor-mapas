@@ -43,8 +43,15 @@ select,input,textarea{background:#16130f;border:1px solid var(--line);border-rad
 #coord{flex:1 0 100%;order:-1;background:#1d1a16e6;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;line-height:1.3;color:var(--mute);min-height:44px}
 #coord b{color:var(--ink);font-weight:600}
 #alert{position:absolute;z-index:1100;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 150px);display:none;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;box-shadow:0 4px 16px #000c}
+#yo{display:none;position:absolute;left:14px;top:14px}#cross.sigo #yo{display:block}#yo:before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 1px 6px #000a}
+#yo i{display:none;position:absolute;left:-9px;top:-32px;border:9px solid transparent;border-top:0;border-bottom:18px solid #2f80ed;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);transform-origin:9px 32px}#yo.va i{display:block}
+#cross.sigo:before,#cross.sigo:after{z-index:1;background:#fff}
+#tm{position:absolute;z-index:1002;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;background:#1d1a16f2;border:2px solid var(--acc);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px #000a}
+#tm .f{display:flex;align-items:center;gap:8px}#tmY{flex:1;text-align:center;font-size:24px;font-weight:700;line-height:1.1}#tmY small{display:block;font-size:12px;font-weight:400;color:var(--mute);min-height:15px}#tm button{min-width:48px}
+#tmR{padding:0;min-height:40px;accent-color:var(--acc);touch-action:none}
+body.tm #sides,body.tm #divider,body.tm #opbox{display:none!important}body.sun #tm{background:#fff}
 #fases{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 106px);left:8px;right:8px;display:flex;gap:6px}
-#fases button{flex:1;min-height:38px;padding:0 4px;font-size:14px;box-shadow:0 2px 8px #0008}#fases button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
+#fases button{flex:1 1 auto;min-height:38px;padding:0 3px;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 8px #0008}#fases button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
 body.sun #fases button[aria-pressed=true]{background:#b45a00;color:#fff}
 #vivo{position:absolute;z-index:1001;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;gap:6px}
 #vivo button{flex:1;text-align:left;padding:6px 10px;line-height:1.25;font-size:13px;background:#1d1a16f2;border-left:7px solid var(--c);box-shadow:0 2px 8px #0008}#vivo b{display:block;font-size:17px;color:var(--c)}
@@ -103,7 +110,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <body>
 <div id="map"></div>
 <div id="divider"><span aria-label="Mover cortina">⇔</span></div>
-<div id="cross"></div>
+<div id="cross"><div id="yo"><i></i></div></div>
 
 <div id="top">
   <div id="modes" role="group" aria-label="Modo de comparación">
@@ -116,7 +123,8 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <select id="selBefore" aria-label="Capa de la izquierda (antes)"></select>
   <select id="selAfter" aria-label="Capa de la derecha (ahora)"></select>
 </div>
-<div id="fases" role="group" aria-label="Fases"><button data-f="buscar" aria-pressed="false">Buscar</button><button data-f="relleno" aria-pressed="false">Relleno</button><button data-f="comparar" aria-pressed="false">Con 1956</button><button data-f="campo" aria-pressed="false">Campo</button></div>
+<div id="fases" role="group" aria-label="Fases"><button data-f="buscar" aria-pressed="false">Buscar</button><button data-f="relleno" aria-pressed="false">Relleno</button><button data-f="comparar" aria-pressed="false">Con 1956</button><button data-f="campo" aria-pressed="false">Campo</button><button id="bTm" aria-pressed="false">Años</button></div>
+<div id="tm" role="group" aria-label="Máquina del tiempo"><div class="f"><button id="tmA" aria-label="Año anterior">◀</button><div id="tmY"></div><button id="tmS" aria-label="Año siguiente">▶</button><button id="tmX" aria-label="Cerrar">✕</button></div><input id="tmR" type="range" min="0" step="0.01" aria-label="Año"></div>
 <div id="vivo" aria-label="Veredicto por donde pasas"></div>
 <div id="opbox"><label class="small" for="op">Transparencia de la capa antigua</label><input id="op" type="range" min="0" max="100" value="60"></div>
 <div id="alert" role="alert"></div>
@@ -622,7 +630,7 @@ function applyMode(){
   LB.setOpacity(st.mode==='fundido'?st.op/100:1);
   clip();
 }
-document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;faseOff();persist();applyMode()});
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{tmOff();st.mode=b.dataset.m;faseOff();persist();applyMode()});
 $('op').value=st.op;$('op').oninput=e=>{st.op=+e.target.value;persist();applyMode()};
 map.on('move zoom resize viewreset zoomend',clip);
 {
@@ -879,10 +887,13 @@ $('fSites').onchange=async e=>{
 /* ---- GPS y avisos ---- */
 let gpsOn=false,watch=null,me=null,meAcc=null,follow=true,last=null,lastBuzz=0;
 let lastAcc=null;
-function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);gpsOn=false;syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}$('cross').style.display='block';gpsBtn()}
+function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);gpsOn=false;syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}gpsBtn()}
 // el botón dice qué hará: GPS (encender o apagar) o Centrar (volver a seguirte después de mover el mapa con el dedo)
-function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.classList.toggle('acc',gpsOn);b.textContent=gpsOn&&!follow?'Centrar':'GPS'}
-const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0;
+function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.classList.toggle('acc',gpsOn);b.textContent=gpsOn&&!follow?'Centrar':'GPS';sigoUI()}
+// mientras te sigue, tu punto se queda quieto en la cruz y es el mapa el que se desliza por debajo, como en un navegador
+function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){const q=map.latLngToContainerPoint(last),z=map.getSize();s=Math.hypot(q.x-z.x/2,q.y-z.y/2)<90}
+  $('cross').classList.toggle('sigo',s);if(me)me.setStyle({opacity:s?0:1,fillOpacity:s?0:1});if(flecha)flecha.setOpacity(s?0:1);$('yo').classList.toggle('va',rumbo!==null);if(rumbo!==null)$('yo').querySelector('i').style.transform=`rotate(${rumbo*180/Math.PI}deg)`}
+const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0,fixT=0;
 function gpsStart(){
   if(gpsOn)return true;
   if(!navigator.geolocation){toast('Este navegador no da GPS');return false}
@@ -893,7 +904,8 @@ function gpsStart(){
     me.setLatLng(last);meAcc.setLatLng(last).setRadius(p.coords.accuracy);
     calcRumbo(p);
     // el mapa avanza contigo y respeta el zoom que pongas; solo se acerca solo al encender el GPS
-    if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else map.panTo(last,{animate:true,duration:.8,easeLinearity:1})}
+    if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else map.panTo(last,{animate:true,duration:Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)),easeLinearity:1})}
+    fixT=p.timestamp;sigoUI();
     vivo();
     checkProx();if(typeof zMunGps==='function')zMunGps();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
   },err=>{if(err.code===1)toast('Sin permiso de ubicación: actívalo para esta web');else if(err.code===2)toast('Sin señal GPS');},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
@@ -901,7 +913,7 @@ function gpsStart(){
 }
 $('bGps').onclick=()=>{if(gpsOn){if(rec){toast('Para la pasada antes de apagar el GPS');return}gpsStop()}else gpsStart()};
 $('bGps').addEventListener('click',e=>{if(gpsOn&&!follow){e.stopImmediatePropagation();follow=true;gpsBtn();if(last)map.panTo(last)}},true);
-map.on('dragstart',()=>{follow=false;gpsBtn()});map.on('moveend',gpsBtn);map.on('zoomstart',()=>{pinza=Date.now()});map.on('zoomend',()=>{pinza=0});
+map.on('dragstart',()=>{follow=false;gpsBtn()});map.on('moveend',gpsBtn);map.on('zoomstart',()=>{pinza=Date.now();sigoUI()});map.on('zoomend',()=>{pinza=0});
 // rumbo por el propio recorrido: el del móvil falla cuando vas despacio
 function calcRumbo(p){const v=p.coords.speed;if(!rumboP){rumboP=last;rumboT=p.timestamp;return}
   const [x,y]=toXY(last[0],last[1],rumboP[0],rumboP[1]),d=Math.hypot(x,y);
@@ -1444,18 +1456,18 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().th
 /* ---- fases: un toque pone las capas justas y apaga el resto; otro toque en la misma vuelve a lo que tenías ---- */
 const FASES={buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['relleno','lidardif'],t:'Descartar relleno: lo rojo y naranja es tierra echada. Toca un campo.'},
   comparar:{mode:'cortina',on:[],t:'Comparar: mueve la cortina. Izquierda 1956, derecha hoy.'},campo:{mode:'ahora',on:[],gps:1,t:'Campo: foto de hoy y GPS. El mapa avanza contigo.'}};
-function faseBtns(){document.querySelectorAll('#fases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase))}
+function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase))}
 function faseOff(){if(st.fase){st.fase=null;st.fasePrev=null;persist();faseBtns()}}
 function capasApply(){persist();setBases();renderOvers();drawMuni();drawTowns();drawAnt();drawDocs();drawT73();drawPrensa();drawPlayas();setRing();
   st.ov.s2?s2Layer.addTo(map):map.removeLayer(s2Layer);st.ov.roman?romanLayer.addTo(map):map.removeLayer(romanLayer);faseBtns()}
-function fase(id){const F=FASES[id];map.closePopup();
+function fase(id){const F=FASES[id];map.closePopup();tmOff();
   if(st.fase===id){const q=st.fasePrev;st.fase=st.fasePrev=null;if(q)Object.assign(st,{mode:q.mode,before:q.before,after:q.after,ov:q.ov});capasApply();toast('Vuelves a las capas que tenías');return}
   if(!st.fase||!st.fasePrev)st.fasePrev={mode:st.mode,before:st.before,after:st.after,ov:{...st.ov}};
   const ov={muni:false};for(const o of allOvers())ov[o.id]=F.on.includes(o.id);
   // lo protegido no se quita nunca: catálogo municipal como lo tengas y, si no hay KML cargado, la capa oficial de yacimientos
   ov.cmuni=st.fasePrev.ov.cmuni!==false;if(!hard().length)ov.yacg=true;
   Object.assign(st,{fase:id,mode:F.mode,before:'carm56',after:'pnoa',ov});capasApply();if(F.gps){if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last)}else gpsStart()}toast(F.t)}
-document.querySelectorAll('#fases button').forEach(b=>b.onclick=()=>fase(b.dataset.f));faseBtns();
+document.querySelectorAll('#fases [data-f]').forEach(b=>b.onclick=()=>fase(b.dataset.f));faseBtns();
 $('ovList').addEventListener('change',e=>{if(e.target.type==='checkbox')faseOff()});
 
 /* ---- veredicto de un bancal o de un punto ---- */
@@ -1488,7 +1500,7 @@ async function verTap(ll){const v=await veredicto(cercaDe(ll.lat,ll.lng));if(!v.
 // por donde pasas: a los dos lados si vas en marcha, o donde estás si vas parado
 let vivoP=null,vivoT=0,vivoN=0;
 function vivoOff(){vivoN++;vivoP=null;$('vivo').style.display='none'}
-async function vivo(){const el=$('vivo');if(!gpsOn||rec||ocupado()||st.mode==='fundido'||$('lanebar').style.display==='flex'){vivoOff();return}
+async function vivo(){const el=$('vivo');if(!gpsOn||rec||ocupado()||st.mode==='fundido'||tmOn||$('lanebar').style.display==='flex'){vivoOff();return}
   const t=Date.now();if(vivoP&&(t-vivoT<2000||Math.hypot(...toXY(last[0],last[1],vivoP[0],vivoP[1]))<15))return;vivoP=last;vivoT=t;const id=++vivoN,[la,lo]=last;
   const lado=s=>{const a=rumbo+s*Math.PI/2;return[la+60*Math.cos(a)/110574,lo+60*Math.sin(a)/(111320*Math.cos(la*Math.PI/180))]},P=rumbo===null?[['Aquí',last]]:[['A tu izquierda',lado(-1)],['A tu derecha',lado(1)]];
   const V=await Promise.all(P.map(q=>veredicto(cercaDe(...q[1]))));if(id!==vivoN||!gpsOn)return;
@@ -1609,6 +1621,26 @@ $('laneEnd').onclick=()=>{lanes=null;save('lanes',null);drawLanes();$('lanebar')
 {const l=load('lanes',null);if(l&&l.segs){lanes=l;$('lanebar').style.display='flex';drawLanes()}}
 /* -- cronología de un sitio -- */
 const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['chs25','2025']];
+/* -- máquina del tiempo: todo el mapa pasa de 1929 a hoy con el dedo. El mapa de 1988 no entra: son líneas, no una foto -- */
+const TM=CHRONO.filter(c=>c[0]!=='m88').map(([id,y])=>({id,y,d:BASES.find(b=>b.id===id)})).filter(o=>o.d);map.createPane('tiempo').style.zIndex=260;
+let tmOn=false,tmV=2,tmPrev=null,tmT=null;const tmL=new Map();
+$('tmR').max=TM.length-1;
+function tmLayer(i){if(tmL.has(i))return;const l=mk(TM[i].d,'tiempo',0);l.setZIndex(i+1);l.falta=0;l.on('loading load',()=>{if(tmOn)tmPaintOp()});
+  // una tesela que falla se vuelve a pedir dos veces; si no llega, queda en blanco: nunca se ve la de otro año
+  l.on('tileerror',e=>{const t=e.tile;t._re=(t._re||0)+1;if(t._re<3)setTimeout(()=>{if(tmL.get(i)===l&&t.parentNode)t.src=l.getTileUrl(e.coords)+'&r='+t._re},900*t._re);else{l.falta=1;if(tmOn)tmTxt()}});tmL.set(i,l);l.addTo(map)}
+function tmTxt(){const i=Math.floor(tmV+.001),f=tmV-i,q=tmL.get(Math.round(tmV));$('tmY').innerHTML=(f<.02?TM[i].y:`${TM[i].y} → ${TM[i+1].y}`)+`<small>${!q||q.isLoading()?'Cargando la foto…':q.falta?'Faltan trozos: no hay foto o no hay conexión':''}</small>`}
+function tmPaint(){tmPaintOp();
+  // se cargan los dos años que se mezclan; al parar, también los vecinos, y se sueltan los lejanos
+  clearTimeout(tmT);tmT=setTimeout(()=>{if(!tmOn)return;const a=Math.floor(tmV+.001);for(const k of tmV-a>.02?[a,a+1]:[a])if(TM[k])tmLayer(k);tmPaintOp();
+    tmT=setTimeout(()=>{if(!tmOn)return;const c=Math.round(tmV),q=tmL.get(c);if(!q||q.isLoading()){tmT=setTimeout(tmPaint,1500);return}for(const k of [c-1,c+1])if(TM[k])tmLayer(k);for(const [k,l] of [...tmL])if(Math.abs(k-c)>2){map.removeLayer(l);tmL.delete(k)}tmPaintOp()},600)},90)}
+function tmPaintOp(){const i=Math.floor(tmV+.001),f=tmV-i,b=tmL.get(i),ok=!!b&&!b.isLoading(); // con el año ya cargado se esconde todo lo de debajo
+  for(const [k,l] of tmL)l.setOpacity(k===i||(k<i&&!ok)?1:k===i+1&&f>.02?f:0);map.getPane('after').style.display=ok?'none':'';tmTxt()}
+function tmGo(v){tmV=Math.min(TM.length-1,Math.max(0,v));$('tmR').value=tmV;tmPaint()}
+function tmStart(){map.closePopup();tmPrev=st.mode;st.mode='ahora';applyMode();tmOn=true;document.body.classList.add('tm');$('bTm').setAttribute('aria-pressed','true');$('tm').style.display='block';vivoOff();tmGo(Math.round(tmV))}
+function tmOff(){if(!tmOn)return;tmOn=false;clearTimeout(tmT);for(const l of tmL.values())map.removeLayer(l);tmL.clear();document.body.classList.remove('tm');$('bTm').setAttribute('aria-pressed','false');$('tm').style.display='none';st.mode=tmPrev||'ahora';persist();applyMode()}
+$('bTm').onclick=()=>tmOn?tmOff():tmStart();$('tmX').onclick=tmOff;$('tmA').onclick=()=>tmGo(Math.ceil(tmV-.001)-1);$('tmS').onclick=()=>tmGo(Math.floor(tmV+.001)+1);
+$('tmR').oninput=e=>{tmV=+e.target.value;tmPaint()};$('tmR').onchange=()=>tmGo(Math.round(tmV)); // al soltar se queda en el año más cercano, nítido
+L.DomEvent.disableClickPropagation($('tm'));
 function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=>Math.hypot(...toXY(p[0],p[1],lat,lon))))*1.25:150;
   const c=L.CRS.EPSG3857.project(L.latLng(lat,lon)),k=1/Math.cos(lat*Math.PI/180),h=half*k,bb=[c.x-h,c.y-h,c.x+h,c.y+h];
   const poly=pts?pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[((q.x-bb[0])/(2*h)*100).toFixed(2),((bb[3]-q.y)/(2*h)*100).toFixed(2)].join(',')}).join(' '):null;
