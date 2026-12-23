@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 16 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 17 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -213,7 +213,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
 
 <h2 id="calor">6. Mapa de calor y por qué puntúa un sitio</h2>
-<p>Enciéndelo en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre todo el término de Cartagena. Puntúa alto donde:</p>
+<p>Enciéndelo en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón</b>. Puntúa alto donde:</p>
 <ul>
 <li>el terreno <b>sigue igual que en 1956</b> (lindes, árboles, bancales);</li>
 <li>hay <b>bancales y caminos que bordean una rambla</b> (de 20 a 200 m del cauce), llanos donde las riadas dejan material durante siglos (calculado con el relieve del IGN) y abanicos donde la rambla sale al llano. El <b>cauce</b> en sí puntúa bajo: ahí se acumula basura moderna;</li>
@@ -223,6 +223,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Puntúa bajo cerca de <b>carreteras, pueblos, urbanizaciones e invernaderos</b> (latas y chapas), en pendientes fuertes y donde hay <b>relleno</b>. Dentro de las <b>zonas a evitar</b> de los documentos antiguos (molinos del expediente BIC, ventas y torres) puntúa cero.</p>
 <p><b>Toca cualquier sitio</b> con la capa encendida y te da la puntuación y el desglose de cada factor, el riesgo de relleno, el estado del campo por satélite y la distancia al yacimiento más cercano.</p>
 <figure><img src="img/e_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor.</figcaption></figure>
+
+<h3 id="municipios">Fuera de Cartagena: qué está y qué falta</h3>
+<ul>
+<li><b>La Unión</b>: mapa de calor y riesgo de relleno, como en Cartagena.</li>
+<li><b>Fuente Álamo, Torre-Pacheco y Mazarrón</b>: mapa de calor, pero el <b>relleno está sin medir</b>. La puntuación no lo descuenta: una mancha roja puede tener tierra echada. La ficha lo avisa, <b>Mejores zonas</b> pone “relleno sin medir” y el veredicto ahí nunca sale Bueno.</li>
+<li><b>Tierra echada o quitada desde 2009</b>, caminos antiguos y casas, pozos y eras antiguos: solo en Cartagena. El historial de arado llega hasta donde hay imagen. Fuera, que no salga nada no quiere decir que no haya.</li>
+</ul>
+<div class="box warn"><b>Carga el archivo de yacimientos de toda la Región.</b> El de Cartagena no llega al oeste de Mazarrón. Si tocas un sitio al que tu archivo no llega, el veredicto te lo dice y no pasa de Dudoso. Los bienes culturales protegidos de los cinco municipios sí avisan siempre. Cada ayuntamiento puede tener su propia norma: pregúntala antes de ir.</div>
+<p class="small">Si tenías sectores guardados para usar sin cobertura, vuelve a descargarlos: el mapa de calor es nuevo.</p>
+<figure><img src="img/zzm_municipios.jpg" loading="lazy"><figcaption>Ficha en Torre-Pacheco: el relleno sale sin medir.</figcaption></figure>
 
 <h2 id="antiguo">7. Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</h2>
 <p>En <kbd>Capas</kbd> hay seis capas sacadas de los mapas antiguos y del vuelo de 1956, para buscar sitios donde hubo gente y ya no la hay. Los puntos se ven a partir de cierto zoom.</p>
