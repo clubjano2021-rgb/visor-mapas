@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 9 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 10 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -147,6 +147,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Yacimientos por grado A, B y C</b> (encendida por defecto). El grado indica cuánta <b>protección</b> tiene cada parte del yacimiento. <b>A</b> es el núcleo: no se permite obra ninguna salvo la arqueológica. <b>B</b>: hay restos en el sitio y cualquier obra necesita informe previo. <b>C</b> es el entorno: puede haber restos y las obras llevan arqueólogo. No se detecta en ninguno de los tres. Necesita cobertura la primera vez que miras una zona.</li>
 <li><b>Yacimientos paleontológicos por grado</b>: fósiles, con grados A y B.</li>
 <li><b>BIC, molinos, castillos, escudos y edificios protegidos</b>: un punto por cada bien. Verde BIC, azul catalogado, naranja inventariado. La capa <b>Bienes culturales protegidos</b> dibuja el recinto y su entorno.</li>
+<li><span style="color:#d9467a">●</span> <b>Catálogo municipal de Cartagena</b> (encendida por defecto, funciona sin cobertura): 42 ermitas, aljibes, molinos, chimeneas, torres y fincas que no salen en la capa de la Comunidad. El círculo rojo son 100 m de margen que pone la app, no una distancia legal. Dentro, el GPS avisa en rojo y Mejores zonas no propone nada. No incluye el catálogo arqueológico del Plan General.</li>
 <li><b>Límites de municipios</b> (encendida por defecto, funciona sin cobertura): línea blanca discontinua. El cuadro de abajo dice en qué término estás, y con el GPS la app avisa al pasar de uno a otro, por ejemplo a La Unión.</li>
 <li><b>Espacios naturales, Red Natura 2000 y montes públicos</b>: andar por ellos suele estar permitido, pero no detectes sin permiso de Medio Natural.</li>
 </ul>
@@ -155,6 +156,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zz5_capas_oficiales.jpg" loading="lazy"><figcaption>Capas oficiales en el panel Capas.</figcaption></figure>
 <figure><img src="img/zz1_grados.jpg" loading="lazy"><figcaption>Grados de protección en la ciudad de Cartagena: rojo A, azul B, verde C.</figcaption></figure>
 <figure><img src="img/zz2_bienes.jpg" loading="lazy"><figcaption>Bienes protegidos en puntos: BIC, catalogados e inventariados.</figcaption></figure>
+<figure><img src="img/zzc_municipal.jpg" loading="lazy"><figcaption>Un aljibe del catálogo municipal, con su fuente y su margen.</figcaption></figure>
 <figure><img src="img/zz3_municipios.jpg" loading="lazy"><figcaption>Término municipal de La Unión.</figcaption></figure>
 <figure><img src="img/zz4_espacio.jpg" loading="lazy"><figcaption>Aviso y ficha dentro de un espacio natural.</figcaption></figure>
 
@@ -192,7 +194,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>En <kbd>Capas</kbd> hay seis capas sacadas de los mapas antiguos y del vuelo de 1956, para buscar sitios donde hubo gente y ya no la hay. Los puntos se ven a partir de cierto zoom.</p>
 <ul>
 <li><b>Caminos de los mapas antiguos (h. 1900-1920)</b>: los caminos y sendas de las Minutas del Instituto Geográfico. En <b>morado fuerte</b>, los <b>caminos muertos</b>: no hay camino ni carretera hoy a menos de 40 m. Siglos de paso de gente y carros y ningún coche: son los que más valen. En <b>morado claro</b>, los que siguen existiendo (más paso antiguo, pero cunetas con latas). Pueden ir desplazados unos metros.</li>
-<li><span style="color:#e0533a">●</span> <b>Casas de los mapas antiguos (h. 1900-1930)</b>: casas que salen en las Minutas o en el MTN50 de 1ª edición, fuera de los pueblos.</li>
+<li><span style="color:#e0533a">●</span> <b>Casas de los mapas antiguos (h. 1900-1930)</b>: casas que salen en las Minutas o en el MTN50 de 1ª edición, fuera de los pueblos. Si el punto es un <b>aro casi hueco</b>, en el mapa regional de 1988 hay un edificio en ese sitio: puede haber más basura moderna.</li>
 <li><span style="color:#2f8fd8">●</span> <b>Pozos, aljibes, norias y fuentes antiguos</b>: el símbolo de pozo de las Minutas y los nombres del nomenclátor. Con <b>borde amarillo</b>, las <b>paradas del camino</b>: pozos junto a una vereda o camino antiguo, donde se paraba a beber y tratar. El pozo en sí es patrimonio: busca en los bancales de alrededor.</li>
 <li><span style="color:#b8730a">●</span> <b>Ventas, posadas y molinos antiguos</b>: sitios de paso y parada, por su nombre.</li>
 <li><span style="color:#e8d33a">●</span> <b>Posibles eras de trillar</b>: círculos claros detectados en el vuelo de 1956. Algunos son tejados o manchas de tierra: compruébalo en la ficha.</li>
@@ -202,9 +204,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><span style="color:#4b5320">●</span> <b>Zonas militares y baterías</b>: baterías de costa, campo de El Carmolí, base aérea… (ubicación aproximada, lista incompleta). Puede haber <b>munición sin explotar</b>: con el GPS, aviso naranja a menos de 500 m. Si ves algo sospechoso, no lo toques y llama al 112 o al 062.</li>
 </ul>
 <p><b>Toca un punto</b> y su ficha enseña el sitio en <b>1929, 1956 y hoy</b>, con un círculo amarillo en el centro. En las casas puedes marcar si en 1956 <kbd>Ya no está</kbd> (se pinta en rosa fuerte), es una <kbd>Ruina</kbd> (naranja) o <kbd>Sigue</kbd> (gris), y <kbd>Siguiente ›</kbd> te lleva a la casa sin revisar más cercana. Así repasas una zona en pocos minutos. Las marcas se guardan solo en tu móvil. La comparación automática con 1956 no era fiable, por eso lo decides tú viendo las fotos.</p>
+<p><b>En pie en 1988.</b> La ficha dice si en el mapa de 1988 hay un edificio en el sitio (3.290 casas), si es dudoso (1.213) o si no lo hay (3.234). Es orientativo: parte de las coincidencias son casualidad, y que no haya edificio no prueba que la casa se abandonara antes de 1956. A menos de 100 m de una casa en pie en 1988, el desglose del mapa de calor y Mejores zonas restan un 10 %. Si marcas la casa a mano, manda tu marca. El color del mapa de calor no cambia.</p>
 <p>El vuelo de 1929 (Ruiz de Alda) no cubre todo: donde no hay foto sale en negro. También está en la <b>Cronología</b> de bancales y candidatos.</p>
 <figure><img src="img/zp_antiguo.jpg" loading="lazy"><figcaption>Caminos de las Minutas (morado) y puntos de lo antiguo.</figcaption></figure>
 <figure><img src="img/zq_casa.jpg" loading="lazy"><figcaption>Ficha de una casa antigua: 1929, 1956 y hoy, con los botones para marcarla.</figcaption></figure>
+<figure><img src="img/zzb_casa1988.jpg" loading="lazy"><figcaption>Aro hueco y ficha de una casa con edificio en 1988.</figcaption></figure>
 <figure><img src="img/zr_era.jpg" loading="lazy"><figcaption>Una posible era de 1956.</figcaption></figure>
 <figure><img src="img/zs_muertos.jpg" loading="lazy"><figcaption>Caminos muertos (morado fuerte) y caminos que siguen (morado claro), con una parada del camino.</figcaption></figure>
 <figure><img src="img/zt_militar.jpg" loading="lazy"><figcaption>Aviso naranja cerca de una batería de costa.</figcaption></figure>
@@ -320,6 +324,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="hallazgos">15. Mis hallazgos</h2>
 <p>Menú → <kbd>Nuevo hallazgo aquí</kbd>: qué es, material, época, profundidad, lectura del detector (ID/tono), fotos, notas y si lo has comunicado a la Administración. Se guardan <b>solo en tu móvil</b>; nadie más los ve aunque abra la misma web. <kbd>Ver en el mapa</kbd> los muestra u oculta.</p>
 <figure><img src="img/o_hallazgo.jpg" loading="lazy"><figcaption>Ficha de hallazgo.</figcaption></figure>
+<h3 id="moneda">¿Qué moneda es?</h3>
+<p>Menú → <kbd>¿Qué moneda es?</kbd>, o el botón <kbd>¿Es una moneda? Buscar por medidas</kbd> de la ficha de hallazgo. Pon el diámetro, el peso si lo tienes y el color. Salen las cuatro más parecidas de una lista de 96 tipos, de los Reyes Católicos a la peseta, y debajo las demás que también encajan. Desde la ficha de hallazgo, <kbd>Usar</kbd> rellena el nombre, el material y la época.</p>
+<p>Las medidas no bastan para estar seguro: compara el dibujo y la fecha. Con el peso y el color acierta mucho más. En la lista faltan algunas monedas del siglo XX, y no hay ninguna anterior a los Reyes Católicos: si no encaja o parece más antigua, para y usa <kbd>He visto restos aquí</kbd>. No la limpies. Lo que tenga valor histórico se comunica en 48 horas.</p>
+<figure><img src="img/zzd_moneda.jpg" loading="lazy"><figcaption>Búsqueda de una moneda por diámetro, peso y color.</figcaption></figure>
 <h3 id="escritos">Escritos para Patrimonio Cultural</h3>
 <p>La app prepara dos escritos. <b>No envía nada sola</b>: tú repasas el texto, rellenas lo que va entre corchetes y lo presentas por registro, para tener justificante con fecha.</p>
 <ul>
