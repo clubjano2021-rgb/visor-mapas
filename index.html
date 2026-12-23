@@ -260,6 +260,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <tr><td><span class="sw" style="background:#a8713a;opacity:.7"></span></td><td><b>Tierra sacada del casco antiguo y escombreras</b>: dónde acabó la tierra de las obras de Cartagena, según las fuentes. Con borde rojo, sitio a evitar (vertedero, residuos peligrosos o yacimiento), con aviso del GPS.</td></tr>
 <tr><td><span class="sw" style="background:#e5483b;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#f08a24;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#3aa0c9;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span></td><td><b>Playas</b>: rojo = no detectes; naranja = hay una zona protegida cerca o es espacio natural; azul = no he encontrado prohibición expresa. Borde amarillo = playa con historia de baños.</td></tr>
 <tr><td><span class="sw" style="background:#d9467a;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span></td><td><b>Catálogo municipal de Cartagena</b>: ermitas, aljibes, molinos, chimeneas, torres y fincas protegidas. El círculo rojo son 100 m de margen: ahí no se detecta.</td></tr>
+<tr><td><span class="sw" style="background:#00c2b8;border:2px solid #1d1a16;border-radius:50%;width:12px;height:12px"></span> <span class="sw" style="background:#d8c7a0;border:2px solid #1d1a16;border-radius:50%;width:12px;height:12px"></span></td><td><b>Info de prensa histórica</b>: hallazgos contados en periódicos. Turquesa = sin ficha clara en la Carta Arqueológica; crema = los demás. El círculo discontinuo es el margen de error; en rojo, zona a evitar con aviso del GPS.</td></tr>
 <tr><td><span class="sw" style="background:rgba(229,72,59,.2);border:2px dashed #e5483b;border-radius:50%;width:16px;height:16px"></span> <span class="sw" style="background:transparent;border:2px dashed #5b7fa8;border-radius:50%;width:16px;height:16px"></span></td><td><b>Sitio de Cartagena de 1873-74</b>: rojo = batería, puede haber proyectiles sin estallar; azul = pueblos y casas donde estuvo la tropa. El círculo es el margen de error, no un punto exacto.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
@@ -627,7 +628,8 @@ const ANTROWS=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a','
 const docRow=()=>`<div class="lay"><input type="checkbox" id="ov_cmuni"${st.ov.cmuni!==false?' checked':''}><label for="ov_cmuni"><span style="color:#d9467a">●</span> Catálogo municipal de Cartagena: ermitas, aljibes, molinos, chimeneas, torres…</label><span class="small">evitar; sin cobertura también</span></div><div class="lay"><input type="checkbox" id="ov_docs"${st.ov.docs?' checked':''}><label for="ov_docs">Documentos antiguos: molinos, ventas, pozos del concejo, Madoz, mojones de 1499, costa de 1801, vías pecuarias…</label><span class="small">con fuente y error</span></div>`;
 const t73Row=()=>[['tierra','Tierra sacada del casco antiguo y escombreras','#a8713a'],['sitio','Sitio de Cartagena de 1873-74: tropa y baterías','#5b7fa8']].map(([k,n,c])=>`<div class="lay"><input type="checkbox" id="ov_t73_${k}" data-t73="${k}"${st.ov['t73_'+k]?' checked':''}><label for="ov_t73_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">informativa</span></div>`).join('');
 const playRow=()=>`<div class="lay"><input type="checkbox" id="ov_playas"${st.ov.playas?' checked':''}><label for="ov_playas"><span style="color:#ffd84d">●</span> Playas de Cartagena y La Unión: historia, arena echada y dónde no se puede</label><span class="small">toca una playa; sin cobertura también</span></div>`;
-const antRows=()=>playRow()+docRow()+t73Row()+ANTROWS.map(([k,n,c,x])=>`<div class="lay"><input type="checkbox" id="ov_ant_${k}" data-ant="${k}"${st.ov['ant_'+k]?' checked':''}><label for="ov_ant_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">${x}</span></div>`).join('');
+const prRow=()=>`<div style="margin:14px 0 4px;font-weight:700">Info de prensa histórica</div><div class="lay"><input type="checkbox" id="ov_prensa"${st.ov.prensa?' checked':''}><label for="ov_prensa"><span style="color:#00c2b8">●</span><span style="color:#d8c7a0">●</span> Hallazgos contados en periódicos antiguos</label><span class="small">informativa</span></div><details id="prDet" style="margin:0 0 14px 34px"><summary class="small" style="padding:6px 0">Ver la lista</summary><div id="prList"></div></details>`;
+const antRows=()=>prRow()+playRow()+docRow()+t73Row()+ANTROWS.map(([k,n,c,x])=>`<div class="lay"><input type="checkbox" id="ov_ant_${k}" data-ant="${k}"${st.ov['ant_'+k]?' checked':''}><label for="ov_ant_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">${x}</span></div>`).join('');
 const ovLayers={};
 function renderOvers(){
   Object.values(ovLayers).forEach(l=>map.removeLayer(l));
@@ -646,6 +648,7 @@ function renderOvers(){
   $('ov_zone').onchange=e=>{st.zone=e.target.checked;persist();renderSites()};
   document.querySelectorAll('[data-ant]').forEach(c=>c.onchange=()=>{st.ov['ant_'+c.dataset.ant]=c.checked;persist();if(typeof drawAnt==='function')drawAnt();if(c.checked&&map.getZoom()<13)toast('Acércate un poco para ver los puntos')});
   document.querySelectorAll('[data-t73]').forEach(c=>c.onchange=()=>{st.ov['t73_'+c.dataset.t73]=c.checked;persist();if(typeof drawT73==='function')drawT73()});
+  $('ov_prensa').onchange=e=>{st.ov.prensa=e.target.checked;persist();if(typeof drawPrensa==='function')drawPrensa()};if(typeof prList==='function')prList();
   $('ov_ring').onchange=e=>{st.ov.ring=e.target.checked;persist();if(typeof setRing==='function')setRing()};
   $('ov_roman').onchange=e=>{st.ov.roman=e.target.checked;persist();if(typeof romanLayer!=='undefined')e.target.checked?romanLayer.addTo(map):map.removeLayer(romanLayer)};
   list.forEach(o=>{
@@ -896,6 +899,7 @@ function checkProx(){
   if(!d)d=docsAviso(last[0],last[1]);
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],2);
   if(!d&&window.__t73Aviso)d=window.__t73Aviso(last[0],last[1]);
+  if(!d&&window.__prensaAviso)d=window.__prensaAviso(last[0],last[1]);
   if(!d&&window.__antMil){for(const q of window.__antMil){const dd=Math.hypot(...toXY(q[0],q[1],last[0],last[1]));if(dd<500){d={lvl:1,t:`Cerca de ${q[2]} (${Math.round(dd)} m): puede haber munición. No toques objetos sospechosos; llama al 112.`};break}}}
   if(!d&&window.__playaAviso)d=window.__playaAviso(last[0],last[1]);
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],1);
@@ -976,7 +980,7 @@ function openCand(id,lat,lon){
   $('kRel').innerHTML='Mirando el LiDAR…';Promise.all([relAt(editing.lat,editing.lon),difAt(editing.lat,editing.lon)]).then(([v,q])=>{$('kRel').innerHTML=relText(v)+difText(q)});
   const [x,y]=toUTM(editing.lat,editing.lon);
   $('kPos').textContent=`UTM 30N ${Math.round(x)}, ${Math.round(y)} · ${editing.lat.toFixed(5)}, ${editing.lon.toFixed(5)} · ${editing.t||''}`;
-  const dg=danger(editing.lat,editing.lon)||docsAviso(editing.lat,editing.lon)||(window.__t73Aviso?window.__t73Aviso(editing.lat,editing.lon):null)||(window.__zonaAviso?window.__zonaAviso(editing.lat,editing.lon):null),w=$('cWarn');
+  const dg=danger(editing.lat,editing.lon)||docsAviso(editing.lat,editing.lon)||(window.__t73Aviso?window.__t73Aviso(editing.lat,editing.lon):null)||(window.__prensaAviso?window.__prensaAviso(editing.lat,editing.lon):null)||(window.__zonaAviso?window.__zonaAviso(editing.lat,editing.lon):null),w=$('cWarn');
   if(dg){w.style.display='block';w.textContent=dg.t}else w.style.display='none';
   $('kDel').style.display=c?'':'none';
   openSheet('sCand');
@@ -1357,7 +1361,7 @@ function siteNote(lat,lon){if(!hard().length)return'';const n=nearest(lat,lon);i
   return`<div class="small">Yacimiento más cercano a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</div>`}
 async function whyHere(ll){const [f,rv,ar,df]=await Promise.all([facAt(ll.lat,ll.lng),relAt(ll.lat,ll.lng),aradoAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng)]);if(f&&st.learn){f.adj=learnAdj(f);f.s=Math.min(1,f.s*f.adj)}
   await antLoad();const a8=f&&adj88(ll.lat,ll.lng);if(a8)f.s*=a8.k;
-  const html=f?`<b>Puntuación ${Math.round(f.s*100)}/100</b>${f.adj?`<span class="small"> · ajustada a tus hallazgos (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}${(x=>x?`<div style="color:#ff8a80;font-weight:600">${esc(x.t)}</div>`:'')(docsAviso(ll.lat,ll.lng))}<div class="small" style="line-height:1.9;margin-top:4px">
+  const html=f?`<b>Puntuación ${Math.round(f.s*100)}/100</b>${f.adj?`<span class="small"> · ajustada a tus hallazgos (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}${(x=>x?`<div style="color:#ff8a80;font-weight:600">${esc(x.t)}</div>`:'')(docsAviso(ll.lat,ll.lng)||(window.__prensaAviso?window.__prensaAviso(ll.lat,ll.lng):null))}<div class="small" style="line-height:1.9;margin-top:4px">
    ${bar(f.p)}Igual que en 1956: ${lvl(f.p)}<br>${bar(f.t,false)}Basura moderna (carreteras, casas, invernaderos): ${lvl(f.t)}<br>
    ${bar(f.r)}Rambla y depósitos de riada: ${lvl(f.r)}<br>${bar(f.c)}Caminos antiguos, cañadas y bordes de rambla: ${lvl(f.c)}<br>${bar(f.n)}Sitios y nombres antiguos cerca: ${lvl(f.n)}</div>
    ${a8?`<div class="small">Casa que seguía en pie en el mapa de 1988, o marcada por ti como que sigue, a ${Math.round(a8.d)} m: resta un 10 % por basura moderna.</div>`:''}${relText(rv)}${difText(df)}${aradoTxt(ar)}${typeof antNear==='function'?antNear(ll.lat,ll.lng):''}${typeof zHtml==='function'?zHtml(ll):''}<div class="small">Orientativo. Confírmalo con la cortina 1956/hoy.</div>`:'<span class="small">Fuera de la zona calculada o sin conexión.</span>';
@@ -1375,8 +1379,8 @@ async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n)
       if(!mx)continue;const gx=x+(px+.5)/256,gy=y+(py+.5)/256,la=Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lo=gx/n*360-180;
       out.push([la,lo,v/255,A[k+1]/255,A[k+2]/255,B[k]/255,B[k+1]/255,B[k+2]/255])}}));
   return out}
-function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]}))*((adj88(t[0],t[1])||{k:1}).k),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!docsAviso(t.lat,t.lon))}
-async function loadTops(){if(typeof zLoad==='function')await zLoad();if(typeof t73Load==='function')await t73Load();await docsLoad();await antLoad();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');
+function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]}))*((adj88(t[0],t[1])||{k:1}).k),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!docsAviso(t.lat,t.lon)&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon)))}
+async function loadTops(){if(typeof zLoad==='function')await zLoad();if(typeof t73Load==='function')await t73Load();if(typeof prLoad==='function')await prLoad();await docsLoad();await antLoad();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');
   const q=await Promise.all(tops.map(t=>difAt(t[0],t[1],14,1)));tops=tops.filter((t,i)=>!q[i]||q[i].d<=0);return tops} // fuera donde el terreno subió desde 2009
 async function renderTops(){await loadTops();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
   let list=topsUsable().map(t=>({...t,d:Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lng))})).sort((a,b)=>a.d-b.d).slice(0,60);
@@ -1436,7 +1440,7 @@ $('bbClose').onclick=()=>{if(!bDraw||bDraw.length<3){toast('Toca al menos 3 esqu
   bEdit={id:'b'+Date.now(),n:'',col:st.bCol,st:'pend',note:'',pts,t:new Date().toLocaleString('es-ES')};openBancSheet(true)};
 function openBanc(id){const b=bancs.find(x=>x.id===id);if(!b)return;bEdit={...b,pts:b.pts};openBancSheet(false)}
 function openBancSheet(isNew){$('bTitle').textContent=isNew?'Nuevo bancal':'Editar bancal';$('bName').value=bEdit.n;$('bState').value=bEdit.st;$('bNote').value=bEdit.note||'';
-  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1])||docsAviso(ce[0],ce[1])||(window.__t73Aviso?window.__t73Aviso(ce[0],ce[1]):null)||(window.__zonaAviso?window.__zonaAviso(ce[0],ce[1]):null);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
+  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1])||docsAviso(ce[0],ce[1])||(window.__t73Aviso?window.__t73Aviso(ce[0],ce[1]):null)||(window.__prensaAviso?window.__prensaAviso(ce[0],ce[1]):null)||(window.__zonaAviso?window.__zonaAviso(ce[0],ce[1]):null);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
   $('bInfo').textContent=`${fmtA(bArea(bEdit.pts))} · ${bEdit.pts.length} esquinas · ${bEdit.t||''}`;
   $('bCols').innerHTML=BCOLS.map(c=>`<button data-col="${c}" aria-label="Color ${c}" style="flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:3px solid ${c===bEdit.col?'#fff':'#0000'}"></button>`).join('');
   $('bCols').querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{bEdit.col=x.dataset.col;$('bCols').querySelectorAll('[data-col]').forEach(y=>y.style.borderColor=y.dataset.col===bEdit.col?'#fff':'#0000')});
@@ -1676,6 +1680,21 @@ async function drawT73(){t73G.clearLayers();if(!st.ov.t73_tierra&&!st.ov.t73_sit
   for(const k in T73){if(!st.ov['t73_'+k])continue;for(const f of d[k]){const p=f.properties,ev=p.uso==='evitar',c=ev?'#e5483b':T73[k][1],o={renderer:docsR,color:c,weight:2,fillColor:ev&&k==='sitio'?'#e5483b':T73[k][1],fillOpacity:k==='tierra'?.35:.1,bubblingMouseEvents:false};
     (f.s.k==='pg'?L.polygon(f.s.c,o):L.circle(f.s.c[0],Object.assign(o,{radius:+p.error_m||150,dashArray:'6 6'}))).bindPopup(t73Pop(k,f)).addTo(t73G)}}}
 t73Load().then(()=>{drawT73();checkProx()});
+
+/* -- info de prensa histórica (prensa.json): p posición, a año, c carta, e error en m, r radio de aviso (solo las zonas a evitar). NO suma en el calor -- */
+let prD=null,prP=null;const prG=L.layerGroup(),prCol=o=>o.c==='sin ficha clara'?'#00c2b8':'#d8c7a0';
+function prLoad(){return prP||(prP=fetch('prensa.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>prD=j).catch(()=>{prP=null;return null}))}
+window.__prensaAviso=(la,lo)=>{if(!prD)return null;for(const o of prD){if(!o.r)continue;const d=Math.hypot(...toXY(o.p[0],o.p[1],la,lo));if(d<o.r)return{lvl:2,t:`Zona de un hallazgo antiguo contado en prensa: ${o.n} (± ${o.e} m). No detectes aquí.`}}return null};
+const prCarta={'sin ficha clara':'No se ha encontrado una ficha clara en la Carta Arqueológica. Eso no prueba que esté sin catalogar, y está protegido igual.','en la Carta':'Ya está en la Carta Arqueológica.','hallazgo en el mar':'Hallazgo en el mar.','sin comprobar':'Sin comprobar en la Carta Arqueológica.'};
+function prPop(o){const L1=(c,x)=>`<div class="small" style="margin-top:4px;color:${c}">${x}</div>`;
+  return`<b>${esc(o.n)}</b><div class="small">Hallazgo: ${esc(o.a)}</div>${L1('inherit',esc(o.t))}${L1('inherit',esc(prCarta[o.c]||o.c))}${L1('inherit','<b>Leer:</b> '+o.l.map(q=>/^https?:/.test(q.u)?`<a style="color:#f2c230" href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>`:esc(q.t)).join(' · '))}${L1('inherit',`Posición aproximada: ± ${o.e<1000?o.e+' m':String(o.e/1000).replace('.',',')+' km'}.`)}${o.r?L1('#ff8a80',`<b>Zona a evitar.</b> Aviso del GPS a ${o.r} m.`):L1('#ff8a80','<b>Solo informa:</b> no se sabe el punto exacto, así que el GPS no avisa. Si ves restos, para y avisa a Patrimonio.')}`}
+async function drawPrensa(){prG.clearLayers();if(!st.ov.prensa){map.removeLayer(prG);return}const d=await prLoad();if(!d||!st.ov.prensa)return;prG.clearLayers();prG.addTo(map);
+  for(const o of d){const c=prCol(o);L.circle(o.p,{renderer:docsR,radius:o.r||o.e,color:o.r?'#e5483b':c,weight:2,dashArray:'6 6',fillOpacity:.06,interactive:false}).addTo(prG);
+    o.m=L.circleMarker(o.p,{renderer:docsR,radius:9,color:'#1d1a16',weight:2,fillColor:c,fillOpacity:1,bubblingMouseEvents:false}).bindPopup(prPop(o),{maxWidth:290,autoPanPaddingTopLeft:[10,210]}).addTo(prG)}}
+async function prList(){const d=await prLoad(),el=$('prList');if(!el)return;if(!d){el.innerHTML='<span class="small">Sin conexión.</span>';return}
+  el.innerHTML=d.map((o,i)=>`<div class="cand"><span class="dot" style="background:${prCol(o)}"></span><span class="t">${esc(o.n)}<br><span class="small">${esc(o.a)}</span></span><button data-pr="${i}">Ver</button></div>`).join('');
+  el.querySelectorAll('[data-pr]').forEach(b=>b.onclick=async()=>{const o=d[+b.dataset.pr];follow=false;st.ov.prensa=true;persist();$('ov_prensa').checked=true;await drawPrensa();closeSheets();map.setView(o.p,o.e>=1000?13:15,{animate:false});o.m.openPopup()})}
+prLoad().then(()=>{drawPrensa();prList();checkProx()});
 
 /* -- playas de Cartagena y La Unión: playas.json. v: 2 no, 1 cuidado, 0 sin prohibición expresa encontrada. No lleva nombres ni posición de yacimientos -- */
 let plD=null,plP=null;const plG=L.layerGroup(),PLC=['#3aa0c9','#f08a24','#e5483b'],

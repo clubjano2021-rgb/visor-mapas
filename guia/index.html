@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 13 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 14 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -100,6 +100,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
 <tr><td><span class="sw" style="background:#a8713a;opacity:.7"></span></td><td><b>Tierra sacada del casco antiguo y escombreras</b>: dónde acabó la tierra de las obras de Cartagena, según las fuentes. Con borde rojo, sitio a evitar (vertedero, residuos peligrosos o yacimiento), con aviso del GPS.</td></tr>
 <tr><td><span class="sw" style="background:#e5483b;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#f08a24;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#3aa0c9;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span></td><td><b>Playas</b>: rojo = no detectes; naranja = hay una zona protegida cerca o es espacio natural; azul = no he encontrado prohibición expresa. Borde amarillo = playa con historia de baños.</td></tr>
+<tr><td><span class="sw" style="background:#00c2b8;border:2px solid #1d1a16;border-radius:50%;width:12px;height:12px"></span> <span class="sw" style="background:#d8c7a0;border:2px solid #1d1a16;border-radius:50%;width:12px;height:12px"></span></td><td><b>Info de prensa histórica</b>: hallazgos contados en periódicos. Turquesa = sin ficha clara en la Carta Arqueológica; crema = los demás. El círculo discontinuo es el margen de error; en rojo, zona a evitar con aviso del GPS.</td></tr>
 <tr><td><span class="sw" style="background:rgba(229,72,59,.2);border:2px dashed #e5483b;border-radius:50%;width:16px;height:16px"></span> <span class="sw" style="background:transparent;border:2px dashed #5b7fa8;border-radius:50%;width:16px;height:16px"></span></td><td><b>Sitio de Cartagena de 1873-74</b>: rojo = batería, puede haber proyectiles sin estallar; azul = pueblos y casas donde estuvo la tropa. El círculo es el margen de error, no un punto exacto.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
@@ -244,6 +245,19 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>El GPS avisa en rojo en las zonas a evitar aunque las capas estén apagadas, y <b>Mejores zonas</b> no las propone. No suman en el mapa de calor: la posición de los lugares de 1873 tiene un error de 150 a 700 metros. La batería nº 6 no se ha podido situar, así que <b>que no haya aviso no garantiza que no haya munición</b>.</p>
 <figure><img src="img/zz7_sitio.jpg" loading="lazy"><figcaption>Sitio de 1873: baterías en rojo y tropa en azul.</figcaption></figure>
 <figure><img src="img/zz8_tierra.jpg" loading="lazy"><figcaption>Zonas rellenadas con tierra de la ciudad, con su ficha.</figcaption></figure>
+
+<h3 id="prensa">Info de prensa histórica</h3>
+<p>En <kbd>Capas</kbd>, apartado <b>Info de prensa histórica</b> (apagado al empezar): 24 hallazgos contados en periódicos antiguos y publicaciones locales, en Cartagena, Mazarrón, Águilas, Lorca y Jumilla. Toca un punto y lees qué salió, el año y los enlaces a los periódicos. Con <b>Ver la lista</b> eliges uno y el mapa va hasta él.</p>
+<ul>
+<li><span style="color:#00c2b8">●</span> <b>Turquesa (6): sin ficha clara</b> en la Carta Arqueológica, como la galería romana de La Aljorra. No prueba que esté sin catalogar, y está protegido igual.</li>
+<li><span style="color:#d8c7a0">●</span> <b>Crema (18)</b>: 15 ya están en la Carta, 2 son hallazgos en el mar y 1 está sin comprobar.</li>
+<li><b>Círculo rojo discontinuo (13): zona a evitar.</b> El GPS avisa aunque la capa esté apagada, y <b>Mejores zonas</b> no propone nada dentro.</li>
+<li><b>Círculo de otro color (11): solo informa.</b> El periódico no da el sitio y el error es de 800 m a 4 km, así que el GPS no avisa.</li>
+</ul>
+<div class="box warn"><b>No es una lista de sitios para detectar.</b> Sirve para saber qué ha salido en la zona y dónde no buscar. Los restos arqueológicos están protegidos aunque no tengan ficha. Si ves restos, para y avisa a Patrimonio.</div>
+<p class="small">Estos puntos no suman en el mapa de calor. Algunos periódicos se abren en una web sin conexión segura (http), y el móvil puede avisarte. Para leerlos hace falta internet.</p>
+<figure><img src="img/zzg_prensa.jpg" loading="lazy"><figcaption>Ficha de un hallazgo, con los enlaces a los periódicos.</figcaption></figure>
+<figure><img src="img/zzh_prensa.jpg" loading="lazy"><figcaption>Los puntos de la ciudad con su margen de error.</figcaption></figure>
 
 <h3 id="playas">Playas: historia, arena echada y dónde no se puede</h3>
 <p>En <kbd>Capas</kbd>, el interruptor <b>Playas de Cartagena y La Unión</b> (apagado al empezar) pinta 101 playas y calas. Toca una y su ficha dice si hay algo protegido, qué historia tiene, si le han echado arena y qué dice la norma.</p>
