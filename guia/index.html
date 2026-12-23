@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 12 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 13 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -91,7 +91,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.35"></span></td><td><b>Verde translúcido ancho</b>: tus pasadas con el detector y lo que has marcado a mano como revisado.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo prometedor) a rojo (muy prometedor).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#e0c23a,#f08a24,#e5483b)"></span></td><td><b>Riesgo de relleno</b>: amarillo dudoso, naranja probable, rojo relleno seguro.</td></tr>
-<tr><td><span class="sw" style="background:linear-gradient(90deg,#ffd21e,#ff8c00,#dc1400)"></span><br><span class="sw" style="background:linear-gradient(90deg,#5ab4ff,#0a32c8)"></span></td><td><b>Tierra echada o quitada desde 2009</b>: de amarillo a rojo, el terreno subió (de medio metro a 3 m o más). De azul claro a oscuro, bajó lo mismo. Sin color, no se ve cambio. En balsas es el agua y en zonas urbanas son edificios: no hagas caso.</td></tr>
+<tr><td><span class="sw" style="background:linear-gradient(90deg,#ffd21e,#ff8c00,#dc1400)"></span><br><span class="sw" style="background:linear-gradient(90deg,#5ab4ff,#0a32c8)"></span></td><td><b>Tierra echada o quitada desde 2009</b>: de amarillo a rojo, el terreno subió (de medio metro a 3 m o más). De azul claro a oscuro, bajó lo mismo. Sin color, no se ve cambio o no se mide (balsas, zonas urbanas, polígonos y laderas fuertes).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
@@ -276,8 +276,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Sin color</b>: no se ve cambio desde 2009. Lo de antes de 2009 lo mira el <b>Riesgo de relleno</b>. Un campo limpio en las dos capas es la mejor señal.</li>
 </ul>
 <p>Tócala y te dice si ahí subió o bajó. También sale en la ficha de cada candidato y de cada bancal. <b>Mejores zonas</b> ya quita sola los sitios donde el terreno subió.</p>
-<div class="box warn"><b>No hagas caso del color en balsas ni entre edificios.</b> En una balsa lo que cambia es el nivel del agua, y en polígonos y zonas urbanas son obras. Un relleno de menos de medio metro no se ve, ni los trozos de menos de 200 m². En pendientes suaves (8 a 15 grados) hace falta casi un metro para que salga, y en laderas más fuertes no se mide: ahí, sin color no quiere decir limpio.</div>
-<figure><img src="img/zzf_lidardif.jpg" loading="lazy"><figcaption>Las dos manchas grandes del centro no son tierra echada: son balsas de agua que ya estaban en la foto de 2011. Apaga la capa un momento y mira la foto antes de decidir.</figcaption></figure>
+<div class="box warn"><b>Sin color no siempre quiere decir limpio.</b> Balsas, embalses, zonas urbanas y polígonos se han quitado del cálculo, porque ahí lo que cambia es el agua o los edificios. Tampoco se miden las laderas de más de 15 grados. Un relleno de menos de medio metro no se ve, ni los trozos de menos de 200 m². En pendientes de 8 a 15 grados hace falta casi un metro para que salga. Si queda color en una balsa pequeña o en un edificio suelto, no hagas caso: mira la foto de hoy antes de decidir.</div>
 <p class="small">Obra derivada de MDT05-cob1 2008-2015 y MDT-COB3 CC-BY 4.0 scne.es. Solo cubre la zona de Cartagena.</p>
 
 <p>En el campo, confírmalo con la lista “¿Le han echado tierra encima?” de cada candidato (apartado 11).</p>
