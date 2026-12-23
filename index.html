@@ -254,6 +254,8 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <tr><td><span class="sw" style="background:#f3a0a0;border:2px solid #e5483b;height:9px"></span><br><span class="sw" style="background:#aab4ff;border:2px solid #7f8cf5;height:9px"></span><br><span class="sw" style="background:#c9f2c4;border:2px solid #8fdc84;height:9px"></span></td><td><b>Yacimientos por grado (Carta Arqueológica CARM)</b>. Rojo = <b>grado A</b>, el núcleo, máxima protección. Azul = <b>grado B</b>, hay restos en el sitio. Verde claro = <b>grado C</b>, el entorno. Punto rojo = yacimiento. No detectar en ninguno de los tres. Si cargas el archivo de yacimientos por grado, el C sale en verde azulado.</td></tr>
 <tr><td><span class="sw" style="background:#35d52b;border-radius:50%;width:12px"></span> <span class="sw" style="background:#4a5cf0;border-radius:50%;width:12px"></span> <span class="sw" style="background:#ff8a1f;border-radius:50%;width:12px"></span></td><td><b>Bienes protegidos en puntos (CARM)</b>: verde = BIC, azul = catalogado, naranja = inventariado. Molinos, castillos, baterías, escudos, iglesias y edificios.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
+<tr><td><span class="sw" style="background:#a8713a;opacity:.7"></span></td><td><b>Tierra sacada del casco antiguo y escombreras</b>: dónde acabó la tierra de las obras de Cartagena, según las fuentes. Con borde rojo, sitio a evitar (vertedero, residuos peligrosos o yacimiento), con aviso del GPS.</td></tr>
+<tr><td><span class="sw" style="background:rgba(229,72,59,.2);border:2px dashed #e5483b;border-radius:50%;width:16px;height:16px"></span> <span class="sw" style="background:transparent;border:2px dashed #5b7fa8;border-radius:50%;width:16px;height:16px"></span></td><td><b>Sitio de Cartagena de 1873-74</b>: rojo = batería, puede haber proyectiles sin estallar; azul = pueblos y casas donde estuvo la tropa. El círculo es el margen de error, no un punto exacto.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr><tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr><tr><td><span class="sw" style="background:#8a5a2b;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 5px rgba(229,72,59,.3)"></span></td><td><b>Documentos antiguos</b> (interruptor en Capas): punto con círculo rojo = <b>zona a evitar</b> (molinos del expediente BIC 1995, ventas, torres), con aviso del GPS. Molinos marrón, ventas ocre, pueblos de Madoz azul grisáceo, nombres medievales granate, costa de 1801 turquesa.</td></tr><tr><td><span class="sw" style="background:transparent;border:2px dashed #2f8fd8;border-radius:50%;width:14px;height:14px"></span></td><td><b>Círculo discontinuo</b>: solo se sabe el paraje, no el punto. El tamaño es el margen de error (pozos del concejo, mojones de 1499…). No vayas al centro como si fuera exacto.</td></tr><tr><td><span class="sw" style="background:#ff7f00;height:5px"></span> <span class="sw" style="background:#7a4fbf;height:5px"></span></td><td><b>Vía pecuaria</b> (naranja; gris discontinua = solo informativa) y <b>camino vecinal antiguo</b> bajo la carretera de hoy (morado). La vía es pública: lo que interesa son los bancales de al lado, con permiso del dueño. Gris muy fino a puntos = <b>camino real en esquema</b> (línea recta entre lugares, no es el trazado).</td></tr></table>
@@ -586,7 +588,8 @@ map.on('move zoom resize viewreset zoomend',clip);
 /* ---- superposiciones ---- */
 const ANTROWS=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a','toca: 1929, 1956 y hoy'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8',''],['venta','Ventas, posadas y molinos antiguos','#b8730a',''],['eras','Posibles eras de trillar (vuelo 1956)','#e8d33a','compruébalas'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f',''],['ermita','Ermitas y santuarios (romerías)','#ffffff',''],['sucio','Vertederos y minas: evitar','#6b4f2a',''],['mil','Zonas militares y baterías: munición','#4b5320','']];
 const docRow=()=>`<div class="lay"><input type="checkbox" id="ov_docs"${st.ov.docs?' checked':''}><label for="ov_docs">Documentos antiguos: molinos, ventas, pozos del concejo, Madoz, mojones de 1499, costa de 1801, vías pecuarias…</label><span class="small">con fuente y error</span></div>`;
-const antRows=()=>docRow()+ANTROWS.map(([k,n,c,x])=>`<div class="lay"><input type="checkbox" id="ov_ant_${k}" data-ant="${k}"${st.ov['ant_'+k]?' checked':''}><label for="ov_ant_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">${x}</span></div>`).join('');
+const t73Row=()=>[['tierra','Tierra sacada del casco antiguo y escombreras','#a8713a'],['sitio','Sitio de Cartagena de 1873-74: tropa y baterías','#5b7fa8']].map(([k,n,c])=>`<div class="lay"><input type="checkbox" id="ov_t73_${k}" data-t73="${k}"${st.ov['t73_'+k]?' checked':''}><label for="ov_t73_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">informativa</span></div>`).join('');
+const antRows=()=>docRow()+t73Row()+ANTROWS.map(([k,n,c,x])=>`<div class="lay"><input type="checkbox" id="ov_ant_${k}" data-ant="${k}"${st.ov['ant_'+k]?' checked':''}><label for="ov_ant_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">${x}</span></div>`).join('');
 const ovLayers={};
 function renderOvers(){
   Object.values(ovLayers).forEach(l=>map.removeLayer(l));
@@ -604,6 +607,7 @@ function renderOvers(){
   $('ov_s2').onchange=e=>{st.ov.s2=e.target.checked;persist();$('s2Leg').style.display=st.ov.s2?'block':'none';if(typeof s2Layer!=='undefined'){st.ov.s2?(s2Layer.addTo(map),s2Legend()):map.removeLayer(s2Layer)}};
   $('ov_zone').onchange=e=>{st.zone=e.target.checked;persist();renderSites()};
   document.querySelectorAll('[data-ant]').forEach(c=>c.onchange=()=>{st.ov['ant_'+c.dataset.ant]=c.checked;persist();if(typeof drawAnt==='function')drawAnt();if(c.checked&&map.getZoom()<13)toast('Acércate un poco para ver los puntos')});
+  document.querySelectorAll('[data-t73]').forEach(c=>c.onchange=()=>{st.ov['t73_'+c.dataset.t73]=c.checked;persist();if(typeof drawT73==='function')drawT73()});
   $('ov_ring').onchange=e=>{st.ov.ring=e.target.checked;persist();if(typeof setRing==='function')setRing()};
   $('ov_roman').onchange=e=>{st.ov.roman=e.target.checked;persist();if(typeof romanLayer!=='undefined')e.target.checked?romanLayer.addTo(map):map.removeLayer(romanLayer)};
   list.forEach(o=>{
@@ -611,7 +615,7 @@ function renderOvers(){
     ovLayers[o.id]=mk(o,o.blend?'blend':'over',(st.ovop[o.id]??o.op??70)/100);
     if(on)ovLayers[o.id].addTo(map);
   });
-  $('ovList').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const id=c.dataset.id;st.ov[id]=c.checked;persist();c.checked?ovLayers[id].addTo(map):map.removeLayer(ovLayers[id])});
+  $('ovList').querySelectorAll('input[type=checkbox][data-id]').forEach(c=>c.onchange=()=>{const id=c.dataset.id;st.ov[id]=c.checked;persist();c.checked?ovLayers[id].addTo(map):map.removeLayer(ovLayers[id])});
   $('ov_docs').onchange=e=>{st.ov.docs=e.target.checked;persist();if(typeof drawDocs==='function')drawDocs()};
   $('ovList').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const id=r.dataset.op;st.ovop[id]=+r.value;persist();ovLayers[id].setOpacity(r.value/100)});
 }
@@ -849,6 +853,7 @@ function checkProx(){
   let d=danger(last[0],last[1]);
   if(!d&&window.__docsAvoid){for(const q of window.__docsAvoid){const dd=Math.hypot(...toXY(q.lat,q.lon,last[0],last[1]));if(dd<q.r){d={lvl:2,t:`A ${Math.round(dd)} m de ${q.n} (${q.t}, bien protegido). No detectes aquí.`};break}}}
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],2);
+  if(!d&&window.__t73Aviso)d=window.__t73Aviso(last[0],last[1]);
   if(!d&&window.__antMil){for(const q of window.__antMil){const dd=Math.hypot(...toXY(q[0],q[1],last[0],last[1]));if(dd<500){d={lvl:1,t:`Cerca de ${q[2]} (${Math.round(dd)} m): puede haber munición. No toques objetos sospechosos; llama al 112.`};break}}}
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],1);
   if(!d){a.style.display='none';return}
@@ -916,7 +921,7 @@ function openCand(id,lat,lon){
   $('kRel').innerHTML='Mirando el LiDAR…';relAt(editing.lat,editing.lon).then(v=>{$('kRel').innerHTML=relText(v)});
   const [x,y]=toUTM(editing.lat,editing.lon);
   $('kPos').textContent=`UTM 30N ${Math.round(x)}, ${Math.round(y)} · ${editing.lat.toFixed(5)}, ${editing.lon.toFixed(5)} · ${editing.t||''}`;
-  const dg=danger(editing.lat,editing.lon)||(window.__zonaAviso?window.__zonaAviso(editing.lat,editing.lon):null),w=$('cWarn');
+  const dg=danger(editing.lat,editing.lon)||(window.__t73Aviso?window.__t73Aviso(editing.lat,editing.lon):null)||(window.__zonaAviso?window.__zonaAviso(editing.lat,editing.lon):null),w=$('cWarn');
   if(dg){w.style.display='block';w.textContent=dg.t}else w.style.display='none';
   $('kDel').style.display=c?'':'none';
   openSheet('sCand');
@@ -1314,8 +1319,8 @@ async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n)
       if(!mx)continue;const gx=x+(px+.5)/256,gy=y+(py+.5)/256,la=Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lo=gx/n*360-180;
       out.push([la,lo,v/255,A[k+1]/255,A[k+2]/255,B[k]/255,B[k+1]/255,B[k+2]/255])}}));
   return out}
-function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]})),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon)))}
-async function loadTops(){if(typeof zLoad==='function')await zLoad();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');return tops}
+function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]})),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon)))}
+async function loadTops(){if(typeof zLoad==='function')await zLoad();if(typeof t73Load==='function')await t73Load();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');return tops}
 async function renderTops(){await loadTops();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
   let list=topsUsable().map(t=>({...t,d:Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lng))})).sort((a,b)=>a.d-b.d).slice(0,60);
   const rv=await Promise.all(list.map(t=>relAt(t.lat,t.lon)));list=list.filter((t,i)=>(!rv[i]||rv[i].i<.7)&&!(window.__docsAvoid||[]).some(q=>Math.hypot(...toXY(q.lat,q.lon,t.lat,t.lon))<q.r)).slice(0,25); // fuera lo que tiene pinta de relleno
@@ -1374,7 +1379,7 @@ $('bbClose').onclick=()=>{if(!bDraw||bDraw.length<3){toast('Toca al menos 3 esqu
   bEdit={id:'b'+Date.now(),n:'',col:st.bCol,st:'pend',note:'',pts,t:new Date().toLocaleString('es-ES')};openBancSheet(true)};
 function openBanc(id){const b=bancs.find(x=>x.id===id);if(!b)return;bEdit={...b,pts:b.pts};openBancSheet(false)}
 function openBancSheet(isNew){$('bTitle').textContent=isNew?'Nuevo bancal':'Editar bancal';$('bName').value=bEdit.n;$('bState').value=bEdit.st;$('bNote').value=bEdit.note||'';
-  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1])||(window.__zonaAviso?window.__zonaAviso(ce[0],ce[1]):null);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
+  const ce=bCenter(bEdit.pts),dg=danger(ce[0],ce[1])||(window.__t73Aviso?window.__t73Aviso(ce[0],ce[1]):null)||(window.__zonaAviso?window.__zonaAviso(ce[0],ce[1]):null);$('bWarn').style.display=dg?'block':'none';if(dg)$('bWarn').textContent=dg.t;
   $('bInfo').textContent=`${fmtA(bArea(bEdit.pts))} · ${bEdit.pts.length} esquinas · ${bEdit.t||''}`;
   $('bCols').innerHTML=BCOLS.map(c=>`<button data-col="${c}" aria-label="Color ${c}" style="flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:3px solid ${c===bEdit.col?'#fff':'#0000'}"></button>`).join('');
   $('bCols').querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{bEdit.col=x.dataset.col;$('bCols').querySelectorAll('[data-col]').forEach(y=>y.style.borderColor=y.dataset.col===bEdit.col?'#fff':'#0000')});
@@ -1593,6 +1598,22 @@ async function drawMuni(){muniG.clearLayers();if(st.ov.muni===false){map.removeL
   for(const o of d.mun){const ps=o.g.map(p=>p[0]);
     L.polygon(ps,{renderer:muniR,color:'#1d1a16',weight:5,opacity:.55,fill:false,interactive:false}).addTo(muniG);L.polygon(ps,{renderer:muniR,color:'#fff',weight:2.5,dashArray:'10 6',fill:false,interactive:false}).addTo(muniG)}}
 zLoad().then(()=>{drawMuni();showCoord();checkProx()});
+
+/* -- tierra del casco antiguo y sitio de 1873 (tierras1873.json): solo informan y avisan; NO suman en el calor por su error de posición -- */
+const T73={tierra:['Tierra del casco antiguo y escombreras','#a8713a'],sitio:['Sitio de Cartagena (1873-74)','#5b7fa8']};
+let t73D=null,t73P=null;const t73G=L.layerGroup();
+function t73Load(){return t73P||(t73P=fetch('tierras1873.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  for(const k in j)for(const f of j[k]){const g=f.geometry,p=f.properties;f.s=g.type==='Point'?{k:'pt',c:[[g.coordinates[1],g.coordinates[0]]]}:{k:'pg',c:g.coordinates[0].map(q=>[q[1],q[0]])};
+    f.r=p.uso==='evitar'?Math.max(+p.radio_m||150,g.type==='Point'?+p.error_m||0:0):0} // el aviso cubre también el margen de error
+  return t73D=j}).catch(()=>{t73P=null;return null}))}
+window.__t73Aviso=(la,lo)=>{if(!t73D)return null;for(const k of['sitio','tierra'])for(const f of t73D[k]){if(!f.r)continue;const d=distTo(f.s,la,lo);if(d>f.r)continue;const p=f.properties;
+    return{lvl:2,t:k==='sitio'?`Zona de ${p.nombre}, sitio de 1873 (± ${p.error_m} m): puede haber proyectiles sin estallar. No excaves ni toques hierro grande; llama al 112.`:`${d?'A '+Math.round(d)+' m de':'Estás en'} ${p.nombre} (${p.tipo}). No detectes aquí.`}}return null};
+function t73Pop(k,f){const p=f.properties,L1=(c,x)=>`<div class="small" style="margin-top:4px;color:${c}">${x}</div>`;
+  return`<b>${esc(p.nombre)}</b><div class="small">${esc(p.tipo)}</div>${L1('inherit',esc(p.notas||''))}${L1('inherit',`<b>Fuente:</b> ${/^https:/.test(p.url||'')?`<a style="color:#f2c230" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.fuente)}</a>`:esc(p.fuente)} · ${esc(p.anio)} · ± ${esc(p.error_m)} m (${esc(p.fiabilidad)})`)}${p.uso==='evitar'?L1('#ff8a80',`<b>Zona a evitar.</b> Aviso del GPS a ${f.r} m.`):''}${k==='tierra'&&/casco antiguo|yacimiento/.test(p.tipo)?L1('#f2c230','Esa tierra puede llevar restos arqueológicos: buscarlos necesita autorización de Patrimonio Cultural.'):''}`}
+async function drawT73(){t73G.clearLayers();if(!st.ov.t73_tierra&&!st.ov.t73_sitio){map.removeLayer(t73G);return}const d=await t73Load();if(!d)return;t73G.clearLayers();t73G.addTo(map);
+  for(const k in T73){if(!st.ov['t73_'+k])continue;for(const f of d[k]){const p=f.properties,ev=p.uso==='evitar',c=ev?'#e5483b':T73[k][1],o={renderer:docsR,color:c,weight:2,fillColor:ev&&k==='sitio'?'#e5483b':T73[k][1],fillOpacity:k==='tierra'?.35:.1,bubblingMouseEvents:false};
+    (f.s.k==='pg'?L.polygon(f.s.c,o):L.circle(f.s.c[0],Object.assign(o,{radius:+p.error_m||150,dashArray:'6 6'}))).bindPopup(t73Pop(k,f)).addTo(t73G)}}}
+t73Load().then(()=>{drawT73();checkProx()});
 
 /* -- 15. He visto restos: para, guarda foto y crea zona roja -- */
 $('bRestos').onclick=()=>{closeSheets();openSheet('sRestos')};
