@@ -64,6 +64,7 @@ body.sun .leaflet-popup-content-wrapper,body.sun .leaflet-popup-tip{background:#
 #kmlBanner{position:absolute;z-index:1000;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 110px);display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 4px 16px #000c}#kmlBanner span{flex:1;font-weight:600;font-size:15px}#kmlBanner button{background:#fff;color:#1d1a16;border:0;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;font-size:14px;border-radius:18px}
 .find img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.m88{filter:brightness(0) invert(1) sepia(1) saturate(9) hue-rotate(5deg) drop-shadow(0 0 1px #000)}
 .vp{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
 #toast{pointer-events:none;position:absolute;z-index:1300;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 104px);display:none;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px #000c}
 .sheet{position:absolute;z-index:1200;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:var(--panel);border-top:3px solid var(--acc);border-radius:16px 16px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
@@ -345,6 +346,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><textarea id="fNote" rows="3" placeholder="Notas"></textarea></div>
   <label class="ck"><input type="checkbox" id="fRep"> Comunicado a la Administración (si tiene interés arqueológico)</label>
   <p class="small" id="fPos"></p>
+  <div class="row"><button id="fEsc">Preparar escrito para Patrimonio (48 horas)</button></div>
   <div class="row"><button class="acc" id="fSave">Guardar</button><button class="red" id="fDel">Borrar</button></div>
 </section>
 
@@ -385,6 +387,14 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 </section>
 
 <!-- RESTOS -->
+<section class="sheet" id="sEsc" aria-label="Escrito para Patrimonio">
+  <button class="x" data-close>Cerrar</button>
+  <h2 id="eTitle">Escrito para Patrimonio</h2>
+  <p class="small">Repasa el texto, corrige lo que no sea exacto y rellena lo que va entre [corchetes]. <b>La app no envía nada</b>: lo compartes o lo guardas tú, y lo presentas a la Dirección General de Patrimonio Cultural de la Región de Murcia por registro (sede electrónica u oficina) para tener justificante con fecha.</p>
+  <div class="row"><textarea id="eTxt" rows="18" style="min-height:46vh"></textarea></div>
+  <p class="small" id="eInfo"></p>
+  <div class="row"><button class="acc" id="eShare">Compartir</button><button id="eCopy">Copiar</button><button id="eDown">Guardar</button></div>
+</section>
 <section class="sheet" id="sRestos" aria-label="He visto restos">
   <button class="x" data-close>Cerrar</button>
   <h2 style="color:#ff8a80">Para de detectar aquí</h2>
@@ -398,6 +408,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   </div>
   <div class="row"><input type="file" id="rsFoto" accept="image/*" capture="environment"></div>
   <div class="row"><input id="rsNote" placeholder="Nota (opcional)"></div>
+  <div class="row"><button id="rsEsc">Preparar escrito para Patrimonio</button></div>
   <div class="row"><button class="acc" id="rsSave">Guardar y crear zona roja de 200 m</button></div>
   <p class="small">Se guarda solo en tu móvil, en el archivo de yacimientos “Restos vistos por mí”, con aviso como un yacimiento más. Lo que encuentres por azar se comunica a Patrimonio Cultural de la Región de Murcia en 48 horas, y si para sacarlo hay que remover tierra, se deja donde está (Ley 4/2007, art. 58).</p>
 </section>
@@ -407,11 +418,12 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <button class="x" data-close>Cerrar</button>
   <h2>Antes de salir con el detector</h2>
   <div class="legal">
-    <p style="margin-top:0"><b>Autorización regional.</b> En la Región de Murcia, explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56). Hacerlo sin ella puede ser infracción grave, con multas de 100.001 a 200.000 € (art. 76). La ley no nombra los detectores: <b>pide respuesta por escrito</b> a Patrimonio Cultural antes de salir y llévala encima. El permiso del dueño no sustituye a esa autorización.</p>
+    <p style="margin-top:0"><b>Autorización regional.</b> En la Región de Murcia, explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56). Hacerlo sin ella puede ser infracción grave, con multas de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). <b>Pide respuesta por escrito</b> a Patrimonio Cultural antes de salir y llévala encima. El permiso del dueño no sustituye a esa autorización.</p>
     <p><b>Permiso del propietario</b> de cada parcela, mejor por escrito. Usa el estado “Con permiso del dueño” en cada candidato.</p>
     <p><b>Nunca</b> en yacimientos catalogados, BIC ni zonas de protección arqueológica del planeamiento. Esta app es una ayuda, no un catálogo oficial: si hay dudas, no se detecta.</p>
     <p style="margin-bottom:0"><b>Hallazgos.</b> Si aparece algo con interés arqueológico, para. Comunícalo a Patrimonio Cultural en 48 horas; si para sacarlo hay que remover tierra, déjalo en su sitio (Ley 4/2007 de Murcia, art. 58; Ley 16/1985, art. 44). Usa el botón del menú “He visto restos aquí”.</p>
   </div>
+  <div class="row"><button class="acc" id="bConsulta">Preparar la consulta a Patrimonio</button></div>
   <p class="small">La capa “Protección arqueológica (planeamiento CARM)” viene del servicio oficial de la Región de Murcia y puede no estar al día. Tu capa de yacimientos de Google My Maps solo es tan buena como los datos que hayas metido.</p>
 </section>
 
@@ -446,15 +458,21 @@ const BASES=[
  {id:'mtn50',g:'antes',n:'Primera edición MTN50',t:'wms',u:IGN_MTN,l:'MTN50',a:A_IGN},
  {id:'chs77',g:'antes',n:'Interministerial 1977, antes del Trasvase (CHS)',t:'wms',u:'https://www.chsegura.es/server/services/VISOR_CHSIC3/VISOR_PUBLICO_ETRS89_v5_OrtoInterministerial1977/MapServer/WMSServer',l:'0,1',a:'© Confederación Hidrográfica del Segura'},
  {id:'carm81',g:'antes',n:'Ortofoto 1981 (CARM)',t:'wms',u:CARM_ORT,l:'1981_CARM',v:'1.1.1',a:A_CARM},
+ {id:'m88',g:'antes',n:'Mapa regional de 1988: lindes, casas y caminos (CARM)',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_CubiertaTer_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_EdiPobCons_pol,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RedViaria_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RelieveM_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_Relieve_pun,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_NomGeo_pun',f:'image/png',v:'1.1.1',a:A_CARM},
  {id:'olistat',g:'antes',n:'OLISTAT 1997-98',t:'wms',u:IGN_HIST,l:'OLISTAT',a:A_IGN},
  {id:'sigpac',g:'antes',n:'SIGPAC 1997-2003',t:'wms',u:IGN_HIST,l:'SIGPAC',a:A_IGN},
+ {id:'carm03',g:'antes',n:'QuickBird 2003 (CARM)',t:'wms',u:CARM_ORT,l:'2003_QuickBird',v:'1.1.1',a:A_CARM},
  {id:'pnoa04',g:'antes',n:'PNOA 2004',t:'wms',u:IGN_HIST,l:'PNOA2004',a:A_IGN},
+ {id:'carm07',g:'antes',n:'PNOA 2007 (CARM)',t:'wms',u:CARM_ORT,l:'2007_PNOA',v:'1.1.1',a:A_CARM},
  {id:'pnoa09',g:'antes',n:'PNOA 2009',t:'wms',u:IGN_HIST,l:'PNOA2009',a:A_IGN},
+ {id:'carm11',g:'antes',n:'PNOA 2011 (CARM)',t:'wms',u:CARM_ORT,l:'2011_PNOA',v:'1.1.1',a:A_CARM},
  {id:'pnoa13',g:'antes',n:'PNOA 2013',t:'wms',u:IGN_HIST,l:'PNOA2013',a:A_IGN},
  {id:'pnoa',g:'ahora',n:'PNOA máxima actualidad',t:'xyz',u:WMTS('pnoa-ma','OI.OrthoimageCoverage'),mz:20,a:A_IGN},
  {id:'chs25',g:'ahora',n:'PNOA 2025 (CHS)',t:'wms',u:'https://www.chsegura.es/server/services/VISOR_CHSIC3/VISOR_PUBLICO_ETRS89_v5_PNOA2025/MapServer/WMSServer',l:'0,1',a:'© IGN · Confederación Hidrográfica del Segura'},
+ {id:'carm25',g:'ahora',n:'PNOA 2025 (CARM)',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_ORT_ORTO_REG_CARM:2025_PNOA_EXP',v:'1.1.1',a:A_CARM},
  {id:'pnoa22',g:'ahora',n:'PNOA 2022',t:'wms',u:IGN_HIST,l:'PNOA2022',a:A_IGN},
  {id:'pnoa19',g:'ahora',n:'PNOA 2019',t:'wms',u:IGN_HIST,l:'PNOA2019',a:A_IGN},
+ {id:'carm16',g:'ahora',n:'PNOA 2016 (CARM)',t:'wms',u:CARM_ORT,l:'2016_PNOA',v:'1.1.1',a:A_CARM},
  {id:'campo22',g:'ahora',n:'Campo de Cartagena 2022',t:'wms',u:IGN_HIST,l:'CampoCartagena',a:A_IGN},
  {id:'gsat',g:'ahora',n:'Google Satélite',t:'xyz',u:'https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',s:'0123',a:'© Google'},
  {id:'lrm',g:'ahora',n:'Relieve LiDAR detallado (eras, muros, caminos)',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],a:'PNOA-LiDAR © IGN'},
@@ -465,6 +483,7 @@ const OVERS=[
  {id:'ignorto',n:'Nombres y carreteras (IGN)',t:'xyz',u:WMTS('ign-base','IGNBaseOrto','image/png'),mz:20,op:100,a:A_IGN},
  {id:'vvpp',n:'Vías pecuarias (cañadas, veredas, coladas)',t:'wms',u:'https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms',l:'rgvp_2024',f:'image/png',tr:1,v:'1.1.1',op:100,on:1,cls:'vp',a:'© MITECO'},
  {id:'ramblas',n:'Ramblas y cauces (IGN)',t:'wms',u:IDEE_HY,l:'HY.Network',f:'image/png',tr:1,op:100,on:1,cls:'hy',a:A_IGN},
+ {id:'m88o',n:'Mapa de 1988 encima: lindes, casas y caminos',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_CubiertaTer_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_EdiPobCons_pol,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RedViaria_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RelieveM_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_Relieve_pun,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_NomGeo_pun',f:'image/png',tr:1,v:'1.1.1',op:90,cls:'m88',a:'© CARM'},
  {id:'plano',n:'Planimetrías 1870-1950 encima',t:'wms',u:IGN_PLAN,l:'Minutas',f:'image/png',tr:1,op:55,blend:'multiply',a:A_IGN},
  {id:'lrmo',n:'Relieve LiDAR detallado encima',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:55,blend:'multiply',a:'PNOA-LiDAR © IGN'},
  {id:'relleno',n:'Riesgo de relleno (tierra echada, LiDAR)',t:'xyz',u:'tiles/relleno/{z}/{x}/{y}.png?v=1',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:70,a:'PNOA-LiDAR © IGN · cálculo propio'},
@@ -1464,7 +1483,7 @@ $('laneNext').onclick=()=>{if(!lanes)return;lanes.cur=(lanes.cur+1)%lanes.segs.l
 $('laneEnd').onclick=()=>{lanes=null;save('lanes',null);drawLanes();$('lanebar').style.display='none'};
 {const l=load('lanes',null);if(l&&l.segs){lanes=l;$('lanebar').style.display='flex';drawLanes()}}
 /* -- cronología de un sitio -- */
-const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['olistat','1997'],['pnoa04','2004'],['pnoa09','2009'],['pnoa13','2013'],['chs25','2025']];
+const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['chs25','2025']];
 function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=>Math.hypot(...toXY(p[0],p[1],lat,lon))))*1.25:150;
   const c=L.CRS.EPSG3857.project(L.latLng(lat,lon)),k=1/Math.cos(lat*Math.PI/180),h=half*k,bb=[c.x-h,c.y-h,c.x+h,c.y+h];
   const poly=pts?pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[((q.x-bb[0])/(2*h)*100).toFixed(2),((bb[3]-q.y)/(2*h)*100).toFixed(2)].join(',')}).join(' '):null;
@@ -1614,6 +1633,25 @@ async function drawT73(){t73G.clearLayers();if(!st.ov.t73_tierra&&!st.ov.t73_sit
   for(const k in T73){if(!st.ov['t73_'+k])continue;for(const f of d[k]){const p=f.properties,ev=p.uso==='evitar',c=ev?'#e5483b':T73[k][1],o={renderer:docsR,color:c,weight:2,fillColor:ev&&k==='sitio'?'#e5483b':T73[k][1],fillOpacity:k==='tierra'?.35:.1,bubblingMouseEvents:false};
     (f.s.k==='pg'?L.polygon(f.s.c,o):L.circle(f.s.c[0],Object.assign(o,{radius:+p.error_m||150,dashArray:'6 6'}))).bindPopup(t73Pop(k,f)).addTo(t73G)}}}
 t73Load().then(()=>{drawT73();checkProx()});
+
+/* -- escritos para Patrimonio Cultural: solo se preparan en el móvil, nunca se envían solos -- */
+let escF=[],escN='escrito';
+const dataFile=(u,n)=>{const [h,b]=u.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new File([a],n,{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})};
+function escOpen(title,name,txt,ph){escN=name;escF=(ph||[]).map((u,i)=>{try{return dataFile(u,`foto-${i+1}.jpg`)}catch(e){return null}}).filter(Boolean);
+  $('eTitle').textContent=title;$('eTxt').value=txt;$('eInfo').textContent=escF.length?`${escF.length} foto(s): van incluidas al compartir si el móvil lo permite, y se descargan aparte al guardar.`:'';openSheet('sEsc')}
+const escPie='\n\nNombre y apellidos: [ ]\nDNI: [ ]\nTeléfono o correo: [ ]\n\nEn [localidad], a '+new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})+'.\nFirma:';
+const escDest='A la Dirección General con competencias en patrimonio cultural de la Región de Murcia\n\n';
+function escHallazgo(o){const [x,y]=toUTM(o.lat,o.lon),m=zD&&zD.mun.find(z=>zIn(z,o.lat,o.lon)),d=new Date(o.t);
+  return escDest+`Asunto: comunicación de hallazgo (artículo 58 de la Ley 4/2007, de Patrimonio Cultural de la Región de Murcia)\n\nComunico el siguiente hallazgo:\n\n- Fecha y hora: ${d.toLocaleString('es-ES',{dateStyle:'long',timeStyle:'short'})}\n- Municipio: ${m?m.n:'[ ]'}\n- Coordenadas: UTM ETRS89 huso 30, X ${Math.round(x)}, Y ${Math.round(y)} (${o.lat.toFixed(6)}, ${o.lon.toFixed(6)})\n- Qué he encontrado: ${o.que||'[describir]'}\n`+(o.depth?`- Profundidad aproximada: ${o.depth} cm\n`:'')+(o.note?`- Observaciones: ${o.note}\n`:'')+`- Cómo lo encontré: [paseando / trabajando el campo / con detector de metales; indicar si había autorización o permiso]\n- Dónde está ahora: [sigue en el sitio, sin tocar / lo tengo en depósito para entregarlo]\n- Propietario del terreno: [si se conoce]\n`+(o.nph?`\nAdjunto ${o.nph} fotografía(s).\n`:'')+`\n[No he seguido removiendo la tierra.] Quedo a la espera de sus instrucciones.`+escPie}
+$('fEsc').onclick=()=>{const q=[$('fName').value.trim(),$('fMat').value,$('fEra').value&&$('fEra').value!=='No sé'?'posible época: '+$('fEra').value:''].filter(Boolean).join(', ');
+  escOpen('Comunicar el hallazgo','comunicacion-hallazgo-'+stamp(),escHallazgo({lat:fEdit.lat,lon:fEdit.lon,t:fEdit.t,que:q,depth:$('fDepth').value,note:$('fNote').value.trim(),nph:(fEdit.ph||[]).length}),fEdit.ph);
+  toast('Si el hallazgo es nuevo, acuérdate de guardarlo también')};
+$('rsEsc').onclick=async()=>{const pos=gpsOn&&last?last:[map.getCenter().lat,map.getCenter().lng],w=[...document.querySelectorAll('[data-rs]:checked')].map(c=>c.dataset.rs),f=await fileToSmall($('rsFoto').files[0]);
+  escOpen('Comunicar los restos','comunicacion-restos-'+stamp(),escHallazgo({lat:pos[0],lon:pos[1],t:Date.now(),que:w.length?'posibles restos arqueológicos a la vista: '+w.join('; '):'',note:$('rsNote').value.trim(),nph:f?1:0}),f?[f]:[]);if(!gpsOn)toast('Sin GPS: he puesto el centro del mapa. Comprueba las coordenadas.')};
+$('bConsulta').onclick=()=>escOpen('Consulta sobre el detector','consulta-detector-'+stamp(),escDest+`Asunto: consulta sobre el uso de detector de metales\n\nSoy aficionado a la detección de metales y quiero practicarla respetando la ley. Pregunto lo siguiente:\n\n1. ¿Hace falta autorización de esa Dirección General para usar un detector de metales en fincas particulares de la Región de Murcia, con permiso del propietario, fuera de yacimientos, de bienes protegidos y de sus entornos, y sin intención de buscar restos arqueológicos?\n2. Si hace falta, ¿qué documentos hay que presentar, y ante quién?\n3. ¿Qué distancia a los yacimientos catalogados debo respetar?\n4. ¿Hay reglas distintas para playas, montes públicos y espacios naturales, o en algún municipio, como La Unión?\n5. Si aparece un objeto de posible interés, ¿cómo debo comunicarlo y entregarlo?\n\nMunicipios donde quiero practicarla: [Cartagena, ...]\n\nPido respuesta por escrito, para llevarla conmigo.`+escPie);
+$('eShare').onclick=async()=>{const text=$('eTxt').value,b={title:$('eTitle').textContent,text};try{if(escF.length&&navigator.canShare&&navigator.canShare({files:escF})){await navigator.share({...b,files:escF});return}if(navigator.share){await navigator.share(b);return}}catch(e){if(e.name==='AbortError')return}$('eDown').click()};
+$('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('eTxt').value);toast('Texto copiado')}catch(e){$('eTxt').select();toast('Mantén pulsado el texto y elige Copiar')}};
+$('eDown').onclick=()=>{download(escN+'.txt','\ufeff'+$('eTxt').value,'text/plain;charset=utf-8');escF.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=escN+'-'+f.name;a.click()},600*(i+1)));toast('Guardado en Descargas')};
 
 /* -- 15. He visto restos: para, guarda foto y crea zona roja -- */
 $('bRestos').onclick=()=>{closeSheets();openSheet('sRestos')};

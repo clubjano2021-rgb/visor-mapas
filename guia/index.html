@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 8 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 9 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -114,11 +114,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Americano 1956 (CARM, rápido)</b>: el que sale por defecto. <b>Americano 1956-57 (IGN)</b> es el mismo vuelo, más lento de cargar.</li>
 <li><b>Minutas MTN50 (catastrones)</b>, <b>Primera edición MTN25</b>, <b>Primera edición MTN50</b> y <b>MTN50 1ª ed. corregido</b> (el MTN50 con su desfase ya arreglado).</li>
 <li><b>Interministerial 1977</b> (Confederación del Segura): el campo justo antes del Trasvase (el agua llegó en 1979 y con el regadío se rehicieron muchos bancales). Si un bancal es igual en 1956, 1977 y hoy, muy buena señal.</li>
-<li><b>Ortofoto 1981</b>, <b>OLISTAT 1997-98</b>, <b>SIGPAC 1997-2003</b>, <b>PNOA 2004, 2009 y 2013</b>: para ver cuándo empezó un cambio.</li>
+<li><b>Mapa regional de 1988</b> (CARM): dibuja las lindes, los edificios, los caminos, los nombres y las cotas de hace casi 40 años. También se puede poner encima de la foto, en amarillo, con <b>Mapa de 1988 encima</b>. Si una linde de 1988 ya no está hoy, el bancal se ha rehecho después. En los campos, <b>Tc</b> y <b>F</b> son claves del tipo de cultivo.</li>
+<li><b>Ortofoto 1981</b>, <b>OLISTAT 1997-98</b>, <b>SIGPAC 1997-2003</b>, <b>QuickBird 2003</b>, <b>PNOA 2004, 2007, 2009, 2011 y 2013</b>: para ver cuándo empezó un cambio.</li>
 </ul>
+<figure><img src="img/zz9_1988.jpg" loading="lazy"><figcaption>Mapa de 1988 encima de la foto actual.</figcaption></figure>
 <h3>Mapas actuales (desplegable derecho)</h3>
 <ul>
-<li><b>PNOA máxima actualidad</b> (por defecto), <b>PNOA 2025 (CHS)</b>, <b>PNOA 2022</b>, <b>PNOA 2019</b>, <b>Campo de Cartagena 2022</b>, <b>Google Satélite</b>.</li>
+<li><b>PNOA máxima actualidad</b> (por defecto), <b>PNOA 2025 (CHS)</b> y <b>PNOA 2025 (CARM)</b>, <b>PNOA 2016</b>, <b>PNOA 2022</b>, <b>PNOA 2019</b>, <b>Campo de Cartagena 2022</b>, <b>Google Satélite</b>.</li>
 <li><b>Relieve LiDAR detallado</b>: marca eras, muros, caminos y bancales enterrados que no se ven en la foto.</li>
 <li><b>LiDAR en color (IGN)</b>: el relieve de toda España con los edificios en rojo y la vegetación en verde. Sirve para ver de un vistazo si una casa o un bancal está entre árboles, y para zonas fuera de Cartagena. En Cartagena, para eras y muros se ve mejor el <b>Relieve LiDAR detallado</b>.</li>
 <li><b>Sombreado del relieve (IGN)</b>.</li>
@@ -172,7 +174,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3>He visto restos aquí</h3>
 <p>Si en un bancal ves teja plana romana, cerámica fina, trozos de ánfora, muros, huesos, escoria o teselas, puede ser un yacimiento sin catalogar. Menú → <kbd>He visto restos aquí: parar</kbd>: marcas lo que ves, haces una foto y <kbd>Guardar y crear zona roja de 200 m</kbd>. Se guarda en tu móvil en el archivo “Restos vistos por mí”, con aviso como cualquier yacimiento, y la foto sale al tocarlo.</p>
 <figure><img src="img/zu_restos.jpg" loading="lazy"><figcaption>“He visto restos aquí”: marcar, foto y zona roja.</figcaption></figure>
-<div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley no nombra los detectores: pide respuesta por escrito a Patrimonio Cultural antes de salir. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
+<div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
 
 <h2 id="calor">6. Mapa de calor y por qué puntúa un sitio</h2>
 <p>Enciéndelo en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre todo el término de Cartagena. Puntúa alto donde:</p>
@@ -308,7 +310,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si te desvías a la izquierda o a la derecha. <kbd>Saltar a la siguiente</kbd> y <kbd>Terminar calles</kbd>. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
 <figure><img src="img/zk_calles.jpg" loading="lazy"><figcaption>Calles para barrer sobre un bancal.</figcaption></figure>
 <h3>Cronología</h3>
-<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) enseña el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1997, 2004, 2009, 2013 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
+<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) enseña el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
 <figure><img src="img/zl_crono.jpg" loading="lazy"><figcaption>Cronología de un bancal.</figcaption></figure>
 <p>En la lista puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
 <figure><img src="img/zc_bancal_ficha.jpg" loading="lazy"><figcaption>Ficha de un bancal nuevo con sus colores.</figcaption></figure>
@@ -318,6 +320,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="hallazgos">15. Mis hallazgos</h2>
 <p>Menú → <kbd>Nuevo hallazgo aquí</kbd>: qué es, material, época, profundidad, lectura del detector (ID/tono), fotos, notas y si lo has comunicado a la Administración. Se guardan <b>solo en tu móvil</b>; nadie más los ve aunque abra la misma web. <kbd>Ver en el mapa</kbd> los muestra u oculta.</p>
 <figure><img src="img/o_hallazgo.jpg" loading="lazy"><figcaption>Ficha de hallazgo.</figcaption></figure>
+<h3 id="escritos">Escritos para Patrimonio Cultural</h3>
+<p>La app prepara dos escritos. <b>No envía nada sola</b>: tú repasas el texto, rellenas lo que va entre corchetes y lo presentas por registro, para tener justificante con fecha.</p>
+<ul>
+<li><b>Comunicar un hallazgo.</b> En la ficha del hallazgo y en <b>He visto restos aquí</b>, pulsa <kbd>Preparar escrito para Patrimonio</kbd>. Pone la fecha, el municipio, las coordenadas y lo que has anotado, y puede llevar las fotos. El plazo es de 48 horas.</li>
+<li><b>Consultar si puedes usar el detector.</b> Menú → <kbd>Ley y permisos</kbd> → <kbd>Preparar la consulta a Patrimonio</kbd>. Hazlo antes de salir y lleva la respuesta encima.</li>
+</ul>
+<p>Con <kbd>Compartir</kbd> lo mandas a tu correo o a otra app, con <kbd>Copiar</kbd> lo pegas donde quieras y con <kbd>Guardar</kbd> queda en Descargas.</p>
+<figure><img src="img/zza_escrito.jpg" loading="lazy"><figcaption>Escrito para comunicar un hallazgo, con datos de ejemplo.</figcaption></figure>
 <h3>Aprender de mis hallazgos</h3>
 <p>Con 8 o más hallazgos con posición, <kbd>Ajustar con mis hallazgos</kbd> compara los sitios donde encuentras con los de alrededor y ve qué te da más: ramblas, caminos antiguos, nombres antiguos, parecido con 1956 o poca basura. Te lo dice (por ejemplo “ramblas y riadas ×1,4”) y desde entonces el desglose del mapa de calor y las Mejores zonas usan ese ajuste. Los hallazgos modernos recientes no cuentan. <kbd>Quitar ajuste</kbd> lo deshace. Todo se calcula en tu móvil.</p>
 
