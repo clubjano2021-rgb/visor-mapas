@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 10 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 11 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -98,6 +98,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#35d52b;border-radius:50%;width:12px"></span> <span class="sw" style="background:#4a5cf0;border-radius:50%;width:12px"></span> <span class="sw" style="background:#ff8a1f;border-radius:50%;width:12px"></span></td><td><b>Bienes protegidos en puntos (CARM)</b>: verde = BIC, azul = catalogado, naranja = inventariado. Molinos, castillos, baterías, escudos, iglesias y edificios.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
 <tr><td><span class="sw" style="background:#a8713a;opacity:.7"></span></td><td><b>Tierra sacada del casco antiguo y escombreras</b>: dónde acabó la tierra de las obras de Cartagena, según las fuentes. Con borde rojo, sitio a evitar (vertedero, residuos peligrosos o yacimiento), con aviso del GPS.</td></tr>
+<tr><td><span class="sw" style="background:#e5483b;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#f08a24;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span> <span class="sw" style="background:#3aa0c9;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span></td><td><b>Playas</b>: rojo = no detectes; naranja = hay una zona protegida cerca o es espacio natural; azul = no he encontrado prohibición expresa. Borde amarillo = playa con historia de baños.</td></tr>
 <tr><td><span class="sw" style="background:rgba(229,72,59,.2);border:2px dashed #e5483b;border-radius:50%;width:16px;height:16px"></span> <span class="sw" style="background:transparent;border:2px dashed #5b7fa8;border-radius:50%;width:16px;height:16px"></span></td><td><b>Sitio de Cartagena de 1873-74</b>: rojo = batería, puede haber proyectiles sin estallar; azul = pueblos y casas donde estuvo la tropa. El círculo es el margen de error, no un punto exacto.</td></tr>
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
@@ -239,9 +240,21 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Tierra sacada del casco antiguo y escombreras</b>: dónde fue a parar la tierra de las obras de Cartagena (Muelle de Alfonso XII, Almarjal…) y los vertederos y escombreras conocidos. Casi todo está hoy pavimentado, edificado o en recinto privado. Esa tierra puede llevar restos arqueológicos, y buscarlos necesita autorización de Patrimonio Cultural.</li>
 <li><b>Sitio de Cartagena de 1873-74</b>: en azul, los pueblos y casas donde se alojó el ejército; en rojo, las baterías y el observatorio del cabezo Beaza, donde <b>puede haber proyectiles sin estallar</b>. Si ves hierro grande, no lo toques, aléjate y llama al 112.</li>
 </ul>
-<p>El GPS avisa en rojo en las zonas a evitar aunque las capas estén apagadas, y <b>Mejores zonas</b> no las propone. No suman en el mapa de calor: la posición de los lugares de 1873 tiene un error de 250 a 700 metros. Cuatro baterías del libro no se han podido situar, así que <b>que no haya aviso no garantiza que no haya munición</b>.</p>
+<p>El GPS avisa en rojo en las zonas a evitar aunque las capas estén apagadas, y <b>Mejores zonas</b> no las propone. No suman en el mapa de calor: la posición de los lugares de 1873 tiene un error de 150 a 700 metros. La batería nº 6 no se ha podido situar, así que <b>que no haya aviso no garantiza que no haya munición</b>.</p>
 <figure><img src="img/zz7_sitio.jpg" loading="lazy"><figcaption>Sitio de 1873: baterías en rojo y tropa en azul.</figcaption></figure>
 <figure><img src="img/zz8_tierra.jpg" loading="lazy"><figcaption>Zonas rellenadas con tierra de la ciudad, con su ficha.</figcaption></figure>
+
+<h3 id="playas">Playas: historia, arena echada y dónde no se puede</h3>
+<p>En <kbd>Capas</kbd>, el interruptor <b>Playas de Cartagena y La Unión</b> (apagado al empezar) pinta 101 playas y calas. Toca una y su ficha dice si hay algo protegido, qué historia tiene, si le han echado arena y qué dice la norma.</p>
+<ul>
+<li><span style="color:#e5483b">●</span> <b>Rojo (22): no detectes.</b> Hay una zona arqueológica o un bien protegido en la playa o pegado, como en Cala Cortina, Cala Reona o Calblanque, o el suelo es residuo de mina, como en Portmán. En Lo Poyo la prohibición de usar detectores sin autorización es expresa.</li>
+<li><span style="color:#f08a24">●</span> <b>Naranja (52): cuidado.</b> Hay una zona arqueológica a menos de 300 m, un bien protegido a menos de 150 m, o es espacio natural. Enciende <b>Yacimientos por grado</b> para ver dónde está.</li>
+<li><span style="color:#3aa0c9">●</span> <b>Azul (27): no he encontrado prohibición expresa</b>, como en Los Urrutias, Mar de Cristal o Playa Honda. No es un permiso.</li>
+<li>Con <b>borde amarillo</b>, las playas con historia conocida: casetas, balnearios y colonias de verano.</li>
+</ul>
+<p>Con el GPS, la app avisa a menos de 200 m del punto de una playa roja o naranja, aunque la capa esté apagada. El punto marca la playa, no sus límites: en las largas, mira también la capa de yacimientos.</p>
+<div class="box warn"><b>¿Se puede detectar en todas las playas de Murcia? No.</b> Las ordenanzas de playas de Cartagena y La Unión y la Ley de Costas no nombran los detectores, pero eso no es un permiso. Buscar restos arqueológicos sin autorización está prohibido también en la arena, y algunas playas tienen zonas protegidas. Llevarse arena sin autorización es infracción grave. Los demás municipios no están comprobados: pregunta en su ayuntamiento. Comprobado el 23 de diciembre de 2026.</div>
+<figure><img src="img/zze_playa.jpg" loading="lazy"><figcaption>Ficha de la playa de Los Nietos.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
 <p>Menú → <b>Mejores zonas del mapa de calor</b> → <kbd>Ver las más cercanas</kbd>: los puntos más altos del mapa de calor a unos 20 km a tu alrededor, ordenados por distancia, con su motivo. La lista se calcula en tu móvil. Quita los que caen en tu zona roja y los que tienen relleno probable. <kbd>Ver</kbd> te lleva al sitio con su desglose; <kbd>Ponerlas en el mapa</kbd> las pinta como puntos.</p>
@@ -325,8 +338,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Menú → <kbd>Nuevo hallazgo aquí</kbd>: qué es, material, época, profundidad, lectura del detector (ID/tono), fotos, notas y si lo has comunicado a la Administración. Se guardan <b>solo en tu móvil</b>; nadie más los ve aunque abra la misma web. <kbd>Ver en el mapa</kbd> los muestra u oculta.</p>
 <figure><img src="img/o_hallazgo.jpg" loading="lazy"><figcaption>Ficha de hallazgo.</figcaption></figure>
 <h3 id="moneda">¿Qué moneda es?</h3>
-<p>Menú → <kbd>¿Qué moneda es?</kbd>, o el botón <kbd>¿Es una moneda? Buscar por medidas</kbd> de la ficha de hallazgo. Pon el diámetro, el peso si lo tienes y el color. Salen las cuatro más parecidas de una lista de 96 tipos, de los Reyes Católicos a la peseta, y debajo las demás que también encajan. Desde la ficha de hallazgo, <kbd>Usar</kbd> rellena el nombre, el material y la época.</p>
-<p>Las medidas no bastan para estar seguro: compara el dibujo y la fecha. Con el peso y el color acierta mucho más. En la lista faltan algunas monedas del siglo XX, y no hay ninguna anterior a los Reyes Católicos: si no encaja o parece más antigua, para y usa <kbd>He visto restos aquí</kbd>. No la limpies. Lo que tenga valor histórico se comunica en 48 horas.</p>
+<p>Menú → <kbd>¿Qué moneda es?</kbd>, o el botón <kbd>¿Es una moneda? Buscar por medidas</kbd> de la ficha de hallazgo. Pon el diámetro, el peso si lo tienes y el color. Salen las cuatro más parecidas de una lista de 123 tipos, de los Reyes Católicos a la peseta, y debajo las demás que también encajan. Desde la ficha de hallazgo, <kbd>Usar</kbd> rellena el nombre, el material y la época.</p>
+<p>Las medidas no bastan para estar seguro: compara el dibujo y la fecha. Con el peso y el color acierta mucho más. En la lista faltan los euros y alguna moneda suelta, y no hay ninguna anterior a los Reyes Católicos: si no encaja o parece más antigua, para y usa <kbd>He visto restos aquí</kbd>. No la limpies. Lo que tenga valor histórico se comunica en 48 horas.</p>
 <figure><img src="img/zzd_moneda.jpg" loading="lazy"><figcaption>Búsqueda de una moneda por diámetro, peso y color.</figcaption></figure>
 <h3 id="escritos">Escritos para Patrimonio Cultural</h3>
 <p>La app prepara dos escritos. <b>No envía nada sola</b>: tú repasas el texto, rellenas lo que va entre corchetes y lo presentas por registro, para tener justificante con fecha.</p>
