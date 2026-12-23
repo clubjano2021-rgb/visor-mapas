@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 14 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 15 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -65,15 +65,36 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Los dos desplegables eligen qué mapa antiguo (izquierda) y qué mapa actual (derecha) se comparan.</li>
 <li><kbd>Capas</kbd> abre todas las capas y ajustes (ver apartado 4).</li>
 </ul>
+<h3 id="botfases">Botones por fases</h3>
+<p>Los cuatro botones de la segunda fila. Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
+<ul>
+<li><kbd>Buscar</kbd>: mapa de calor sobre la foto de hoy.</li>
+<li><kbd>Relleno</kbd>: riesgo de relleno y tierra echada o quitada desde 2009.</li>
+<li><kbd>Con 1956</kbd>: cortina, con 1956 a la izquierda y hoy a la derecha.</li>
+<li><kbd>Campo</kbd>: solo la foto de hoy, y enciende el GPS.</li>
+</ul>
+<p>Tus yacimientos y los avisos no se apagan nunca. Si no has cargado tu archivo, los botones encienden la capa oficial de yacimientos.</p>
+<figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Fase Buscar. Las capturas más antiguas de esta guía no tienen esta fila de botones.</figcaption></figure>
 <h3>Abajo</h3>
 <ul>
-<li><kbd>GPS</kbd> te sigue en el mapa (punto azul; el círculo claro es el margen de error). Si mueves el mapa con el dedo deja de seguirte; vuelve a pulsar para recentrar o apagar.</li>
+<li><kbd>GPS</kbd>: el mapa avanza contigo y la cruz marca dónde estás (ver “Ir viendo por dónde pasas”, aquí debajo).</li>
 <li><b>Cuadro de coordenadas:</b> UTM 30N (las de tu QGIS), latitud/longitud del centro de la pantalla y distancia al yacimiento más cercano.</li>
 <li><kbd>Pasadas</kbd>: grabar por dónde pasas con el detector y marcar a mano lo revisado (apartado 12).</li>
 <li><kbd>Marcar</kbd>: guardar un bancal candidato en tu posición o en el centro (apartado 11). También puedes <b>mantener pulsado</b> el mapa.</li>
 <li><kbd>≡</kbd> Menú: leyenda, guía completa, mis bancales, topónimos, mejores zonas, hallazgos, satélite, copia de seguridad, candidatos, coordenadas y ley.</li>
 <li><b>Leyenda</b> y <b>Guía completa</b>: botones al principio del Menú y de Capas. La leyenda explica cada línea y color; la guía es este documento, dentro de la app.</li>
 </ul>
+<h3 id="ruta">Ir viendo por dónde pasas</h3>
+<p>Pulsa <kbd>GPS</kbd> (o <kbd>Campo</kbd>) y ve en coche o andando:</p>
+<ul>
+<li>El mapa se mueve solo y la <b>cruz</b> queda siempre en tu posición. En marcha, una flecha azul señala hacia dónde vas. El norte sigue arriba.</li>
+<li>Puedes acercar o alejar el mapa y te sigue igual.</li>
+<li>Si mueves el mapa con el dedo, deja de seguirte y el botón pasa a decir <kbd>Centrar</kbd>. Púlsalo y vuelve contigo. Con el botón en <kbd>GPS</kbd>, otro toque lo apaga.</li>
+<li>Abajo sale el <b>veredicto</b> de lo que tienes a unos 60 m <b>a tu izquierda</b> y <b>a tu derecha</b>. Parado, el de donde estás. Toca uno y ves los motivos. Mientras grabas una pasada no sale.</li>
+<li>La pantalla no se apaga mientras el GPS esté puesto. Gasta más batería: en el coche, enchúfalo. Si cambias de app o bloqueas el móvil, se para hasta que vuelvas.</li>
+</ul>
+<div class="box warn"><b>Conduciendo, no mires el móvil.</b> Que lo lleve el copiloto, o para en un sitio seguro y revisa.</div>
+<figure><img src="img/zzj_vivo.jpg" loading="lazy"><figcaption>En marcha: la cruz en tu posición y el veredicto a cada lado.</figcaption></figure>
 <figure><img src="img/a_principal.jpg" loading="lazy"><figcaption>Modo Cortina: 1956 a la izquierda, hoy a la derecha.</figcaption></figure>
 <figure><img src="img/p_fundido.jpg" loading="lazy"><figcaption>Modo Fundido con la barra de transparencia.</figcaption></figure>
 <figure><img src="img/zh_lupa.jpg" loading="lazy"><figcaption>Lupa: dentro del círculo, 1956.</figcaption></figure>
@@ -344,6 +365,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ol><li>Toca las esquinas del bancal una a una (<kbd>Deshacer</kbd> quita la última, <kbd>Cancelar</kbd> lo deja).</li>
 <li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, uno de los 8 colores, estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
 <li><kbd>Guardar</kbd>. Tocándolo en el mapa vuelves a abrir su ficha para cambiar color o estado.</li></ol>
+<h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
+<p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
+<ul>
+<li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, es probable la tierra echada (relleno de 70 o más, o el terreno subió desde 2009), o se juntan varias dudas.</li>
+<li><b style="color:#f0a030">Dudoso</b>: ha cambiado mucho desde 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70, es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
+<li><b style="color:#6fbf5a">Bueno</b>: nada de lo anterior, o solo una pega pequeña.</li>
+</ul>
+<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Con 1956</kbd>.</p>
+<div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
+<figure><img src="img/zzk_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
 <h3>Permiso</h3>
 <p>En la ficha de cada bancal apuntas el <b>dueño</b>, su <b>teléfono</b> y las fechas del permiso (<b>desde</b> y <b>hasta</b>). En la lista avisa cuando el permiso caduca en 15 días o menos, y cuando ya ha caducado. <kbd>Texto para pedir permiso</kbd> prepara un mensaje educado con la ubicación de la finca y lo abre para enviarlo por WhatsApp (al teléfono del dueño si lo has puesto) o por la app que elijas.</p>
 <figure><img src="img/zj_permiso.jpg" loading="lazy"><figcaption>Datos del permiso en la ficha del bancal.</figcaption></figure>
@@ -424,6 +455,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="fases">22. Cómo usar las capas por fases</h2>
 <p>No enciendas todas las capas a la vez: el mapa se vuelve ilegible y el móvil va lento. Úsalas por fases, como un embudo, y apaga cada capa cuando ya te ha dicho lo suyo.</p>
+<p><b>Atajo:</b> los botones <kbd>Buscar</kbd>, <kbd>Relleno</kbd>, <kbd>Con 1956</kbd> y <kbd>Campo</kbd> ponen las capas de los pasos 1, 2, 3 y 6 de un toque.</p>
 <p><b>La regla:</b> deja siempre de base la <b>foto de hoy</b> y pon encima <b>una sola capa</b> cada vez. Dos a la vez solo si una es transparente (calor o relleno) y la otra son líneas o puntos (caminos antiguos, yacimientos).</p>
 <figure><img src="img/ly_calor.jpg" loading="lazy"><figcaption>Bien: foto de hoy + mapa de calor. Se ven las manchas y debajo los bancales.</figcaption></figure>
 <figure><img src="img/ly_relleno.jpg" loading="lazy"><figcaption>Bien: foto de hoy + riesgo de relleno. Cada parcela con su color, y debajo sigue viéndose cuál es.</figcaption></figure>
