@@ -10,7 +10,7 @@ h3{font-size:18px;margin:20px 0 6px}p,li{color:var(--ink)}.small{color:var(--mut
 figure{margin:14px 0}figure img{width:100%;max-width:360px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line)}
 figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:6px}
 .toc{background:var(--panel);border-radius:12px;padding:10px 16px}.toc a{color:var(--ink)}
-.toc ol{margin:6px 0;padding-left:20px}a{color:var(--acc)}
+.toc ul{margin:2px 0 6px;padding-left:18px}.toc ol{margin:6px 0;padding-left:20px}a{color:var(--acc)}
 table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
 .sw{display:inline-block;width:34px;height:12px;border-radius:3px;vertical-align:middle}
 .box{background:var(--panel);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0}
@@ -18,25 +18,24 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 22 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 24 de diciembre de 2026, revisión 23 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
-<div class="toc"><b>Índice</b><ol>
+<div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades del 23 y 24 de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
-<li><a href="#pantalla">La pantalla y los botones</a></li>
+<li><a href="#pantalla">La pantalla y los botones</a><ul class="small"><li><a href="#botfases">Botones por fases</a></li><li><a href="#anos">Años: la máquina del tiempo</a></li><li><a href="#ruta">Ir viendo por dónde pasas</a></li><li><a href="#ficha">Qué sale al tocar el mapa</a></li></ul></li>
 <li><a href="#colores">Qué es cada línea y cada color</a></li>
-<li><a href="#capas">Todas las capas</a></li>
-<li><a href="#yac">Tus yacimientos y los avisos</a></li>
-<li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a></li>
+<li><a href="#capas">Todas las capas</a><ul class="small"><li><a href="#oficiales">Capas oficiales: patrimonio, naturaleza y municipios</a></li></ul></li>
+<li><a href="#yac">Tus yacimientos y los avisos</a><ul class="small"><li><a href="#avisos">Todos los avisos, en una tabla</a></li><li><a href="#grados">Archivo de yacimientos por grado</a></li><li><a href="#restos">He visto restos aquí</a></li></ul></li>
+<li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
 <li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a></li>
-<li><a href="#docs">Documentos antiguos</a></li>
+<li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li></ul></li>
 <li><a href="#mejores">Mejores zonas</a></li>
-<li><a href="#relleno">Riesgo de relleno (tierra echada)</a></li>
-<li><a href="#frutales">Frutales con los mismos árboles</a></li>
+<li><a href="#relleno">Riesgo de relleno (tierra echada)</a><ul class="small"><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
 <li><a href="#campo">Estado del campo por satélite</a></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
 <li><a href="#pasadas">Pasadas con el detector y marcado a mano</a></li>
-<li><a href="#bancales">Mis bancales de colores</a></li>
-<li><a href="#hallazgos">Mis hallazgos</a></li>
+<li><a href="#bancales">Mis bancales de colores</a><ul class="small"><li><a href="#veredicto">Veredicto: Bueno, Dudoso o Descartar</a></li></ul></li>
+<li><a href="#hallazgos">Mis hallazgos</a><ul class="small"><li><a href="#moneda">¿Qué moneda es?</a></li><li><a href="#escritos">Escritos para Patrimonio</a></li></ul></li>
 <li><a href="#topo">Buscar topónimos</a></li>
 <li><a href="#offline">Datos móviles y mapas sin cobertura</a></li>
 <li><a href="#desfase">Corregir el desfase de un mapa antiguo</a></li>
@@ -46,6 +45,35 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#fases">Cómo usar las capas por fases</a></li>
 <li><a href="#flujo">Cómo usarlo todo junto para elegir un bancal</a></li>
 </ol></div>
+
+<h2 id="novedades">Novedades del 23 y 24 de diciembre</h2>
+<p>Lo nuevo de estos dos días. Toca cada nombre para ir a su explicación.</p>
+<h3>24 de diciembre</h3>
+<ul>
+<li><a href="#municipios">Cuatro municipios más</a>: Murcia, Los Alcázares, Lorca y Alhama de Murcia ya tienen mapa de calor y riesgo de relleno. También se ha medido el relleno de Fuente Álamo.</li>
+<li><a href="#frutales">Frutales con los mismos árboles</a>: capa nueva. Dice qué frutales son los mismos desde 1956, 1981 o 1997-2002, y dónde hay árboles pero son otros.</li>
+<li><a href="#veredicto">Veredicto</a>: si los árboles son los mismos que en 1956, un relleno de 40 a 70 ya no resta.</li>
+<li><a href="#avisos">Avisos de bienes protegidos</a>: de 1.621 a 5.446 bienes, los de toda la Región. Entran también los muy pequeños, como los escudos de casas, que antes no avisaban.</li>
+<li><b>Esta guía</b>: repasada entera, con capturas nuevas, la tabla de avisos y la de municipios.</li>
+</ul>
+<h3>23 de diciembre</h3>
+<ul>
+<li><a href="#botfases">Botones por fases</a>: Buscar, Relleno, Con 1956 y Campo.</li>
+<li><a href="#anos">Años</a>: la máquina del tiempo, de 1929 a 2025.</li>
+<li><a href="#ruta">GPS que te sigue</a>: el mapa avanza contigo y dice el veredicto a cada lado.</li>
+<li><a href="#veredicto">Veredicto</a> de cada bancal y de cualquier sitio que toques.</li>
+<li><a href="#municipios">Calor y relleno fuera de Cartagena</a>: La Unión, Mazarrón, Torre-Pacheco y Fuente Álamo.</li>
+<li><a href="#lidardif">Tierra echada o quitada desde 2009</a>, midiendo con dos vuelos LiDAR.</li>
+<li><a href="#oficiales">Capas oficiales de la Región</a>: yacimientos por grado, bienes protegidos, espacios naturales, municipios y catálogo municipal de Cartagena. Y <a href="#capas">LiDAR en color</a>.</li>
+<li><a href="#prensa">Info de prensa histórica</a>: 24 hallazgos contados en periódicos.</li>
+<li><a href="#playas">Playas de Cartagena y La Unión</a>: dónde no se puede y qué historia tienen.</li>
+<li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a>.</li>
+<li><a href="#capas">Mapa regional de 1988</a> y más años en la <a href="#crono">Cronología</a>. Las <a href="#antiguo">casas antiguas</a> dicen si seguían en pie en 1988.</li>
+<li><a href="#moneda">¿Qué moneda es?</a>: 123 tipos, por diámetro, peso y color.</li>
+<li><a href="#escritos">Escritos para Patrimonio</a>: comunicar un hallazgo y consultar si puedes usar el detector.</li>
+<li><a href="#menu">Restaurar copia</a>: ahora es un botón amarillo. Y al restaurar ya no se desactivan los yacimientos cargados.</li>
+</ul>
+<div class="box"><b>Para tenerlo todo:</b> cierra la app del todo y vuelve a abrirla con conexión. Carga el archivo de yacimientos de toda la Región, porque el de Cartagena no llega a los municipios nuevos. Si tenías sectores guardados, vuelve a descargarlos.</div>
 
 <h2 id="inicio">1. Primeros pasos</h2>
 <ol>
@@ -85,13 +113,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Fíjate en las lindes, los árboles y las casas: el año en que cambian es el año en que se tocó el terreno.</p>
 <figure><img src="img/zzl_anos.jpg" loading="lazy"><figcaption>La barra de años, en 1956.</figcaption></figure>
-<figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Fase Buscar. Las capturas más antiguas de esta guía no tienen esta fila de botones.</figcaption></figure>
+<figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Fase Buscar. Alguna captura antigua de esta guía no tiene esta fila de botones.</figcaption></figure>
 <h3>Abajo</h3>
 <ul>
 <li><kbd>GPS</kbd>: el mapa avanza contigo y la cruz marca dónde estás (ver “Ir viendo por dónde pasas”, aquí debajo).</li>
 <li><b>Cuadro de coordenadas:</b> UTM 30N (las de tu QGIS), latitud/longitud del centro de la pantalla y distancia al yacimiento más cercano.</li>
-<li><kbd>Pasadas</kbd>: grabar por dónde pasas con el detector y marcar a mano lo revisado (apartado 12).</li>
-<li><kbd>Marcar</kbd>: guardar un bancal candidato en tu posición o en el centro (apartado 11). También puedes <b>mantener pulsado</b> el mapa.</li>
+<li><kbd>Pasadas</kbd>: grabar por dónde pasas con el detector y marcar a mano lo revisado (apartado 13).</li>
+<li><kbd>Marcar</kbd>: guardar un bancal candidato en tu posición o en el centro (apartado 12). También puedes <b>mantener pulsado</b> el mapa.</li>
 <li><kbd>≡</kbd> Menú: leyenda, guía completa, mis bancales, topónimos, mejores zonas, hallazgos, satélite, copia de seguridad, candidatos, coordenadas y ley.</li>
 <li><b>Leyenda</b> y <b>Guía completa</b>: botones al principio del Menú y de Capas. La leyenda explica cada línea y color; la guía es este documento, dentro de la app.</li>
 </ul>
@@ -110,6 +138,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/p_fundido.jpg" loading="lazy"><figcaption>Modo Fundido con la barra de transparencia.</figcaption></figure>
 <figure><img src="img/zh_lupa.jpg" loading="lazy"><figcaption>Lupa: dentro del círculo, 1956.</figcaption></figure>
 
+<h3 id="ficha">Qué sale al tocar el mapa</h3>
+<p>Depende de la capa que tengas encendida:</p>
+<ul>
+<li><b>Ninguna de las de abajo</b>: el veredicto con todos sus motivos y, si los hay, el yacimiento, el bien protegido, el espacio natural y el municipio.</li>
+<li><b>Mapa de calor</b>: el veredicto, la puntuación con cada factor y todo lo demás que se sabe del sitio: relleno, cambios desde 2009, árboles, arado, lo antiguo que hay cerca y cómo está el campo ahora.</li>
+<li><b>Riesgo de relleno, Tierra echada o quitada, o Frutales</b>: el veredicto y los datos de tierra y árboles.</li>
+<li><b>Historial de arado</b> o <b>Estado del campo</b>: solo ese dato.</li>
+</ul>
+<p>“Sin dato” quiere decir que ahí no se ha medido, no que esté limpio. Con <b>Lupa</b> puesta, tocar solo mueve la lupa.</p>
+<figure><img src="img/zzo_ficha.jpg" loading="lazy"><figcaption>Ficha de un sitio sin capas encendidas: veredicto y motivos.</figcaption></figure>
 <h2 id="colores">3. Qué es cada línea y cada color</h2>
 <figure><img src="img/c_lineas.jpg" loading="lazy"><figcaption>Calzada romana (rojo discontinuo con franja rojiza), vía pecuaria (naranja) y ramblas (azul).</figcaption></figure>
 <table>
@@ -128,6 +166,21 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
+<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera hoy. Mucho paso antiguo y ningún coche.</td></tr>
+<tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
+<tr><td><span class="sw" style="background:#e0533a;border-radius:50%"></span></td><td><b>Punto rojo</b>: casa de un mapa antiguo. Tócala para ver 1929, 1956 y hoy y marcarla: <span style="color:#d6249f">●</span> ya no está, <span style="color:#f08a24">●</span> ruina, <span style="color:#bbb">●</span> sigue. <b>Aro rojo casi hueco</b>: en el mapa de 1988 hay un edificio en ese sitio.</td></tr>
+<tr><td><span class="sw" style="background:#2f8fd8;border-radius:50%"></span></td><td><b>Punto azul</b>: pozo, aljibe, noria o fuente antiguos.</td></tr>
+<tr><td><span class="sw" style="background:#b8730a;border-radius:50%"></span></td><td><b>Punto marrón</b>: venta, posada o molino antiguos.</td></tr>
+<tr><td><span class="sw" style="background:#e8d33a;border-radius:50%"></span></td><td><b>Punto amarillo</b>: posible era de trillar en el vuelo de 1956.</td></tr>
+<tr><td><span class="sw" style="background:#2e9e4f;border-radius:50%"></span></td><td><b>Punto verde</b>: árbol grande aislado en 1956 junto a un camino antiguo.</td></tr>
+<tr><td><span class="sw" style="background:#2f8fd8;border-radius:50%;outline:3px solid #f2c230"></span></td><td><b>Punto azul con borde amarillo</b>: parada del camino (pozo o aljibe junto a una vereda o camino antiguo).</td></tr>
+<tr><td><span class="sw" style="background:#fff;border-radius:50%;outline:2px solid #1d1a16"></span></td><td><b>Punto blanco</b>: ermita o santuario (romerías y ferias).</td></tr>
+<tr><td><span class="sw" style="background:#6b4f2a;border-radius:50%"></span></td><td><b>Punto marrón oscuro</b>: vertedero, instalación de residuos o mina: basura y escorias, evitar.</td></tr>
+<tr><td><span class="sw" style="background:#4b5320;border-radius:50%;outline:3px solid #ffd400"></span></td><td><b>Punto verde oliva con borde amarillo</b>: zona militar o batería. Puede haber munición: aviso naranja a menos de 500 m.</td></tr>
+<tr><td><span class="sw" style="background:#d9467a;border:2px solid #fff;border-radius:50%;width:14px;height:14px"></span></td><td><b>Catálogo municipal de Cartagena</b>: ermitas, aljibes, molinos, chimeneas, torres y fincas protegidas. El círculo rojo son 100 m de margen: ahí no se detecta.</td></tr>
+<tr><td><span class="sw" style="background:#8a5a2b;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 5px rgba(229,72,59,.3)"></span></td><td><b>Documentos antiguos</b> (interruptor en Capas): punto con círculo rojo = <b>zona a evitar</b> (molinos del expediente BIC 1995, ventas, torres), con aviso del GPS. Molinos marrón, ventas ocre, pueblos de Madoz azul grisáceo, nombres medievales granate, costa de 1801 turquesa.</td></tr>
+<tr><td><span class="sw" style="background:transparent;border:2px dashed #2f8fd8;border-radius:50%;width:14px;height:14px"></span></td><td><b>Círculo discontinuo</b>: solo se sabe el paraje, no el punto. El tamaño es el margen de error (pozos del concejo, mojones de 1499…). No vayas al centro como si fuera exacto.</td></tr>
+<tr><td><span class="sw" style="background:#ff7f00;height:5px"></span> <span class="sw" style="background:#7a4fbf;height:5px"></span></td><td><b>Vía pecuaria</b> (naranja; gris discontinua = solo informativa) y <b>camino vecinal antiguo</b> bajo la carretera de hoy (morado). La vía es pública: lo que interesa son los bancales de al lado, con permiso del dueño. Gris muy fino a puntos = <b>camino real en esquema</b> (línea recta entre lugares, no es el trazado).</td></tr>
 <tr><td><span class="sw" style="background:#f3a0a0;border:2px solid #e5483b;height:9px"></span><br><span class="sw" style="background:#aab4ff;border:2px solid #7f8cf5;height:9px"></span><br><span class="sw" style="background:#c9f2c4;border:2px solid #8fdc84;height:9px"></span></td><td><b>Yacimientos por grado (Carta Arqueológica CARM)</b>. Rojo = <b>grado A</b>, el núcleo, máxima protección. Azul = <b>grado B</b>, hay restos en el sitio. Verde claro = <b>grado C</b>, el entorno. Punto rojo = yacimiento. No detectar en ninguno de los tres. Si cargas el archivo de yacimientos por grado, el C sale en verde azulado.</td></tr>
 <tr><td><span class="sw" style="background:#35d52b;border-radius:50%;width:12px"></span> <span class="sw" style="background:#4a5cf0;border-radius:50%;width:12px"></span> <span class="sw" style="background:#ff8a1f;border-radius:50%;width:12px"></span></td><td><b>Bienes protegidos en puntos (CARM)</b>: verde = BIC, azul = catalogado, naranja = inventariado. Molinos, castillos, baterías, escudos, iglesias y edificios.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#fff 0 9px,#1d1a16 9px 15px);height:4px"></span></td><td><b>Límite de municipio</b>. El cuadro de coordenadas dice en qué término está el centro del mapa.</td></tr>
@@ -140,6 +193,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </table>
 <figure><img src="img/v_zonas.jpg" loading="lazy"><figcaption>Yacimientos de ejemplo: recinto y punto amarillos con su zona de bloqueo, franja verde, referencia naranja de 500 m y una calzada romana.</figcaption></figure>
 
+<figure><img src="img/zzo_leyenda.jpg" loading="lazy"><figcaption>La leyenda dentro de la app: botón Leyenda, en el Menú y en Capas.</figcaption></figure>
 <h2 id="capas">4. Todas las capas</h2>
 <figure><img src="img/b_capas.jpg" loading="lazy"><figcaption>Capas: cada una se enciende con su casilla y la barra regula su transparencia.</figcaption></figure>
 <h3>Mapas antiguos para comparar (desplegable izquierdo)</h3>
@@ -167,7 +221,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Nombres y carreteras (IGN)</b>, <b>Vías pecuarias</b>, <b>Ramblas y cauces</b> (estas dos, encendidas por defecto).</li>
 <li><b>Planimetrías encima</b>, <b>MTN25 1ª edición encima</b>, <b>MTN50 1ª ed. corregido encima</b>, <b>Minutas encima</b>: el mapa antiguo transparente sobre la foto, para ver caminos y casas antiguas sobre el terreno de hoy.</li>
 <li><b>Relieve LiDAR detallado encima</b> y <b>Sombreado del relieve</b>: relieve mezclado con la foto.</li>
-<li><b>Frutales: mismos árboles</b> (apartado 10), <b>Riesgo de relleno</b> (apartado 10), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 10).</li>
+<li><b>Frutales: mismos árboles</b> (apartado 10), <b>Riesgo de relleno</b> (apartado 10), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 11).</li>
 <li><b>Caminos de los mapas antiguos</b> y los puntos de <b>lo antiguo</b>: casas, pozos, ventas, eras y árboles (apartado 7).</li>
 <li><b>Capas oficiales de patrimonio, naturaleza y municipios</b>: explicadas una a una <a href="#oficiales">más abajo</a>.</li>
 <li><b>Bienes culturales protegidos (CARM)</b>: el catálogo oficial de patrimonio de la Región. Encendida por defecto.</li>
@@ -177,6 +231,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Nombres de poblaciones</b>, <b>Calzadas romanas</b> y <b>Franja de interés junto a yacimientos</b>.</li>
 </ul>
 
+<figure><img src="img/zzo_capas2.jpg" loading="lazy"><figcaption>Cada capa con su casilla, su transparencia y sus colores debajo.</figcaption></figure>
 <h3 id="oficiales">Capas oficiales: patrimonio, naturaleza y municipios</h3>
 <p>Son los mismos datos que enseñan los visores de la Comunidad Autónoma. Sirven para saber <b>dónde no se puede detectar</b>.</p>
 <ul>
@@ -199,17 +254,31 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="yac">5. Tus yacimientos y los avisos</h2>
 <p>En <kbd>Capas</kbd> → <b>Mis yacimientos</b> cargas el archivo, eliges el ancho de la <b>zona roja de bloqueo</b> (por defecto 200 m, medidos desde el borde del recinto) y enciendes o apagas cada categoría. Ocultar una categoría no quita sus avisos.</p>
 <h3>Varios archivos a la vez</h3>
-<p>Puedes cargar <b>varios archivos</b>: por ejemplo el de Murcia y los de otras comunidades (Castilla y León, Galicia, Castilla-La Mancha, mejor por provincia). Cada archivo sale en una lista con su casilla para <b>activarlo o desactivarlo</b> y una <kbd>✕</kbd> para quitarlo (pulsa dos veces para confirmar). Si cargas otro archivo con el mismo nombre, sustituye al anterior. Se guardan solo en tu móvil y no se pierden al cerrar la app; si alguno no cabe, la app te lo dice en vez de perderlo en silencio. Con muchos miles de yacimientos solo dibuja los cercanos (acércate para verlos), pero <b>avisa de todos</b>.</p>
-<p>Los datos de otras comunidades llevan su crédito: © Junta de Castilla y León (uso no comercial), © Xunta de Galicia (CC BY-SA 4.0), © Junta de Comunidades de Castilla-La Mancha.</p>
+<p>Puedes cargar <b>varios archivos</b>: por ejemplo el de Murcia y los de otras comunidades (mejor el de la provincia a la que vayas). Cada archivo sale en una lista con su casilla para <b>activarlo o desactivarlo</b> y una <kbd>✕</kbd> para quitarlo (pulsa dos veces para confirmar). Si cargas otro archivo con el mismo nombre, sustituye al anterior. Se guardan solo en tu móvil y no se pierden al cerrar la app; si alguno no cabe, la app te lo dice en vez de perderlo en silencio. Con muchos miles de yacimientos solo dibuja los cercanos (acércate para verlos), pero <b>avisa de todos</b>.</p>
+<p><b>Otras comunidades con archivo hecho</b>: Castilla y León, Galicia, Castilla-La Mancha, País Vasco, Asturias, Comunidad Valenciana, Aragón, Navarra, Cantabria y Canarias. En la Comunidad Valenciana, Aragón, Navarra, Cantabria y Canarias solo están los bienes con protección, y en Asturias no está la carta completa: una zona vacía no quiere decir que no haya yacimiento. No hay archivo de Cataluña, Extremadura ni Baleares. Cada comunidad tiene su propia ley sobre detectores: infórmate antes de ir.</p>
+<p class="small">Créditos: © Junta de Castilla y León (uso no comercial), © Xunta de Galicia (CC BY-SA 4.0), © Junta de Comunidades de Castilla-La Mancha, © Gobierno de Cantabria, © Gobierno de Canarias. País Vasco, Asturias, Comunidad Valenciana, Aragón y Navarra, CC BY 4.0 de sus gobiernos.</p>
 <figure><img src="img/zo_archivos.jpg" loading="lazy"><figcaption>Lista de archivos de yacimientos, cada uno con su casilla.</figcaption></figure>
 <p>Con el GPS encendido, si entras en la zona roja sale un <b>aviso rojo fijo arriba</b> con el nombre y la distancia, y el móvil vibra. La capa de 500 m solo se dibuja como referencia; la de 1 km se descarta al cargar.</p>
 <p><b>Toca un yacimiento</b> y se abre su ficha con la descripción que tenga en tu mapa (código, protección, paraje, cultura, tipo…). Si cargaste el archivo antes de esta versión, vuelve a cargarlo para que salgan las descripciones.</p>
 <figure><img src="img/za_descripcion.jpg" loading="lazy"><figcaption>Ficha de un yacimiento de ejemplo al tocarlo.</figcaption></figure>
 <figure><img src="img/d_yacimientos.jpg" loading="lazy"><figcaption>Aviso al estar a 111 m de un yacimiento de ejemplo.</figcaption></figure>
 <figure><img src="img/s_misyac.jpg" loading="lazy"><figcaption>Ajustes de yacimientos: archivo, metros de bloqueo y categorías.</figcaption></figure>
-<h3>Archivo de yacimientos por grado</h3>
-<p>Si cargas el archivo <b>yacimientos_por_grado_Cartagena.kml</b>, la app dibuja los grados A, B y C, los avisa con el GPS y funciona sin cobertura. Cada grado sale como una categoría que puedes ocultar. Se suma a los archivos que ya tengas y se guarda solo en tu móvil.</p>
-<h3>He visto restos aquí</h3>
+<h3 id="grados">Archivo de yacimientos por grado</h3>
+<p>Hay dos archivos, <b>yacimientos_por_grado_Region_Murcia.kml</b> (toda la Región) y <b>yacimientos_por_grado_Cartagena.kml</b> (solo Cartagena). Carga el de la Región si sales de Cartagena. No tengas los dos activados a la vez, porque Cartagena saldría repetida: el de la Región ya la incluye. Con el archivo cargado, la app dibuja los grados A, B y C, los avisa con el GPS y funciona sin cobertura. Cada grado sale como una categoría que puedes ocultar. Se guarda solo en tu móvil.</p>
+<h3 id="avisos">Todos los avisos, en una tabla</h3>
+<p>Con el GPS puesto, la app mira dónde estás y avisa arriba. Avisa aunque la capa esté apagada. El rojo además hace vibrar el móvil; el naranja no.</p>
+<table>
+<tr><td><b style="color:#e5483b">Rojo</b></td><td><b>Tus yacimientos</b> y los “Restos vistos por mí”: dentro, o a menos de los metros que tengas puestos (200 al empezar). Solo si has cargado el archivo.</td></tr>
+<tr><td><b style="color:#e5483b">Rojo</b></td><td><b>Bienes culturales protegidos</b> de la Región: si estás dentro del recinto o de su entorno.</td></tr>
+<tr><td><b style="color:#e5483b">Rojo</b></td><td><b>Catálogo municipal de Cartagena</b>: a menos de 100 m. <b>Molinos y ventas</b> de los documentos antiguos: 150 m. <b>Torres de la costa</b>: 200 m.</td></tr>
+<tr><td><b style="color:#e5483b">Rojo</b></td><td><b>Baterías de 1873</b>, y <b>tierra del casco antiguo, vertederos y escombreras</b> marcados a evitar: dentro del margen de su ficha.</td></tr>
+<tr><td><b style="color:#e5483b">Rojo</b></td><td><b>Prensa histórica</b>: dentro de los 13 círculos rojos. <b>Playas rojas</b>: a menos de 200 m del punto.</td></tr>
+<tr><td><b style="color:#f0a030">Naranja</b></td><td><b>Zonas militares y baterías de costa</b>: a menos de 500 m, por la munición.</td></tr>
+<tr><td><b style="color:#f0a030">Naranja</b></td><td><b>Playas naranjas</b>: a menos de 200 m. <b>Espacios naturales, Red Natura 2000 y montes públicos</b>: si estás dentro.</td></tr>
+</table>
+<div class="box warn"><b>Que no salga aviso no quiere decir que se pueda detectar.</b> Los avisos se paran si bloqueas el móvil o cambias de app. Los yacimientos solo avisan con tu archivo cargado. Puede haber yacimientos sin catalogar en cualquier sitio.</div>
+<figure><img src="img/zzo_aviso.jpg" loading="lazy"><figcaption>Aviso rojo dentro de un bien protegido, con el GPS puesto.</figcaption></figure>
+<h3 id="restos">He visto restos aquí</h3>
 <p>Si en un bancal ves teja plana romana, cerámica fina, trozos de ánfora, muros, huesos, escoria o teselas, puede ser un yacimiento sin catalogar. Menú → <kbd>He visto restos aquí: parar</kbd>: marcas lo que ves, haces una foto y <kbd>Guardar y crear zona roja de 200 m</kbd>. Se guarda en tu móvil en el archivo “Restos vistos por mí”, con aviso como cualquier yacimiento, y la foto sale al tocarlo.</p>
 <figure><img src="img/zu_restos.jpg" loading="lazy"><figcaption>“He visto restos aquí”: marcar, foto y zona roja.</figcaption></figure>
 <div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
@@ -226,13 +295,27 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p><b>Toca cualquier sitio</b> con la capa encendida y te da la puntuación y el desglose de cada factor, el riesgo de relleno, el estado del campo por satélite y la distancia al yacimiento más cercano.</p>
 <figure><img src="img/e_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor.</figcaption></figure>
 
-<h3 id="municipios">Fuera de Cartagena: qué está y qué falta</h3>
+<h3 id="municipios">Qué hay en cada municipio</h3>
+<table>
+<tr><td></td><td><b>Cartagena</b></td><td><b>La Unión, Mazarrón, Torre-Pacheco, F. Álamo</b></td><td><b>Murcia, Los Alcázares, Lorca, Alhama</b></td></tr>
+<tr><td>Mapa de calor y Mejores zonas</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
+<tr><td>Riesgo de relleno</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí *</td></tr>
+<tr><td>Frutales con los mismos árboles</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">—</td></tr>
+<tr><td>Tierra echada o quitada desde 2009</td><td style="text-align:center">Sí</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+<tr><td>Caminos, casas, pozos y eras antiguos</td><td style="text-align:center">Sí</td><td style="text-align:center">En parte</td><td style="text-align:center">Casi nada</td></tr>
+<tr><td>Historial de arado</td><td style="text-align:center">Sí</td><td style="text-align:center">En parte</td><td style="text-align:center">Casi nada</td></tr>
+<tr><td>Avisos de bienes protegidos y espacios naturales</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
+<tr><td>Fotos y mapas antiguos, Años y Estado del campo</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
+</table>
+<p class="small">* Falta una franja en el borde oeste y sur de Lorca.</p>
+
 <ul>
 <li><b>La Unión, Mazarrón, Torre-Pacheco, Fuente Álamo, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>: mapa de calor y riesgo de relleno, como en Cartagena. El calor ya descuenta el relleno.</li>
 <li><b>Borde oeste y sur de Lorca</b>: queda una franja sin medir el relleno. Ahí la ficha dice “sin dato LiDAR”, la puntuación no lo descuenta y el veredicto nunca sale Bueno.</li>
 <li><b>Los demás municipios</b>: no están calculados.</li>
 <li><b>Frutales con los mismos árboles</b>: solo Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón.</li>
-<li><b>Tierra echada o quitada desde 2009</b>, caminos antiguos y casas, pozos y eras antiguos: solo en Cartagena. El historial de arado llega hasta donde hay imagen. Fuera, que no salga nada no quiere decir que no haya.</li>
+<li><b>Tierra echada o quitada desde 2009</b>: solo Cartagena.</li>
+<li><b>Caminos, casas, pozos, ventas y eras antiguos, e historial de arado</b>: Cartagena, La Unión y la parte más cercana de Fuente Álamo, Torre-Pacheco, Mazarrón y Los Alcázares. Más lejos, que no salga nada no quiere decir que no haya.</li>
 </ul>
 <div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Con 1956</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
 <p><b>Un rojo tampoco es seguro del todo.</b> En Fuente Álamo se miraron con fotos 24 parcelas de valor alto: unas 19 estaban claramente transformadas y unas 5 eran dudosas, porque son llanos lisos de por sí. En la <b>huerta de Murcia</b> y en la <b>vega del Guadalentín</b> (Lorca y Alhama) los bancales son llanos de siempre, por el riego a manta: ahí un naranja (dudoso) no significa tierra echada. Confírmalo con la foto de 1956.</p>
@@ -319,7 +402,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zze_playa.jpg" loading="lazy"><figcaption>Ficha de la playa de Los Nietos.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
-<p>Menú → <b>Mejores zonas del mapa de calor</b> → <kbd>Ver las más cercanas</kbd>: los puntos más altos del mapa de calor a unos 20 km a tu alrededor, ordenados por distancia, con su motivo. La lista se calcula en tu móvil. Quita los que caen en tu zona roja y los que tienen relleno probable. <kbd>Ver</kbd> te lleva al sitio con su desglose; <kbd>Ponerlas en el mapa</kbd> las pinta como puntos.</p>
+<p>Menú → <b>Mejores zonas del mapa de calor</b> → <b>Ver las más cercanas</b>. Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
+<ul>
+<li>Cada uno lleva su puntuación, la distancia y el motivo: rambla, camino antiguo, nombres antiguos o poca basura moderna.</li>
+<li><b>Ver</b> te lleva al sitio y abre su ficha con el veredicto.</li>
+<li>Quita solo lo que cae en tu zona roja, bienes protegidos, espacios naturales, documentos y prensa a evitar, donde el terreno subió desde 2009 y donde el relleno es de 70 o más.</li>
+<li>Si pone <b>sin dato de relleno</b>, ahí no se ha podido comprobar la tierra echada: míralo tú con 1956.</li>
+<li><b>Ponerlas en el mapa</b> pinta todos los puntos de alrededor. Esos no se filtran por el índice de relleno: toca cada uno y mira su veredicto.</li>
+</ul>
 <figure><img src="img/l_mejores.jpg" loading="lazy"><figcaption>Lista de mejores zonas con distancia y motivo.</figcaption></figure>
 
 <h2 id="relleno">10. Riesgo de relleno (tierra echada)</h2>
@@ -329,6 +419,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>40 a 70</b>: dudoso. Un campo llano recién labrado puede dar este valor sin relleno.</li>
 <li><b>Menos de 40</b>: suelo original probable. Menos de 15, bancales con su relieve de siempre.</li>
 </ul>
+<p>Está medido en nueve municipios (<a href="#municipios">cuáles y qué falta</a>). En las huertas de riego a manta de Murcia, Lorca y Alhama, un naranja no quiere decir tierra echada.</p>
+<figure><img src="img/zzo_murcia.jpg" loading="lazy"><figcaption>Riesgo de relleno en Murcia. Sin color, relleno bajo o parcela sin medir: toca y te lo dice.</figcaption></figure>
 <h3 id="lidardif">Tierra echada o quitada desde 2009</h3>
 <p>Capa <b>Tierra echada o quitada desde 2009 (LiDAR)</b>, apagada al empezar. Resta dos vuelos oficiales que midieron la altura del terreno, uno de hacia 2009 y otro de hacia 2022. No es una sospecha como el índice de arriba: es altura medida.</p>
 <ul>
@@ -338,6 +430,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Tócala y te dice si ahí subió o bajó. También sale en la ficha de cada candidato y de cada bancal. <b>Mejores zonas</b> ya quita sola los sitios donde el terreno subió.</p>
 <div class="box warn"><b>Sin color no siempre quiere decir limpio.</b> Balsas, embalses, zonas urbanas y polígonos se han quitado del cálculo, porque ahí lo que cambia es el agua o los edificios. Tampoco se miden las laderas de más de 15 grados. Un relleno de menos de medio metro no se ve, ni los trozos de menos de 200 m². En pendientes de 8 a 15 grados hace falta casi un metro para que salga. Si queda color en una balsa pequeña o en un edificio suelto, no hagas caso: mira la foto de hoy antes de decidir.</div>
+<figure><img src="img/zzo_dif.jpg" loading="lazy"><figcaption>En rojo, un terreno que subió mucho entre 2009 y 2022: Descartar.</figcaption></figure>
 <p class="small">Obra derivada de MDT05-cob1 2008-2015 y MDT-COB3 CC-BY 4.0 scne.es. Solo cubre la zona de Cartagena.</p>
 
 <h3 id="frutales">Frutales con los mismos árboles</h3>
@@ -351,9 +444,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Toca una parcela y verás desde cuándo son los mismos, cuántos de los árboles de hoy ya estaban y cuántos de los antiguos quedan. Si quedan pocos, fíate menos.</p>
 <p>Si los árboles son los mismos que en 1956, el veredicto no resta por un relleno de 40 a 70, porque ahí ese número suele fallar. Con 70 o más el aviso se mantiene.</p>
 <div class="box warn"><b>Acierta unas 18 de cada 20.</b> A veces confunde matorral o rodadas con árboles. Antes de ir, compruébalo con <kbd>Con 1956</kbd>. Solo mira parcelas de frutal de 1.500 m² o más: sin color no quiere decir nada.</div>
+<figure><img src="img/zzo_frutmapa.jpg" loading="lazy"><figcaption>La capa de frutales en Fuente Álamo, con sus colores.</figcaption></figure>
 <figure><img src="img/zzn_frutales.jpg" loading="lazy"><figcaption>Una parcela con los mismos árboles que en 1956.</figcaption></figure>
 
-<p>En el campo, confírmalo con la lista “¿Le han echado tierra encima?” de cada candidato (apartado 11).</p>
+<p>En el campo, confírmalo con la lista “¿Le han echado tierra encima?” de cada candidato (apartado 12).</p>
 <figure><img src="img/f_relleno.jpg" loading="lazy"><figcaption>Capa de relleno y su explicación al tocar.</figcaption></figure>
 
 <h2 id="campo">11. Estado del campo por satélite</h2>
@@ -411,6 +505,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b style="color:#f0a030">Dudoso</b>: ha cambiado mucho desde 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70 (salvo que los árboles sean los mismos que en 1956), es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
 <li><b style="color:#6fbf5a">Bueno</b>: nada de lo anterior, o solo una pega pequeña.</li>
 </ul>
+<p><b>Cómo se suma.</b> Cada pega da puntos: de 0 a 1 sale Bueno, 2 o 3 Dudoso, y 4 o más Descartar.</p>
+<ul>
+<li><b>Descartar directo</b>: zona protegida o a evitar, relleno de 70 o más, o terreno que subió desde 2009.</li>
+<li><b>2 puntos</b>: relleno de 40 a 70, muy distinto de 1956, mucha basura moderna probable, le quitaron tierra, un trozo subió, o suelo casi siempre desnudo.</li>
+<li><b>1 punto</b>: algo de basura moderna probable, o algo distinto de 1956 (2 puntos fuera de Cartagena y La Unión).</li>
+<li><b>Nunca pasa de Dudoso</b>: sin tu archivo de yacimientos, si tu archivo no llega hasta ahí, en un espacio natural, o si falta el dato de relleno o el parecido con 1956.</li>
+</ul>
 <p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Con 1956</kbd>.</p>
 <div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
 <figure><img src="img/zzk_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
@@ -422,7 +523,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3>Calles para barrer</h3>
 <p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si te desvías a la izquierda o a la derecha. <kbd>Saltar a la siguiente</kbd> y <kbd>Terminar calles</kbd>. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
 <figure><img src="img/zk_calles.jpg" loading="lazy"><figcaption>Calles para barrer sobre un bancal.</figcaption></figure>
-<h3>Cronología</h3>
+<h3 id="crono">Cronología</h3>
 <p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) enseña el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
 <figure><img src="img/zl_crono.jpg" loading="lazy"><figcaption>Cronología de un bancal.</figcaption></figure>
 <p>En la lista puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
@@ -456,8 +557,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="offline">17. Datos móviles y mapas sin cobertura</h2>
 <p>La app funciona igual con <b>datos móviles</b> que con wifi. Para gastar lo mínimo:</p>
 <ul><li><b>Automático:</b> lo que consultas queda guardado en el móvil. Al volver a esa zona, los mapas salen de la memoria y apenas se gastan datos.</li>
-<li><b>Sectores:</b> en Capas → <b>Mapas sin datos: sectores guardados</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor y del relleno de esa zona. Así funciona aunque no haya cobertura.</li>
-<li>Cada sector sale en la lista con su tamaño, fecha y capas: <kbd>Ver</kbd> lo enseña, <kbd>Actualizar</kbd> lo vuelve a bajar y <kbd>✕</kbd> lo borra. <kbd>Ver sectores en el mapa</kbd> dibuja sus recuadros. Abajo pone cuánto espacio usa la app.</li>
+<li><b>Sectores:</b> en Capas → <b>Mapas sin datos: sectores guardados</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona, para que la ficha y el veredicto salgan sin cobertura. Así funciona aunque no haya cobertura.</li>
+<li>Cada sector sale en la lista con su tamaño, fecha y capas: <kbd>Ver</kbd> lo enseña, <kbd>Actualizar</kbd> lo vuelve a bajar y <kbd>✕</kbd> lo borra. <kbd>Ver sectores en el mapa</kbd> dibuja sus recuadros. Abajo pone cuánto espacio usa la app. <b>Borrar lo guardado automáticamente</b> libera sitio sin tocar tus sectores.</li>
 <li>El <b>estado del campo</b> por satélite necesita conexión, porque cambia cada pocos días.</li></ul>
 <figure><img src="img/zg_sectores.jpg" loading="lazy"><figcaption>Un sector guardado, con su tamaño y sus capas.</figcaption></figure>
 
@@ -477,6 +578,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/t_capapropia.jpg" loading="lazy"><figcaption>Formulario de capa propia.</figcaption></figure>
 
 <h2 id="menu">21. Resto del menú</h2>
+<figure><img src="img/zzo_menu.jpg" loading="lazy"><figcaption>El principio del menú (botón ≡).</figcaption></figure>
 <ul>
 <li><b>Cargar mis yacimientos</b>: atajo al cargador del apartado 5.</li>
 <li><b>Leyenda</b> y <b>Guía completa</b>.</li>
