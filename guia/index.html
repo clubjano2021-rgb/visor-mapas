@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 20 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 23 de diciembre de 2026, revisión 21 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -31,6 +31,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#docs">Documentos antiguos</a></li>
 <li><a href="#mejores">Mejores zonas</a></li>
 <li><a href="#relleno">Riesgo de relleno (tierra echada)</a></li>
+<li><a href="#frutales">Frutales con los mismos árboles</a></li>
 <li><a href="#campo">Estado del campo por satélite</a></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
 <li><a href="#pasadas">Pasadas con el detector y marcado a mano</a></li>
@@ -122,6 +123,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.35"></span></td><td><b>Verde translúcido ancho</b>: tus pasadas con el detector y lo que has marcado a mano como revisado.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo prometedor) a rojo (muy prometedor).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#e0c23a,#f08a24,#e5483b)"></span></td><td><b>Riesgo de relleno</b>: amarillo dudoso, naranja probable, rojo relleno seguro.</td></tr>
+<tr><td><span class="sw" style="background:#006837"></span><br><span class="sw" style="background:#31b654"></span><br><span class="sw" style="background:#b2df6e"></span></td><td><b>Frutales con los mismos árboles</b> desde 1956, 1981 y 1997 o 2002, de verde oscuro a claro. Azul: hay árboles, pero son otros. Morado: plantados después de 1981. Gris: hoy sin árboles (apartado 10).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffd21e,#ff8c00,#dc1400)"></span><br><span class="sw" style="background:linear-gradient(90deg,#5ab4ff,#0a32c8)"></span></td><td><b>Tierra echada o quitada desde 2009</b>: de amarillo a rojo, el terreno subió (de medio metro a 3 m o más). De azul claro a oscuro, bajó lo mismo. Sin color, no se ve cambio o no se mide (balsas, zonas urbanas, polígonos y laderas fuertes).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
@@ -165,7 +167,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Nombres y carreteras (IGN)</b>, <b>Vías pecuarias</b>, <b>Ramblas y cauces</b> (estas dos, encendidas por defecto).</li>
 <li><b>Planimetrías encima</b>, <b>MTN25 1ª edición encima</b>, <b>MTN50 1ª ed. corregido encima</b>, <b>Minutas encima</b>: el mapa antiguo transparente sobre la foto, para ver caminos y casas antiguas sobre el terreno de hoy.</li>
 <li><b>Relieve LiDAR detallado encima</b> y <b>Sombreado del relieve</b>: relieve mezclado con la foto.</li>
-<li><b>Riesgo de relleno</b> (apartado 9), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 10).</li>
+<li><b>Frutales: mismos árboles</b> (apartado 10), <b>Riesgo de relleno</b> (apartado 10), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 10).</li>
 <li><b>Caminos de los mapas antiguos</b> y los puntos de <b>lo antiguo</b>: casas, pozos, ventas, eras y árboles (apartado 7).</li>
 <li><b>Capas oficiales de patrimonio, naturaleza y municipios</b>: explicadas una a una <a href="#oficiales">más abajo</a>.</li>
 <li><b>Bienes culturales protegidos (CARM)</b>: el catálogo oficial de patrimonio de la Región. Encendida por defecto.</li>
@@ -229,6 +231,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>La Unión, Mazarrón, Torre-Pacheco, Fuente Álamo, Murcia y Los Alcázares</b>: mapa de calor y riesgo de relleno, como en Cartagena. El calor ya descuenta el relleno.</li>
 <li><b>Lorca y Alhama de Murcia</b>: mapa de calor, pero el <b>relleno está sin medir</b>. La puntuación no lo descuenta: una mancha roja puede tener tierra echada. La ficha lo avisa y el veredicto ahí nunca sale Bueno.</li>
 <li><b>Los demás municipios</b>: no están calculados.</li>
+<li><b>Frutales con los mismos árboles</b>: solo Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón.</li>
 <li><b>Tierra echada o quitada desde 2009</b>, caminos antiguos y casas, pozos y eras antiguos: solo en Cartagena. El historial de arado llega hasta donde hay imagen. Fuera, que no salga nada no quiere decir que no haya.</li>
 </ul>
 <div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Con 1956</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
@@ -337,6 +340,19 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>Sin color no siempre quiere decir limpio.</b> Balsas, embalses, zonas urbanas y polígonos se han quitado del cálculo, porque ahí lo que cambia es el agua o los edificios. Tampoco se miden las laderas de más de 15 grados. Un relleno de menos de medio metro no se ve, ni los trozos de menos de 200 m². En pendientes de 8 a 15 grados hace falta casi un metro para que salga. Si queda color en una balsa pequeña o en un edificio suelto, no hagas caso: mira la foto de hoy antes de decidir.</div>
 <p class="small">Obra derivada de MDT05-cob1 2008-2015 y MDT-COB3 CC-BY 4.0 scne.es. Solo cubre la zona de Cartagena.</p>
 
+<h3 id="frutales">Frutales con los mismos árboles</h3>
+<p>Capa <b>Frutales: mismos árboles desde hace décadas</b>, apagada al empezar. Compara la posición de cada copa en la foto de 2022 con las de 1956, 1981, 1997 y 2002. Si los árboles son los mismos, es raro que hayan echado tierra encima desde entonces.</p>
+<ul>
+<li><span style="color:#006837">■</span> <b>Mismos desde 1956</b>: los mejores. Hay pocos, unas 740 parcelas.</li>
+<li><span style="color:#31b654">■</span> <b>Mismos desde 1981</b>, y <span style="color:#b2df6e">■</span> <b>desde 1997 o 2002</b>: de antes de esa fecha no dicen nada. Mira la foto de 1956.</li>
+<li><span style="color:#4292c6">■</span> <b>Hay árboles, pero son otros</b>: ya había árboles en 1956 o 1981 y los cambiaron.</li>
+<li><span style="color:#9e78c8">■</span> <b>Plantados después de 1981</b>, y <span style="color:#999">■</span> <b>hoy sin árboles</b>.</li>
+</ul>
+<p>Toca una parcela y verás desde cuándo son los mismos, cuántos de los árboles de hoy ya estaban y cuántos de los antiguos quedan. Si quedan pocos, fíate menos.</p>
+<p>Si los árboles son los mismos que en 1956, el veredicto no resta por un relleno de 40 a 70, porque ahí ese número suele fallar. Con 70 o más el aviso se mantiene.</p>
+<div class="box warn"><b>Acierta unas 18 de cada 20.</b> A veces confunde matorral o rodadas con árboles. Antes de ir, compruébalo con <kbd>Con 1956</kbd>. Solo mira parcelas de frutal de 1.500 m² o más: sin color no quiere decir nada.</div>
+<figure><img src="img/zzn_frutales.jpg" loading="lazy"><figcaption>Una parcela con los mismos árboles que en 1956.</figcaption></figure>
+
 <p>En el campo, confírmalo con la lista “¿Le han echado tierra encima?” de cada candidato (apartado 11).</p>
 <figure><img src="img/f_relleno.jpg" loading="lazy"><figcaption>Capa de relleno y su explicación al tocar.</figcaption></figure>
 
@@ -392,7 +408,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
 <li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, es probable la tierra echada (relleno de 70 o más, o el terreno subió desde 2009), o se juntan varias dudas.</li>
-<li><b style="color:#f0a030">Dudoso</b>: ha cambiado mucho desde 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70, es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
+<li><b style="color:#f0a030">Dudoso</b>: ha cambiado mucho desde 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70 (salvo que los árboles sean los mismos que en 1956), es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
 <li><b style="color:#6fbf5a">Bueno</b>: nada de lo anterior, o solo una pega pequeña.</li>
 </ul>
 <p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Con 1956</kbd>.</p>
@@ -486,7 +502,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/ly_mucho.jpg" loading="lazy"><figcaption>Mal: todo encendido a la vez. No se sabe qué color es de qué capa.</figcaption></figure>
 <ol>
 <li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales.</li>
-<li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
+<li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. Si es un frutal, mira también <b>Frutales: mismos árboles</b>: el verde oscuro es la mejor señal. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
 <li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien.</li>
 <li><b>Buscar el “porqué” histórico.</b> Enciende solo las capas de <b>lo antiguo</b> que te interesen: caminos muertos en morado fuerte, casas y ventas desaparecidas, pozos, paradas y eras. Un bancal pegado a un camino muerto o a una casa que ya no está vale más que uno igual sin nada.</li>
 <li><b>Filtro final.</b> Comprueba <b>Yacimientos</b> (que no esté en rojo), <b>Espacios protegidos</b>, vertederos y zonas militares, y mira <b>Estado del campo ahora</b>: si está recién labrado, sube al primer puesto.</li>
