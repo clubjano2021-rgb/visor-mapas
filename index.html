@@ -973,7 +973,10 @@ $('bGo').onclick=()=>{
 
 /* ---- riesgo de relleno (índice LiDAR del PC: tiles/rellenof/15, R=índice, G=lisura, B=salto de cota) ---- */
 const REL_Z=15,relImg=new Map();
-function dataTile(path,k){if(!relImg.has(k))relImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>res(null);im.src=path}));return relImg.get(k)}
+// 404 = tesela vacía y se recuerda; un corte de red se reintenta una vez y no se recuerda, para que la siguiente consulta la vuelva a pedir
+function dataTile(path,k){if(!relImg.has(k)){const pide=async()=>{const r=await fetch(path);if(r.status===404)return null;if(!r.ok)throw 0;
+    const im=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);return g};
+  relImg.set(k,pide().catch(()=>new Promise(r=>setTimeout(r,600)).then(pide)).catch(()=>{relImg.delete(k);return null}))}return relImg.get(k)}
 async function relAt(lat,lon){const n=2**REL_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const g=await dataTile(`tiles/rellenof/${REL_Z}/${x}/${y}.png?v=6`,x+'/'+y);if(!g)return null;
   // media de 5x5 píxeles (~25 m) para no depender de un solo píxel
@@ -1016,9 +1019,9 @@ const cam56Casa=v=>v.c>=990?'sin casas a menos de 1 km':'casa más cercana a uno
 function cam56Text(v,siempre){if(!v)return siempre?'<div class="small">Caminos de 1956: aquí no hay ningún bancal señalado.</div>':'';
   return`<div style="margin-top:4px"><b style="color:#5fd68a">Junto a un camino principal de 1956 · nota ${v.n}/100</b><br><span class="small">${v.no?'Hoy ese camino ya no existe, o le falta un trozo.':'Hoy sigue siendo de tierra.'} Lo toca a lo largo de unos ${v.m>=1000?'1.000 m o más':v.m+' m'}; ${cam56Casa(v)}. Compruébalo con la cortina de 1956.</span></div>`}
 // lista calculada en el móvil: bancales de las teselas de alrededor, sin los que caen en zona protegida, con relleno o con veredicto Descartar
-async function cam56List(lat,lon){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),antLoad()]);const n=2**15,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),J=[],out=[];
+async function cam56List(lat,lon){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),antLoad()]);const n=2**15,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),J=[],out=[];let fallos=0;
   for(let dx=-5;dx<=5;dx++)for(let dy=-5;dy<=5;dy++)J.push([cx+dx,cy+dy]);
-  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g)return;const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
+  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g){if(!relImg.has('cm'+x+'/'+y))fallos++;return}const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
     for(let i=0;i<65536;i++){if(S[i]||!D[i*4])continue;const c=k(i),q=[i];S[i]=1;let sx=0,sy=0;for(let j=0;j<q.length;j++){const p=q[j],a=p&255,b=p>>8;sx+=a;sy+=b;for(const w of[a?p-1:-1,a<255?p+1:-1,b?p-256:-1,b<255?p+256:-1])if(w>=0&&!S[w]&&D[w*4]&&k(w)===c){S[w]=1;q.push(w)}}
       if(q.length<60)continue;sx/=q.length;sy/=q.length;let bp=q[0],bd=1e9;for(const p of q){const e=((p&255)-sx)**2+((p>>8)-sy)**2;if(e<bd){bd=e;bp=p}}
       const gx=x+((bp&255)+.5)/256,gy=y+((bp>>8)+.5)/256;out.push({lat:Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lon:gx/n*360-180,...cam56V([c>>16,c>>8&255,c&255])})}}));
@@ -1026,9 +1029,9 @@ async function cam56List(lat,lon){await Promise.all([zLoad(),t73Load(),prLoad(),
   let L=out.filter(t=>t.d<=5000&&!danger(t.lat,t.lon)&&!docsAviso(t.lat,t.lon)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon))).sort((a,b)=>b.n-a.n).slice(0,40);
   const V=await Promise.all(L.map(t=>veredicto(cercaDe(t.lat,t.lon))));L.forEach((t,i)=>t.v=V[i].r);
   // un campo partido entre dos imágenes sale una sola vez
-  const F=[];for(const t of L)if(t.v!=='Descartar'&&!F.some(o=>o.n===t.n&&o.m===t.m&&Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lon))<700))F.push(t);return F.slice(0,25)}
+  const F=[];for(const t of L)if(t.v!=='Descartar'&&!F.some(o=>o.n===t.n&&o.m===t.m&&Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lon))<700))F.push(t);const S=F.slice(0,25);S.fallos=fallos;return S}
 $('bCam56').onclick=async()=>{const el=$('cam56L'),o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();el.innerHTML='<p class="small">Buscando…</p>';const L=await cam56List(o.lat,o.lng);
-  el.innerHTML=L.length?L.map((t,i)=>`<div class="cand"><span class="dot" style="background:${VCOL[t.v]}"></span><span class="t">Nota ${t.n} · ${t.v} · a ${t.d<1000?Math.round(t.d)+' m':(t.d/1000).toFixed(1).replace('.',',')+' km'}<br><span class="small">${t.no?'camino que ya no existe':'camino que sigue de tierra'}, ${cam56Casa(t)}</span></span><button data-cm="${i}">Ver</button></div>`).join(''):'<p class="small">No hay bancales de este tipo a menos de 5 km (o estás sin conexión). Mueve el mapa a otra zona y vuelve a pulsar.</p>';
+  el.innerHTML=(L.fallos?'<p class="small"><b>Lista incompleta:</b> parte de los datos no se ha podido descargar. Pulsa otra vez cuando tengas mejor cobertura.</p>':'')+(L.length?L.map((t,i)=>`<div class="cand"><span class="dot" style="background:${VCOL[t.v]}"></span><span class="t">Nota ${t.n} · ${t.v} · a ${t.d<1000?Math.round(t.d)+' m':(t.d/1000).toFixed(1).replace('.',',')+' km'}<br><span class="small">${t.no?'camino que ya no existe':'camino que sigue de tierra'}, ${cam56Casa(t)}</span></span><button data-cm="${i}">Ver</button></div>`).join(''):'<p class="small">No hay bancales de este tipo a menos de 5 km. Mueve el mapa a otra zona y vuelve a pulsar.</p>');
   el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const t=L[+b.dataset.cm];follow=false;closeSheets();if(st.fase!=='caminos')fase('caminos');map.setView([t.lat,t.lon],17);setTimeout(()=>cam56Pop(L_(t)),400)})};
 const L_=t=>L.latLng(t.lat,t.lon);
 async function cam56Pop(ll){const [c,w,v,q,u]=await Promise.all([cam56At(ll.lat,ll.lng),veredicto(cercaDe(ll.lat,ll.lng)),relAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng)]);
