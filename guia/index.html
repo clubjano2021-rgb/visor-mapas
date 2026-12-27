@@ -18,16 +18,16 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 24 de diciembre de 2026, revisión 23 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 24 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
-<div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades del 23 y 24 de diciembre</b></a></p><ol>
+<div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
 <li><a href="#pantalla">La pantalla y los botones</a><ul class="small"><li><a href="#botfases">Botones por fases</a></li><li><a href="#anos">Años: la máquina del tiempo</a></li><li><a href="#ruta">Ir viendo por dónde pasas</a></li><li><a href="#ficha">Qué sale al tocar el mapa</a></li></ul></li>
 <li><a href="#colores">Qué es cada línea y cada color</a></li>
 <li><a href="#capas">Todas las capas</a><ul class="small"><li><a href="#oficiales">Capas oficiales: patrimonio, naturaleza y municipios</a></li></ul></li>
 <li><a href="#yac">Tus yacimientos y los avisos</a><ul class="small"><li><a href="#avisos">Todos los avisos, en una tabla</a></li><li><a href="#grados">Archivo de yacimientos por grado</a></li><li><a href="#restos">He visto restos aquí</a></li></ul></li>
 <li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
-<li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a></li>
+<li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a><ul class="small"><li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a></li></ul></li>
 <li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li></ul></li>
 <li><a href="#mejores">Mejores zonas</a></li>
 <li><a href="#relleno">Riesgo de relleno (tierra echada)</a><ul class="small"><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
@@ -46,8 +46,15 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#flujo">Cómo usarlo todo junto para elegir un bancal</a></li>
 </ol></div>
 
-<h2 id="novedades">Novedades del 23 y 24 de diciembre</h2>
-<p>Lo nuevo de estos dos días. Toca cada nombre para ir a su explicación.</p>
+<h2 id="novedades">Novedades de diciembre</h2>
+<p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
+<h3>28 de diciembre</h3>
+<ul>
+<li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a>: capa nueva, con los bancales pegados que hoy no tienen casas ni carretera al lado, en los nueve municipios.</li>
+<li><a href="#botfases">Botón Caminos</a>, arriba, entre Buscar y Relleno.</li>
+<li>En el menú, <a href="#cam56">Bancales junto a caminos de 1956</a>: la lista de los mejores a 5 km de ti.</li>
+<li>Corregidos los nombres de bienes protegidos que salían sin la ñ o sin acentos.</li>
+</ul>
 <h3>24 de diciembre</h3>
 <ul>
 <li><a href="#municipios">Cuatro municipios más</a>: Murcia, Los Alcázares, Lorca y Alhama de Murcia ya tienen mapa de calor y riesgo de relleno. También se ha medido el relleno de Fuente Álamo.</li>
@@ -95,9 +102,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><kbd>Capas</kbd> abre todas las capas y ajustes (ver apartado 4).</li>
 </ul>
 <h3 id="botfases">Botones por fases</h3>
-<p>Los cuatro primeros botones de la fila de arriba (el quinto, <kbd>Años</kbd>, está explicado justo después). Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
+<p>Los cinco primeros botones de la fila de arriba (el sexto, <kbd>Años</kbd>, está explicado justo después). Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
 <ul>
 <li><kbd>Buscar</kbd>: mapa de calor sobre la foto de hoy.</li>
+<li><kbd>Caminos</kbd>: caminos principales de 1956 que hoy no están asfaltados y sus bancales (<a href="#cam56">apartado 7</a>).</li>
 <li><kbd>Relleno</kbd>: riesgo de relleno y tierra echada o quitada desde 2009.</li>
 <li><kbd>Con 1956</kbd>: cortina, con 1956 a la izquierda y hoy a la derecha.</li>
 <li><kbd>Campo</kbd>: solo la foto de hoy, y enciende el GPS.</li>
@@ -168,6 +176,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
 <tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
+<tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe (apartado 7).</td></tr>
+<tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
+<tr><td><span class="sw" style="background:linear-gradient(90deg,#a0e678,#14be46)"></span></td><td><b>Bancal verde</b>: pegado a uno de esos caminos y sin casas ni asfalto al lado. Más oscuro, mejor nota.</td></tr>
 <tr><td><span class="sw" style="background:#e0533a;border-radius:50%"></span></td><td><b>Punto rojo</b>: casa de un mapa antiguo. Tócala para ver 1929, 1956 y hoy y marcarla: <span style="color:#d6249f">●</span> ya no está, <span style="color:#f08a24">●</span> ruina, <span style="color:#bbb">●</span> sigue. <b>Aro rojo casi hueco</b>: en el mapa de 1988 hay un edificio en ese sitio.</td></tr>
 <tr><td><span class="sw" style="background:#2f8fd8;border-radius:50%"></span></td><td><b>Punto azul</b>: pozo, aljibe, noria o fuente antiguos.</td></tr>
 <tr><td><span class="sw" style="background:#b8730a;border-radius:50%"></span></td><td><b>Punto marrón</b>: venta, posada o molino antiguos.</td></tr>
@@ -222,6 +233,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Planimetrías encima</b>, <b>MTN25 1ª edición encima</b>, <b>MTN50 1ª ed. corregido encima</b>, <b>Minutas encima</b>: el mapa antiguo transparente sobre la foto, para ver caminos y casas antiguas sobre el terreno de hoy.</li>
 <li><b>Relieve LiDAR detallado encima</b> y <b>Sombreado del relieve</b>: relieve mezclado con la foto.</li>
 <li><b>Frutales: mismos árboles</b> (apartado 10), <b>Riesgo de relleno</b> (apartado 10), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 11).</li>
+<li><b>Caminos principales de 1956 que hoy no están asfaltados, y sus bancales</b> (apartado 7).</li>
 <li><b>Caminos de los mapas antiguos</b> y los puntos de <b>lo antiguo</b>: casas, pozos, ventas, eras y árboles (apartado 7).</li>
 <li><b>Capas oficiales de patrimonio, naturaleza y municipios</b>: explicadas una a una <a href="#oficiales">más abajo</a>.</li>
 <li><b>Bienes culturales protegidos (CARM)</b>: el catálogo oficial de patrimonio de la Región. Encendida por defecto.</li>
@@ -303,6 +315,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Frutales con los mismos árboles</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">—</td></tr>
 <tr><td>Tierra echada o quitada desde 2009</td><td style="text-align:center">Sí</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
 <tr><td>Caminos, casas, pozos y eras antiguos</td><td style="text-align:center">Sí</td><td style="text-align:center">En parte</td><td style="text-align:center">Casi nada</td></tr>
+<tr><td>Caminos principales de 1956 sin asfaltar</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
 <tr><td>Historial de arado</td><td style="text-align:center">Sí</td><td style="text-align:center">En parte</td><td style="text-align:center">Casi nada</td></tr>
 <tr><td>Avisos de bienes protegidos y espacios naturales</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
 <tr><td>Fotos y mapas antiguos, Años y Estado del campo</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td><td style="text-align:center">Sí</td></tr>
@@ -346,6 +359,22 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zs_muertos.jpg" loading="lazy"><figcaption>Caminos muertos (morado fuerte) y caminos que siguen (morado claro), con una parada del camino.</figcaption></figure>
 <figure><img src="img/zt_militar.jpg" loading="lazy"><figcaption>Aviso naranja cerca de una batería de costa.</figcaption></figure>
 <p>El mapa de calor suma puntos por los caminos muertos, las paradas del camino y las ermitas, y resta junto a vertederos, minas y zonas militares. En los llanos de riada, los más bajos y planos (donde la rambla deja limo y entierra lo antiguo) puntúan menos que los que la riada lava. En el desglose del mapa de calor sale también lo antiguo que hay cerca (“Cerca: era de 1956 a 80 m…”).</p>
+
+<h3 id="cam56">Caminos principales de 1956 sin asfaltar</h3>
+<p>En 1956 casi no había latas, chapas ni plásticos. Un bancal pegado a un camino con mucho paso entonces, y con pocos coches y casas después, debería tener menos basura moderna. Esta capa los busca. Se enciende con el botón <kbd>Caminos</kbd> o en <kbd>Capas</kbd>.</p>
+<ul>
+<li><span style="color:#00c4da">■</span> <b>Azul claro</b>: el camino se veía en 1956 y hoy no queda nada, o casi nada. Son unos 210 km.</li>
+<li><span style="color:#d9b600">■</span> <b>Amarillo</b>: sigue ahí, pero de tierra. Son unos 770 km. Puede pasar algún coche o tractor.</li>
+<li><b>Los mismos colores, más apagados</b>: tiene casas a menos de 150 m o asfalto a menos de 100 m. Peor.</li>
+<li><span style="color:#14be46">■</span> <b>Verde</b>: bancal pegado al camino, sin casas a menos de 100 m ni asfalto a menos de 60 m. Cuanto más oscuro, mejor. Hay unos 2.900.</li>
+</ul>
+<p>Los caminos de 1956 que hoy están asfaltados no salen. Solo cuentan los <b>principales</b>: los que en la foto de 1956 siguen seguidos al menos medio kilómetro, saltando huecos pequeños. Los caminillos y sendas cortas quedan fuera.</p>
+<p><b>Toca un bancal verde</b> y sale su nota de 0 a 100, si el camino existe todavía, cuántos metros lo toca y a qué distancia está la casa más cercana, además del veredicto y el relleno. La nota sube con los metros de camino, lo largo que era, la distancia a casas y asfalto y el parecido con 1956. Baja con el relleno, y con 70 o más no se pinta.</p>
+<p><b>Menú → Bancales junto a caminos de 1956</b>: pulsa <kbd>Ver los mejores de esta zona</kbd> y salen hasta 25, los de mejor nota a 5 km de ti (con el GPS encendido) o del centro del mapa. Quita los de zona protegida, los que caen en la zona roja de tus yacimientos y los que dan Descartar.</p>
+<div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Con 1956</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
+<figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, y en verde los bancales pegados.</figcaption></figure>
+<figure><img src="img/zzp_cam56f.jpg" loading="lazy"><figcaption>Ficha de un bancal junto a un camino de 1956.</figcaption></figure>
+<figure><img src="img/zzp_cam56l.jpg" loading="lazy"><figcaption>La lista del menú, con la nota y el veredicto de cada uno.</figcaption></figure>
 
 <h2 id="docs">8. Documentos antiguos: molinos, ventas, pozos, Madoz y mojones</h2>
 <p>En <kbd>Capas</kbd>, el interruptor <b>Documentos antiguos</b> (apagado al empezar) enseña lo que se ha sacado de documentos históricos y archivos públicos. Toca cualquier punto, círculo o línea y su ficha dice siempre <b>de dónde sale, de qué año es y cuántos metros de error tiene</b> (“Fuente · año · ± error”), con un enlace al documento.</p>
@@ -596,14 +625,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="fases">22. Cómo usar las capas por fases</h2>
 <p>No enciendas todas las capas a la vez: el mapa se vuelve ilegible y el móvil va lento. Úsalas por fases, como un embudo, y apaga cada capa cuando ya te ha dicho lo suyo.</p>
-<p><b>Atajo:</b> los botones <kbd>Buscar</kbd>, <kbd>Relleno</kbd>, <kbd>Con 1956</kbd> y <kbd>Campo</kbd> ponen las capas de los pasos 1, 2, 3 y 6 de un toque.</p>
+<p><b>Atajo:</b> los botones <kbd>Buscar</kbd> o <kbd>Caminos</kbd>, <kbd>Relleno</kbd>, <kbd>Con 1956</kbd> y <kbd>Campo</kbd> ponen las capas de los pasos 1, 2, 3 y 6 de un toque.</p>
 <p><b>La regla:</b> deja siempre de base la <b>foto de hoy</b> y pon encima <b>una sola capa</b> cada vez. Dos a la vez solo si una es transparente (calor o relleno) y la otra son líneas o puntos (caminos antiguos, yacimientos).</p>
 <figure><img src="img/ly_calor.jpg" loading="lazy"><figcaption>Bien: foto de hoy + mapa de calor. Se ven las manchas y debajo los bancales.</figcaption></figure>
 <figure><img src="img/ly_relleno.jpg" loading="lazy"><figcaption>Bien: foto de hoy + riesgo de relleno. Cada parcela con su color, y debajo sigue viéndose cuál es.</figcaption></figure>
 <figure><img src="img/ly_lidar.jpg" loading="lazy"><figcaption>Bien: foto de hoy + relieve LiDAR. Saca escalones y taludes; mejor sola.</figcaption></figure>
 <figure><img src="img/ly_mucho.jpg" loading="lazy"><figcaption>Mal: todo encendido a la vez. No se sabe qué color es de qué capa.</figcaption></figure>
 <ol>
-<li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales.</li>
+<li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales. Otra forma de empezar es el botón <kbd>Caminos</kbd>: los bancales verdes junto a caminos principales de 1956.</li>
 <li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. Si es un frutal, mira también <b>Frutales: mismos árboles</b>: el verde oscuro es la mejor señal. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
 <li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien.</li>
 <li><b>Buscar el “porqué” histórico.</b> Enciende solo las capas de <b>lo antiguo</b> que te interesen: caminos muertos en morado fuerte, casas y ventas desaparecidas, pozos, paradas y eras. Un bancal pegado a un camino muerto o a una casa que ya no está vale más que uno igual sin nada.</li>
