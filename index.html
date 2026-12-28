@@ -46,6 +46,8 @@ select,input,textarea{background:#16130f;border:1px solid var(--line);border-rad
 #yo{display:none;position:absolute;left:14px;top:14px}#cross.sigo #yo{display:block}#yo:before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 1px 6px #000a}
 #yo i{display:none;position:absolute;left:-9px;top:-32px;border:9px solid transparent;border-top:0;border-bottom:18px solid #2f80ed;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);transform-origin:9px 32px}#yo.va i{display:block}
 #cross.sigo:before,#cross.sigo:after{z-index:1;background:#fff}
+#bUbi{position:absolute;z-index:1000;right:8px;bottom:calc(env(safe-area-inset-bottom) + 240px);width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;color:#5aa2ff;box-shadow:0 2px 8px #0008}
+#bUbi svg{width:28px;height:28px}#bUbi.busca svg{animation:ubi 1s ease-in-out infinite alternate}@keyframes ubi{to{opacity:.25}}body.sun #bUbi{color:#0b57d0}
 #tm{position:absolute;z-index:1002;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;background:#1d1a16f2;border:2px solid var(--acc);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px #000a}
 #tm .f{display:flex;align-items:center;gap:8px}#tmY{flex:1;text-align:center;font-size:24px;font-weight:700;line-height:1.1}#tmY small{display:block;font-size:12px;font-weight:400;color:var(--mute);min-height:15px}#tm button{min-width:48px}
 #tmR{padding:0;min-height:40px;accent-color:var(--acc);touch-action:none}
@@ -137,6 +139,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <div id="kmlBanner"><span>Carga tu archivo de yacimientos para que la app te avise</span><button id="bKmlNow">Cargar</button><button id="bKmlLater" aria-label="Ahora no" style="background:transparent;color:#fff;border:1px solid #fff">✕</button></div>
 <div id="dragbar"><span id="dragTxt">Arrastra el mapa para mover la capa</span><button class="acc" id="bDragDone">Hecho</button></div>
 
+<button id="bUbi" aria-label="Ir a mi ubicación" title="Mi ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></button>
 <div id="bar">
   <button id="bGps" aria-pressed="false">GPS</button>
   <div id="coord">Cargando…</div>
@@ -904,14 +907,15 @@ function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.class
 function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){const q=map.latLngToContainerPoint(last),z=map.getSize();s=Math.hypot(q.x-z.x/2,q.y-z.y/2)<90}
   $('cross').classList.toggle('sigo',s);if(me)me.setStyle({opacity:s?0:1,fillOpacity:s?0:1});if(flecha)flecha.setOpacity(s?0:1);$('yo').classList.toggle('va',rumbo!==null);if(rumbo!==null)$('yo').querySelector('i').style.transform=`rotate(${rumbo*180/Math.PI}deg)`}
 const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0,fixT=0;
+function pintaYo(){if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:lastAcc,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
+  me.setLatLng(last);meAcc.setLatLng(last).setRadius(lastAcc)}
 function gpsStart(){
   if(gpsOn)return true;
   if(!navigator.geolocation){toast('Este navegador no da GPS');return false}
-  gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;syncLock();gpsBtn();
+  ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;syncLock();gpsBtn();
   watch=navigator.geolocation.watchPosition(p=>{
     last=[p.coords.latitude,p.coords.longitude];lastAcc=p.coords.accuracy;
-    if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:p.coords.accuracy,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
-    me.setLatLng(last);meAcc.setLatLng(last).setRadius(p.coords.accuracy);
+    pintaYo();
     calcRumbo(p);
     // el mapa avanza contigo y respeta el zoom que pongas; solo se acerca solo al encender el GPS
     if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else map.panTo(last,{animate:true,duration:Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)),easeLinearity:1})}
@@ -923,6 +927,26 @@ function gpsStart(){
 }
 $('bGps').onclick=()=>{if(gpsOn){if(rec){toast('Para la pasada antes de apagar el GPS');return}gpsStop()}else gpsStart()};
 $('bGps').addEventListener('click',e=>{if(gpsOn&&!follow){e.stopImmediatePropagation();follow=true;gpsBtn();if(last)map.panTo(last)}},true);
+// Mi ubicación: un toque lleva la cruz a donde estás. No enciende el seguimiento; si el GPS ya estaba puesto, vuelve a centrarte. Nunca lo apaga.
+let ubiW=null,ubiT=null,ubiBest=0,ubiAviso=false;
+function ubiFin(){if(ubiW===null)return;navigator.geolocation.clearWatch(ubiW);clearTimeout(ubiT);ubiW=null;$('bUbi').classList.remove('busca')}
+function ubiListo(){ubiFin();map.panTo(last);const a=Math.round(lastAcc);toast(a>50?`Ubicación poco precisa (±${a} m). A cielo abierto mejora: vuelve a pulsar`:`Estás en la cruz (±${a} m)`)}
+$('bUbi').onclick=()=>{
+  if(!navigator.geolocation){toast('Este navegador no da GPS');return}
+  if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last);if(!last||Date.now()-fixT>30000)toast('Buscando señal GPS…');return}
+  ubiFin();ubiBest=0;$('bUbi').classList.add('busca');toast('Buscando tu ubicación…');
+  const falla=()=>{ubiFin();toast('Sin señal GPS. Mira que la ubicación del móvil esté encendida')};
+  ubiT=setTimeout(falla,25000);
+  ubiW=navigator.geolocation.watchPosition(p=>{
+    if(ubiW===null)return;const a=p.coords.accuracy,uno=!ubiBest;
+    // la primera posición suele ser de antenas o wifi: se va afinando unos segundos
+    if(uno||a<=Math.max(ubiBest,20)){ubiBest=uno?a:Math.min(ubiBest,a);last=[p.coords.latitude,p.coords.longitude];lastAcc=a;pintaYo();ubiAviso=true;checkProx();
+      if(uno)map.setView(last,Math.max(map.getZoom(),17));else if(!pinza)map.panTo(last)}
+    if(a<=10)ubiListo();else if(uno){clearTimeout(ubiT);ubiT=setTimeout(ubiListo,12000);toast(`Afinando tu ubicación… (±${Math.round(a)} m)`)}
+  },e=>{if(ubiW===null)return;if(e.code===1){ubiFin();toast('Sin permiso de ubicación: actívalo para esta web')}else if(!ubiBest)falla()},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+};
+// al irte a mirar otro sitio se deja de afinar y se quita el aviso de donde estabas
+map.on('dragstart',()=>{ubiFin();if(ubiAviso&&!gpsOn)$('alert').style.display='none';ubiAviso=false});
 map.on('dragstart',()=>{follow=false;gpsBtn()});map.on('moveend',gpsBtn);map.on('zoomstart',()=>{pinza=Date.now();sigoUI()});map.on('zoomend',()=>{pinza=0});
 // rumbo por el propio recorrido: el del móvil falla cuando vas despacio
 function calcRumbo(p){const v=p.coords.speed;if(!rumboP){rumboP=last;rumboT=p.timestamp;return}
