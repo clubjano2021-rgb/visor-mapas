@@ -99,7 +99,7 @@ body.sun .leaflet-popup-content-wrapper,body.sun .leaflet-popup-tip{background:#
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles.uno{grid-template-columns:1fr}.tiles a{display:grid;text-decoration:none;color:inherit}
 .tile{text-align:left;padding:10px 12px;min-height:64px;font-weight:600;line-height:1.2;background:#302b23}.tile:after{content:attr(data-d);display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.25;color:var(--mute)}.tile.acc:after{color:#3d2f10}
 .tile.rojo{border:2px solid var(--red);color:#ff8a80}body.sun .tile.rojo{color:#b3170a}body.sun .tile.acc:after{color:#fff}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.tabs button{padding:0 4px;min-height:50px}.tabs button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}body.sun .tabs button[aria-pressed=true]{background:#b45a00;color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.tabs button{padding:0 2px;min-height:50px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}body.sun .tabs button[aria-pressed=true]{background:#b45a00;color:#fff}
 #ovList details{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:0 12px}#ovList details.g>summary{display:flex;align-items:center;gap:8px;min-height:54px;font-weight:600;cursor:pointer;list-style:none}#ovList details.g>summary::-webkit-details-marker{display:none}#ovList details.g>summary:after{content:"▾";color:var(--mute);font-size:20px}#ovList details.g[open]>summary:after{content:"▴"}#ovList details.g>summary span{flex:1}#ovList details.g>summary em{font-style:normal;font-size:13px;background:var(--acc);color:#1d1a16;border-radius:12px;padding:2px 9px}#ovList #prDet{border:0;padding:0}
 body.sun #ovList details.g{border:2px solid #000}body.sun #ovList details.g>summary em{background:#b45a00;color:#fff}
 #ovOn{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px}#ovOn button{flex:none;border-radius:22px;min-height:46px;white-space:nowrap}
@@ -117,6 +117,12 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 .cand{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .cand .dot{width:14px;height:14px;border-radius:50%;flex:none}
 .cand .t{flex:1}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tri button{padding:6px 4px;min-height:56px;line-height:1.15}.tri button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:700;border-color:var(--acc)}body.sun .tri button[aria-pressed=true]{background:#b45a00;color:#fff}
+.acc41{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.acc41 button{min-height:44px;padding:4px 6px;font-size:14px;line-height:1.1}.acc41 button:first-child{grid-column:1/-1;background:var(--acc);color:#1d1a16;border-color:var(--acc);font-weight:600}body.sun .acc41 button:first-child{color:#fff}
+.lbl .suM,.lbl .suP{width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;border:2px solid #fff;font-weight:800;text-shadow:none;color:#fff}.lbl .suP{width:32px;height:32px;line-height:29px;border-radius:8px;background:#2f80ed;font-size:20px}
+table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;min-width:84px}.vs td:first-child{color:var(--mute);min-width:96px}.vs .row>*{flex:1 1 36px;padding:0 6px;min-height:40px;font-size:13px}.vs .g{background:#2d4a26;font-weight:700}body.sun .vs .g{background:#bfe8b0}
+.hiC{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}.hiT{font-size:19px;font-weight:700}.hiC p,.hiC ul{margin:6px 0}.hiC ul{padding-left:20px}.hiN{padding:7px 0;border-bottom:1px solid var(--line)}
+#sCer .ceA{color:#7bd88f}#sCer .ceB{color:#f0a63a}#sCer .ceC{color:#ff8a80}body.sun #sCer .ceA{color:#17632b}body.sun #sCer .ceB{color:#8a4b00}body.sun #sCer .ceC{color:#b3160b}body.sun .vs td.g b{color:#000!important}.cer{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.cer img{width:120px;height:120px;object-fit:cover;border-radius:8px;display:block}.cer b{font-size:16px}.cer p{margin:4px 0;font-size:14.5px;line-height:1.4}.cer .cr{font-size:11px;color:var(--mute);line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
 .legal{background:#3a1e1a;border-left:4px solid var(--red);padding:10px 12px;border-radius:8px;font-size:15px}
 .guide li{margin:6px 0}
 .leaflet-container{font:inherit}
@@ -183,13 +189,13 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <section class="sheet" id="sMark" aria-label="¿Qué quieres marcar?">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>¿Qué quieres marcar?</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small" id="mkDonde"></p>
-  <div class="tiles uno"><button class="tile acc" id="bMarkCand" data-d="Queda como candidato, con su lista de comprobación">Guardar este sitio</button><button class="tile" data-pulsa="bNewBanc" data-d="Tocas sus esquinas y te da el veredicto">Dibujar un bancal</button><button class="tile" data-pulsa="bFindNew" data-d="Ficha del hallazgo, con foto">He encontrado algo</button><button class="tile" data-pulsa="mOpen" data-d="Con el dedo, encima del mapa">Pintar lo que ya he pasado</button><button class="tile rojo" data-pulsa="bRestos" data-d="Crea una zona roja de 200 m">He visto restos: parar</button></div>
+  <div class="tiles uno"><button class="tile" id="bSuelo2" data-d="Cerámica y basura: te dice si sigues, pruebas o te vas">Mirar el suelo</button><button class="tile acc" id="bMarkCand" data-d="Queda como candidato, con su lista de comprobación">Guardar este sitio</button><button class="tile" data-pulsa="bNewBanc" data-d="Tocas sus esquinas y te da el veredicto">Dibujar un bancal</button><button class="tile" data-pulsa="bFindNew" data-d="Ficha del hallazgo, con foto">He encontrado algo</button><button class="tile" data-pulsa="mOpen" data-d="Con el dedo, encima del mapa">Pintar lo que ya he pasado</button><button class="tile rojo" data-pulsa="bRestos" data-d="Crea una zona roja de 200 m">He visto restos: parar</button></div>
   <p class="small">Más rápido: deja el dedo pulsado en cualquier punto del mapa y se guarda ese sitio.</p>
 </section>
 <!-- MIS SITIOS -->
 <section class="sheet" id="sSit" aria-label="Mis sitios">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mis sitios</h2><button class="x" data-close>Cerrar</button></div>
-  <div class="tabs" role="group" aria-label="Lista"><button data-tab="cand">Candidatos</button><button data-tab="banc">Bancales</button><button data-tab="hall">Hallazgos</button></div>
+  <div class="tabs" role="group" aria-label="Lista"><button data-tab="cand">Candidatos</button><button data-tab="banc">Bancales</button><button data-tab="hall">Hallazgos</button><button data-tab="suelo">Suelo</button></div>
   <div data-pan="cand">
   <p class="small">Mantén pulsado el mapa o pulsa Marcar para guardar un terreno. Se guarda en este móvil.</p>
   <div id="candList"></div>
@@ -198,7 +204,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   </div>
   <div data-pan="banc">
   <div id="plowMsg" class="legal" style="display:none;border-color:#ff6e00"></div>
-  <p class="small">Dibuja un bancal tocando sus esquinas, ponle color, nombre y estado, y tenlo en tu lista de pendientes. Ir abre la ruta en Google Maps. Solo se guardan en este móvil.</p>
+  <p class="small">Dibuja un bancal tocando sus esquinas, ponle color, nombre y estado, y tenlo en tu lista de pendientes. Ir abre la ruta en Google Maps hasta el asfalto más cercano. Solo se guardan en este móvil.</p>
   <div class="row"><button class="acc" id="bNewBanc">Dibujar un bancal</button></div>
   <div class="chips" id="bancFilt"><button data-bf="todos" class="acc">Todos</button><button data-bf="pend">Pendientes</button><button data-bf="hecho">Ya detectados</button><button data-bf="desc">Descartados</button></div>
   <div id="bancList"></div>
@@ -213,15 +219,24 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><button class="acc" id="bLearn">Ajustar con mis hallazgos</button><button id="bLearnOff">Quitar ajuste</button></div>
   <p class="small" id="learnInfo"></p>
   </div>
+  <div data-pan="suelo">
+  <p class="small">Lo que has visto en el suelo de cada bancal. Se guarda en este móvil y va en la copia de seguridad.</p>
+  <div class="row"><button class="acc" data-pulsa="bSuelo">Mirar el suelo aquí</button></div>
+  <div id="sueloList"></div>
+  <h3>Aprender de los bancales malos</h3>
+  <p class="small" id="sueloInfo"></p>
+  <p class="small">Los sitios con cerámica antigua, o con mucha sin saber de cuándo es, no cuentan nunca.</p>
+  <div class="row"><button id="bSueloNo">No usar lo apuntado</button></div>
+  </div>
 </section>
 <!-- MENÚ -->
 <section class="sheet" id="sMenu" aria-label="Menú">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Menú</h2><button class="x" data-close>Cerrar</button></div>
   <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
   <h3>Preparar la salida</h3>
-  <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
+  <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
   <h3>En el campo</h3>
-  <div class="tiles"><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
+  <div class="tiles"><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
   <h3>Ayuda y ley</h3>
   <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
   <h3>Ajustes</h3>
@@ -302,6 +317,76 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <p class="small">Un archivo con tus candidatos, pasadas, hallazgos (con fotos), ajustes de desfase y capas propias. Guárdalo en el PC o en Drive. En otro móvil o tras reinstalar, pulsa Restaurar copia y elige ese archivo. Los yacimientos no van en la copia: vuelve a cargar su KML.</p>
   <div class="row"><button class="acc" id="bBackup">Crear copia</button><button class="acc" id="bRestore">Restaurar copia</button><input type="file" id="fRestore" accept="*/*" style="display:none"></div>
   <p class="small" id="bkInfo"></p>
+</section>
+<section class="sheet" id="sSuelo" aria-label="Mirar el suelo">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mirar el suelo</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small">Date una vuelta de cinco minutos, sin detector y sin recoger nada. Mira sobre todo donde el arado ha removido.</p>
+  <div id="suAv"></div>
+  <div id="sucer"></div><div id="suTipo"></div><div id="subas"></div>
+  <div id="suOut"></div>
+  <h3>Si ya has probado</h3>
+  <div class="row"><select id="suPr" aria-label="Cómo fue la prueba"></select></div>
+  <div class="row"><textarea id="suNote" rows="2" placeholder="Notas"></textarea></div>
+  <p class="small" id="suPos"></p>
+  <div class="row foot"><button class="acc" id="suSave">Guardar</button><button class="red" id="suDel">Borrar</button></div>
+</section>
+<section class="sheet" id="sFil" aria-label="Filtro a mi medida">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Filtro a mi medida</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small">Marca lo que quieres. Solo sale lo que lo cumple todo. Lo protegido se quita siempre.</p>
+  <div id="filOps"></div>
+  <div class="row"><button class="acc" id="bFilMap">Pintar en el mapa</button><button id="bFilList">Ver la lista de los mejores</button></div>
+  <p class="small">La lista busca a 6 km de ti, o de la cruz si el GPS está apagado. Si de un sitio falta un dato que has marcado, no sale.</p>
+  <div id="filList"></div>
+</section>
+<section class="sheet" id="sLab" aria-label="Recién labrados cerca">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Recién labrados cerca</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small">Coge los mejores sitios a 8 km de ti y mira en el satélite de estos días cuáles tienen la tierra removida. Tarda un poco y necesita conexión.</p>
+  <div class="row"><button class="acc" id="bLab">Buscar ahora</button></div>
+  <div id="labList"></div>
+</section>
+<section class="sheet" id="sPar" aria-label="Bancales parecidos">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Bancales parecidos a este</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small">Busca a 8 km otros sitios con los mismos caminos, ramblas, basura y parecido con 1956. Lo que haya de yacimientos cerca no se usa para comparar, solo para descartar.</p>
+  <p id="parRef"></p>
+  <div class="row"><button class="acc" id="bPar">Buscar otra vez</button></div>
+  <div id="parList"></div>
+</section>
+<section class="sheet" id="sVs" aria-label="Comparar bancales">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Comparar bancales</h2><button class="x" data-close>Cerrar</button></div>
+  <div id="vsTab"></div>
+  <div id="vsPon"></div>
+  <div id="vsMap"></div>
+</section>
+<section class="sheet" id="sHist" aria-label="Historia del sitio">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Historia del sitio</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="row"><input id="hiQ" type="search" placeholder="Buscar pueblo (ej. Perín)" aria-label="Buscar pueblo"></div>
+  <div id="hiBus"></div>
+  <div id="hiAqui"></div>
+</section>
+<section class="sheet" id="sCer" aria-label="Guía de cerámica">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Guía de cerámica</h2><button class="x" data-close>Cerrar</button></div>
+  <p>Compara lo que ves en el suelo. <b>Mira y haz foto, pero no recojas nada</b>. Un trozo suelto engaña: vale más ver qué tipo se repite.</p>
+  <h3 class="ceA">De hace 100 o 200 años: puedes seguir</h3>
+<div class="cer"><img src="ceramica/amistad.jpg" alt="Plato de loza con dibujo negro" loading="lazy" width="120" height="120"><div><b>Loza blanca con dibujo</b><p>Blanca, fina y brillante, con dibujos negros, azules o de otro color. La fábrica La Amistad de Cartagena la hizo desde 1842.</p><div class="cr">Foto recortada: Rf, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Plato_de_cer%C3%A1mica_de_la_F%C3%A1brica_de_La_Amistad._Cartagena._S_XIX.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/sello.jpg" alt="Sello de la fábrica La Amistad de Cartagena" loading="lazy" width="120" height="120"><div><b>Sello de fábrica</b><p>Letras o escudo en la base. Si lees Cartagena o La Amistad, es del siglo XIX.</p><div class="cr">Foto recortada: Rf, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Sello_o_Marca_de_la_f%C3%A1brica_de_Cer%C3%A1mica_de_La_Amistad._Cartagena._S_XIX.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/post.jpg" alt="Trozo de loza blanca con dibujo azul" loading="lazy" width="120" height="120"><div><b>Trocito de loza</b><p>Así suele salir en el bancal: borde partido blanco o crema y dibujo por encima. Este es inglés, pero el aspecto es parecido.</p><div class="cr">Foto recortada: North Lincolnshire Museum, Martin Foreman, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Post-Medieval_Pot_sherd_%28FindID_758341%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/bald.jpg" alt="Suelo de baldosa hidráulica de colores" loading="lazy" width="120" height="120"><div><b>Baldosa hidráulica</b><p>Suelo de colores de casa vieja, de cemento y pesado. En Cartagena, desde 1882.</p><div class="cr">Foto recortada: Amadalvarez, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:RajolaHidraulica_6173.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+  <h3 class="ceB">Puede ser de muchas épocas: busca otra pista</h3>
+<div class="cer"><img src="ceramica/vid.jpg" alt="Borde de vasija de barro con barniz marrón" loading="lazy" width="120" height="120"><div><b>Barro con barniz de color</b><p>Lebrillos, orzas y ollas: barro rojo con brillo marrón, verde o amarillo. Se hizo desde la Edad Media hasta el siglo XX.</p><div class="cr">Foto recortada: Kent County Council, Rachael Hills, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Post-Medieval_redware_jar_rim_sherd_%28FindID_614669%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/botijo.jpg" alt="Botijos de barro blanco" loading="lazy" width="120" height="120"><div><b>Cántaro o botijo</b><p>Barro claro sin brillo, con asas y pitorro. Uno moderno y uno antiguo se parecen mucho en trozos.</p><div class="cr">Foto recortada: Milartino, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Botijos_blancos_Agost.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Teja curva" style="background:#efe6d6;border-radius:8px"><path d="M14 84a46 46 0 0 1 92 0h-13a33 33 0 0 0-66 0z" fill="#c8693a" stroke="#6b3218" stroke-width="2"/><path d="M14 84a46 46 0 0 1 92 0" fill="none" stroke="#e39a6b" stroke-width="3"/><text x="60" y="108" text-anchor="middle" font-size="13" fill="#4a2a18">corte: curva</text></svg><div><b>Teja curva</b><p>Trozo combado, como medio tubo. Hubo casa o cobertizo. Se ha usado durante siglos, así que sola no dice la época.</p><div class="cr">Dibujo propio</div></div></div>
+  <h3 class="ceC">Antigua: para y no detectes</h3>
+<div class="cer"><img src="ceramica/sig.jpg" alt="Trozos de cerámica romana roja" loading="lazy" width="120" height="120"><div><b>Roja brillante (romana)</b><p>Fina, roja por dentro y por fuera, con brillo suave. A veces con relieves. Se llama terra sigillata.</p><div class="cr">Foto recortada: Stuart Noon, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Roman_Terra_Sigillata_%28Samian_Ware%29_3_fragments_of_the_same_vessel_dating_1st_to_4th_century_AD._%28FindID_578629%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/camp.jpg" alt="Vasijas de barniz negro en un museo" loading="lazy" width="120" height="120"><div><b>Negra brillante</b><p>Barniz negro sobre barro claro. Romana antigua o griega, de antes de Cristo.</p><div class="cr">Foto recortada: AgTigress, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Group_of_Campanian_ware_02.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/ibe2.jpg" alt="Trozos de cerámica ibérica con bandas rojas" loading="lazy" width="120" height="120"><div><b>Pintada con rayas rojas (ibérica)</b><p>Barro claro con bandas, círculos u ondas de color rojo vino.</p><div class="cr">Foto recortada: Ecelan, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Lepida_Celsa_-_Fragmentos_cer%C3%A1mica_ib%C3%A9rica.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/isl3.jpg" alt="Trozos de plato islámico verde y negro" loading="lazy" width="120" height="120"><div><b>Verde y negra (islámica)</b><p>Fondo blanco o crema con dibujos verdes y negros. También las hay con rayas negras sobre barro claro.</p><div class="cr">Foto recortada: Tyk, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fragmentos_de_ataifor_con_motivo_de_liebre_133544.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/anf.jpg" alt="Asa de ánfora romana" loading="lazy" width="120" height="120"><div><b>Asa o pared gruesa (ánfora)</b><p>Barro basto, muy grueso, asas macizas o una punta en la base.</p><div class="cr">Foto recortada: North Lincolnshire Museum, Lisa Staves, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Roman_Amphora_Handle_Sherd_%28FindID_197720%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div><div class="cer"><img src="ceramica/teg2.jpg" alt="Trozo de teja romana plana con reborde" loading="lazy" width="120" height="120"><div><b>Teja plana con reborde (romana)</b><p>Plana y gruesa, con un borde levantado en ángulo recto. No se comba como la teja curva.</p><div class="cr">Foto recortada: Derby Museums Trust, Annie Bethell, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Roman_tegula_roof_tile_fragment._%28FindID_128923%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></div>
+  <p>También son antiguos los cubitos de piedra de un mosaico y los muros o suelos que asoman.</p>
+  <p><b>Si salen varios trozos antiguos juntos</b>, no sigas ni aunque el mapa diga que es bueno: haz foto, apunta el sitio y avisa a Patrimonio. Si no sabes qué es, trátalo como antiguo.</p>
+  <p class="small">Que la cerámica sea reciente no es un permiso: sigue haciendo falta el del dueño y, para buscar restos, el de Patrimonio.</p>
+  <div class="row"><button class="acc" id="cerSuelo">Mirar el suelo aquí</button><button id="cerRestos" style="border-color:#e5483b;color:#ff8a80;font-weight:600">He visto restos: parar</button></div>
+</section>
+<section class="sheet" id="sNov41" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Mirar el suelo</b></td><td>En <b>Marcar</b> y en el <b>Menú</b>. Dices cuánta cerámica y basura ves y te dice si sigues. La app aprende de los malos</td></tr>
+  <tr><td><b>Recién labrados cerca</b>, <b>Filtro a mi medida</b> y <b>Comparar bancales</b></td><td><b>Menú</b> → Preparar la salida</td></tr>
+  <tr><td><b>Guía de cerámica</b> e <b>Historia del sitio</b></td><td><b>Menú</b> → En el campo</td></tr>
+  <tr><td><b>Dónde aparcar</b> y <b>Parecidos</b></td><td>Toca un sitio del mapa: salen al final de su ficha</td></tr>
+  <tr><td><b>Cómo llegar</b></td><td>Ahora te lleva al asfalto más cercano al bancal</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov" aria-label="La app está más ordenada">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>La app está más ordenada</h2><button class="x" data-close>Cerrar</button></div>
@@ -389,6 +474,8 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><textarea id="bNote" rows="3" placeholder="Notas: acceso, cuándo ir…"></textarea></div>
   <p class="small" id="bCampo"></p>
   <div class="row"><button id="bLanes">Calles para barrer</button><button id="bChronoB">Cronología</button></div>
+  <div class="row"><button id="bBSuelo">Mirar el suelo</button><button id="bBPar">Parecidos</button><button id="bBVs">Comparar</button><button id="bBHist">Historia</button></div>
+  <p class="small" id="bRuta"></p>
   <p class="small" id="bInfo"></p>
   <p class="small" id="bRel"></p>
   <div class="row foot"><button class="acc" id="bSave">Guardar</button><a id="bGoMap" target="_blank" rel="noopener" style="flex:1"><button style="width:100%">Cómo llegar</button></a><button class="red" id="bDel">Borrar</button></div>
@@ -1061,6 +1148,7 @@ function checkProx(){
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],2);
   if(!d&&window.__t73Aviso)d=window.__t73Aviso(last[0],last[1]);
   if(!d&&window.__prensaAviso)d=window.__prensaAviso(last[0],last[1]);
+  if(!d&&typeof paradaEn==='function')d=paradaEn(last[0],last[1]);
   if(!d&&window.__antMil){for(const q of window.__antMil){const dd=Math.hypot(...toXY(q[0],q[1],last[0],last[1]));if(dd<500){d={lvl:1,t:`Cerca de ${q[2]} (${Math.round(dd)} m): puede haber munición. No toques objetos sospechosos; llama al 112.`};break}}}
   if(!d&&window.__playaAviso)d=window.__playaAviso(last[0],last[1]);
   if(!d&&window.__zonaAviso)d=window.__zonaAviso(last[0],last[1],1);
@@ -1148,7 +1236,7 @@ $('bCam56').onclick=async()=>{const el=$('cam56L'),o=gpsOn&&last?{lat:last[0],ln
   el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const t=L[+b.dataset.cm];follow=false;closeSheets();if(st.fase!=='caminos')fase('caminos');map.setView([t.lat,t.lon],17);setTimeout(()=>cam56Pop(L_(t)),400)})};
 const L_=t=>L.latLng(t.lat,t.lon);
 async function cam56Pop(ll){const [c,w,v,q,u]=await Promise.all([cam56At(ll.lat,ll.lng),veredicto(cercaDe(ll.lat,ll.lng)),relAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng)]);
-  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(w,true)+cam56Text(c,true)+siteNote(ll.lat,ll.lng)+relText(v,ll.lat,ll.lng)+difText(q)+frutText(u)).openOn(map)}
+  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(w,true)+cam56Text(c,true)+siteNote(ll.lat,ll.lng)+relText(v,ll.lat,ll.lng)+difText(q)+frutText(u)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
 const RCHECKS=['Tierra de otro color o textura que los bancales vecinos','Trozos de ladrillo, plástico, asfalto o escombro mezclados en la tierra','Muros de piedra o ribazos que se hunden en el suelo (enterrados)','Árboles viejos con el tronco hundido, sin el cuello de las raíces a la vista','Bancal más alto que los vecinos o que el camino, con talud recto','Superficie muy lisa y plana, sin los desniveles de los vecinos','Todo lo que pita está muy somero y es moderno (latas, aluminio)','Lo antiguo solo aparece muy hondo, por debajo de un palmo'];
 const rscore=c=>(c.rk||[]).filter(Boolean).length;
 
@@ -1209,7 +1297,7 @@ $('fCands').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const 
 const RAIZ=['sMenu','sLayers','sSit','sMark'];
 const ALABRIR={sDesf:()=>showOff(),sSect:()=>renderSectors(),sLayers:()=>{fondos();capasOn()},sSit:()=>{renderBancList();tab(st.tab||'cand')},
   sMark:()=>{const g=gpsOn&&last;$('mkDonde').textContent=g&&follow?'En el sitio donde estás (GPS).':g?'El sitio y el bancal, donde está la cruz. El hallazgo, donde estás tú (GPS).':'Donde está la cruz del centro del mapa.'}};
-function openSheet(id){const de=document.querySelector('.sheet.open'),s=$(id);if(!de||de.id!==id){if(de&&!RAIZ.includes(id)&&(RAIZ.includes(de.id)||(['sFind','sCand','sBanc','sRestos'].includes(de.id)&&['sCoin','sChrono','sEsc'].includes(id))))s.dataset.back=de.id;else if(!de||RAIZ.includes(id))delete s.dataset.back}
+function openSheet(id){const de=document.querySelector('.sheet.open'),s=$(id);if(!de||de.id!==id){if(de&&!RAIZ.includes(id)&&(RAIZ.includes(de.id)||(de.id==='sSuelo'&&id==='sCer')||(de.id==='sCer'&&id==='sSuelo'&&de.dataset.back!=='sSuelo')||(['sFind','sCand','sBanc','sRestos'].includes(de.id)&&['sCoin','sChrono','sEsc','sSuelo','sPar','sVs','sHist'].includes(id))))s.dataset.back=de.id;else if(!de||RAIZ.includes(id))delete s.dataset.back}
   closeSheets();s.classList.add('open');if(!RAIZ.includes(id))s.scrollTop=0;if(ALABRIR[id])ALABRIR[id]();let n=1,b=s.dataset.back;while(b&&n<4){n++;b=$(b).dataset.back}atras(n)}
 function volver(){const s=document.querySelector('.sheet.open');if(!s)return;s.dataset.back?openSheet(s.dataset.back):closeSheets()}
 document.querySelectorAll('[data-vol]').forEach(b=>b.onclick=volver);
@@ -1402,7 +1490,7 @@ function tileUrls(maxZ){
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
   const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);
+  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1526,12 +1614,12 @@ $('bBackup').onclick=async()=>{
   const txt=JSON.stringify(data),name=`copia-mapa-detector-${stamp()}.json`;
   const file=new File([txt],name,{type:'application/json'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Copia Mapa detector'});save('lastBackup',Date.now());$('bkInfo').textContent='Copia compartida.';return}}catch(e){if(e.name==='AbortError')return}
-  download(name,txt,'application/json');save('lastBackup',Date.now());$('bkInfo').textContent=`Copia descargada (${(txt.length/1048576).toFixed(1)} MB): ${fs.length} hallazgos, ${cands.length} candidatos, ${tracks.length} pasadas, ${marks.filter(k=>k.k!=='e').length} marcas a mano, ${bancs.length} bancales.`;
+  download(name,txt,'application/json');save('lastBackup',Date.now());$('bkInfo').textContent=`Copia descargada (${(txt.length/1048576).toFixed(1)} MB): ${fs.length} hallazgos, ${cands.length} candidatos, ${tracks.length} pasadas, ${marks.filter(k=>k.k!=='e').length} marcas a mano, ${bancs.length} bancales, ${suelo.length} suelos.`;
 };
 $('bRestore').onclick=()=>$('fRestore').click();
 $('fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='bancales')throw new Error('no es una copia de esta app');
-    for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.cands'||k==='bdm.tracks'||k==='bdm.marks'||k==='bdm.bancs'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id))))}
+    for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.cands'||k==='bdm.tracks'||k==='bdm.marks'||k==='bdm.bancs'||k==='bdm.suelo'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id))))}
       // los yacimientos no van en la copia: se respetan los ya cargados y los que falten quedan en la lista como pendientes de cargar
       else if(k==='bdm.siteFiles'){const names=new Set(siteFiles.map(x=>x.name));siteFiles=siteFiles.concat(JSON.parse(v).filter(x=>!names.has(x.name)));save('siteFiles',siteFiles)}
       else localStorage.setItem(k,v)}
@@ -1580,17 +1668,17 @@ function siteNote(lat,lon){if(!hard().length)return'';const n=nearest(lat,lon);i
   if(n.d<=st.buf)return`<div style="color:#ff8a80;font-weight:600">Zona roja: a ${Math.round(n.d)} m de un yacimiento. No detectar.</div>`;
   if(n.d<=st.buf+100)return`<div style="color:#7fb069;font-weight:600">A ${Math.round(n.d)} m de un yacimiento: entorno con actividad antigua, fuera de la zona roja.</div>`;
   return`<div class="small">Yacimiento más cercano a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</div>`}
-async function whyHere(ll){const [f,rv,ar,df,fr,c5]=await Promise.all([facAt(ll.lat,ll.lng),relAt(ll.lat,ll.lng),aradoAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng)]);if(f&&st.learn){f.adj=learnAdj(f);f.s=Math.min(1,f.s*f.adj)}
+async function whyHere(ll){const [f,rv,ar,df,fr,c5]=await Promise.all([facAt(ll.lat,ll.lng),relAt(ll.lat,ll.lng),aradoAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng)]);if(f&&(st.learn||sueloVale())){f.adj=learnAdj(f);f.s=Math.min(1,f.s*f.adj)}
   await antLoad();const a8=f&&adj88(ll.lat,ll.lng);if(a8)f.s*=a8.k;
   const ve=await veredicto(cercaDe(ll.lat,ll.lng));
-  const html=f?`${verHtml(ve,true)}<b>Puntuación ${Math.round(f.s*100)}/100</b>${f.adj?`<span class="small"> · ajustada a tus hallazgos (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}${(x=>x?`<div style="color:#ff8a80;font-weight:600">${esc(x.t)}</div>`:'')(docsAviso(ll.lat,ll.lng)||(window.__prensaAviso?window.__prensaAviso(ll.lat,ll.lng):null))}<div class="small" style="line-height:1.9;margin-top:4px">
+  const html=f?`${verHtml(ve,true)}<b>Puntuación ${Math.round(f.s*100)}/100</b>${f.adj?`<span class="small"> · ajustada a lo que has encontrado y apuntado (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}${(x=>x?`<div style="color:#ff8a80;font-weight:600">${esc(x.t)}</div>`:'')(docsAviso(ll.lat,ll.lng)||(window.__prensaAviso?window.__prensaAviso(ll.lat,ll.lng):null))}<div class="small" style="line-height:1.9;margin-top:4px">
    ${bar(f.p)}Igual que en 1956: ${lvl(f.p)}<br>${bar(f.t,false)}Basura moderna (carreteras, casas, invernaderos): ${lvl(f.t)}<br>
    ${bar(f.r)}Rambla y depósitos de riada: ${lvl(f.r)}<br>${bar(f.c)}Caminos antiguos, cañadas y bordes de rambla: ${lvl(f.c)}<br>${bar(f.n)}Sitios y nombres antiguos cerca: ${lvl(f.n)}</div>
    ${a8?`<div class="small">Casa que seguía en pie en el mapa de 1988, o marcada por ti como que sigue, a ${Math.round(a8.d)} m: resta un 10 % por basura moderna.</div>`:''}${relText(rv,ll.lat,ll.lng)}${difText(df)}${frutText(fr,ovLayers.frutales&&map.hasLayer(ovLayers.frutales))}${aradoTxt(ar)}${typeof antNear==='function'?antNear(ll.lat,ll.lng):''}${typeof zHtml==='function'?zHtml(ll):''}<div class="small">Orientativo. Confírmalo con la cortina 1956/hoy.</div>${cam56Text(c5)}`:'<span class="small">Fuera de la zona calculada o sin conexión.</span>';
-  const pp=L.popup(popOpt()).setLatLng(ll).setContent(html+'<div class="small" id="whyS2">Estado del campo: mirando el satélite…</div>').openOn(map);
+  const pp=L.popup(popOpt()).setLatLng(ll).setContent(html+'<div class="small" id="whyS2">Estado del campo: mirando el satélite…</div>'+(f?sueloNota(ll)+accHtml(ll.lat,ll.lng):'')).openOn(map);
   s2At(ll.lat,ll.lng).then(t=>{const el=document.getElementById('whyS2');if(el)el.innerHTML='<b>Estado del campo ahora:</b> '+esc(t||'sin dato')})}
-map.on('click',e=>{if(tool||dragL||bDraw||measOn||st.mode==='lupa')return;if(ovLayers.cam56&&map.hasLayer(ovLayers.cam56))return cam56Pop(e.latlng);if(ovLayers.calor&&map.hasLayer(ovLayers.calor))return whyHere(e.latlng);const rl=['relleno','lidardif','frutales'].some(k=>ovLayers[k]&&map.hasLayer(ovLayers[k]));if(ovLayers.arado&&map.hasLayer(ovLayers.arado)&&!rl){aradoAt(e.latlng.lat,e.latlng.lng).then(a=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(aradoTxt(a)||'<span class="small">Sin dato de arado aquí.</span>').openOn(map));return}if(rl){Promise.all([relAt(e.latlng.lat,e.latlng.lng),difAt(e.latlng.lat,e.latlng.lng),veredicto(cercaDe(e.latlng.lat,e.latlng.lng)),frutAt(e.latlng.lat,e.latlng.lng)]).then(([v,q,w,u])=>{const ff=ovLayers.frutales&&map.hasLayer(ovLayers.frutales);L.popup(popOpt()).setLatLng(e.latlng).setContent(verHtml(w,true)+(ff?frutText(u,true):'')+relText(v,e.latlng.lat,e.latlng.lng)+difText(q)+(ff?'':frutText(u))).openOn(map)});return}if(map.hasLayer(s2Layer)){const pp=L.popup({maxWidth:280}).setLatLng(e.latlng).setContent('<span class="small">Mirando el satélite…</span>').openOn(map);s2At(e.latlng.lat,e.latlng.lng).then(t=>pp.setContent('<b>Estado del campo</b><br>'+esc(t||'Sin conexión o sin imagen')));return}if(habiaPop)return;verTap(e.latlng)});
-const topsLayer=L.layerGroup();let tops=[];
+map.on('click',e=>{if(tool||dragL||bDraw||measOn||st.mode==='lupa')return;if(ovLayers.cam56&&map.hasLayer(ovLayers.cam56))return cam56Pop(e.latlng);if(ovLayers.calor&&map.hasLayer(ovLayers.calor))return whyHere(e.latlng);const rl=['relleno','lidardif','frutales'].some(k=>ovLayers[k]&&map.hasLayer(ovLayers[k]));if(ovLayers.arado&&map.hasLayer(ovLayers.arado)&&!rl){aradoAt(e.latlng.lat,e.latlng.lng).then(a=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(aradoTxt(a)||'<span class="small">Sin dato de arado aquí.</span>').openOn(map));return}if(rl){Promise.all([relAt(e.latlng.lat,e.latlng.lng),difAt(e.latlng.lat,e.latlng.lng),veredicto(cercaDe(e.latlng.lat,e.latlng.lng)),frutAt(e.latlng.lat,e.latlng.lng)]).then(([v,q,w,u])=>{const ff=ovLayers.frutales&&map.hasLayer(ovLayers.frutales);L.popup(popOpt()).setLatLng(e.latlng).setContent(verHtml(w,true)+(ff?frutText(u,true):'')+relText(v,e.latlng.lat,e.latlng.lng)+difText(q)+(ff?'':frutText(u))+sueloNota(e.latlng)+accHtml(e.latlng.lat,e.latlng.lng)).openOn(map)});return}if(map.hasLayer(s2Layer)){const pp=L.popup({maxWidth:280}).setLatLng(e.latlng).setContent('<span class="small">Mirando el satélite…</span>').openOn(map);s2At(e.latlng.lat,e.latlng.lng).then(t=>pp.setContent('<b>Estado del campo</b><br>'+esc(t||'Sin conexión o sin imagen')));return}if(habiaPop)return;verTap(e.latlng)});
+const topsLayer=L.layerGroup();let tops=[],filAct=false;
 // mejores zonas calculadas en el móvil con las teselas de factores (nada de listas publicadas)
 async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),out=[];
   const jobs=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)jobs.push([cx+dx,cy+dy]);
@@ -1601,7 +1689,7 @@ async function calcTops(lat,lon){const n=2**FAC_Z,cx=Math.floor((lon+180)/360*n)
       if(!mx)continue;const gx=x+(px+.5)/256,gy=y+(py+.5)/256,la=Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lo=gx/n*360-180;
       out.push([la,lo,v/255,A[k+1]/255,A[k+2]/255,B[k]/255,B[k+1]/255,B[k+2]/255])}}));
   return out}
-function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]}))*((adj88(t[0],t[1])||{k:1}).k),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!docsAviso(t.lat,t.lon)&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon)))}
+function topsUsable(){return tops.map(t=>{const n=hard().length?nearest(t[0],t[1]):null;return{lat:t[0],lon:t[1],s:Math.min(1,t[2]*learnAdj({p:t[3],t:t[4],r:t[5],c:t[6],n:t[7]}))*((adj88(t[0],t[1])||{k:1}).k),t:t[4],r:t[5],c:t[6],n:t[7],ds:n?n.d:null}}).filter(t=>t.s>=.5&&!paradaEn(t.lat,t.lon)&&(t.ds===null||t.ds>st.buf)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!docsAviso(t.lat,t.lon)&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon)))}
 async function loadTops(){if(typeof zLoad==='function')await zLoad();if(typeof t73Load==='function')await t73Load();if(typeof prLoad==='function')await prLoad();await docsLoad();await antLoad();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();tops=await calcTops(o.lat,o.lng);if(!tops.length)toast('Sin zonas calculadas aquí (o sin conexión)');
   const q=await Promise.all(tops.map(t=>difAt(t[0],t[1],14,1)));tops=tops.filter((t,i)=>!q[i]||q[i].d<=0);return tops} // fuera donde el terreno subió desde 2009
 async function renderTops(){await loadTops();const o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
@@ -1643,11 +1731,12 @@ const CTX={buscar:['<b><i style="background:#cd1919"></i>Lo mejor</b> <b><i styl
   relleno:['<b><i style="background:#e5483b"></i>Relleno</b> <b><i style="background:#f08a24"></i>Probable</b> <b><i style="background:#e0c23a"></i>Dudoso</b> Toca un campo.']};
 function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase));$('bCmp').setAttribute('aria-pressed',cmpOn());
   const c=CTX[st.fase],e=$('ctx');e.style.display=c?'flex':'none';e.innerHTML=c?`<span class="t">${c[0]}</span>`+(c[1]?`<button class="acc">${c[1]}</button>`:''):'';
+  if(!c&&filAct){e.style.display='flex';e.innerHTML='<span class="t"><b><i style="background:#12d6a0"></i>Cumple tu filtro</b></span><button id="ctFil">Cambiar</button><button id="ctFilX" aria-label="Quitar el filtro">✕</button>';$('ctFil').onclick=()=>$('bFil').click();$('ctFilX').onclick=()=>filPon(false)}
   if(c&&c[1])e.querySelector('button').onclick=()=>{openSheet('sMejores');$(c[2]).click();if(c[2]==='bCam56')$('hCam56').scrollIntoView();else $('sMejores').scrollTop=0}}
 function faseOff(){if(st.fase){st.fase=null;st.fasePrev=null;persist();faseBtns()}}
 function capasApply(){persist();setBases();renderOvers();drawMuni();drawTowns();drawAnt();drawDocs();drawT73();drawPrensa();drawPlayas();setRing();
   st.ov.s2?s2Layer.addTo(map):map.removeLayer(s2Layer);st.ov.roman?romanLayer.addTo(map):map.removeLayer(romanLayer);faseBtns()}
-function fase(id){const F=FASES[id];map.closePopup();tmOff();
+function fase(id){const F=FASES[id];map.closePopup();tmOff();if(filAct)filPon(false);
   if(st.fase===id){const q=st.fasePrev;st.fase=st.fasePrev=null;if(q)Object.assign(st,{mode:q.mode,before:q.before,after:q.after,ov:q.ov});capasApply();toast('Vuelves a las capas que tenías');return}
   if(!st.fase||!st.fasePrev)st.fasePrev={mode:st.mode,before:st.before,after:st.after,ov:{...st.ov}};
   const ov={muni:false};for(const o of allOvers())ov[o.id]=F.on.includes(o.id);
@@ -1690,7 +1779,7 @@ function verHtml(v,corto){const li=(a,s,c)=>a.map(x=>`<div style="margin-top:3px
 const popOpt=()=>({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-tbH()-bbH()-50),autoPanPaddingTopLeft:[10,tbH()],autoPanPaddingBottomRight:[10,bbH()]});
 let habiaPop=false;map.on('preclick',()=>{habiaPop=!!(map._popup&&map.hasLayer(map._popup))});
 async function verTap(ll){const [v,u,c5]=await Promise.all([veredicto(cercaDe(ll.lat,ll.lng)),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng)]);if(!v.datos)return zTap(ll);
-  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)).openOn(map)}
+  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
 // por donde pasas: a los dos lados si vas en marcha, o donde estás si vas parado
 let vivoP=null,vivoT=0,vivoN=0;
 function vivoOff(){vivoN++;vivoP=null;$('vivo').style.display='none'}
@@ -1717,8 +1806,8 @@ function renderBancs(){bancLayer.clearLayers();
   renderBancList()}
 function renderBancList(){const el=$('bancList');if(!el)return;const c=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
   const list=bancs.filter(b=>bFilter==='todos'||(bFilter==='pend'?(b.st==='pend'||b.st==='perm'||b.st==='ok'):b.st===bFilter)).map(b=>{const ce=bCenter(b.pts);return{...b,ce,d:Math.hypot(...toXY(ce[0],ce[1],c.lat,c.lng))}}).sort((a,b)=>a.d-b.d);
-  el.innerHTML=list.length?list.map(b=>`<div class="cand"><span class="dot" style="background:${b.col}"></span><span class="t">${esc(b.n||'Bancal sin nombre')}<br><span class="small">${BST[b.st]} · ${fmtA(bArea(b.pts))} · a ${b.d<1000?Math.round(b.d)+' m':(b.d/1000).toFixed(1)+' km'}${b.permU?((d=>d<0?` · <b style="color:#e5483b">permiso caducado</b>`:d<=15?` · <b style="color:#f08a24">permiso caduca en ${d} días</b>`:` · permiso hasta ${new Date(b.permU).toLocaleDateString('es-ES')}`)(Math.ceil((new Date(b.permU)-Date.now())/864e5))):''}${b.campo&&/recién labrado/.test(b.campo.txt)?' · <b style="color:#ff6e00">recién labrado</b>':''}</span></span><button data-bgo="${esc(b.id)}">Ver</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${b.ce[0].toFixed(6)},${b.ce[1].toFixed(6)}" target="_blank" rel="noopener"><button>Ir</button></a></div>`).join(''):'<p class="small">No hay bancales en esta lista.</p>';
-  el.querySelectorAll('[data-bgo]').forEach(x=>x.onclick=()=>{const b=bancs.find(y=>y.id===x.dataset.bgo);follow=false;closeSheets();map.fitBounds(b.pts,{maxZoom:18,padding:[40,40]})})}
+  el.innerHTML=list.length?list.map(b=>`<div class="cand"><span class="dot" style="background:${b.col}"></span><span class="t">${esc(b.n||'Bancal sin nombre')}<br><span class="small">${BST[b.st]} · ${fmtA(bArea(b.pts))} · a ${b.d<1000?Math.round(b.d)+' m':(b.d/1000).toFixed(1)+' km'}${b.permU?((d=>d<0?` · <b style="color:#e5483b">permiso caducado</b>`:d<=15?` · <b style="color:#f08a24">permiso caduca en ${d} días</b>`:` · permiso hasta ${new Date(b.permU).toLocaleDateString('es-ES')}`)(Math.ceil((new Date(b.permU)-Date.now())/864e5))):''}${b.campo&&/recién labrado/.test(b.campo.txt)?' · <b style="color:#ff6e00">recién labrado</b>':''}</span></span><button data-bgo="${esc(b.id)}">Ver</button><a class="btn" data-ruta="${b.ce[0]},${b.ce[1]}" href="https://www.google.com/maps/dir/?api=1&destination=${b.ce[0].toFixed(6)},${b.ce[1].toFixed(6)}" target="_blank" rel="noopener"><button>Ir</button></a></div>`).join(''):'<p class="small">No hay bancales en esta lista.</p>';
+  if(typeof bancRuta==='function'&&$('sSit').classList.contains('open'))el.querySelectorAll('[data-ruta]').forEach(a=>bancRuta(a.dataset.ruta.split(',').map(Number),a));el.querySelectorAll('[data-bgo]').forEach(x=>x.onclick=()=>{const b=bancs.find(y=>y.id===x.dataset.bgo);follow=false;closeSheets();map.fitBounds(b.pts,{maxZoom:18,padding:[40,40]})})}
 function bancBar(on){$('bancbar').style.display=on?'flex':'none'}
 function startBanc(){closeSheets();bDraw=[];bEdit=null;bancBar(true);$('bbHint').textContent='Toca las esquinas del bancal, una a una';renderBancs()}
 map.on('click',e=>{if(!bDraw||measOn)return;bDraw.push([+e.latlng.lat.toFixed(7),+e.latlng.lng.toFixed(7)]);$('bbHint').textContent=`${bDraw.length} esquinas${bDraw.length>=3?' · pulsa Cerrar bancal':''}`;renderBancs()});
@@ -1734,7 +1823,7 @@ function openBancSheet(isNew){$('bTitle').textContent=isNew?'Nuevo bancal':'Edit
   $('bCols').innerHTML=BCOLS.map(c=>`<button data-col="${c}" aria-label="Color ${c}" style="flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:3px solid ${c===bEdit.col?'#fff':'#0000'}"></button>`).join('');
   $('bCols').querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{bEdit.col=x.dataset.col;$('bCols').querySelectorAll('[data-col]').forEach(y=>y.style.borderColor=y.dataset.col===bEdit.col?'#fff':'#0000')});
   $('bGoMap').href=`https://www.google.com/maps/dir/?api=1&destination=${ce[0].toFixed(6)},${ce[1].toFixed(6)}`;
-  $('bOwner').value=bEdit.owner||'';$('bPhone').value=bEdit.phone||'';$('bPermD').value=bEdit.permD||'';$('bPermU').value=bEdit.permU||'';
+  $('bRuta').innerHTML='';bancRuta(ce,$('bGoMap'),$('bRuta'));$('bOwner').value=bEdit.owner||'';$('bPhone').value=bEdit.phone||'';$('bPermD').value=bEdit.permD||'';$('bPermU').value=bEdit.permU||'';
   $('bCampo').innerHTML=bEdit.campo?`<b>Estado del campo</b> (${new Date(bEdit.campo.t).toLocaleDateString('es-ES')}): ${esc(bEdit.campo.txt)}`:'';aradoAt(...bCenter(bEdit.pts)).then(a=>{if(a)$('bCampo').innerHTML+=aradoTxt(a)});
   $('bDel').style.display=isNew?'none':'';$('bRel').textContent='Mirando el LiDAR…';Promise.all([relAt(ce[0],ce[1]),difAt(ce[0],ce[1]),frutAt(ce[0],ce[1])]).then(([v,q,u])=>{$('bRel').innerHTML=relText(v,ce[0],ce[1])+difText(q)+frutText(u)});openSheet('sBanc')}
 $('bSave').onclick=()=>{Object.assign(bEdit,{n:$('bName').value.trim(),st:$('bState').value,note:$('bNote').value,owner:$('bOwner').value.trim(),phone:$('bPhone').value.trim(),permD:$('bPermD').value,permU:$('bPermU').value});st.bCol=bEdit.col;persist();
@@ -1843,6 +1932,7 @@ function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=
     const ver=d.v||'1.3.0',url=d.u+'?'+new URLSearchParams({SERVICE:'WMS',REQUEST:'GetMap',VERSION:ver,LAYERS:d.l,STYLES:'',FORMAT:'image/jpeg',WIDTH:360,HEIGHT:360,[ver==='1.1.1'?'SRS':'CRS']:'EPSG:3857',BBOX:bb.join(',')});
     return`<figure style="margin:0;position:relative"><img src="${url}" alt="${y}" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000">${poly?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><polygon points="${poly}" fill="none" stroke="#ffe14d" stroke-width=".8" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>`:'<span style="position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #ffe14d;border-radius:50%"></span>'}<figcaption style="position:absolute;left:6px;top:4px;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000">${y}</figcaption></figure>`}).join('');
   openSheet('sChrono')}
+$('bBSuelo').onclick=()=>{const c=bCenter(bEdit.pts);sueloOpen(null,c[0],c[1])};$('bBPar').onclick=()=>parOpen(bEdit.pts);$('bBVs').onclick=()=>{const c=bCenter(bEdit.pts);vsAdd({n:$('bName').value.trim()||'Bancal',la:c[0],lo:c[1],pts:bEdit.pts})};$('bBHist').onclick=()=>{const c=bCenter(bEdit.pts);$('hiAqui').style.display='';histOpen(c[0],c[1])};
 $('bChronoB').onclick=()=>{const ce=bCenter(bEdit.pts);chronoOpen(ce[0],ce[1],bEdit.pts,'Cronología: '+(bEdit.n||'bancal'))};
 $('bChronoC').onclick=()=>chronoOpen(editing.lat,editing.lon,null,'Cronología: '+(editing.n||'candidato'));
 /* -- historial de arado (tiles/aradof/14: R=campañas*40+1, G=fracción desnudo, B=campañas verdes*50) -- */
@@ -1862,7 +1952,8 @@ async function learnFinds(){let fs=[];try{fs=await fAll()}catch(e){}fs=fs.filter
 function showLearn(){const L0=st.learn;if(!L0){$('learnInfo').textContent='Aún no has ajustado el mapa con tus hallazgos.';return}
   const top=FK.map(([k,n])=>[n,L0.w[k]]).sort((a,b)=>b[1]-a[1]);
   $('learnInfo').innerHTML=`Ajustado con ${L0.n} hallazgos. Lo que más te da: ${top.filter(x=>x[1]>1.1).map(x=>`<b>${x[0]}</b> (×${x[1].toFixed(1).replace('.',',')})`).join(', ')||'ningún factor destaca todavía'}. El mapa de calor al tocar y las Mejores zonas ya usan este ajuste.`}
-function learnAdj(f){const L0=st.learn;if(!L0||!f)return 1;let a=0,b=0;for(const [k] of FK){const v=k==='t'?1-f[k]:f[k];a+=v*(L0.w[k]||1);b+=v}return b?Math.max(.6,Math.min(1.5,a/b)):1}
+function learnAdj(f){return hallAdj(f)*sueloAdj(f)}
+function hallAdj(f){const L0=st.learn;if(!L0||!f)return 1;let a=0,b=0;for(const [k] of FK){const v=k==='t'?1-f[k]:f[k];a+=v*(L0.w[k]||1);b+=v}return b?Math.max(.6,Math.min(1.5,a/b)):1}
 $('bLearn').onclick=learnFinds;$('bLearnOff').onclick=()=>{delete st.learn;persist();showLearn()};showLearn();
 /* -- zona de seguridad visible o no -- */
 $('ov_zone')&&($('ov_zone').onchange=e=>{st.zone=e.target.checked;persist();renderSites()});
@@ -2073,11 +2164,210 @@ $('rsSave').onclick=async()=>{const pos=gpsOn&&last?last:[map.getCenter().lat,ma
   await loadSiteFiles();closeSheets();$('rsNote').value='';$('rsFoto').value='';document.querySelectorAll('[data-rs]').forEach(c=>c.checked=false);
   toast('Guardado. Zona roja creada: no detectes aquí y comunícalo en 48 h.')};
 
+/* ==== mejoras v41 ==== */
+const avisoEn=(la,lo)=>danger(la,lo)||docsAviso(la,lo)||__zonaAviso(la,lo,2)||__t73Aviso(la,lo)||__prensaAviso(la,lo)||__playaAviso(la,lo)||__zonaAviso(la,lo,1)||paradaEn(la,lo);
+const cargaAvisos=()=>Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),plLoad(),antLoad()]);
+const metros=d=>d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',',')+' km';
+const aqui=()=>gpsOn&&last?{lat:last[0],lon:last[1]}:(c=>({lat:c.lat,lon:c.lng}))(map.getCenter());
+const irA=(la,lo,f)=>{follow=false;closeSheets();map.closePopup();map.setView([la,lo],17);setTimeout(()=>f?f():verTap(L.latLng(la,lo)),450)};
+// botones que salen en las fichas del mapa
+const accHtml=(la,lo)=>`<div class="acc41">${[['suelo','Mirar el suelo'],['coche','Dónde aparcar'],['vs','Comparar'],['par','Parecidos'],['hist','Historia']].map(([k,t])=>`<button data-acc="${k}" data-ll="${la.toFixed(6)},${lo.toFixed(6)}">${t}</button>`).join('')}</div>`;
+const ACC={suelo:(a,b)=>sueloOpen(null,a,b),coche:(a,b)=>cocheVer(a,b),vs:(a,b)=>vsAdd({la:a,lo:b}),par:(a,b)=>parOpen([[a,b]]),hist:(a,b)=>histOpen(a,b)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-acc]');if(!b)return;const [la,lo]=b.dataset.ll.split(',').map(Number);ACC[b.dataset.acc](la,lo)});
+
+/* -- 1. mirar el suelo: lo que se ve antes de sacar el detector -- */
+let suelo=load('suelo',[]);const sueloLayer=L.layerGroup().addTo(map);let suE=null;
+const SRES={sigue:['Sigue','#6fbf5a'],prueba:['Haz una prueba corta','#f0a030'],vete:['Vete a otro','#c9603f'],duda:['Para y sal de dudas','#e5483b'],para:['Para: no detectes aquí','#e5483b']};
+const SUQ=[['cer','¿Cuánta cerámica ves?',[['no','Nada'],['algo','Algo'],['mucha','Mucha']]],['tipo','¿Cómo es?',[['mod','De hace 100-200 años'],['ns','No lo sé'],['ant','Antigua']]],['bas','¿Cuánta basura ves? (plástico, latas, escombro)',[['no','Nada'],['algo','Algo'],['mucha','Mucha']]]];
+const SUPR={'':'Todavía no he probado',buenas:'La prueba salió bien',basura:'Solo salió basura',nada:'No salió nada'};
+function sueloRes(o){const {cer,tipo,bas}=o;if(!cer||!bas||(cer!=='no'&&!tipo))return null;
+  if(cer!=='no'&&tipo==='ant')return['para',cer==='mucha'?'Mucha cerámica antigua junta puede ser un yacimiento sin catalogar. No recojas nada: haz una foto, apunta el sitio y avisa a Patrimonio Cultural.':'Un trozo antiguo puede haber llegado de lejos, pero también ser el borde de un yacimiento. No saques el detector. Mira alrededor sin recoger nada y, si hay más, avisa a Patrimonio Cultural.'];
+  if(cer==='mucha'&&tipo==='ns')return['duda','Hay mucha y no sabes de cuándo es. Mírala en la guía de cerámica antes de sacar el detector. Si no lo tienes claro, déjalo.'];
+  if(cer==='algo'&&tipo==='ns')return['duda','No sabes de cuándo es esa cerámica. Compárala con la guía antes de sacar el detector. Si no lo tienes claro, trátala como antigua y déjalo.'];
+  if(bas==='mucha')return['vete','Con tanta basura vas a sacar chapas y latas. Hay bancales mejores.'];
+  if(cer==='mucha')return bas==='no'?['sigue','Hubo gente aquí hace 100 o 200 años y casi no hay basura de ahora. Buen sitio.']:['prueba','Buena señal, pero hay algo de basura. Pasa el detector en X, de esquina a esquina, unos 15 minutos.'];
+  if(cer==='algo')return bas==='no'?['sigue','Algo de cerámica y suelo limpio: merece la pena.']:['prueba','Ni bien ni mal. Pasa el detector en X, de esquina a esquina, unos 15 minutos, y decide.'];
+  return bas==='no'?['prueba','Suelo limpio, pero sin señales de gente. Dale una prueba corta en X, unos 15 minutos.']:['vete','Sin cerámica y con basura: poco que ganar.']}
+function sueloPinta(){for(const [k,,ops] of SUQ){const d=$('su_'+k);d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===suE[k]))}
+  $('suTipo').style.display=suE.cer&&suE.cer!=='no'?'':'none';const r=sueloRes(suE),o=$('suOut');
+  if(!r){o.innerHTML='<p class="small">Contesta y te digo qué hacer.</p>';return}
+  const [t,c]=SRES[r[0]],stop=r[0]==='para'||r[0]==='duda';
+  o.innerHTML=`<div style="border-left:8px solid ${c};padding:4px 0 6px 12px;margin:10px 0"><div style="font-size:24px;font-weight:800;line-height:1.15;color:${c}">${t}</div><div style="margin-top:4px">${esc(r[1])}</div></div>${stop?`<div class="row"><button data-abre2="sCer">Ver la guía de cerámica</button>${r[0]==='para'?'<button class="red" id="suParar">Avisar a Patrimonio y marcar zona roja</button>':''}</div>`:''}`;
+  o.querySelectorAll('[data-abre2]').forEach(b=>b.onclick=()=>openSheet('sCer'));const p=$('suParar');if(p)p.onclick=()=>{sueloGuarda();$('bRestos').click()}}
+function sueloOpen(id,la,lo){const v=suelo.find(x=>x.id===id);suE=v?{...v}:{id:'g'+Date.now(),t:Date.now(),la,lo,cer:'',tipo:'',bas:'',pr:'',note:''};
+  $('suPr').value=suE.pr||'';$('suNote').value=suE.note||'';$('suDel').style.display=v?'':'none';$('suPos').textContent=`${suE.la.toFixed(5)}, ${suE.lo.toFixed(5)} · ${new Date(suE.t).toLocaleString('es-ES')}`;
+  $('suAv').innerHTML='';const sid=suE.id;cargaAvisos().then(()=>{const a=avisoEn(suE.la,suE.lo);if(suE.id===sid&&a&&!(v&&a.su===v.id))$('suAv').innerHTML=`<div class="legal">${esc(a.t)}</div>`});
+  sueloPinta();openSheet('sSuelo')}
+function sueloGuarda(){const r=sueloRes(suE);if(!r){toast('Contesta las preguntas primero');return false}
+  if(suE.cer==='no')suE.tipo='';Object.assign(suE,{r:r[0],pr:$('suPr').value,note:$('suNote').value.trim()});const i=suelo.findIndex(x=>x.id===suE.id);i>=0?suelo[i]=suE:suelo.push(suE);save('suelo',suelo);
+  sueloFac();renderSuelo();return true}
+// sin cobertura no hay datos del mapa de calor: se completan al volver la conexión o al abrir la app
+async function sueloFac(){let n=0;for(const o of suelo.filter(o=>!o.f)){const f=await Promise.resolve(facAt(o.la,o.lo)).catch(()=>null);if(f){o.f={p:f.p,t:f.t,r:f.r,c:f.c,n:f.n};n++}}if(n){save('suelo',suelo);renderSuelo()}}
+addEventListener('online',()=>setTimeout(sueloFac,3000));setTimeout(sueloFac,4000);
+// un sitio parado por cerámica antigua no se vuelve a proponer
+function paradaEn(la,lo){for(const o of suelo)if((o.r==='para'||o.r==='duda')&&Math.hypot(...toXY(o.la,o.lo,la,lo))<(o.r==='para'?200:60))return{lvl:2,su:o.id,t:o.r==='para'?'Aquí apuntaste cerámica antigua. No detectes.':'Aquí apuntaste cerámica sin saber de cuándo es. Aclara eso antes.'};return null}
+const sueloCerca=(la,lo,d=60)=>suelo.map(o=>({o,d:Math.hypot(...toXY(o.la,o.lo,la,lo))})).filter(q=>q.d<d).sort((a,b)=>a.d-b.d)[0]?.o||null;
+const sueloTxt=o=>`cerámica: ${{no:'nada',algo:'algo',mucha:'mucha'}[o.cer]}${o.cer!=='no'?{mod:' (100-200 años)',ns:' (no sé de cuándo)',ant:' (antigua)'}[o.tipo]:''} · basura: ${{no:'nada',algo:'algo',mucha:'mucha'}[o.bas]}${o.pr?' · '+SUPR[o.pr].toLowerCase():''}`;
+function renderSuelo(){sueloLayer.clearLayers();for(const o of suelo)L.marker([o.la,o.lo],{icon:L.divIcon({className:'lbl',html:`<span class="suM" style="background:${SRES[o.r][1]}">${{sigue:'✓',prueba:'?',vete:'✕',duda:'!',para:'!'}[o.r]}</span>`,iconSize:[0,0]})}).on('click',()=>sueloOpen(o.id)).addTo(sueloLayer);
+  const c=aqui(),l=suelo.map(o=>({...o,d:Math.hypot(...toXY(o.la,o.lo,c.lat,c.lon))})).sort((a,b)=>b.t-a.t);
+  $('sueloList').innerHTML=l.length?l.map(o=>`<div class="cand"><span class="dot" style="background:${SRES[o.r][1]}"></span><span class="t">${SRES[o.r][0]} · a ${metros(o.d)}<br><span class="small">${new Date(o.t).toLocaleDateString('es-ES')} · ${esc(sueloTxt(o))}</span></span><button data-su="${esc(o.id)}">Ver</button></div>`).join(''):'<p class="small">Aún no has apuntado ningún suelo.</p>';
+  $('sueloList').querySelectorAll('[data-su]').forEach(b=>b.onclick=()=>{const o=suelo.find(x=>x.id===b.dataset.su);follow=false;map.setView([o.la,o.lo],17);sueloOpen(o.id)});sueloInfo()}
+{for(const [k,q,ops] of SUQ)$(k==='tipo'?'suTipo':'su'+k).innerHTML=`<h3>${q}</h3><div class="tri" id="su_${k}" role="group" aria-label="${q}">${ops.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</div>`;
+  for(const [k] of SUQ)$('su_'+k).querySelectorAll('button').forEach(b=>b.onclick=()=>{suE[k]=b.dataset.v;sueloPinta()});
+  $('suPr').innerHTML=Object.entries(SUPR).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}
+$('suSave').onclick=()=>{if(sueloGuarda()){closeSheets();toast('Guardado. La app aprende de lo que apuntas.')}};
+$('suDel').onclick=()=>{const b=$('suDel');if(!confirmSoft(b))return;suelo=suelo.filter(x=>x.id!==suE.id);save('suelo',suelo);renderSuelo();closeSheets()};
+$('bSuelo').onclick=$('bSuelo2').onclick=()=>{const c=aqui();sueloOpen(null,c.lat,c.lon)};
+
+/* -- 2. aprender también de los bancales malos. Los sitios con cerámica antigua o dudosa NO cuentan: la app no aprende a buscar yacimientos -- */
+const suBien=o=>o.r!=='para'&&o.r!=='duda'&&o.tipo!=='ant'&&(o.pr==='buenas'||(o.r==='sigue'&&!o.pr&&o.tipo==='mod')),suMal=o=>o.r!=='para'&&o.r!=='duda'&&(o.pr==='nada'||o.pr==='basura'||(o.r==='vete'&&o.pr!=='buenas'));
+let suCab=null,suCaK='';
+function suDatos(){const k=JSON.stringify(suelo.map(o=>[o.id,o.r,o.pr,o.tipo,!!o.f]));if(k!==suCaK){suCaK=k;const c=suelo.filter(o=>o.f);suCab={b:c.filter(suBien).map(o=>o.f),m:c.filter(suMal).map(o=>o.f)}}return suCab}
+const sueloVale=()=>{if(st.sueloNo)return false;const d=suDatos();return d.m.length>=2&&d.m.length+d.b.length>=3};
+function sueloAdj(f){if(!f||!sueloVale())return 1;const d=suDatos(),sim=q=>Math.exp(-FK.reduce((s,[k])=>s+(f[k]-q[k])**2,0)/5/(2*.16**2)),B=d.b.reduce((s,q)=>s+sim(q),0),M=d.m.reduce((s,q)=>s+sim(q),0);
+  return M>B?1-.45*(M-B)/(M+B+.6):1+.2*(B-M)/(M+B+.6)}
+function sueloInfo(){const d=suDatos(),n=d.b.length+d.m.length;$('sueloInfo').innerHTML=st.sueloNo?'Ahora no se usa lo apuntado.':sueloVale()?`Aprendiendo de <b>${d.m.length}</b> malos y <b>${d.b.length}</b> buenos. Los sitios que se parecen a los malos bajan en Mejores zonas y en la ficha del mapa de calor.`:`Llevas ${d.m.length} malos y ${d.b.length} buenos. Empieza a contar con 3 sitios, 2 de ellos malos.`;$('bSueloNo').textContent=st.sueloNo?'Volver a usar lo apuntado':'No usar lo apuntado'}
+$('bSueloNo').onclick=()=>{st.sueloNo=!st.sueloNo;persist();sueloInfo()};
+
+/* -- lectura rápida de los datos de los mapas, para buscar en muchos puntos a la vez -- */
+const crudo=new WeakMap(),pxDe=g=>{let d=crudo.get(g);if(!d){d=g.getImageData(0,0,256,256).data;crudo.set(g,d)}return d};
+const XY=(la,lo,z)=>{const n=2**z;return[(lo+180)/360*n,(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n]},LL=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI-2*Math.PI*y/n))*180/Math.PI,x/n*360-180]};
+const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],rel:[15,(x,y)=>dataTile(`tiles/rellenof/15/${x}/${y}.png?v=6`,x+'/'+y)],c5:[15,(x,y)=>dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y)],fr:[15,(x,y)=>dataTile(`tiles/frutalesf/15/${x}/${y}.png?v=1`,'fr'+x+'/'+y)],ar:[14,(x,y)=>dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y)]};
+// lector(caja [s,o,n,e], capas): baja lo necesario y devuelve una función que lee cualquier punto sin esperar
+async function lector(b,ks){const M={};await Promise.all(ks.map(async k=>{const [z,f]=CAPD[k],m=M[k]=new Map(),[x0,y0]=XY(b[2],b[1],z),[x1,y1]=XY(b[0],b[3],z),J=[];
+    for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)J.push(f(x,y).then(g=>{if(g)m.set(x+'/'+y,pxDe(g))}));await Promise.all(J)}));
+  return(k,la,lo)=>{const [fx,fy]=XY(la,lo,CAPD[k][0]),x=Math.floor(fx),y=Math.floor(fy),d=M[k].get(x+'/'+y);if(!d)return null;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4;return[d[i],d[i+1],d[i+2]]}}
+const facDe=(A,B)=>({s:A[0]/255,p:Math.min(1,A[1]/255/.35),t:A[2]/255,r:B[0]/255,c:B[1]/255,n:B[2]/255});
+
+/* -- 4. filtro a medida -- */
+const FIL=[['rel','Sin tierra echada','Riesgo de relleno por debajo de 40',['rel','fr']],['p56','Igual que en 1956','El campo se parece a la foto antigua',[]],['bas','Poca basura moderna','Lejos de carreteras, casas e invernaderos',[]],['cam','Cerca de caminos antiguos','Caminos viejos, cañadas y bordes de rambla',[]],['c56','Pegado a un camino principal de 1956','Que hoy no esté asfaltado',['c5']],['ram','Junto a rambla','Donde las riadas dejaron tierra',[]],['ara','Se labra a menudo','3 o más de las 5 últimas campañas. Solo hay datos de Cartagena y alrededores',['ar']],['fru','Mismos árboles que en 1956','Frutales viejos. No hay datos en Murcia, Los Alcázares, Lorca ni Alhama',['fr']]];
+st.fil=st.fil||{rel:1,p56:1,bas:1};
+const filOn=()=>FIL.filter(f=>st.fil[f[0]]),filCapas=()=>[...new Set(filOn().flatMap(f=>f[3]))];
+const facPasa=v=>v.s>.06&&(!st.fil.p56||v.p>=.5)&&(!st.fil.bas||v.t<.4)&&(!st.fil.cam||v.c>=.5)&&(!st.fil.ram||v.r>=.5);
+function datPasa(rd,la,lo){const F=st.fil,fr=F.rel||F.fru?rd('fr',la,lo):null,fijo=!!fr&&Math.round(fr[0]/40)===1&&fr[1]>=30&&fr[2]>=30;
+  if(F.rel){const r=rd('rel',la,lo);if(!r||!(r[0]|r[1]|r[2]))return false;if(r[0]/255>=(fijo?.7:.4))return false}
+  if(F.fru&&!fijo)return false;if(F.c56){const c=rd('c5',la,lo);if(!c||!c[0])return false}
+  if(F.ara){const a=rd('ar',la,lo);if(!a||!a[0]||Math.round((a[0]-1)/40)<3||a[1]/255>.85)return false}return true}
+const FilLayer=L.GridLayer.extend({createTile(c,done){const t=document.createElement('canvas');t.width=t.height=256;const N=64,P=4;
+  (async()=>{await cargaAvisos();const q=this._tileCoordsToBounds(c),b=[q.getSouth(),q.getWest(),q.getNorth(),q.getEast()],f=await lector(b,['a','b']),ok=new Uint8Array(N*N);let hay=0;const pt=(i,j)=>LL(c.x+(i+.5)/N,c.y+(j+.5)/N,c.z);
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const [la,lo]=pt(i,j),A=f('a',la,lo),B=A&&f('b',la,lo);if(B&&facPasa(facDe(A,B))){ok[j*N+i]=1;hay=1}}
+    const ks=filCapas();if(hay&&ks.length){const rd=await lector(b,ks);for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(ok[j*N+i]&&!datPasa(rd,...pt(i,j)))ok[j*N+i]=0}
+    // lo protegido se quita por cuadros de 8x8 (el borde se mira punto a punto)
+    if(hay)for(let j=0;j<N;j+=8)for(let i=0;i<N;i+=8){let n=0;for(let y=0;y<8;y++)for(let x=0;x<8;x++)n+=ok[(j+y)*N+i+x];if(!n)continue;const e=[[0,0],[7,0],[0,7],[7,7],[4,4]].map(([x,y])=>!!avisoEn(...pt(i+x,j+y))),s=e.filter(Boolean).length;if(!s)continue;for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(ok[(j+y)*N+i+x]&&(s===5||avisoEn(...pt(i+x,j+y))))ok[(j+y)*N+i+x]=0}
+    const g=t.getContext('2d');g.fillStyle='#12d6a0';for(let k=0;k<N*N;k++)if(ok[k])g.fillRect(k%N*P,Math.floor(k/N)*P,P,P);done(null,t)})().catch(e=>done(e,t));return t}});
+const filLayer=new FilLayer({pane:'over',opacity:.55,minZoom:14,maxZoom:21,maxNativeZoom:16});
+function filPinta(){$('filOps').innerHTML=FIL.map(([k,t,d])=>`<label class="ck"><input type="checkbox" data-fil="${k}"${st.fil[k]?' checked':''}><span>${t}<br><span class="small">${d}</span></span></label>`).join('');
+  $('filOps').querySelectorAll('[data-fil]').forEach(i=>i.onchange=()=>{i.checked?st.fil[i.dataset.fil]=1:delete st.fil[i.dataset.fil];persist();$('filList').innerHTML='';if(filAct)filLayer.redraw()});$('bFilMap').textContent=filAct?'Quitar del mapa':'Pintar en el mapa'}
+function filPon(on){filAct=on;if(on){if(!filOn().length){toast('Marca al menos una cosa');filAct=false;return false}filLayer.addTo(map);filLayer.redraw();if(map.getZoom()<14)map.setZoom(14)}else map.removeLayer(filLayer);faseBtns();filPinta();return true}
+$('bFil').onclick=()=>{openSheet('sFil');filPinta()};
+$('bFilMap').onclick=()=>{if(filAct)filPon(false);else{if(st.fase)fase(st.fase);if(filPon(true)){closeSheets();toast('En verde, lo que cumple todo')}}};
+// puntos que cumplen, del mapa de factores hacia dentro. vale(f)=nota o -1; luego se miran relleno, avisos y veredicto
+async function rastrea(o,km,vale,mira,max,sep){await cargaAvisos();const R=km*1000,dy=R/110574,dx=R/(111320*Math.cos(o.lat*Math.PI/180)),b=[o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx],f=await lector(b,['a','b']);
+  const [x0,y0]=XY(b[2],b[1],12),[x1,y1]=XY(b[0],b[3],12),C=[];for(let y=Math.floor(y0*256);y<=y1*256;y++)for(let x=Math.floor(x0*256);x<=x1*256;x++){const [la,lo]=LL((x+.5)/256,(y+.5)/256,12),d=Math.hypot(...toXY(la,lo,o.lat,o.lon));if(d>R)continue;const A=f('a',la,lo),B=A&&f('b',la,lo);if(!B)continue;const v=facDe(A,B),q=vale(v,d);if(q>=0)C.push({lat:la,lon:lo,f:v,q,d})}
+  C.sort((a,b)=>b.q-a.q);const out=[],G=new Map(),k=(a,b)=>Math.floor(a*110574/sep)+','+Math.floor(b*88000/sep);let mir=0;
+  const libre=c=>{const i=Math.floor(c.lat*110574/sep),j=Math.floor(c.lon*88000/sep);for(let a=-1;a<=1;a++)for(let e=-1;e<=1;e++)for(const p of G.get((i+a)+','+(j+e))||[])if(Math.hypot(...toXY(p.lat,p.lon,c.lat,c.lon))<sep)return false;return true};
+  for(let i=0;i<C.length&&out.length<max&&mir<400;){const L0=[];while(i<C.length&&L0.length<16){const c=C[i++];if(!libre(c)||L0.some(p=>Math.hypot(...toXY(p.lat,p.lon,c.lat,c.lon))<sep))continue;L0.push(c)}
+    mir+=L0.length;const r=await Promise.all(L0.map(async c=>{if(avisoEn(c.lat,c.lon)||!await mira(c))return false;c.v=await veredicto(cercaDe(c.lat,c.lon));return c.v.r!=='Descartar'}));
+    L0.forEach((c,j)=>{if(r[j]&&out.length<max){out.push(c);const q=k(c.lat,c.lon);G.set(q,[...(G.get(q)||[]),c])}})}
+  return out}
+const fila=(t,i,tit,sub)=>`<div class="cand"><span class="dot" style="background:${VCOL[t.v.r]}"></span><span class="t">${tit}<br><span class="small">${sub}</span></span><button data-ir="${i}">Ver</button></div>`;
+const filas=(el,l,f,vacio)=>{el.innerHTML=l.length?l.map(f).join(''):`<p class="small">${vacio}</p>`;el.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{const t=l[+b.dataset.ir];irA(t.lat,t.lon)})};
+const enPunto=async(la,lo)=>lector([la-1e-6,lo-1e-6,la+1e-6,lo+1e-6],filCapas());
+let ocupa41=false;const unaVez=f=>async()=>{if(ocupa41){toast('Espera, sigo buscando');return}ocupa41=true;try{await f()}catch(e){toast('No he podido terminar la búsqueda. Prueba con mejor cobertura.')}finally{ocupa41=false}};
+$('bFilList').onclick=unaVez(async()=>{const el=$('filList');if(!filOn().length){toast('Marca al menos una cosa');return}el.innerHTML='<p class="small">Buscando…</p>';
+  const l=await rastrea(aqui(),6,(v,d)=>facPasa(v)?v.s*learnAdj(v)+.15*(1-d/6000):-1,async c=>{const rd=await enPunto(c.lat,c.lon);return datPasa(rd,c.lat,c.lon)},20,250);
+  filas(el,l,(t,i)=>fila(t,i,`${t.v.r} · nota ${Math.round(Math.min(1,t.f.s*learnAdj(t.f))*100)} · a ${metros(t.d)}`,'Cumple todo lo que has marcado'),'Nada cumple todo a menos de 6 km. Quita alguna condición o mueve el mapa.')});
+
+/* -- 5. bancales parecidos a este -- */
+let parP=null;
+async function parOpen(ps){await cargaAvisos();const c=bCenter(ps);if(avisoEn(...c)?.lvl===2){toast('Está en zona protegida: no busco parecidos a este');return}
+  parP=ps;$('parList').innerHTML='';openSheet('sPar');$('bPar').click()}
+$('bPar').onclick=unaVez(async()=>{if(!parP)return;const el=$('parList'),c=bCenter(parP);el.innerHTML='<p class="small">Buscando…</p>';
+  const V=(await Promise.all(dentroDe(parP).slice(0,12).map(p=>facAt(...p)))).filter(Boolean),R=(await Promise.all(dentroDe(parP).slice(0,12).map(p=>relAt(...p)))).filter(Boolean);
+  if(!V.length){el.innerHTML='<p class="small">Ese sitio cae fuera de la zona calculada.</p>';return}
+  const m={};for(const [k] of FK)m[k]=V.reduce((s,v)=>s+v[k],0)/V.length;const rr=R.length?R.reduce((s,v)=>s+v.i,0)/R.length:null,dis=v=>Math.sqrt(FK.reduce((s,[k])=>s+(v[k]-m[k])**2,0)/5);
+  $('parRef').innerHTML=FK.map(([k,n])=>`${n[0].toUpperCase()+n.slice(1)}: <b>${lvl(m[k])}</b>`).join(' · ')+(rr!==null?` · Relleno: <b>${Math.round(rr*100)}/100</b>`:'');
+  const l=await rastrea({lat:c[0],lon:c[1]},8,(v,d)=>v.s>.06&&d>200&&dis(v)<.2?1-dis(v):-1,async t=>{const r=await relAt(t.lat,t.lon);t.rel=r;return!r||r.i<.7&&(rr===null||r.i<Math.max(.4,rr+.15))},15,300);
+  filas(el,l,(t,i)=>fila(t,i,`${Math.round(t.q*100)} % parecido · ${t.v.r}`,`a ${metros(t.d)} de ese sitio${t.rel?` · relleno ${Math.round(t.rel.i*100)}/100`:' · relleno sin medir'}`),'No hay ninguno que se le parezca a menos de 8 km.')});
+
+/* -- 3. recién labrados y buenos cerca -- */
+$('bLab').onclick=unaVez(async()=>{const el=$('labList');if(!navigator.onLine){el.innerHTML='<p class="small">Hace falta conexión: mira el satélite de estos días.</p>';return}
+  const o=aqui();el.innerHTML='<p class="small">Eligiendo los buenos de la zona…</p>';
+  const l=await rastrea(o,8,(v,d)=>{const s=v.s*learnAdj(v);return s>=.5?s+.4*(1-d/8000):-1},async c=>{const r=await relAt(c.lat,c.lon);return!r||r.i<.7},60,250);
+  let n=0,nulos=0;const J=[...l];const w=async()=>{while(J.length){const t=J.shift();t.s2=await s2At(t.lat,t.lon);if(!t.s2)nulos++;n++;if(n%5===0)el.innerHTML=`<p class="small">Mirando el satélite: ${n} de ${l.length}…</p>`}};await Promise.all([w(),w(),w(),w(),w()]);
+  if(l.length&&nulos===l.length){el.innerHTML='<p class="small">El satélite no contesta ahora. Prueba más tarde.</p>';return}
+  const A=l.filter(t=>/recién/.test(t.s2||'')),B=l.filter(t=>/^suelo desnudo/.test(t.s2||'')),f=await s2Date(o.lat,o.lon);A.forEach(t=>t.nv=1);const T=[...A,...B].sort((a,b)=>(b.nv||0)-(a.nv||0)||a.d-b.d);
+  filas(el,T,(t,i)=>fila(t,i,`${t.nv?'<b style="color:#ff8a3a">Recién labrado</b>':'Suelo desnudo'} · ${t.v.r} · a ${metros(t.d)}`,`Nota ${Math.round(Math.min(1,t.f.s*learnAdj(t.f))*100)}${t.nv?'':' · labrado, no se sabe si hace poco'}`),'Ninguno de los buenos de esta zona sale labrado ahora.');
+  el.insertAdjacentHTML('afterbegin',`<p class="small">Mirados ${l.length} sitios buenos a menos de 8 km${f?`, con la imagen del ${f}`:''}.${nulos?` En ${nulos} el satélite no ha contestado.`:''} Compruébalo al llegar: con cultivo sembrado no se entra.</p>`)});
+
+/* -- 7. aparcar en asfalto (tiles/asfalto/12: carreteras asfaltadas del IGN, sin autovías) -- */
+const asfM=new Map(),cocheLayer=L.layerGroup().addTo(map);
+function asfTile(x,y){const k=x+'/'+y;if(!asfM.has(k))asfM.set(k,fetch(`tiles/asfalto/12/${k}.json?v=1`).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).catch(()=>{asfM.delete(k);return null}));return asfM.get(k)}
+async function asfAt(la,lo){const [fx,fy]=XY(la,lo,12),x=Math.floor(fx),y=Math.floor(fy),J=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const dx=a<0?fx-x:a>0?x+1-fx:0,dy=b<0?fy-y:b>0?y+1-fy:0;if(Math.hypot(dx,dy)*7700<3000)J.push([x+a,y+b])}
+  let m=null,sin=false;for(const [X,Y] of J){const t=await asfTile(X,Y);if(!t){sin=true;continue}const [la0,lo0]=LL(X,Y+1,12);for(const l of t){let cx=l[0],cy=l[1],p=toXY(la0+cy/1e5,lo0+cx/1e5,la,lo);for(let i=2;i<l.length;i+=2){cx+=l[i];cy+=l[i+1];const q=toXY(la0+cy/1e5,lo0+cx/1e5,la,lo),dx=q[0]-p[0],dy=q[1]-p[1],L2=dx*dx+dy*dy,u=L2?Math.max(0,Math.min(1,-(p[0]*dx+p[1]*dy)/L2)):0,X1=p[0]+u*dx,Y1=p[1]+u*dy,d=Math.hypot(X1,Y1);if(!m||d<m.d)m={d,x:X1,y:Y1};p=q}}}
+  if(!m||m.d>3000)return sin&&!m?null:{lejos:1};return{d:m.d,la:la+m.y/110574,lo:lo+m.x/(111320*Math.cos(la*Math.PI/180))}}
+const rutaA=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la.toFixed(6)},${lo.toFixed(6)}`;
+const cocheTxt=a=>!a?'No he podido mirar las carreteras: hace falta conexión.':a.lejos?'No hay asfalto a menos de 3 km en los datos de la app.':`Asfalto más cercano a <b>${metros(a.d)}</b> en línea recta (andando, unos ${Math.max(1,Math.round(a.d*1.3/70))} minutos).`;
+async function cocheVer(la,lo){map.closePopup();closeSheets();const a=await asfAt(la,lo);cocheLayer.clearLayers();if(!a||a.lejos){toast(cocheTxt(a).replace(/<[^>]+>/g,''));return}
+  L.polyline([[a.la,a.lo],[la,lo]],{color:'#fff',weight:6,opacity:.8,interactive:false}).addTo(cocheLayer);L.polyline([[a.la,a.lo],[la,lo]],{color:'#2f80ed',weight:3,dashArray:'7 7',interactive:false}).addTo(cocheLayer);
+  const m=L.marker([a.la,a.lo],{icon:L.divIcon({className:'lbl',html:'<span class="suP">P</span>',iconSize:[0,0]})}).addTo(cocheLayer);follow=false;map.fitBounds([[a.la,a.lo],[la,lo]],{padding:[60,170],maxZoom:17});
+  m.bindPopup(`<b>Aparca por aquí</b><div class="small" style="margin:4px 0">${cocheTxt(a)} La línea recta no mira vallas, ramblas ni fincas. Comprueba que se puede parar sin estorbar.</div><a class="btn" href="${rutaA(a.la,a.lo)}" target="_blank" rel="noopener"><button class="acc" style="width:100%">Llévame al asfalto</button></a><div class="row" style="margin-bottom:0"><a class="btn" href="${rutaA(la,lo)}" target="_blank" rel="noopener" style="color:inherit"><button style="width:100%;color:inherit">Hasta el sitio</button></a><button id="cocheX">Quitar</button></div>`,popOpt());
+  m.on('popupopen',()=>setTimeout(()=>{const x=$('cocheX');if(x)x.onclick=()=>{map.closePopup();cocheLayer.clearLayers()}},30));setTimeout(()=>m.openPopup(),450)}
+// en la ficha y en la lista de bancales, la ruta lleva al asfalto
+async function bancRuta(ce,a1,txt){const a=await asfAt(...ce);if(a&&!a.lejos)a1.href=rutaA(a.la,a.lo);if(txt)txt.innerHTML=cocheTxt(a)+(a&&!a.lejos?' <b>Cómo llegar</b> te lleva a ese punto.':' <b>Cómo llegar</b> te lleva al bancal.')}
+
+/* -- 6. comparar bancales -- */
+let vs=load('vs',[]);
+function vsAdd(o){if(vs.some(q=>Math.hypot(...toXY(q.la,q.lo,o.la,o.lo))<15)){toast('Ese ya está');openVs();return}if(vs.length>=3){toast('Ya hay 3: quita uno');openVs();return}vs.push({n:o.n||'Sitio '+(vs.length+1),la:o.la,lo:o.lo,pts:o.pts});save('vs',vs);map.closePopup();openVs()}
+function openVs(){openSheet('sVs');vsPinta()}
+let vsN=0;async function vsPinta(){const id=++vsN,c=aqui();const ya=(la,lo)=>vs.some(q=>Math.hypot(...toXY(q.la,q.lo,la,lo))<15);
+  const L1=[...bancs.map(b=>{const e=bCenter(b.pts);return{n:b.n||'Bancal sin nombre',la:e[0],lo:e[1],pts:b.pts}}),...cands.map(k=>({n:k.n||'Candidato',la:k.lat,lo:k.lon}))].filter(o=>!ya(o.la,o.lo)).map(o=>({...o,d:Math.hypot(...toXY(o.la,o.lo,c.lat,c.lon))})).sort((a,b)=>a.d-b.d).slice(0,12);
+  $('vsPon').innerHTML=vs.length<3&&L1.length?`<p class="small">Añade de los que tienes guardados:</p><div class="chips">${L1.map((o,i)=>`<button data-vp="${i}">+ ${esc(o.n)}</button>`).join('')}</div>`:'';$('vsPon').querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>vsAdd(L1[+b.dataset.vp]));
+  $('vsMap').innerHTML=vs.length<3?'<p class="small">O toca un sitio del mapa y pulsa <b>Comparar</b> en su ficha.</p>':'';
+  if(!vs.length){$('vsTab').innerHTML='<p>Elige 2 o 3 sitios y los verás uno al lado del otro.</p>';return}$('vsTab').innerHTML='<p class="small">Mirando los mapas…</p>';
+  const D=await Promise.all(vs.map(async o=>{const ps=o.pts?dentroDe(o.pts).slice(0,16):cercaDe(o.la,o.lo),[v,f,r,ar,fr,c5,as]=await Promise.all([veredicto(ps,o.pts||[]),Promise.all(ps.map(p=>facAt(...p))),Promise.all(ps.map(p=>relAt(...p))),aradoAt(o.la,o.lo),frutAt(o.la,o.lo),cam56At(o.la,o.lo),asfAt(o.la,o.lo)]),M=(a,k)=>{a=a.filter(Boolean);return a.length?a.reduce((s,q)=>s+q[k],0)/a.length:null};
+    const F={};for(const k of['s','p','t','r','c','n'])F[k]=M(f,k);return{o,v,F,r:M(r,'i'),ar,fr,c5,as,su:sueloCerca(o.la,o.lo)}}));if(id!==vsN)return;
+  const pc=x=>x===null?'–':Math.round(x*100)+'/100',mej=(vals,mayor)=>{const q=vals.filter(x=>x!==null);if(q.length<2)return-1;const m=mayor?Math.max(...q):Math.min(...q);return q.filter(x=>x===m).length===1?vals.indexOf(m):-1},ord={Bueno:3,Dudoso:2,'Sin datos':1,Descartar:0};
+  const F=[['Veredicto',d=>`<b style="color:${VCOL[d.v.r]}">${d.v.r}</b>`,d=>ord[d.v.r],1],['Nota del mapa de calor',d=>pc(d.F.s===null?null:Math.min(1,d.F.s*learnAdj(d.F))),d=>d.F.s===null?null:Math.round(Math.min(1,d.F.s*learnAdj(d.F))*100),1],['Riesgo de relleno',d=>pc(d.r),d=>d.r===null?null:Math.round(d.r*100),0],['Igual que en 1956',d=>d.F.p===null?'–':lvl(d.F.p),d=>d.F.p===null?null:Math.round(d.F.p*20),1],['Basura moderna',d=>d.F.t===null?'–':lvl(d.F.t),d=>d.F.t===null?null:Math.round(d.F.t*20),0],['Caminos antiguos',d=>d.F.c===null?'–':lvl(d.F.c),d=>d.F.c===null?null:Math.round(d.F.c*20),1],['Camino principal de 1956',d=>d.c5?'sí, nota '+d.c5.n:'no',d=>d.c5?d.c5.n:0,1],['Arado',d=>d.ar?d.ar.bare>.85?'siempre desnudo':d.ar.n+' de 5 años':'–',d=>d.ar&&d.ar.bare<=.85?d.ar.n:null,1],['Árboles',d=>d.fr?FRUT[d.fr.c][1]:'–'],['Desde el asfalto',d=>d.as&&!d.as.lejos?metros(d.as.d):d.as?'más de 3 km':'–',d=>d.as?d.as.lejos?9999:Math.round(d.as.d):null,0],['Distancia a ti',d=>metros(Math.hypot(...toXY(d.o.la,d.o.lo,c.lat,c.lon)))],['Suelo que viste',d=>d.su?`<b style="color:${SRES[d.su.r][1]}">${SRES[d.su.r][0]}</b>`:'sin mirar']];
+  $('vsTab').innerHTML=`<div style="overflow-x:auto"><table class="vs"><tr><th></th>${D.map((d,i)=>`<th>${esc(d.o.n)}<div class="row" style="gap:4px;margin:4px 0 0"><button data-vv="${i}">Ver</button><button data-vx="${i}" aria-label="Quitar">✕</button></div></th>`).join('')}</tr>${F.map(([t,h,val,may])=>{const g=val?mej(D.map(val),may):-1,H=D.map(h),gan=g>=0&&H.some(x=>x!==H[g])?H[g]:null;return`<tr><td>${t}</td>${H.map(x=>`<td${gan!==null&&x===gan?' class="g"':''}>${x}</td>`).join('')}</tr>`}).join('')}</table></div>${D.length>1?'<p class="small">En verde, el mejor de cada fila.</p>':''}`;
+  $('vsTab').querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{vs.splice(+b.dataset.vx,1);save('vs',vs);vsPinta()});$('vsTab').querySelectorAll('[data-vv]').forEach(b=>b.onclick=()=>{const o=vs[+b.dataset.vv];irA(o.la,o.lo)})}
+$('bVs').onclick=openVs;
+
+/* -- 9. historia del sitio -- */
+let hiP=null,hiD=null;function hiLoad(){return hiP||(hiP=fetch('historia.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>hiD=j).catch(()=>{hiP=null;return null}))}
+// qué suele significar un nombre. De más concreto a más general; sale el primero que encaja
+const NOM=[[/^lo (?!de )/i,'«Lo» quiere decir «lo de»: la finca de una familia con ese apellido.'],[/\b(venta|ventorrillo|posada|mesón|parador)\b/i,'Sitio donde paraban carros y viajeros.'],[/\beras?\b/i,'Donde se trillaba el grano.'],[/\b(aljibes?|aljibicos?|aljibón)\b/i,'Depósito para guardar agua de lluvia. Allí se reunían gente y ganado.'],[/\b(pozos?|pocicos?|pocicas?|pocetas)\b/i,'Pozo de agua: sitio de parada.'],[/\b(norias?|ceñas?|aceñas?)\b/i,'Máquina para sacar agua de un pozo con un animal.'],[/\b(fuentes?|fuen\w*)\b/i,'Manantial.'],[/\b(balsas?|balsicas?|balsetas)\b/i,'Balsa para guardar agua.'],[/\bmolin(o|os|ico|ete)\b/i,'Molino. Los de viento de Cartagena son Bien de Interés Cultural: no detectes al lado.'],[/\b(cañadas?|vereda|cordel|colada|cañadica)\b/i,'Puede ser camino de ganado, o una vaguada ancha.'],[/\b(castillo|castillejos?|castellar|atalaya|alcalá|alcázar)\b/i,'Nombre de fortaleza o de vigía. Puede ser yacimiento: míralo en tu mapa antes de acercarte.'],[/\b(villar(es)?|tesoro|moros?|antigones|despoblado)\b/i,'Nombre que a veces recuerda restos antiguos. Puede ser yacimiento: no es sitio para detectar.'],[/\btorres?\b/i,'Torre de defensa o casa con torre. Las antiguas están protegidas.'],[/\b(ermita|san|santa|santo|virgen)\b/i,'Por una ermita o un santo.'],[/\b(calera|caleras)\b/i,'Horno de hacer cal.'],[/\b(tejera|tejar|horno|hornos)\b/i,'Horno de tejas, ladrillo o pan.'],[/\b(minas?|escorial|fundición|garbillo)\b/i,'Minería: puede haber escorias y metales pesados.'],[/\b(corral(es)?|majada|aprisco|paridera)\b/i,'Sitio de guardar ganado.'],[/\b(raiguero)\b/i,'Del catalán raiguer: terreno seco y quebradizo.'],[/\b(boquera)\b/i,'Por donde se metía el agua de la rambla en los bancales.'],[/\b(saladillo|salinas?|almarjal|marjal|charco|laguna|fangal)\b/i,'Terreno húmedo o salobre.'],[/\bramblas?|ramblizo|ramblar\b/i,'Cauce seco que lleva agua cuando llueve fuerte.'],[/\b(cabezos?|cabecicos?|cerro)\b/i,'Monte pequeño y suelto.'],[/\b(collado|puerto|portichuelo)\b/i,'Paso entre montes, por donde iban los caminos.'],[/\b(estrecho)\b/i,'Paso estrecho entre montes.'],[/\b(hoya|hondo|hondón|hondones)\b/i,'Terreno hundido, donde se junta la tierra.'],[/\b(lomas?|lometas?)\b/i,'Elevación suave y alargada.'],[/\b(rincón)\b/i,'Tierra recogida entre montes.'],[/\b(barranco|barranquillo)\b/i,'Cauce hondo y estrecho.'],[/\b(cañar|cañaveral|juncos?|junquera)\b/i,'Cañas o juncos: había agua cerca.'],[/\b(carrascas?|lentiscar|lentisco|palmer[oa]?|sabinar|algarrobo|garrofero|oliver\w*|olivar|almendros?|higueral?|pinos?|pinar|esparrillar)\b/i,'Por las plantas que había.'],[/\b(casas? de|cortijo|casería|casicas)\b/i,'Casa de labor con sus tierras.'],[/^las? casas?\b/i,'Casa o grupo de casas de labor.'],[/^los [A-ZÁÉÍÓÚÑ]\S*s$/,'Suele venir de «las casas de los…»: un apellido o un apodo de familia.']];
+const nomSig=n=>{const q=NOM.find(([r])=>r.test(n));return q?q[1]:''};
+const TIPNO=/Carretera|Vía urbana|Aer|Comunidad|Provincia|Embalse|Mar$|Submarino|relieve submarino|Puerto|Infraestruc|Instalación|Construcción|Municipio|Comarca|Vértice|Espacio protegido/i;
+async function histOpen(la,lo){map.closePopup();openSheet('sHist');$('hiQ').value='';$('hiBus').innerHTML='';$('hiAqui').innerHTML='<p class="small">Buscando…</p>';
+  const [h,tp,dc,an]=await Promise.all([hiLoad(),loadTop().catch(()=>null),docsLoad(),antLoad(),zLoad()]);if(!h){$('hiAqui').innerHTML='<p class="small">Sin conexión.</p>';return}
+  const D=(a,b)=>Math.hypot(...toXY(a,b,la,lo)),mu=munEn(la,lo);let t='';
+  const P=h.l.map(p=>({p,d:D(...p.p)})).sort((a,b)=>a.d-b.d),C=P.filter(q=>q.d<4500).slice(0,2);t+=C.length?C.map(q=>hiCard(q.p,q.d)).join(''):`<p>De los pueblos con ficha, el más cercano es ${esc(P[0].p.n)}, a ${metros(P[0].d)}.</p>`;
+  if(tp){const vis=new Set(),N=tp.map(x=>({x,d:D(x.lat,x.lon)})).filter(q=>q.d<900&&!TIPNO.test(q.x.t||'')).sort((a,b)=>a.d-b.d).filter(q=>!vis.has(q.x.n)&&vis.add(q.x.n)).slice(0,10);
+    if(N.length)t+='<h3>Nombres de alrededor</h3>'+N.map(q=>`<div class="hiN"><b>${esc(q.x.n)}</b> <span class="small">a ${metros(q.d)}</span>${nomSig(q.x.n)?`<br><span class="small">${nomSig(q.x.n)}</span>`:''}</div>`).join('')+'<p class="small">El significado es el habitual de esa palabra. Puede que aquí venga de otra cosa.</p>'}
+  if(dc){const N=[];for(const k in dc){if(k==='molinos_1995'||k==='catalogo_municipal'||k==='madoz_1845-1850')continue;for(const f of dc[k]){const g=f.geometry,p=f.properties;if(p.uso==='evitar'||!p.nombre)continue;const pts=g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:g.type==='MultiLineString'?g.coordinates.flat():[];let d=1e9;for(const c of pts)d=Math.min(d,D(c[1],c[0]));if(d<2000)N.push({p,d})}}
+    N.sort((a,b)=>a.d-b.d);const u=new Set(),L1=N.filter(q=>!u.has(q.p.nombre)&&u.add(q.p.nombre)).slice(0,6);if(L1.length)t+='<h3>En documentos antiguos</h3>'+L1.map(q=>`<div class="hiN"><b>${esc(q.p.nombre)}</b> <span class="small">a ${metros(q.d)}</span><br><span class="small">${esc([q.p.tipo,q.p.notas].filter(Boolean).join('. ').slice(0,260))} (${esc(q.p.fuente||'')}, ${esc(q.p.anio||'')})</span></div>`).join('')}
+  if(an){const n=k=>(an[k]||[]).filter(p=>Math.abs(p[0]-la)<.01&&D(p[0],p[1])<1000).length,q=[[n('casas'),'casa','casas','en los mapas de 1900-1930'],[n('agua'),'pozo, aljibe o noria','pozos, aljibes o norias',''],[n('venta'),'venta o molino','ventas o molinos',''],[n('eras'),'posible era','posibles eras','en la foto de 1956']].filter(x=>x[0]);
+    if(q.length)t+=`<h3>A menos de 1 km había</h3><p>${q.map(([c,s,pl,x])=>`${c} ${c===1?s:pl}${x?' '+x:''}`).join(', ')}.</p>`}
+  $('hiAqui').innerHTML=(mu?`<p class="small">Término de ${esc(mu)}</p>`:'')+t}
+const hiCard=(p,d)=>`<div class="hiC"><div class="hiT">${esc(p.n)}${d!==undefined?` <span class="small">a ${metros(d)}</span>`:` <span class="small">${esc(p.m)}</span>`}</div>${p.s?`<p><b>El nombre:</b> ${esc(p.s)}</p>`:''}${p.h.length?`<ul>${p.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="small">Fuentes: ${p.f.map(k=>{const [t,u]=hiD.f[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(t)}</a>`:esc(t)}).join('; ')}</p></div>`;
+const sinAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('hiQ').oninput=async()=>{const q=sinAc($('hiQ').value.trim()),h=await hiLoad();if(!h)return;$('hiAqui').style.display=q?'none':'';const l=q?h.l.filter(p=>sinAc(p.n+' '+p.m).includes(q)).slice(0,8):[];$('hiBus').innerHTML=q?l.map(p=>hiCard(p)).join('')||'<p class="small">No hay ficha de ese pueblo. Tócalo en el mapa y mira los nombres de alrededor.</p>':''};
+$('bHist').onclick=()=>{const c=map.getCenter();$('hiAqui').style.display='';histOpen(c.lat,c.lng)};
+
+/* -- 8. guía de cerámica -- */
+$('bCer').onclick=()=>openSheet('sCer');
+$('cerRestos').onclick=()=>$('bRestos').click();
+$('cerSuelo').onclick=()=>$('bSuelo').click();
+renderSuelo();
+
+
+const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="margin-top:6px"><b style="color:${SRES[o.r][1]}">Tu nota del suelo: ${SRES[o.r][0]}</b><br><span class="small">${esc(sueloTxt(o))}</span></div>`:''};
 /* ---- arranque ---- */
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true)}else if(!load('v40',false)){openSheet('sNov');save('v40',true)}
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

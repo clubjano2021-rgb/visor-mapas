@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 27 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 28 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -28,13 +28,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#yac">Tus yacimientos y los avisos</a><ul class="small"><li><a href="#avisos">Todos los avisos, en una tabla</a></li><li><a href="#grados">Archivo de yacimientos por grado</a></li><li><a href="#restos">He visto restos aquí</a></li></ul></li>
 <li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
 <li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a><ul class="small"><li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a></li></ul></li>
-<li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li></ul></li>
-<li><a href="#mejores">Mejores zonas</a></li>
+<li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li><li><a href="#historia">Historia del sitio</a></li></ul></li>
+<li><a href="#mejores">Mejores zonas</a><ul class="small"><li><a href="#filtro">Filtro a mi medida</a></li><li><a href="#parecidos">Bancales parecidos a este</a></li><li><a href="#vs">Comparar bancales</a></li></ul></li>
 <li><a href="#relleno">Riesgo de relleno (tierra echada)</a><ul class="small"><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
-<li><a href="#campo">Estado del campo por satélite</a></li>
+<li><a href="#campo">Estado del campo por satélite</a><ul class="small"><li><a href="#labcerca">Recién labrados cerca</a></li></ul></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
 <li><a href="#pasadas">Pasadas con el detector y marcado a mano</a></li>
-<li><a href="#bancales">Mis bancales de colores</a><ul class="small"><li><a href="#veredicto">Veredicto: Bueno, Dudoso o Descartar</a></li></ul></li>
+<li><a href="#bancales">Mis bancales de colores</a><ul class="small"><li><a href="#veredicto">Veredicto: Bueno, Dudoso o Descartar</a></li><li><a href="#aparcar">Dónde aparcar</a></li></ul></li>
 <li><a href="#hallazgos">Mis hallazgos</a><ul class="small"><li><a href="#moneda">¿Qué moneda es?</a></li><li><a href="#escritos">Escritos para Patrimonio</a></li></ul></li>
 <li><a href="#topo">Buscar topónimos</a></li>
 <li><a href="#offline">Datos móviles y mapas sin cobertura</a></li>
@@ -44,12 +44,22 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#menu">Resto del menú: satélite, copia, coordenadas, ley</a></li>
 <li><a href="#fases">Cómo usar las capas por fases</a></li>
 <li><a href="#flujo">Cómo usarlo todo junto para elegir un bancal</a></li>
+<li><a href="#suelo">Mirar el suelo y la cerámica</a><ul class="small"><li><a href="#ceramica">Guía de cerámica</a></li><li><a href="#malos">Aprender de los malos</a></li></ul></li>
 </ol></div>
 
 <h2 id="novedades">Novedades de diciembre</h2>
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>28 de diciembre</h3>
 <ul>
+<li><a href="#suelo">Mirar el suelo</a>: dices cuánta cerámica y basura ves y la app te contesta si sigues, haces una prueba, te vas o paras.</li>
+<li><a href="#malos">Aprender de los malos</a>: los bancales que no dieron nada también cuentan para puntuar los demás.</li>
+<li><a href="#labcerca">Recién labrados cerca</a>: mira en el satélite los mejores sitios a 8 km y te dice cuáles tienen la tierra removida.</li>
+<li><a href="#filtro">Filtro a mi medida</a>: marcas lo que quieres y solo sale lo que lo cumple todo.</li>
+<li><a href="#parecidos">Bancales parecidos a este</a>: a partir de uno que te gusta, busca otros iguales.</li>
+<li><a href="#vs">Comparar bancales</a>: dos o tres, uno al lado del otro.</li>
+<li><a href="#aparcar">Dónde aparcar</a>: el asfalto más cercano. <b>Cómo llegar</b>, en la ficha del bancal, ahora te lleva ahí.</li>
+<li><a href="#ceramica">Guía de cerámica con fotos</a>: cuál es de hace 100 o 200 años y cuál es antigua y obliga a parar.</li>
+<li><a href="#historia">Historia del sitio</a>: 65 pueblos y parajes con el origen del nombre y sus fechas.</li>
 <li><a href="#pantalla">La app, reordenada</a>: los mismos botones y capas, puestos donde se encuentran antes. <a href="#donde">Dónde está ahora cada cosa</a>.</li>
 <li>El <b>botón atrás</b> del móvil cierra la pantalla abierta en vez de salir de la app.</li>
 <li>Arreglado: <b>Cómo llegar</b>, en la ficha del bancal, no abría la ruta. Y al medir o dibujar encima de un bancal guardado, el toque ya no abre su ficha.</li>
@@ -156,6 +166,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Copia de seguridad</td><td>Menú → <b>Copia de seguridad</b></td></tr>
 <tr><td>Desfase de un mapa y capas propias</td><td>Menú → <b>Ajustes</b>, y al final de Capas</td></tr>
 </table>
+<p><b>Lo nuevo:</b></p>
+<table>
+<tr><td>Mirar el suelo</td><td><b>Marcar</b>, <b>Menú</b> → En el campo, la ficha de cualquier sitio y la de cada bancal</td></tr>
+<tr><td>Lo que has visto en el suelo</td><td><b>Mis sitios</b> → <b>Suelo</b></td></tr>
+<tr><td>Recién labrados cerca, Filtro a mi medida, Comparar bancales</td><td><b>Menú</b> → Preparar la salida</td></tr>
+<tr><td>Guía de cerámica, Historia del sitio</td><td><b>Menú</b> → En el campo</td></tr>
+<tr><td>Dónde aparcar, Parecidos, Comparar, Historia</td><td>Al final de la ficha que sale al <b>tocar el mapa</b></td></tr>
+</table>
 <p class="small">Algunas capturas de mapas de más abajo son de antes y tienen los botones colocados como antes. Lo que enseñan del mapa sigue igual.</p>
 <h3 id="ubicacion">Poner la cruz donde estás</h3>
 <p>Pulsa el <b>botón redondo con el punto azul</b>, a la derecha del mapa. La cruz va a tu posición y se acerca el mapa si estaba lejos.</p>
@@ -187,6 +205,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Historial de arado</b> o <b>Estado del campo</b>: solo ese dato.</li>
 </ul>
 <p>“Sin dato” quiere decir que ahí no se ha medido, no que esté limpio. Con <b>Lupa</b> puesta, tocar solo mueve la lupa.</p>
+<p>Al final de la ficha hay cinco botones: <kbd>Mirar el suelo</kbd>, <kbd>Dónde aparcar</kbd>, <kbd>Comparar</kbd>, <kbd>Parecidos</kbd> e <kbd>Historia</kbd>. Todos trabajan con el punto que has tocado.</p>
 <figure><img src="img/zzo_ficha.jpg" loading="lazy"><figcaption>Ficha de un sitio sin capas encendidas: veredicto y motivos.</figcaption></figure>
 <h2 id="colores">3. Qué es cada línea y cada color</h2>
 <figure><img src="img/c_lineas.jpg" loading="lazy"><figcaption>Calzada romana (rojo discontinuo con franja rojiza), vía pecuaria (naranja) y ramblas (azul).</figcaption></figure>
@@ -465,6 +484,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>¿Se puede detectar en todas las playas de Murcia? No.</b> Las ordenanzas de playas de Cartagena y La Unión y la Ley de Costas no nombran los detectores, pero eso no es un permiso. Buscar restos arqueológicos sin autorización está prohibido también en la arena, y algunas playas tienen zonas protegidas. Llevarse arena sin autorización es infracción grave. Los demás municipios no están comprobados: pregunta en su ayuntamiento. Comprobado el 23 de diciembre de 2026.</div>
 <figure><img src="img/zze_playa.jpg" loading="lazy"><figcaption>Ficha de la playa de Los Nietos.</figcaption></figure>
 
+<h3 id="historia">Historia del sitio</h3>
+<p>Menú → <b>Historia del sitio</b>, o el botón <kbd>Historia</kbd> al tocar el mapa. Hay 65 fichas de pueblos y parajes de los nueve municipios. Cada una trae de dónde viene el nombre, sus fechas y las fuentes, con su enlace. También puedes escribir el nombre de un pueblo.</p>
+<p>Debajo salen los nombres antiguos que hay cerca con lo que quieren decir (una venta, una noria, una era) y lo que dicen los documentos de esa zona.</p>
+<p>No salen los yacimientos ni los sitios marcados para evitar. Donde hubo minas hay aviso: la tierra puede llevar plomo y otros metales, así que lávate las manos y no entres en pozos ni galerías.</p>
+<figure><img src="img/v41_historia.jpg" loading="lazy"><figcaption>Historia del sitio: el nombre, las fechas y las fuentes.</figcaption></figure>
+
 <h2 id="mejores">9. Mejores zonas</h2>
 <p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
@@ -475,6 +500,22 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Ponerlas en el mapa</b> pinta todos los puntos de alrededor. Esos no se filtran por el índice de relleno: toca cada uno y mira su veredicto.</li>
 </ul>
 <figure><img src="img/l_mejores.jpg" loading="lazy"><figcaption>Lista de mejores zonas con distancia y motivo.</figcaption></figure>
+
+<h3 id="filtro">Filtro a mi medida</h3>
+<p>Menú → <b>Filtro a mi medida</b>. Marcas lo que quieres y sale solo lo que lo cumple <b>todo</b>: sin tierra echada, igual que en 1956, poca basura moderna, cerca de caminos antiguos, pegado a un camino principal de 1956, junto a rambla, que se labre a menudo o con los mismos árboles que en 1956.</p>
+<ul>
+<li>El botón de la <b>lista</b> te da los sitios más cercanos que cumplen, con su veredicto.</li>
+<li><kbd>Pintar en el mapa</kbd> los pone en verde. Con la tira de arriba lo cambias o lo quitas.</li>
+<li>Lo protegido y tus zonas rojas se quitan siempre.</li>
+<li>El arado solo está medido en Cartagena y alrededores. Los árboles no están en Murcia, Los Alcázares, Lorca ni Alhama. Si marcas eso fuera de su zona, no saldrá nada.</li>
+</ul>
+<figure><img src="img/v41_filtro.jpg" loading="lazy"><figcaption>El filtro pintado en verde sobre el mapa.</figcaption></figure>
+<h3 id="parecidos">Bancales parecidos a este</h3>
+<p>Si un bancal te ha ido bien, toca el mapa ahí y pulsa <kbd>Parecidos</kbd> (también está en la ficha de cada bancal). Busca a 8 km otros con parecidos caminos, ramblas, nombres antiguos, basura y cambios desde 1956, y te da el tanto por ciento de parecido.</p>
+<p>Los yacimientos no se usan para comparar, solo para descartar. Si partes de una zona protegida, no busca.</p>
+<h3 id="vs">Comparar bancales</h3>
+<p>Menú → <b>Comparar bancales</b>. Eliges dos o tres de los que tienes guardados, o tocas el mapa y pulsas <kbd>Comparar</kbd>. Sale una tabla con el veredicto, la nota, el relleno, la basura, los caminos, el arado, la distancia al asfalto y lo que viste en el suelo. En verde, el mejor de cada fila.</p>
+<figure><img src="img/v41_comparar.jpg" loading="lazy"><figcaption>Dos bancales, fila por fila.</figcaption></figure>
 
 <h2 id="relleno">10. Riesgo de relleno (tierra echada)</h2>
 <p>Capa <b>Riesgo de relleno</b>, calculada con el LiDAR. Mide si la parcela es demasiado lisa para ser un bancal original y si tiene saltos de cota o taludes rectos en la linde. Tocando una parcela ves el índice de 0 a 100 y el motivo.</p>
@@ -524,6 +565,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Sin color</b>: casas, roca, plástico o nubes.</li>
 </ul>
 <figure><img src="img/g_campo.jpg" loading="lazy"><figcaption>Estado del campo: los naranjas son los recién labrados.</figcaption></figure>
+<h3 id="labcerca">Recién labrados cerca</h3>
+<p>Menú → <b>Recién labrados cerca</b> → <kbd>Buscar ahora</kbd>. Coge los 60 mejores sitios a 8 km de ti (o del centro del mapa) y mira en el satélite cuáles tienen la tierra removida. Tarda cerca de medio minuto y necesita conexión. Arriba te dice la fecha de la imagen.</p>
+<p><b>Recién labrado</b> es que hace unos meses no lo estaba. <b>Suelo desnudo</b> es que está labrado, pero no se sabe desde cuándo. Hay épocas en que salen pocos. Al llegar, comprueba que no esté sembrado.</p>
 <h3>Historial de arado (5 campañas)</h3>
 <p>Capa <b>Historial de arado</b>: con 45 imágenes Sentinel-2 de septiembre a mayo de 2021 a 2026, cuenta en cuántas campañas apareció cada campo labrado.</p>
 <ul><li><b>Marrón oscuro</b>: se labra casi todos los años. El arado remueve la tierra y va subiendo material a la superficie.</li>
@@ -582,6 +626,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3>Permiso</h3>
 <p>En la ficha de cada bancal apuntas el <b>dueño</b>, su <b>teléfono</b> y las fechas del permiso (<b>desde</b> y <b>hasta</b>). En la lista avisa cuando el permiso caduca en 15 días o menos, y cuando ya ha caducado. <kbd>Texto para pedir permiso</kbd> prepara un mensaje educado con la ubicación de la finca y lo abre para enviarlo por WhatsApp (al teléfono del dueño si lo has puesto) o por la app que elijas.</p>
 <figure><img src="img/zj_permiso.jpg" loading="lazy"><figcaption>Datos del permiso en la ficha del bancal.</figcaption></figure>
+<h3 id="aparcar">Dónde aparcar</h3>
+<p>Toca el mapa y pulsa <kbd>Dónde aparcar</kbd>. Sale una <b>P</b> en la carretera asfaltada más cercana, con la distancia en línea recta y los minutos andando. <kbd>Llévame al asfalto</kbd> abre la ruta en Google Maps.</p>
+<p>En la ficha del bancal, <kbd>Cómo llegar</kbd> te lleva a ese punto y no al centro del bancal. Si no hay asfalto a menos de 3 km, te lleva al bancal como antes.</p>
+<p>Las carreteras son las del IGN, sin autovías ni sus accesos, y solo de los nueve municipios. El IGN no dice si se puede parar ni si un camino asfaltado es privado: míralo al llegar. La línea recta no cuenta vallas ni ramblas.</p>
+<figure><img src="img/v41_aparcar.jpg" loading="lazy"><figcaption>La P marca el asfalto más cercano al sitio.</figcaption></figure>
 <h3>Aviso de recién labrado</h3>
 <p>Al abrir la app (como mucho dos veces al día y con conexión) mira en el satélite tus bancales <b>pendientes de ir, de permiso o con permiso</b>. Si alguno sale recién labrado, te avisa y lo marca en la lista en naranja. También puedes pulsar <kbd>Comprobar ahora cuáles están recién labrados</kbd>.</p>
 <h3>Calles para barrer</h3>
@@ -684,8 +733,34 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Enciende <b>lo antiguo</b> (casas, caminos, eras, pozos, ventas) y repasa las casas con <kbd>Siguiente ›</kbd>.</li>
 <li>Pon <b>Estado del campo</b> (mejor recién labrado) y el <b>Historial de arado</b> (los que se labran cada año suben material).</li>
 <li>Guárdalo como <b>candidato</b>, dibújalo en <b>Mis bancales</b> con su color y estado, pide permiso al dueño y guarda un <b>sector</b> para usarlo sin cobertura.</li>
+<li><b>Al llegar</b>, antes de sacar el detector: <kbd>Marcar</kbd> → <b>Mirar el suelo</b>. Si la cerámica es antigua, no sigas.</li>
 <li><b>En el campo:</b> GPS encendido (los avisos de yacimientos mandan), revisa la lista de relleno, recorre el bancal por <b>calles</b>, graba <b>pasadas</b> o marca a mano lo revisado, y apunta cada <b>hallazgo</b>.</li>
 <li>Al volver, <b>copia de seguridad</b>.</li>
 </ol>
+
+<h2 id="suelo">24. Mirar el suelo y la cerámica</h2>
+<p>Es lo primero al llegar a un bancal, antes de sacar el detector. <kbd>Marcar</kbd> → <b>Mirar el suelo</b>. Da un paseo de cinco minutos y contesta tres cosas: cuánta cerámica ves, cómo es y cuánta basura moderna hay.</p>
+<table>
+<tr><td><b>Sigue</b></td><td>Cerámica de hace 100 o 200 años y suelo limpio</td></tr>
+<tr><td><b>Haz una prueba corta</b></td><td>Señales a medias. Pasa el detector en X, de esquina a esquina, unos 15 minutos</td></tr>
+<tr><td><b>Vete a otro</b></td><td>Mucha basura, o basura y nada de cerámica</td></tr>
+<tr><td><b>Para y sal de dudas</b></td><td>Hay cerámica y no sabes de cuándo es. Mira la guía de cerámica. Si sigues sin saberlo, trátala como antigua</td></tr>
+<tr><td><b>Para: no detectes aquí</b></td><td>La cerámica es antigua. No recojas nada, haz una foto y avisa a Patrimonio. Hay un botón para marcar la zona en rojo</td></tr>
+</table>
+<p>Pulsa <kbd>Guardar</kbd> y se queda en el mapa y en <kbd>Mis sitios</kbd> → <b>Suelo</b>. Va en la copia de seguridad. Si ya has probado, di cómo fue: salió bien, solo basura o nada.</p>
+<p>Donde apuntaste <b>Para</b> o <b>Para y sal de dudas</b>, el veredicto de alrededor pasa a Descartar.</p>
+<figure><img src="img/v41_suelo.jpg" loading="lazy"><figcaption>Tres preguntas y una respuesta.</figcaption></figure>
+<h3 id="ceramica">Guía de cerámica</h3>
+<p>Menú → <b>Guía de cerámica</b>. Tiene fotos en tres grupos, y funciona sin cobertura si has abierto la app antes con internet:</p>
+<ul>
+<li><b>De hace 100 o 200 años</b>: loza blanca con dibujo, sellos de La Amistad de Cartagena, baldosa hidráulica.</li>
+<li><b>Puede ser de muchas épocas</b>: barro con barniz, cántaros y teja curva. Busca otra pista.</li>
+<li><b>Antigua, para</b>: roja brillante romana, negra brillante, ibérica de rayas rojas, islámica verde y negra, ánfora y teja plana con reborde.</li>
+</ul>
+<p>Que la cerámica sea reciente no es un permiso: sigue haciendo falta el del dueño y, para buscar restos, el de Patrimonio.</p>
+<figure><img src="img/v41_ceramica.jpg" loading="lazy"><figcaption>La guía de cerámica, con el autor y la licencia de cada foto.</figcaption></figure>
+<h3 id="malos">Aprender de los malos</h3>
+<p>Cuando tienes 3 sitios apuntados y al menos 2 son malos (mucha basura, o no salió nada), la app baja la nota de los que se les parecen, en Mejores zonas y en la ficha del mapa de calor. Los buenos también cuentan. En <kbd>Mis sitios</kbd> → <b>Suelo</b> ves cuántos lleva, y con <kbd>No usar lo apuntado</kbd> lo apagas.</p>
+<p>Los sitios donde paraste por cerámica antigua o con dudas no cuentan nunca, ni para bien ni para mal. Todo se calcula en tu móvil.</p>
 <p class="small">Esta guía se actualiza con cada cambio de la app.</p>
 </main></body></html>
