@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 25 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 27 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -50,10 +50,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>28 de diciembre</h3>
 <ul>
+<li><a href="#pantalla">La app, reordenada</a>: los mismos botones y capas, puestos donde se encuentran antes. <a href="#donde">Dónde está ahora cada cosa</a>.</li>
+<li>El <b>botón atrás</b> del móvil cierra la pantalla abierta en vez de salir de la app.</li>
+<li>Arreglado: <b>Cómo llegar</b>, en la ficha del bancal, no abría la ruta. Y al medir o dibujar encima de un bancal guardado, el toque ya no abre su ficha.</li>
 <li><a href="#ubicacion">Botón de ubicación</a>: el redondo de la derecha. Un toque y la cruz se pone donde estás.</li>
 <li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a>: capa nueva, con los bancales pegados que hoy no tienen casas ni carretera al lado, en los nueve municipios.</li>
 <li><a href="#botfases">Botón Caminos</a>, arriba, entre Buscar y Relleno.</li>
-<li>En el menú, <a href="#cam56">Bancales junto a caminos de 1956</a>: la lista de los mejores a 5 km de ti.</li>
+<li>En Mejores zonas, <a href="#cam56">Bancales junto a caminos de 1956</a>: la lista de los mejores a 5 km de ti.</li>
 <li>Corregidos los nombres de bienes protegidos que salían sin la ñ o sin acentos.</li>
 </ul>
 <h3>24 de diciembre</h3>
@@ -66,8 +69,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <h3>23 de diciembre</h3>
 <ul>
-<li><a href="#botfases">Botones por fases</a>: Buscar, Relleno, Con 1956 y Campo.</li>
-<li><a href="#anos">Años</a>: la máquina del tiempo, de 1929 a 2025.</li>
+<li><a href="#botfases">Botones por fases</a>: Buscar, Relleno, Comparar y Campo.</li>
+<li><a href="#anos">Años</a>: la máquina del tiempo, de 1929 a 2025. Está en Comparar.</li>
 <li><a href="#ruta">GPS que te sigue</a>: el mapa avanza contigo y dice el veredicto a cada lado.</li>
 <li><a href="#veredicto">Veredicto</a> de cada bancal y de cualquier sitio que toques.</li>
 <li><a href="#municipios">Calor y relleno fuera de Cartagena</a>: La Unión, Mazarrón, Torre-Pacheco y Fuente Álamo.</li>
@@ -93,27 +96,36 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/p0_aviso_kml.jpg" loading="lazy"><figcaption>Aviso para cargar los yacimientos. La ✕ lo oculta por ahora.</figcaption></figure>
 
 <h2 id="pantalla">2. La pantalla y los botones</h2>
-<h3>Arriba</h3>
+<p>Arriba eliges <b>qué quieres hacer</b>. Abajo está <b>lo tuyo</b>. A la derecha, dos botones redondos: <kbd>Capas</kbd> y tu ubicación. Todo lo demás está en <kbd>Menú</kbd>.</p>
+<p>Cuando abres algo desde el Menú, la flecha <kbd>‹</kbd> vuelve atrás y <kbd>Cerrar</kbd> te deja en el mapa. El botón atrás del móvil hace lo mismo que la flecha.</p>
+<h3 id="botfases">Arriba: qué quieres hacer</h3>
+<p>Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías. Debajo sale una línea con lo que significa cada color.</p>
 <ul>
-<li><b>Cortina:</b> a la izquierda el mapa antiguo, a la derecha el actual. Arrastra el botón <kbd>⇔</kbd> para mover la línea y ver si el bancal “encaja” entre 1956 y hoy.</li>
-<li><b>Fundido:</b> el mapa antiguo encima del actual con transparencia; la barra de abajo regula cuánto se ve.</li>
-<li><b>1956</b> y <b>Hoy:</b> solo el mapa antiguo o solo el actual.</li>
-<li><b>Lupa:</b> un círculo amarillo con el mapa antiguo dentro y el actual fuera. Toca el mapa para mover la lupa. Muy cómodo en el campo para ver un bancal concreto.</li>
-<li>Los dos desplegables eligen qué mapa antiguo (izquierda) y qué mapa actual (derecha) se comparan.</li>
-<li><kbd>Capas</kbd> abre todas las capas y ajustes (ver apartado 4).</li>
-</ul>
-<h3 id="botfases">Botones por fases</h3>
-<p>Los cinco primeros botones de la fila de arriba (el sexto, <kbd>Años</kbd>, está explicado justo después). Un toque pone las capas justas y apaga el resto. Si vuelves a tocar el mismo botón, vuelven las capas que tenías antes.</p>
-<ul>
-<li><kbd>Buscar</kbd>: mapa de calor sobre la foto de hoy.</li>
-<li><kbd>Caminos</kbd>: caminos principales de 1956 que hoy no están asfaltados y sus bancales (<a href="#cam56">apartado 7</a>).</li>
+<li><kbd>Buscar</kbd>: mapa de calor sobre la foto de hoy. A la derecha, <kbd>Mejores zonas</kbd> te da la lista de las más cercanas.</li>
+<li><kbd>Caminos</kbd>: caminos principales de 1956 que hoy no están asfaltados y sus bancales (<a href="#cam56">apartado 7</a>). <kbd>Los mejores</kbd> te da la lista.</li>
 <li><kbd>Relleno</kbd>: riesgo de relleno y tierra echada o quitada desde 2009.</li>
-<li><kbd>Con 1956</kbd>: cortina, con 1956 a la izquierda y hoy a la derecha.</li>
+<li><kbd>Comparar</kbd>: 1956 frente a hoy, y otros años (aquí debajo).</li>
 <li><kbd>Campo</kbd>: solo la foto de hoy, y enciende el GPS.</li>
 </ul>
 <p>Tus yacimientos y los avisos no se apagan nunca. Si no has cargado tu archivo, los botones encienden la capa oficial de yacimientos.</p>
+<figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Buscar: el mapa de calor, qué es cada color y el botón de Mejores zonas.</figcaption></figure>
+<figure><img src="img/zzr_relleno.jpg" loading="lazy"><figcaption>Relleno: rojo, tierra echada.</figcaption></figure>
+<h3 id="comparar">Comparar</h3>
+<p>Al pulsarlo se abre un panel con las formas de comparar y los dos mapas. Se cierra con <kbd>✕</kbd> o pulsando otra vez <kbd>Comparar</kbd>.</p>
+<ul>
+<li><b>Cortina:</b> a la izquierda el mapa antiguo, a la derecha el actual. Arrastra el botón <kbd>⇔</kbd> para mover la línea y ver si el bancal “encaja” entre 1956 y hoy.</li>
+<li><b>Fundido:</b> el mapa antiguo encima del actual con transparencia; la barra de abajo regula cuánto se ve.</li>
+<li><b>Lupa:</b> un círculo amarillo con el mapa antiguo dentro y el actual fuera. Toca el mapa para mover la lupa. Muy cómodo en el campo para ver un bancal concreto.</li>
+<li><b>1956</b> y <b>Hoy:</b> solo el mapa antiguo o solo el actual.</li>
+<li><b>Años:</b> la máquina del tiempo, explicada justo después.</li>
+<li>Los dos desplegables eligen qué mapa antiguo (izquierda) y qué mapa actual (derecha) se comparan. También están en Capas → <b>Mapa de fondo</b>.</li>
+</ul>
+<p>Comparar apaga las capas de encima. Si quieres comparar sin apagarlas, por ejemplo con el mapa de calor puesto, usa Capas → <kbd>Comparar con 1956 dejando estas capas</kbd>.</p>
+<figure><img src="img/a_principal.jpg" loading="lazy"><figcaption>Cortina: 1956 a la izquierda, hoy a la derecha.</figcaption></figure>
+<figure><img src="img/p_fundido.jpg" loading="lazy"><figcaption>Fundido, con la barra de transparencia.</figcaption></figure>
+<figure><img src="img/zh_lupa.jpg" loading="lazy"><figcaption>Lupa: dentro del círculo, 1956.</figcaption></figure>
 <h3 id="anos">Años: la máquina del tiempo</h3>
-<p>Pulsa <kbd>Años</kbd> y sale una barra abajo. Muévela con el dedo y todo el mapa pasa de 1929 a 2025, fundiendo una foto con la siguiente. Al soltar se queda en el año más cercano. Con <kbd>◀</kbd> y <kbd>▶</kbd> vas de uno en uno, y con <kbd>✕</kbd> vuelves a lo que tenías.</p>
+<p>Pulsa <kbd>Comparar</kbd> → <kbd>Años</kbd> y sale una barra abajo. Muévela con el dedo y todo el mapa pasa de 1929 a 2025, fundiendo una foto con la siguiente. Al soltar se queda en el año más cercano. Con <kbd>◀</kbd> y <kbd>▶</kbd> vas de uno en uno, y con <kbd>✕</kbd> vuelves a lo que tenías.</p>
 <ul>
 <li>Años que hay: 1929, 1945, 1956, 1977, 1981, 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025. El mapa de 1988 no está porque son líneas, no una foto; lo tienes en la Cronología.</li>
 <li>Puedes mover y acercar el mapa sin cerrar la barra.</li>
@@ -122,16 +134,29 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Fíjate en las lindes, los árboles y las casas: el año en que cambian es el año en que se tocó el terreno.</p>
 <figure><img src="img/zzl_anos.jpg" loading="lazy"><figcaption>La barra de años, en 1956.</figcaption></figure>
-<figure><img src="img/zzi_fases.jpg" loading="lazy"><figcaption>Fase Buscar. Alguna captura antigua de esta guía no tiene esta fila de botones.</figcaption></figure>
-<h3>Abajo</h3>
+<h3>Abajo: lo tuyo</h3>
 <ul>
-<li><kbd>GPS</kbd>: el mapa avanza contigo y la cruz marca dónde estás (ver “Ir viendo por dónde pasas”, aquí debajo).</li>
-<li><b>Cuadro de coordenadas:</b> UTM 30N (las de tu QGIS), latitud/longitud del centro de la pantalla y distancia al yacimiento más cercano.</li>
+<li><kbd>GPS</kbd>: el mapa avanza contigo y la cruz marca dónde estás (ver “Ir viendo por dónde pasas”, aquí debajo). En azul, está encendido.</li>
 <li><kbd>Pasadas</kbd>: grabar por dónde pasas con el detector y marcar a mano lo revisado (apartado 13).</li>
-<li><kbd>Marcar</kbd>: guardar un bancal candidato en tu posición o en el centro (apartado 12). También puedes <b>mantener pulsado</b> el mapa.</li>
-<li><kbd>≡</kbd> Menú: leyenda, guía completa, mis bancales, topónimos, mejores zonas, hallazgos, satélite, copia de seguridad, candidatos, coordenadas y ley.</li>
-<li><b>Leyenda</b> y <b>Guía completa</b>: botones al principio del Menú y de Capas. La leyenda explica cada línea y color; la guía es este documento, dentro de la app.</li>
+<li><kbd>Marcar</kbd>: todo lo que se apunta en el mapa. Guardar el sitio como candidato, dibujar un bancal, apuntar un hallazgo, pintar lo ya pasado o avisar de restos. Para guardar un sitio de un golpe, <b>mantén pulsado</b> el mapa.</li>
+<li><kbd>Mis sitios</kbd>: tus listas de <b>candidatos</b>, <b>bancales</b> y <b>hallazgos</b>.</li>
+<li><kbd>Menú</kbd>: mejores zonas, ir a un lugar, yacimientos, mapas sin cobertura, medir, monedas, modo sol, ayuda, ley y ajustes.</li>
+<li><b>Cuadro de coordenadas</b>, encima de los botones: UTM 30N (las de tu QGIS), latitud y longitud del centro de la pantalla y distancia al yacimiento más cercano.</li>
 </ul>
+<figure><img src="img/zzs_marcar.jpg" loading="lazy"><figcaption>Marcar: eliges qué quieres apuntar.</figcaption></figure>
+<h3 id="donde">Dónde está ahora cada cosa</h3>
+<table>
+<tr><td>Cortina, Fundido, Lupa, 1956, Hoy, Años y los dos mapas</td><td><b>Comparar</b>, que antes se llamaba “Con 1956”</td></tr>
+<tr><td>Candidatos, bancales y hallazgos</td><td><b>Mis sitios</b></td></tr>
+<tr><td>Dibujar un bancal, nuevo hallazgo, pintar a mano, restos</td><td><b>Marcar</b></td></tr>
+<tr><td>Mejores zonas y bancales junto a caminos</td><td>Botón que sale con <b>Buscar</b> o <b>Caminos</b>, y Menú → <b>Mejores zonas</b></td></tr>
+<tr><td>Topónimos y coordenadas</td><td>Menú → <b>Ir a un lugar</b></td></tr>
+<tr><td>Yacimientos</td><td>Menú → <b>Mis yacimientos</b></td></tr>
+<tr><td>Sectores guardados</td><td>Menú → <b>Mapas sin cobertura</b></td></tr>
+<tr><td>Copia de seguridad</td><td>Menú → <b>Copia de seguridad</b></td></tr>
+<tr><td>Desfase de un mapa y capas propias</td><td>Menú → <b>Ajustes</b>, y al final de Capas</td></tr>
+</table>
+<p class="small">Algunas capturas de mapas de más abajo son de antes y tienen los botones colocados como antes. Lo que enseñan del mapa sigue igual.</p>
 <h3 id="ubicacion">Poner la cruz donde estás</h3>
 <p>Pulsa el <b>botón redondo con el punto azul</b>, a la derecha del mapa. La cruz va a tu posición y se acerca el mapa si estaba lejos.</p>
 <ul>
@@ -153,10 +178,6 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <div class="box warn"><b>Conduciendo, no mires el móvil.</b> Que lo lleve el copiloto, o para en un sitio seguro y revisa.</div>
 <figure><img src="img/zzj_vivo.jpg" loading="lazy"><figcaption>En marcha: la cruz en tu posición y el veredicto a cada lado.</figcaption></figure>
-<figure><img src="img/a_principal.jpg" loading="lazy"><figcaption>Modo Cortina: 1956 a la izquierda, hoy a la derecha.</figcaption></figure>
-<figure><img src="img/p_fundido.jpg" loading="lazy"><figcaption>Modo Fundido con la barra de transparencia.</figcaption></figure>
-<figure><img src="img/zh_lupa.jpg" loading="lazy"><figcaption>Lupa: dentro del círculo, 1956.</figcaption></figure>
-
 <h3 id="ficha">Qué sale al tocar el mapa</h3>
 <p>Depende de la capa que tengas encendida:</p>
 <ul>
@@ -217,8 +238,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <figure><img src="img/zzo_leyenda.jpg" loading="lazy"><figcaption>La leyenda dentro de la app: botón Leyenda, en el Menú y en Capas.</figcaption></figure>
 <h2 id="capas">4. Todas las capas</h2>
-<figure><img src="img/b_capas.jpg" loading="lazy"><figcaption>Capas: cada una se enciende con su casilla y la barra regula su transparencia.</figcaption></figure>
-<h3>Mapas antiguos para comparar (desplegable izquierdo)</h3>
+<p>Pulsa el botón redondo <kbd>Capas</kbd>. Arriba salen las <b>puestas ahora</b>. Debajo están todas en seis grupos: elegir bancal, evitar, caminos y agua, sitios antiguos y playas, mapas antiguos y relieve encima, y nombres y límites. Toca un grupo para abrirlo; el número dice cuántas tiene encendidas. Cada capa se enciende con su casilla y la barra regula su transparencia.</p>
+<figure><img src="img/zzs_grupos.jpg" loading="lazy"><figcaption>Los grupos de Capas.</figcaption></figure>
+
+<figure><img src="img/b_capas.jpg" loading="lazy"><figcaption>Capas: arriba, las que tienes puestas; toca una y se quita.</figcaption></figure>
+<h3>Mapas antiguos para comparar (en Comparar, desplegable izquierdo)</h3>
 <ul>
 <li><b>Planimetrías 1870-1950</b>: los mapas más antiguos del IGN.</li>
 <li><b>Ruiz de Alda 1929</b> y <b>1928 ciudad de Cartagena</b>: vuelos fotográficos antiguos (CARM).</li>
@@ -230,7 +254,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Ortofoto 1981</b>, <b>OLISTAT 1997-98</b>, <b>SIGPAC 1997-2003</b>, <b>QuickBird 2003</b>, <b>PNOA 2004, 2007, 2009, 2011 y 2013</b>: para ver cuándo empezó un cambio.</li>
 </ul>
 <figure><img src="img/zz9_1988.jpg" loading="lazy"><figcaption>Mapa de 1988 encima de la foto actual.</figcaption></figure>
-<h3>Mapas actuales (desplegable derecho)</h3>
+<h3>Mapas actuales (en Comparar, desplegable derecho)</h3>
 <ul>
 <li><b>PNOA máxima actualidad</b> (por defecto), <b>PNOA 2025 (CHS)</b> y <b>PNOA 2025 (CARM)</b>, <b>PNOA 2016</b>, <b>PNOA 2022</b>, <b>PNOA 2019</b>, <b>Campo de Cartagena 2022</b>, <b>Google Satélite</b>.</li>
 <li><b>Relieve LiDAR detallado</b>: marca eras, muros, caminos y bancales enterrados que no se ven en la foto.</li>
@@ -267,7 +291,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p><b>Toca el mapa</b> y sale la ficha: bien protegido, espacio natural, ZEPA, LIC, monte público y municipio de ese punto. El enlace <b>Ficha oficial</b> abre los datos de la Comunidad con el nombre, el grado y la cultura del yacimiento.</p>
 <p><b>Avisos con el GPS</b>, aunque las capas estén apagadas y sin cobertura: rojo si estás dentro de un bien cultural protegido, naranja si estás en un espacio natural, Red Natura o monte público. <b>Mejores zonas</b> ya no propone sitios dentro de ellos. Los yacimientos por grado solo avisan si cargas su archivo (apartado 5). El borde de estas zonas tiene un margen de unos 20 metros.</p>
-<figure><img src="img/zz5_capas_oficiales.jpg" loading="lazy"><figcaption>Capas oficiales en el panel Capas.</figcaption></figure>
+<figure><img src="img/zz5_capas_oficiales.jpg" loading="lazy"><figcaption>El grupo “Evitar”, con las capas oficiales.</figcaption></figure>
 <figure><img src="img/zz1_grados.jpg" loading="lazy"><figcaption>Grados de protección en la ciudad de Cartagena: rojo A, azul B, verde C.</figcaption></figure>
 <figure><img src="img/zz2_bienes.jpg" loading="lazy"><figcaption>Bienes protegidos en puntos: BIC, catalogados e inventariados.</figcaption></figure>
 <figure><img src="img/zzc_municipal.jpg" loading="lazy"><figcaption>Un aljibe del catálogo municipal, con su fuente y su margen.</figcaption></figure>
@@ -275,7 +299,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zz4_espacio.jpg" loading="lazy"><figcaption>Aviso y ficha dentro de un espacio natural.</figcaption></figure>
 
 <h2 id="yac">5. Tus yacimientos y los avisos</h2>
-<p>En <kbd>Capas</kbd> → <b>Mis yacimientos</b> cargas el archivo, eliges el ancho de la <b>zona roja de bloqueo</b> (por defecto 200 m, medidos desde el borde del recinto) y enciendes o apagas cada categoría. Ocultar una categoría no quita sus avisos.</p>
+<p>En Menú → <b>Mis yacimientos</b> cargas el archivo, eliges el ancho de la <b>zona roja de bloqueo</b> (por defecto 200 m, medidos desde el borde del recinto) y enciendes o apagas cada categoría. Ocultar una categoría no quita sus avisos.</p>
 <h3>Varios archivos a la vez</h3>
 <p>Puedes cargar <b>varios archivos</b>: por ejemplo el de Murcia y los de otras comunidades (mejor el de la provincia a la que vayas). Cada archivo sale en una lista con su casilla para <b>activarlo o desactivarlo</b> y una <kbd>✕</kbd> para quitarlo (pulsa dos veces para confirmar). Si cargas otro archivo con el mismo nombre, sustituye al anterior. Se guardan solo en tu móvil y no se pierden al cerrar la app; si alguno no cabe, la app te lo dice en vez de perderlo en silencio. Con muchos miles de yacimientos solo dibuja los cercanos (acércate para verlos), pero <b>avisa de todos</b>.</p>
 <p><b>Otras comunidades con archivo hecho</b>: Castilla y León, Galicia, Castilla-La Mancha, País Vasco, Asturias, Comunidad Valenciana, Aragón, Navarra, Cantabria y Canarias. En la Comunidad Valenciana, Aragón, Navarra, Cantabria y Canarias solo están los bienes con protección, y en Asturias no está la carta completa: una zona vacía no quiere decir que no haya yacimiento. No hay archivo de Cataluña, Extremadura ni Baleares. Cada comunidad tiene su propia ley sobre detectores: infórmate antes de ir.</p>
@@ -302,12 +326,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>Que no salga aviso no quiere decir que se pueda detectar.</b> Los avisos se paran si bloqueas el móvil o cambias de app. Los yacimientos solo avisan con tu archivo cargado. Puede haber yacimientos sin catalogar en cualquier sitio.</div>
 <figure><img src="img/zzo_aviso.jpg" loading="lazy"><figcaption>Aviso rojo dentro de un bien protegido, con el GPS puesto.</figcaption></figure>
 <h3 id="restos">He visto restos aquí</h3>
-<p>Si en un bancal ves teja plana romana, cerámica fina, trozos de ánfora, muros, huesos, escoria o teselas, puede ser un yacimiento sin catalogar. Menú → <kbd>He visto restos aquí: parar</kbd>: marcas lo que ves, haces una foto y <kbd>Guardar y crear zona roja de 200 m</kbd>. Se guarda en tu móvil en el archivo “Restos vistos por mí”, con aviso como cualquier yacimiento, y la foto sale al tocarlo.</p>
+<p>Si en un bancal ves teja plana romana, cerámica fina, trozos de ánfora, muros, huesos, escoria o teselas, puede ser un yacimiento sin catalogar. Menú o Marcar → <kbd>He visto restos aquí: parar</kbd>: marcas lo que ves, haces una foto y <kbd>Guardar y crear zona roja de 200 m</kbd>. Se guarda en tu móvil en el archivo “Restos vistos por mí”, con aviso como cualquier yacimiento, y la foto sale al tocarlo.</p>
 <figure><img src="img/zu_restos.jpg" loading="lazy"><figcaption>“He visto restos aquí”: marcar, foto y zona roja.</figcaption></figure>
 <div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
 
 <h2 id="calor">6. Mapa de calor y por qué puntúa un sitio</h2>
-<p>Enciéndelo en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>. Puntúa alto donde:</p>
+<p>Enciéndelo con <kbd>Buscar</kbd>, o en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>. Puntúa alto donde:</p>
 <ul>
 <li>el terreno <b>sigue igual que en 1956</b> (lindes, árboles, bancales);</li>
 <li>hay <b>bancales y caminos que bordean una rambla</b> (de 20 a 200 m del cauce), llanos donde las riadas dejan material durante siglos (calculado con el relieve del IGN) y abanicos donde la rambla sale al llano. El <b>cauce</b> en sí puntúa bajo: ahí se acumula basura moderna;</li>
@@ -341,7 +365,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Tierra echada o quitada desde 2009</b>: solo Cartagena.</li>
 <li><b>Caminos, casas, pozos, ventas y eras antiguos, e historial de arado</b>: Cartagena, La Unión y la parte más cercana de Fuente Álamo, Torre-Pacheco, Mazarrón y Los Alcázares. Más lejos, que no salga nada no quiere decir que no haya.</li>
 </ul>
-<div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Con 1956</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
+<div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Comparar</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
 <p><b>Un rojo tampoco es seguro del todo.</b> En Fuente Álamo se miraron con fotos 24 parcelas de valor alto: unas 19 estaban claramente transformadas y unas 5 eran dudosas, porque son llanos lisos de por sí. En la <b>huerta de Murcia</b> y en la <b>vega del Guadalentín</b> (Lorca y Alhama) los bancales son llanos de siempre, por el riego a manta: ahí un naranja (dudoso) no significa tierra echada. Confírmalo con la foto de 1956.</p>
 <div class="box warn"><b>Carga el archivo de yacimientos de toda la Región.</b> El de Cartagena no llega al oeste de Mazarrón. Si tocas un sitio al que tu archivo no llega, el veredicto te lo dice y no pasa de Dudoso. Los bienes culturales protegidos de todos estos municipios sí avisan siempre. Cada ayuntamiento puede tener su propia norma: pregúntala antes de ir.</div>
 <p class="small">Si tenías sectores guardados para usar sin cobertura, vuelve a descargarlos: el mapa de calor es nuevo.</p>
@@ -381,11 +405,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Los caminos de 1956 que hoy están asfaltados no salen. Solo cuentan los <b>principales</b>: los que en la foto de 1956 siguen seguidos al menos medio kilómetro, saltando huecos pequeños. Los caminillos y sendas cortas quedan fuera.</p>
 <p><b>Toca un bancal verde</b> y sale su nota de 0 a 100, si el camino existe todavía, cuántos metros lo toca y a qué distancia está la casa más cercana, además del veredicto y el relleno. La nota sube con los metros de camino, lo largo que era, la distancia a casas y asfalto y el parecido con 1956. Baja con el relleno, y con 70 o más no se pinta.</p>
-<p><b>Menú → Bancales junto a caminos de 1956</b>: pulsa <kbd>Ver los mejores de esta zona</kbd> y salen hasta 25, los de mejor nota a 5 km de ti (con el GPS encendido) o del centro del mapa. Quita los de zona protegida, los que caen en la zona roja de tus yacimientos y los que dan Descartar. Si avisa de <b>Lista incompleta</b>, es que falló la cobertura: vuelve a pulsar.</p>
-<div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Con 1956</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
+<p>Con <kbd>Caminos</kbd> puesto, pulsa <kbd>Los mejores</kbd> (también en Menú → <b>Mejores zonas</b>, abajo del todo) y salen hasta 25, los de mejor nota a 5 km de ti (con el GPS encendido) o del centro del mapa. Quita los de zona protegida, los que caen en la zona roja de tus yacimientos y los que dan Descartar. Si avisa de <b>Lista incompleta</b>, es que falló la cobertura: vuelve a pulsar.</p>
+<div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
 <figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, y en verde los bancales pegados.</figcaption></figure>
 <figure><img src="img/zzp_cam56f.jpg" loading="lazy"><figcaption>Ficha de un bancal junto a un camino de 1956.</figcaption></figure>
-<figure><img src="img/zzp_cam56l.jpg" loading="lazy"><figcaption>La lista del menú, con la nota y el veredicto de cada uno.</figcaption></figure>
+<figure><img src="img/zzp_cam56l.jpg" loading="lazy"><figcaption>La lista de los mejores, con la nota y el veredicto de cada uno.</figcaption></figure>
 
 <h2 id="docs">8. Documentos antiguos: molinos, ventas, pozos, Madoz y mojones</h2>
 <p>En <kbd>Capas</kbd>, el interruptor <b>Documentos antiguos</b> (apagado al empezar) enseña lo que se ha sacado de documentos históricos y archivos públicos. Toca cualquier punto, círculo o línea y su ficha dice siempre <b>de dónde sale, de qué año es y cuántos metros de error tiene</b> (“Fuente · año · ± error”), con un enlace al documento.</p>
@@ -417,7 +441,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zz8_tierra.jpg" loading="lazy"><figcaption>Zonas rellenadas con tierra de la ciudad, con su ficha.</figcaption></figure>
 
 <h3 id="prensa">Info de prensa histórica</h3>
-<p>En <kbd>Capas</kbd>, apartado <b>Info de prensa histórica</b> (apagado al empezar): 24 hallazgos contados en periódicos antiguos y publicaciones locales, en Cartagena, Mazarrón, Águilas, Lorca y Jumilla. Toca un punto y lees qué salió, el año y los enlaces a los periódicos. Con <b>Ver la lista</b> eliges uno y el mapa va hasta él.</p>
+<p>En <kbd>Capas</kbd> → Sitios antiguos, <b>Hallazgos contados en periódicos antiguos</b> (apagado al empezar): 24 hallazgos contados en periódicos antiguos y publicaciones locales, en Cartagena, Mazarrón, Águilas, Lorca y Jumilla. Toca un punto y lees qué salió, el año y los enlaces a los periódicos. Con <b>Ver la lista</b> eliges uno y el mapa va hasta él.</p>
 <ul>
 <li><span style="color:#00c2b8">●</span> <b>Turquesa (6): sin ficha clara</b> en la Carta Arqueológica, como la galería romana de La Aljorra. No prueba que esté sin catalogar, y está protegido igual.</li>
 <li><span style="color:#d8c7a0">●</span> <b>Crema (18)</b>: 15 ya están en la Carta, 2 son hallazgos en el mar y 1 está sin comprobar.</li>
@@ -442,7 +466,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zze_playa.jpg" loading="lazy"><figcaption>Ficha de la playa de Los Nietos.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
-<p>Menú → <b>Mejores zonas del mapa de calor</b> → <b>Ver las más cercanas</b>. Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
+<p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
 <li>Cada uno lleva su puntuación, la distancia y el motivo: rambla, camino antiguo, nombres antiguos o poca basura moderna.</li>
 <li><b>Ver</b> te lleva al sitio y abre su ficha con el veredicto.</li>
@@ -483,7 +507,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Toca una parcela y verás desde cuándo son los mismos, cuántos de los árboles de hoy ya estaban y cuántos de los antiguos quedan. Si quedan pocos, fíate menos.</p>
 <p>Si los árboles son los mismos que en 1956, el veredicto no resta por un relleno de 40 a 70, porque ahí ese número suele fallar. Con 70 o más el aviso se mantiene.</p>
-<div class="box warn"><b>Acierta unas 18 de cada 20.</b> A veces confunde matorral o rodadas con árboles. Antes de ir, compruébalo con <kbd>Con 1956</kbd>. Solo mira parcelas de frutal de 1.500 m² o más: sin color no quiere decir nada.</div>
+<div class="box warn"><b>Acierta unas 18 de cada 20.</b> A veces confunde matorral o rodadas con árboles. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Solo mira parcelas de frutal de 1.500 m² o más: sin color no quiere decir nada.</div>
 <figure><img src="img/zzo_frutmapa.jpg" loading="lazy"><figcaption>La capa de frutales en Fuente Álamo, con sus colores.</figcaption></figure>
 <figure><img src="img/zzn_frutales.jpg" loading="lazy"><figcaption>Una parcela con los mismos árboles que en 1956.</figcaption></figure>
 
@@ -509,12 +533,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zm_arado.jpg" loading="lazy"><figcaption>Historial de arado con su explicación al tocar.</figcaption></figure>
 
 <h2 id="cand">12. Candidatos y sus listas de comprobación</h2>
-<p>Pulsa <kbd>Marcar</kbd> (o mantén pulsado el mapa) para guardar un bancal. Pones nombre, estado (pendiente de permiso, con permiso, ya detectado, descartado), notas y dos listas:</p>
+<p>Pulsa <kbd>Marcar</kbd> → <b>Guardar este sitio</b>, o mantén pulsado el mapa. Pones nombre, estado (pendiente de permiso, con permiso, ya detectado, descartado), notas y dos listas:</p>
 <ul>
 <li><b>¿Sigue igual que en 1956?</b>: 8 señales de suelo original (mismas lindes, árboles viejos, muros, era o camino cerca…).</li>
 <li><b>¿Le han echado tierra encima?</b>: el índice de relleno del LiDAR y 8 señales de campo (tierra de otro color, escombro mezclado, muros o troncos hundidos, bancal más alto que el vecino, superficie muy lisa, todo somero y moderno, lo antiguo solo muy hondo). Con 2 o más, el candidato se pone gris.</li>
 </ul>
-<p>Si el punto está en una zona roja, la ficha lo avisa arriba. La lista de candidatos está en el Menú, ordenada por puntuación, y se puede exportar a KML (Google Earth/My Maps) o GeoJSON, e importar.</p>
+<p>Si el punto está en una zona roja, la ficha lo avisa arriba. La lista de candidatos está en <kbd>Mis sitios</kbd>, ordenada por puntuación, y se puede exportar a KML (Google Earth/My Maps) o GeoJSON, e importar.</p>
 <figure><img src="img/j_candidato.jpg" loading="lazy"><figcaption>Ficha de candidato.</figcaption></figure>
 <figure><img src="img/k_candidato_relleno.jpg" loading="lazy"><figcaption>Lista de señales de relleno con el índice del LiDAR.</figcaption></figure>
 
@@ -534,7 +558,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/i_pintar.jpg" loading="lazy"><figcaption>Dos trazos de pincel y un bancal marcado con polígono.</figcaption></figure>
 
 <h2 id="bancales">14. Mis bancales de colores</h2>
-<p>Para tener tus bancales elegidos marcados y en una lista de pendientes. Menú → <b>Mis bancales</b> → <kbd>Dibujar un bancal</kbd> (o, desde la ficha de un candidato, <kbd>Dibujar y colorear este bancal</kbd>):</p>
+<p>Para tener tus bancales elegidos marcados y en una lista de pendientes. <kbd>Marcar</kbd> → <b>Dibujar un bancal</b> (o desde la ficha de un candidato, <kbd>Dibujar y colorear este bancal</kbd>):</p>
 <ol><li>Toca las esquinas del bancal una a una (<kbd>Deshacer</kbd> quita la última, <kbd>Cancelar</kbd> lo deja).</li>
 <li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, uno de los 8 colores, estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
 <li><kbd>Guardar</kbd>. Tocándolo en el mapa vuelves a abrir su ficha para cambiar color o estado.</li></ol>
@@ -552,7 +576,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>1 punto</b>: algo de basura moderna probable, o algo distinto de 1956 (2 puntos fuera de Cartagena y La Unión).</li>
 <li><b>Nunca pasa de Dudoso</b>: sin tu archivo de yacimientos, si tu archivo no llega hasta ahí, en un espacio natural, o si falta el dato de relleno o el parecido con 1956.</li>
 </ul>
-<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Con 1956</kbd>.</p>
+<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Comparar</kbd>.</p>
 <div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
 <figure><img src="img/zzk_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
 <h3>Permiso</h3>
@@ -566,13 +590,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="crono">Cronología</h3>
 <p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) enseña el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
 <figure><img src="img/zl_crono.jpg" loading="lazy"><figcaption>Cronología de un bancal.</figcaption></figure>
-<p>En la lista puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
+<p>La lista está en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
 <figure><img src="img/zc_bancal_ficha.jpg" loading="lazy"><figcaption>Ficha de un bancal nuevo con sus colores.</figcaption></figure>
 <figure><img src="img/zd_bancales_mapa.jpg" loading="lazy"><figcaption>Dos bancales: rojo pendiente de ir (borde discontinuo) y verde con permiso.</figcaption></figure>
 <figure><img src="img/ze_bancales_lista.jpg" loading="lazy"><figcaption>Lista de mis bancales con filtros, Ver e Ir.</figcaption></figure>
 
 <h2 id="hallazgos">15. Mis hallazgos</h2>
-<p>Menú → <kbd>Nuevo hallazgo aquí</kbd>: qué es, material, época, profundidad, lectura del detector (ID/tono), fotos, notas y si lo has comunicado a la Administración. Se guardan <b>solo en tu móvil</b>; nadie más los ve aunque abra la misma web. <kbd>Ver en el mapa</kbd> los muestra u oculta.</p>
+<p><kbd>Marcar</kbd> → <b>He encontrado algo</b>: qué es, material, época, profundidad, lectura del detector (ID/tono), fotos, notas y si lo has comunicado a la Administración. Se guardan <b>solo en tu móvil</b>; nadie más los ve aunque abra la misma web. La lista está en <kbd>Mis sitios</kbd> → <b>Hallazgos</b>, y <kbd>Ver en el mapa</kbd> los muestra u oculta.</p>
 <figure><img src="img/o_hallazgo.jpg" loading="lazy"><figcaption>Ficha de hallazgo.</figcaption></figure>
 <h3 id="moneda">¿Qué moneda es?</h3>
 <p>Menú → <kbd>¿Qué moneda es?</kbd>, o el botón <kbd>¿Es una moneda? Buscar por medidas</kbd> de la ficha de hallazgo. Pon el diámetro, el peso si lo tienes y el color. Salen las cuatro más parecidas de una lista de 123 tipos, de los Reyes Católicos a la peseta, y debajo las demás que también encajan. Desde la ficha de hallazgo, <kbd>Usar</kbd> rellena el nombre, el material y la época.</p>
@@ -586,39 +610,40 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>Con <kbd>Compartir</kbd> lo mandas a tu correo o a otra app, con <kbd>Copiar</kbd> lo pegas donde quieras y con <kbd>Guardar</kbd> queda en Descargas.</p>
 <figure><img src="img/zza_escrito.jpg" loading="lazy"><figcaption>Escrito para comunicar un hallazgo, con datos de ejemplo.</figcaption></figure>
+<figure><img src="img/zzs_hallazgos.jpg" loading="lazy"><figcaption>Mis sitios, pestaña Hallazgos.</figcaption></figure>
 <h3>Aprender de mis hallazgos</h3>
-<p>Con 8 o más hallazgos con posición, <kbd>Ajustar con mis hallazgos</kbd> compara los sitios donde encuentras con los de alrededor y ve qué te da más: ramblas, caminos antiguos, nombres antiguos, parecido con 1956 o poca basura. Te lo dice (por ejemplo “ramblas y riadas ×1,4”) y desde entonces el desglose del mapa de calor y las Mejores zonas usan ese ajuste. Los hallazgos modernos recientes no cuentan. <kbd>Quitar ajuste</kbd> lo deshace. Todo se calcula en tu móvil.</p>
+<p>En <kbd>Mis sitios</kbd> → <b>Hallazgos</b>. Con 8 o más hallazgos con posición, <kbd>Ajustar con mis hallazgos</kbd> compara los sitios donde encuentras con los de alrededor y ve qué te da más: ramblas, caminos antiguos, nombres antiguos, parecido con 1956 o poca basura. Te lo dice (por ejemplo “ramblas y riadas ×1,4”) y desde entonces el desglose del mapa de calor y las Mejores zonas usan ese ajuste. Los hallazgos modernos recientes no cuentan. <kbd>Quitar ajuste</kbd> lo deshace. Todo se calcula en tu móvil.</p>
 
 <h2 id="topo">16. Buscar topónimos</h2>
-<p>Menú → <b>Buscar lugares y topónimos</b>: 39.000 nombres del IGN de toda la Región de Murcia. Escribe una palabra o toca un botón rápido (venta, molino, era, aljibe…). Los resultados salen ordenados por cercanía y con <kbd>Ver resultados en el mapa</kbd> se pintan como puntos amarillos.</p>
+<p>Menú → <b>Ir a un lugar</b>: 39.000 nombres del IGN de toda la Región de Murcia. Escribe una palabra o toca un botón rápido (venta, molino, era, aljibe…). Los resultados salen ordenados por cercanía y con <kbd>Ver resultados en el mapa</kbd> se pintan como puntos amarillos.</p>
 <figure><img src="img/m_toponimos.jpg" loading="lazy"><figcaption>Búsqueda de “venta”.</figcaption></figure>
 <figure><img src="img/n_toponimos_mapa.jpg" loading="lazy"><figcaption>Topónimos en el mapa, sobre el mapa de calor.</figcaption></figure>
 
 <h2 id="offline">17. Datos móviles y mapas sin cobertura</h2>
 <p>La app funciona igual con <b>datos móviles</b> que con wifi. Para gastar lo mínimo:</p>
 <ul><li><b>Automático:</b> lo que consultas queda guardado en el móvil. Al volver a esa zona, los mapas salen de la memoria y apenas se gastan datos.</li>
-<li><b>Sectores:</b> en Capas → <b>Mapas sin datos: sectores guardados</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona, para que la ficha y el veredicto salgan sin cobertura. Así funciona aunque no haya cobertura.</li>
+<li><b>Sectores:</b> en Menú → <b>Mapas sin cobertura</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona, para que la ficha y el veredicto salgan sin cobertura. Así funciona aunque no haya cobertura.</li>
 <li>Cada sector sale en la lista con su tamaño, fecha y capas: <kbd>Ver</kbd> lo enseña, <kbd>Actualizar</kbd> lo vuelve a bajar y <kbd>✕</kbd> lo borra. <kbd>Ver sectores en el mapa</kbd> dibuja sus recuadros. Abajo pone cuánto espacio usa la app. <b>Borrar lo guardado automáticamente</b> libera sitio sin tocar tus sectores.</li>
 <li>El <b>estado del campo</b> por satélite necesita conexión, porque cambia cada pocos días.</li></ul>
 <figure><img src="img/zg_sectores.jpg" loading="lazy"><figcaption>Un sector guardado, con su tamaño y sus capas.</figcaption></figure>
 
 <h2 id="desfase">18. Corregir el desfase de un mapa antiguo</h2>
-<p>Los mapas de primera edición y las minutas pueden estar movidos decenas de metros. En Capas → <b>Corregir desfase de una capa</b> eliges la capa y la mueves con las flechas (1, 5 o 20 m) o con <kbd>Arrastrar la capa con el dedo</kbd>, usando como referencia un cruce, una casa o una rambla que salga en ambos mapas. El ajuste vale para la zona donde estás (unos 1,5 km) y entre zonas se interpola. <kbd>Borrar ajuste de esta zona</kbd> lo quita. El MTN50 ya tiene una versión corregida.</p>
+<p>Los mapas de primera edición y las minutas pueden estar movidos decenas de metros. En Menú → <b>Corregir un mapa movido</b> eliges la capa y la mueves con las flechas (1, 5 o 20 m) o con <kbd>Arrastrar la capa con el dedo</kbd>, usando como referencia un cruce, una casa o una rambla que salga en ambos mapas. El ajuste vale para la zona donde estás (unos 1,5 km) y entre zonas se interpola. <kbd>Borrar ajuste de esta zona</kbd> lo quita. El MTN50 ya tiene una versión corregida.</p>
 <figure><img src="img/r_desfase.jpg" loading="lazy"><figcaption>Flechas de ajuste.</figcaption></figure>
 
 <h2 id="herram">19. Herramientas: medir y modo sol</h2>
-<p>Menú → <b>Herramientas</b>:</p>
-<ul><li><kbd>Medir distancias y superficies</kbd>: toca puntos en el mapa; abajo sale la distancia total y, con 3 puntos o más, la superficie. <kbd>Deshacer</kbd>, <kbd>Empezar de nuevo</kbd> y <kbd>Terminar</kbd>.</li>
+<p>En el Menú, apartado <b>En el campo</b>:</p>
+<ul><li><kbd>Medir</kbd>: toca puntos en el mapa; abajo sale la distancia total y, con 3 puntos o más, la superficie. <kbd>Deshacer</kbd>, <kbd>Empezar de nuevo</kbd> y <kbd>Terminar</kbd>.</li>
 <li><kbd>Modo sol</kbd>: pone la app en blanco y negro con letra gruesa, para leer la pantalla a pleno sol. Se quita igual.</li></ul>
 <figure><img src="img/zi_medir.jpg" loading="lazy"><figcaption>Midiendo un bancal: distancia y superficie.</figcaption></figure>
 <figure><img src="img/zn_sol.jpg" loading="lazy"><figcaption>Modo sol.</figcaption></figure>
 
 <h2 id="propias">20. Añadir una capa propia</h2>
-<p>Capas → <b>Añadir una capa propia</b>: nombre, tipo (WMS o teselas XYZ), si es para comparar o para poner encima, la URL y, en WMS, el nombre de la capa. Los datos se copian de QGIS (clic derecho en la capa → Propiedades → Información).</p>
+<p>Menú → <b>Añadir una capa propia</b>: nombre, tipo (WMS o teselas XYZ), si es para comparar o para poner encima, la URL y, en WMS, el nombre de la capa. Los datos se copian de QGIS (clic derecho en la capa → Propiedades → Información).</p>
 <figure><img src="img/t_capapropia.jpg" loading="lazy"><figcaption>Formulario de capa propia.</figcaption></figure>
 
 <h2 id="menu">21. Resto del menú</h2>
-<figure><img src="img/zzo_menu.jpg" loading="lazy"><figcaption>El principio del menú (botón ≡).</figcaption></figure>
+<figure><img src="img/zzo_menu.jpg" loading="lazy"><figcaption>El menú, por temas.</figcaption></figure>
 <ul>
 <li><b>Cargar mis yacimientos</b>: atajo al cargador del apartado 5.</li>
 <li><b>Leyenda</b> y <b>Guía completa</b>.</li>
@@ -630,13 +655,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Guía: terrenos sin relleno</b>: cómo reconocer con la cortina si un bancal sigue como en 1956, y señales de relleno.</li>
 <li><b>Ley y permisos</b>: resumen legal.</li>
 </ul>
-<figure><img src="img/w_menu_sat_copia.jpg" loading="lazy"><figcaption>Satélite reciente, copia de seguridad y candidatos.</figcaption></figure>
-<figure><img src="img/x_menu_candidatos.jpg" loading="lazy"><figcaption>Exportar candidatos, ir a coordenadas y guías.</figcaption></figure>
+<figure><img src="img/w_menu_sat_copia.jpg" loading="lazy"><figcaption>El final del menú: ayuda, ley y ajustes.</figcaption></figure>
+<figure><img src="img/x_menu_candidatos.jpg" loading="lazy"><figcaption>Mis sitios: candidatos, bancales y hallazgos.</figcaption></figure>
 <figure><img src="img/z_ley.jpg" loading="lazy"><figcaption>Ley y permisos.</figcaption></figure>
 
 <h2 id="fases">22. Cómo usar las capas por fases</h2>
 <p>No enciendas todas las capas a la vez: el mapa se vuelve ilegible y el móvil va lento. Úsalas por fases, como un embudo, y apaga cada capa cuando ya te ha dicho lo suyo.</p>
-<p><b>Atajo:</b> los botones <kbd>Buscar</kbd> o <kbd>Caminos</kbd>, <kbd>Relleno</kbd>, <kbd>Con 1956</kbd> y <kbd>Campo</kbd> ponen las capas de los pasos 1, 2, 3 y 6 de un toque.</p>
+<p><b>Atajo:</b> los botones <kbd>Buscar</kbd> o <kbd>Caminos</kbd>, <kbd>Relleno</kbd>, <kbd>Comparar</kbd> y <kbd>Campo</kbd> ponen las capas de los pasos 1, 2, 3 y 6 de un toque.</p>
 <p><b>La regla:</b> deja siempre de base la <b>foto de hoy</b> y pon encima <b>una sola capa</b> cada vez. Dos a la vez solo si una es transparente (calor o relleno) y la otra son líneas o puntos (caminos antiguos, yacimientos).</p>
 <figure><img src="img/ly_calor.jpg" loading="lazy"><figcaption>Bien: foto de hoy + mapa de calor. Se ven las manchas y debajo los bancales.</figcaption></figure>
 <figure><img src="img/ly_relleno.jpg" loading="lazy"><figcaption>Bien: foto de hoy + riesgo de relleno. Cada parcela con su color, y debajo sigue viéndose cuál es.</figcaption></figure>

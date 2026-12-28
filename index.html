@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark}
+:root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
 #map{position:absolute;inset:0;background:#2b2620}
@@ -22,51 +22,55 @@ button.acc{background:var(--acc);color:#1d1a16;border-color:var(--acc);font-weig
 button.red{background:var(--red);border-color:var(--red);color:#fff}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 select,input,textarea{background:#16130f;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
-#top{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
-#top>*{pointer-events:auto;box-shadow:0 2px 8px #0008}
-#top .grow{flex:1;box-shadow:none}
-#modes{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-#modes button{border:0;border-radius:0;padding:0 7px;font-size:15px}
-#modes button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
-#sides{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 60px);left:8px;right:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#topbox{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:grid;gap:6px;pointer-events:none}#topbox>*{pointer-events:auto}
+.ic:before{content:"";display:block;width:24px;height:24px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#cmp{background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 2px 8px #0008}#cmp .f{display:flex;gap:6px}#cmp .f>button{padding:0 9px;font-size:14px}#cmpX{min-width:44px}
+#ctx{display:none;gap:8px;align-items:center;background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px #0008;font-size:13.5px;line-height:1.35}#ctx span.t{flex:1}#ctx b{font-weight:400;white-space:nowrap;margin-right:6px}#ctx i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}#ctx button{flex:none;min-height:46px;padding:0 12px;font-size:14px}
+body.sun #cmp,body.sun #ctx{background:#fff;border:2px solid #000}body.sun #ctx{font-weight:600}
+#modes{display:flex;flex:1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#modes button{flex:1 1 auto;border:0;border-radius:0;padding:0 3px;font-size:14px}
+#modes button[aria-pressed=true],#bTm[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}body.tm #modes button[aria-pressed=true]{background:var(--panel);color:var(--ink);font-weight:400}
+#sides{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 #sides select{background:#1d1a16e6;font-size:14px;min-height:40px;padding:4px 8px}
 #divider{position:absolute;z-index:900;top:0;bottom:0;width:0;border-left:3px solid var(--acc);display:none}
 #divider span{position:absolute;top:72%;left:-24px;width:44px;height:64px;margin-top:-32px;background:var(--acc);border-radius:12px;display:grid;place-items:center;color:#1d1a16;font-weight:800;touch-action:none;cursor:ew-resize;box-shadow:0 2px 10px #000a}
-#opbox{position:absolute;z-index:1000;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;background:#1d1a16e6;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+#opbox{position:absolute;z-index:1000;left:8px;right:8px;bottom:var(--bb);display:none;background:#1d1a16e6;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
 #opbox input{min-height:36px;padding:0;accent-color:var(--acc)}
 #cross{position:absolute;z-index:800;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;display:none}
 #cross:before,#cross:after{content:"";position:absolute;background:var(--acc)}
 #cross:before{left:13px;top:0;width:2px;height:28px}#cross:after{top:13px;left:0;height:2px;width:28px}
 #bar{position:absolute;z-index:1000;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#bar button{flex:1 1 auto}.leaflet-bottom.leaflet-left{bottom:calc(env(safe-area-inset-bottom) + 120px)}
+#bar button{flex:1 1 0;min-height:58px;padding:4px 0;font-size:13px;line-height:1.1;white-space:nowrap}.leaflet-bottom.leaflet-left{bottom:calc(var(--bb) - 10px)}
+#bLayers{position:absolute;z-index:1000;right:8px;bottom:calc(var(--bb) + 190px);width:58px;height:58px;padding:0;border-radius:50%;font-size:12px;line-height:1;box-shadow:0 2px 8px #0008}#bLayers:before{margin-bottom:1px}
+#bGps[aria-pressed=true]{background:#2f80ed;border-color:#2f80ed;color:#fff}
 #bar button{box-shadow:0 2px 8px #0008}
 #coord{flex:1 0 100%;order:-1;background:#1d1a16e6;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;line-height:1.3;color:var(--mute);min-height:44px}
 #coord b{color:var(--ink);font-weight:600}
-#alert{position:absolute;z-index:1100;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 150px);display:none;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;box-shadow:0 4px 16px #000c}
+#alert{position:absolute;z-index:1100;left:8px;right:8px;top:var(--tb);display:none;background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;box-shadow:0 4px 16px #000c}
 #yo{display:none;position:absolute;left:14px;top:14px}#cross.sigo #yo{display:block}#yo:before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 1px 6px #000a}
 #yo i{display:none;position:absolute;left:-9px;top:-32px;border:9px solid transparent;border-top:0;border-bottom:18px solid #2f80ed;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);transform-origin:9px 32px}#yo.va i{display:block}
 #cross.sigo:before,#cross.sigo:after{z-index:1;background:#fff}
-#bUbi{position:absolute;z-index:1000;right:8px;bottom:calc(env(safe-area-inset-bottom) + 240px);width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;color:#5aa2ff;box-shadow:0 2px 8px #0008}
+#bUbi{position:absolute;z-index:1000;right:8px;bottom:calc(var(--bb) + 122px);width:58px;height:58px;padding:0;border-radius:50%;display:grid;place-items:center;color:#5aa2ff;box-shadow:0 2px 8px #0008}
 #bUbi svg{width:28px;height:28px}#bUbi.busca svg{animation:ubi 1s ease-in-out infinite alternate}@keyframes ubi{to{opacity:.25}}body.sun #bUbi{color:#0b57d0}
-#tm{position:absolute;z-index:1002;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;background:#1d1a16f2;border:2px solid var(--acc);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px #000a}
+#tm{position:absolute;z-index:1002;left:8px;right:8px;bottom:var(--bb);display:none;background:#1d1a16f2;border:2px solid var(--acc);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px #000a}
 #tm .f{display:flex;align-items:center;gap:8px}#tmY{flex:1;text-align:center;font-size:24px;font-weight:700;line-height:1.1}#tmY small{display:block;font-size:12px;font-weight:400;color:var(--mute);min-height:15px}#tm button{min-width:48px}
 #tmR{padding:0;min-height:40px;accent-color:var(--acc);touch-action:none}
 body.tm #sides,body.tm #divider,body.tm #opbox{display:none!important}body.sun #tm{background:#fff}
-#fases{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 106px);left:8px;right:8px;display:flex;gap:6px}
-#fases button{flex:1 1 auto;min-height:38px;padding:0 3px;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 8px #0008}#fases button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
+#fases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#fases button{min-height:58px;padding:4px 0;font-size:13px;letter-spacing:-.1px;line-height:1.1;box-shadow:0 2px 8px #0008}#fases button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
 body.sun #fases button[aria-pressed=true]{background:#b45a00;color:#fff}
-#vivo{position:absolute;z-index:1001;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;gap:6px}
+#vivo{position:absolute;z-index:1001;left:8px;right:8px;bottom:var(--bb);display:none;gap:6px}
 #vivo button{flex:1;text-align:left;padding:6px 10px;line-height:1.25;font-size:13px;background:#1d1a16f2;border-left:7px solid var(--c);box-shadow:0 2px 8px #0008}#vivo b{display:block;font-size:17px;color:var(--c)}
 body.sun #vivo button{background:#fff;border-left:9px solid var(--c)}body.sun #vivo b{color:#000}
 #flecha{width:0;height:0;border:9px solid transparent;border-top:0;border-bottom:20px solid #2f80ed;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);transform-origin:9px 26px}
 #alert.warn{background:#c77d14}
-#dragbar{position:absolute;z-index:1250;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 150px);display:none;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px 10px}#dragbar span{flex:1;font-size:14px}
+#dragbar{position:absolute;z-index:1250;left:8px;right:8px;top:var(--tb);display:none;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px 10px}#dragbar span{flex:1;font-size:14px}
 .hy{filter:drop-shadow(0 0 1px #0a6cff) drop-shadow(0 0 1px #0a6cff) drop-shadow(0 0 1px #3fa9ff) saturate(3)}
-#trk{position:absolute;z-index:1000;left:8px;bottom:calc(env(safe-area-inset-bottom) + 126px);display:none;background:#1f3a1a;border:2px solid var(--ok);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
+#trk{position:absolute;z-index:1000;left:8px;bottom:var(--bb);display:none;background:#1f3a1a;border:2px solid var(--ok);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
 .lbl{background:none;border:0}.lbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;font-size:13px}.lbl.big span{font-size:16px;font-weight:800}
 #nl-badge-frame{display:none!important}
 #lupaRing{position:absolute;z-index:450;display:none;border:3px solid #ffe14d;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #0008}
-#measbar,#lanebar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 80px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid #ffe14d;border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
+#measbar,#lanebar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid #ffe14d;border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
 #measbar button,#lanebar button{min-height:44px;padding:0 12px}#measTxt,#laneTxt{flex-basis:100%;font-weight:600}
 #chGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 body.sun{--bg:#ffffff;--panel:#ffffff;--ink:#000000;--mute:#222222;--line:#000000;--acc:#b45a00}
@@ -74,28 +78,40 @@ body.sun .sheet,body.sun #coord,body.sun button,body.sun select,body.sun input,b
 body.sun button.acc,body.sun #modes button[aria-pressed=true]{background:#b45a00;color:#fff}body.sun .small{color:#111}
 body.sun .leaflet-popup-content-wrapper,body.sun .leaflet-popup-tip{background:#fff;color:#000}body.sun #toast{background:#fff;color:#000;border:2px solid #000}
 #sLegend table{border-collapse:collapse;width:100%;font-size:14px}#sLegend td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.sw{display:inline-block;width:34px;height:12px;border-radius:3px;vertical-align:middle}
-#bancbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 80px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}#bancbar button{min-height:44px;padding:0 12px}#bbHint{flex-basis:100%;font-size:13px;color:var(--mute)}
-#sGuideFull{max-height:94%;height:94%;padding:0}#sGuideFull iframe{width:100%;height:calc(100% - 52px);border:0;display:block}#sGuideFull .x{margin:8px}
-#paintbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 80px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--ok);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
+#bancbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}#bancbar button{min-height:44px;padding:0 12px}#bbHint{flex-basis:100%;font-size:13px;color:var(--mute)}
+#sGuideFull{max-height:94%;height:94%;padding:0}#sGuideFull .cab{margin:0;top:0}#sGuideFull iframe{width:100%;height:calc(100% - 70px);border:0;display:block}
+#paintbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--ok);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
 #paintbar button{min-height:44px;padding:0 10px}#paintbar input{width:64px}#pHint{flex-basis:100%;font-size:13px;color:var(--mute)}
-#kmlBanner{position:absolute;z-index:1000;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 150px);display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 4px 16px #000c}#kmlBanner span{flex:1;font-weight:600;font-size:15px}#kmlBanner button{background:#fff;color:#1d1a16;border:0;font-weight:700}
+#kmlBanner{position:absolute;z-index:1000;left:8px;right:8px;top:var(--tb);display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 4px 16px #000c}#kmlBanner span{flex:1;font-weight:600;font-size:15px}#kmlBanner button{background:#fff;color:#1d1a16;border:0;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;font-size:14px;border-radius:18px}
 .find img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .m88{filter:brightness(0) invert(1) sepia(1) saturate(9) hue-rotate(5deg) drop-shadow(0 0 1px #000)}
 .vp{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
-#toast{pointer-events:none;position:absolute;z-index:1300;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 130px);display:none;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px #000c}
+#toast{pointer-events:none;position:absolute;z-index:1300;left:8px;right:76px;bottom:calc(var(--bb) + 122px);display:none;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px #000c}
 .sheet{position:absolute;z-index:1200;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:var(--panel);border-top:3px solid var(--acc);border-radius:16px 16px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
 .sheet.open{transform:none;visibility:visible}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 .sheet h2{margin:0 0 8px;font-size:22px;line-height:1.1}
 .sheet h3{margin:18px 0 6px;font-size:17px;color:var(--acc)}
-.sheet .x{position:sticky;top:0;float:right;margin:-4px -4px 0 8px}
+.cab{position:sticky;top:-14px;z-index:3;display:flex;align-items:center;gap:10px;margin:-14px -16px 6px;padding:10px 12px 8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}.cab h2{flex:1;margin:0}.cab button{flex:none}
+.vol{display:none;width:48px;padding:0;font-size:30px;line-height:1}.sheet[data-back] .vol{display:block}
+.row.foot>*{flex:1 1 90px!important}.row.foot a button{width:100%;font-size:15px}.row.foot button{padding:0 8px}.row.foot{flex-wrap:nowrap;position:sticky;bottom:calc(-1*(env(safe-area-inset-bottom) + 18px));z-index:2;margin:8px -16px 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);background:var(--panel);border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles.uno{grid-template-columns:1fr}.tiles a{display:grid;text-decoration:none;color:inherit}
+.tile{text-align:left;padding:10px 12px;min-height:64px;font-weight:600;line-height:1.2;background:#302b23}.tile:after{content:attr(data-d);display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.25;color:var(--mute)}.tile.acc:after{color:#3d2f10}
+.tile.rojo{border:2px solid var(--red);color:#ff8a80}body.sun .tile.rojo{color:#b3170a}body.sun .tile.acc:after{color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.tabs button{padding:0 4px;min-height:50px}.tabs button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}body.sun .tabs button[aria-pressed=true]{background:#b45a00;color:#fff}
+#ovList details{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:0 12px}#ovList details.g>summary{display:flex;align-items:center;gap:8px;min-height:54px;font-weight:600;cursor:pointer;list-style:none}#ovList details.g>summary::-webkit-details-marker{display:none}#ovList details.g>summary:after{content:"▾";color:var(--mute);font-size:20px}#ovList details.g[open]>summary:after{content:"▴"}#ovList details.g>summary span{flex:1}#ovList details.g>summary em{font-style:normal;font-size:13px;background:var(--acc);color:#1d1a16;border-radius:12px;padding:2px 9px}#ovList #prDet{border:0;padding:0}
+body.sun #ovList details.g{border:2px solid #000}body.sun #ovList details.g>summary em{background:#b45a00;color:#fff}
+#ovOn{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px}#ovOn button{flex:none;border-radius:22px;min-height:46px;white-space:nowrap}
+table.donde{border-collapse:collapse;width:100%;font-size:15px}.donde td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top;width:50%}
+#sDesf{max-height:64%}
+.sheet a{color:inherit;text-decoration:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .row>*{flex:1 1 140px}
 label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
 label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--acc)}
-.lay{display:grid;grid-template-columns:auto 1fr 90px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
-.lay input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.lay{display:grid;grid-template-columns:auto 1fr 90px;gap:10px;align-items:center;min-height:52px;padding:4px 0;border-top:1px solid var(--line)}.lay label{padding:8px 0}
+.lay input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--acc)}
 .lay input[type=range]{min-height:30px;padding:0;accent-color:var(--acc)}
 .small{font-size:13px;color:var(--mute)}
 .cand{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -114,18 +130,18 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 <div id="divider"><span aria-label="Mover cortina">⇔</span></div>
 <div id="cross"><div id="yo"><i></i></div></div>
 
-<div id="top">
-  <div id="modes" role="group" aria-label="Modo de comparación">
-    <button data-m="cortina">Cortina</button><button data-m="fundido">Fundido</button><button data-m="antes">1956</button><button data-m="ahora">Hoy</button><button data-m="lupa">Lupa</button>
+<div id="topbox">
+  <div id="fases" role="group" aria-label="Qué quieres hacer"><button class="ic" data-f="buscar" aria-pressed="false" style="--i:var(--i-calor)">Buscar</button><button class="ic" data-f="caminos" aria-pressed="false" style="--i:var(--i-camino)">Caminos</button><button class="ic" data-f="relleno" aria-pressed="false" style="--i:var(--i-tierra)">Relleno</button><button class="ic" id="bCmp" data-f="comparar" aria-pressed="false" style="--i:var(--i-cmp)">Comparar</button><button class="ic" data-f="campo" aria-pressed="false" style="--i:var(--i-campo)">Campo</button></div>
+  <div id="cmp">
+    <div class="f"><div id="modes" role="group" aria-label="Forma de comparar"><button data-m="cortina">Cortina</button><button data-m="fundido">Fundido</button><button data-m="lupa">Lupa</button><button data-m="antes">1956</button><button data-m="ahora">Hoy</button></div><button id="bTm" aria-pressed="false">Años</button><button id="cmpX" aria-label="Dejar de comparar">✕</button></div>
+    <div id="sides">
+      <select id="selBefore" aria-label="Mapa antiguo"></select>
+      <select id="selAfter" aria-label="Mapa de hoy"></select>
+    </div>
   </div>
-  <span class="grow"></span>
-  <button id="bLayers">Capas</button>
+  <div id="ctx"></div>
 </div>
-<div id="sides">
-  <select id="selBefore" aria-label="Capa de la izquierda (antes)"></select>
-  <select id="selAfter" aria-label="Capa de la derecha (ahora)"></select>
-</div>
-<div id="fases" role="group" aria-label="Fases"><button data-f="buscar" aria-pressed="false">Buscar</button><button data-f="caminos" aria-pressed="false">Caminos</button><button data-f="relleno" aria-pressed="false">Relleno</button><button data-f="comparar" aria-pressed="false">Con 1956</button><button data-f="campo" aria-pressed="false">Campo</button><button id="bTm" aria-pressed="false">Años</button></div>
+<button id="bLayers" class="ic red2" style="--i:var(--i-capas)">Capas</button>
 <div id="tm" role="group" aria-label="Máquina del tiempo"><div class="f"><button id="tmA" aria-label="Año anterior">◀</button><div id="tmY"></div><button id="tmS" aria-label="Año siguiente">▶</button><button id="tmX" aria-label="Cerrar">✕</button></div><input id="tmR" type="range" min="0" step="0.01" aria-label="Año"></div>
 <div id="vivo" aria-label="Veredicto por donde pasas"></div>
 <div id="opbox"><label class="small" for="op">Transparencia de la capa antigua</label><input id="op" type="range" min="0" max="100" value="60"></div>
@@ -141,21 +157,102 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 
 <button id="bUbi" aria-label="Ir a mi ubicación" title="Mi ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></button>
 <div id="bar">
-  <button id="bGps" aria-pressed="false">GPS</button>
+  <button id="bGps" class="ic" aria-pressed="false" style="--i:var(--i-gps)">GPS</button>
   <div id="coord">Cargando…</div>
-  <button id="bTrack">Pasadas</button>
-  <button id="bMark" class="acc">Marcar</button>
-  <button id="bMenu">≡</button>
+  <button id="bTrack" class="ic" style="--i:var(--i-pasada)">Pasadas</button>
+  <button id="bMark" class="ic acc" style="--i:var(--i-marca)">Marcar</button>
+  <button id="bSit" class="ic" style="--i:var(--i-sitios)">Mis sitios</button>
+  <button id="bMenu" class="ic" style="--i:var(--i-menu)">Menú</button>
 </div>
 
 <!-- CAPAS -->
 <section class="sheet" id="sLayers" aria-label="Capas">
-  <button class="x" data-close>Cerrar</button>
-  <h2>Capas</h2>
-  <div class="row"><button id="bLegend2">Leyenda: qué es cada cosa</button><button id="bGuideFull2">Guía completa</button></div>
-  <p class="small">Arriba eliges las dos capas a comparar (izquierda = antes, derecha = ahora). Aquí activas las capas que van por encima.</p>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Capas</h2><button class="x" data-close>Cerrar</button></div>
+  <h3>Puestas ahora <span class="small">(toca una para quitarla)</span></h3>
+  <div id="ovOn" class="chips"></div>
+  <h3>Poner más</h3>
   <div id="ovList"></div>
-  <h3>Mapas sin datos: sectores guardados</h3>
+  <h3>Mapa de fondo</h3>
+  <div class="row"><label class="small" for="selA2">Foto de hoy</label><select id="selA2" style="flex:3 1 200px"></select></div>
+  <div class="row"><label class="small" for="selB2">Mapa antiguo, para comparar</label><select id="selB2" style="flex:3 1 200px"></select></div>
+  <div class="row"><button id="bCmpCapas">Comparar con 1956 dejando estas capas</button></div>
+  <h3>Más</h3>
+  <div class="tiles"><button class="tile" id="bLegend2" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull2" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" data-abre="sDesf" data-d="Si un mapa antiguo no encaja">Corregir un mapa movido</button><button class="tile" data-abre="sPropia" data-d="De QGIS u otra web">Añadir una capa propia</button></div>
+</section>
+<!-- MARCAR -->
+<section class="sheet" id="sMark" aria-label="¿Qué quieres marcar?">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>¿Qué quieres marcar?</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small" id="mkDonde"></p>
+  <div class="tiles uno"><button class="tile acc" id="bMarkCand" data-d="Queda como candidato, con su lista de comprobación">Guardar este sitio</button><button class="tile" data-pulsa="bNewBanc" data-d="Tocas sus esquinas y te da el veredicto">Dibujar un bancal</button><button class="tile" data-pulsa="bFindNew" data-d="Ficha del hallazgo, con foto">He encontrado algo</button><button class="tile" data-pulsa="mOpen" data-d="Con el dedo, encima del mapa">Pintar lo que ya he pasado</button><button class="tile rojo" data-pulsa="bRestos" data-d="Crea una zona roja de 200 m">He visto restos: parar</button></div>
+  <p class="small">Más rápido: deja el dedo pulsado en cualquier punto del mapa y se guarda ese sitio.</p>
+</section>
+<!-- MIS SITIOS -->
+<section class="sheet" id="sSit" aria-label="Mis sitios">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mis sitios</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="tabs" role="group" aria-label="Lista"><button data-tab="cand">Candidatos</button><button data-tab="banc">Bancales</button><button data-tab="hall">Hallazgos</button></div>
+  <div data-pan="cand">
+  <p class="small">Mantén pulsado el mapa o pulsa Marcar para guardar un terreno. Se guarda en este móvil.</p>
+  <div id="candList"></div>
+  <div class="row"><button id="bExpKml">Exportar KML</button><button id="bExpJson">Exportar GeoJSON</button></div>
+  <div class="row"><label class="small" for="fCands">Importar candidatos (GeoJSON de esta app)</label><input type="file" id="fCands" accept=".geojson,.json"></div>
+  </div>
+  <div data-pan="banc">
+  <div id="plowMsg" class="legal" style="display:none;border-color:#ff6e00"></div>
+  <p class="small">Dibuja un bancal tocando sus esquinas, ponle color, nombre y estado, y tenlo en tu lista de pendientes. Ir abre la ruta en Google Maps. Solo se guardan en este móvil.</p>
+  <div class="row"><button class="acc" id="bNewBanc">Dibujar un bancal</button></div>
+  <div class="chips" id="bancFilt"><button data-bf="todos" class="acc">Todos</button><button data-bf="pend">Pendientes</button><button data-bf="hecho">Ya detectados</button><button data-bf="desc">Descartados</button></div>
+  <div id="bancList"></div>
+  <div class="row"><button id="bPlowNow">Comprobar ahora cuáles están recién labrados</button></div>
+  </div>
+  <div data-pan="hall">
+  <p class="small">Solo se guardan en este móvil: nadie más los ve, ni siquiera quien abra la misma web. Con la copia de seguridad los pasas al PC.</p>
+  <div class="row"><button class="acc" id="bFindNew">Nuevo hallazgo aquí</button><button id="bFindLayer">Ver en el mapa</button></div>
+  <div id="findList"></div>
+  <h3>Aprender de mis hallazgos</h3>
+  <p class="small">Con 8 o más hallazgos, la app mira en qué se parecen los sitios donde encuentras (ramblas, caminos, nombres antiguos, parecido con 1956, basura) y ajusta el mapa de calor a tu experiencia. Los hallazgos modernos recientes no cuentan. Todo se calcula en tu móvil.</p>
+  <div class="row"><button class="acc" id="bLearn">Ajustar con mis hallazgos</button><button id="bLearnOff">Quitar ajuste</button></div>
+  <p class="small" id="learnInfo"></p>
+  </div>
+</section>
+<!-- MENÚ -->
+<section class="sheet" id="sMenu" aria-label="Menú">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Menú</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
+  <h3>Preparar la salida</h3>
+  <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
+  <h3>En el campo</h3>
+  <div class="tiles"><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
+  <h3>Ayuda y ley</h3>
+  <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
+  <h3>Ajustes</h3>
+  <div class="tiles"><button class="tile" data-abre="sCopia" data-d="Guardar o recuperar tus datos">Copia de seguridad</button><button class="tile" data-abre="sDesf" data-d="Si un mapa antiguo no encaja">Corregir un mapa movido</button><button class="tile" data-abre="sPropia" data-d="De QGIS u otra web">Añadir una capa propia</button></div>
+</section>
+<!-- SALEN DEL MENÚ -->
+<section class="sheet" id="sMejores" aria-label="Mejores zonas">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mejores zonas</h2><button class="x" data-close>Cerrar</button></div>
+  <h3>Del mapa de calor</h3>
+  <p class="small">Los puntos más altos del mapa de calor, ordenados por cercanía a ti. Se quitan los que caen en zonas protegidas o a evitar y los que tienen relleno probable. Con el mapa de calor activo, toca cualquier sitio del mapa para ver por qué puntúa.</p>
+  <div class="row"><button class="acc" id="bTops">Ver las más cercanas</button><button id="bTopsMap">Ponerlas en el mapa</button></div>
+  <div id="topsList"></div>
+  <h3 id="hCam56" style="margin-top:28px">Bancales junto a caminos de 1956</h3>
+  <p class="small">Campos pegados a un camino principal de 1956 que hoy no está asfaltado, sin casas ni carretera al lado. Mucho paso entonces y pocos coches ahora. Busca a 5 km de ti (o del centro del mapa) y quita los que salen en Descartar o en zona protegida.</p>
+  <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button></div>
+  <div id="cam56L"></div>
+</section>
+<section class="sheet" id="sLugar" aria-label="Ir a un lugar">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Ir a un lugar</h2><button class="x" data-close>Cerrar</button></div>
+  <h3>Buscar lugares y topónimos</h3>
+  <p class="small">Nomenclátor del IGN de toda la Región de Murcia: pueblos, parajes, casas, caminos, ramblas… Los nombres antiguos (venta, molino, era, aljibe) suelen marcar sitios con siglos de uso.</p>
+  <div class="row"><input id="qTop" placeholder="Nombre o palabra (ej. venta, molino, Perín)" enterkeyhint="search"><button id="bTop">Buscar</button></div>
+  <div class="chips" id="topChips"></div>
+  <div class="row"><button id="bTopMap">Ver resultados en el mapa</button><button id="bTopClear">Quitar del mapa</button></div>
+  <div id="topList"></div>
+  <h3>Ir a coordenadas</h3>
+  <div class="row"><input id="goto" placeholder="666529, 4170020  ó  37.62, -0.99"><button id="bGo">Ir</button></div>
+  <p class="small">Acepta UTM 30N (EPSG:25830, como tu QGIS) o latitud, longitud.</p>
+</section>
+<section class="sheet" id="sSect" aria-label="Mapas sin cobertura">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mapas sin cobertura</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small"><b>Automático:</b> la app guarda en el móvil lo que vas viendo, así que al volver a una zona apenas gasta datos.</p>
   <p class="small"><b>Sectores:</b> para ir sin cobertura, acerca el mapa a la zona, deja puestas las capas que quieras (las dos de comparar y las de encima), ponle nombre y descárgala. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona. Cada sector se puede ver, actualizar o borrar.</p>
   <div class="row"><input id="sectName" placeholder="Nombre del sector (ej. Rambla del Albujón)"></div>
@@ -165,7 +262,20 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div id="sectList"></div>
   <div class="row"><button id="bSectShow">Ver sectores en el mapa</button><button id="bDlClear">Borrar lo guardado automáticamente</button></div>
   <p class="small" id="sectStore"></p>
-  <h3>Corregir desfase de una capa</h3>
+</section>
+<section class="sheet" id="sYac" aria-label="Mis yacimientos">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mis yacimientos</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="row"><button class="acc" id="bMenuKml">Cargar mis yacimientos (KML/KMZ)</button></div>
+  <p class="small">Carga tu lista de Google Maps (CSV de Google Takeout), un KML/KMZ de My Maps o un GeoJSON. Puedes tener varios archivos a la vez (por ejemplo Murcia y otras comunidades) y activar o quitar cada uno. Se guardan solo en este móvil. Se pintan con su zona de exclusión, y la app te avisa al acercarte.</p>
+  <div class="row"><input type="file" id="fSites" accept=".kml,.kmz,.geojson,.json,.csv"></div>
+  <div class="row"><label class="small" for="buf" style="flex:2">Zona roja de bloqueo alrededor de cada yacimiento (metros, desde su borde)</label><input id="buf" type="number" min="0" max="2000" step="10" value="200"></div>
+  <div id="siteFilesList"></div><p class="small" id="siteCredit"></p>
+  <div id="catList"></div>
+  <p class="small" id="sitesInfo">Sin yacimientos cargados.</p>
+  <div class="row"><button id="bClearSites">Borrar todos los archivos de yacimientos</button></div>
+</section>
+<section class="sheet" id="sDesf" aria-label="Corregir un mapa movido">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Corregir un mapa movido</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Los mapas antiguos (Primera edición, Minutas) pueden estar desplazados decenas de metros. El ajuste se guarda para la zona donde estás (unos 1,5 km) y entre zonas se interpola. Usa el vuelo de 1956 o el PNOA como referencia. Elige la capa, busca una referencia que exista en ambas (un cruce de caminos, una casa, una rambla) y muévela hasta que encaje con el satélite. El ajuste se guarda en este móvil.</p>
   <div class="row"><select id="offSel" aria-label="Capa a ajustar"></select></div>
   <div class="row" style="justify-content:center;max-width:260px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr)">
@@ -176,15 +286,9 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><label class="small" for="offE">Este (m)</label><input id="offE" type="number" step="1"><label class="small" for="offN">Norte (m)</label><input id="offN" type="number" step="1"></div>
   <div class="row"><button class="acc" id="bDragLayer">Arrastrar la capa con el dedo</button><button id="bOffReset">Borrar ajuste de esta zona</button></div>
   <p class="small" id="offInfo"></p>
-  <h3>Mis yacimientos (para evitarlos)</h3>
-  <p class="small">Carga tu lista de Google Maps (CSV de Google Takeout), un KML/KMZ de My Maps o un GeoJSON. Puedes tener varios archivos a la vez (por ejemplo Murcia y otras comunidades) y activar o quitar cada uno. Se guardan solo en este móvil. Se pintan con su zona de exclusión, y la app te avisa al acercarte.</p>
-  <div class="row"><input type="file" id="fSites" accept=".kml,.kmz,.geojson,.json,.csv"></div>
-  <div class="row"><label class="small" for="buf" style="flex:2">Zona roja de bloqueo alrededor de cada yacimiento (metros, desde su borde)</label><input id="buf" type="number" min="0" max="2000" step="10" value="200"></div>
-  <div id="siteFilesList"></div><p class="small" id="siteCredit"></p>
-  <div id="catList"></div>
-  <p class="small" id="sitesInfo">Sin yacimientos cargados.</p>
-  <div class="row"><button id="bClearSites">Borrar todos los archivos de yacimientos</button></div>
-  <h3>Añadir una capa propia</h3>
+</section>
+<section class="sheet" id="sPropia" aria-label="Añadir una capa propia">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Añadir una capa propia</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Copia de QGIS (clic derecho en la capa → Propiedades → Información) la URL y el nombre de la capa. Para teselas XYZ usa una URL con {z}/{x}/{y}.</p>
   <div class="row"><input id="cName" placeholder="Nombre (ej. Mapa medieval)"></div>
   <div class="row"><select id="cType"><option value="wms">WMS</option><option value="xyz">XYZ / teselas</option></select><select id="cRole"><option value="base">Para comparar (arriba)</option><option value="over">Superpuesta</option></select></div>
@@ -193,68 +297,32 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><button class="acc" id="bAddLayer">Añadir capa</button></div>
   <div id="customList"></div>
 </section>
-
-<!-- MENÚ -->
-<section class="sheet" id="sMenu" aria-label="Menú">
-  <button class="x" data-close>Cerrar</button>
-  <div class="row"><button class="acc" id="bMenuKml">Cargar mis yacimientos (KML/KMZ)</button></div>
-  <div class="row"><button id="bLegend">Leyenda: qué es cada cosa</button><button id="bGuideFull">Guía completa</button></div>
-  <div class="row"><button id="bRestos" style="border-color:#e5483b;color:#ff8a80;font-weight:600">He visto restos aquí: parar</button></div>
-  <h2>Herramientas</h2>
-  <div class="row"><button id="bCoin">¿Qué moneda es?</button></div>
-  <div class="row"><button id="bMeasure">Medir distancias y superficies</button><button id="bSun">Modo sol</button></div>
-  <p class="small">Modo sol: colores de alto contraste, blanco y negro, para leer la pantalla a pleno sol. Para la lupa, elige “Lupa” arriba: dentro del círculo ves el mapa antiguo; toca el mapa para moverla.</p>
-  <h2>Mis bancales</h2>
-  <div id="plowMsg" class="legal" style="display:none;border-color:#ff6e00"></div>
-  <p class="small">Dibuja un bancal tocando sus esquinas, ponle color, nombre y estado, y tenlo en tu lista de pendientes. Ir abre la ruta en Google Maps. Solo se guardan en este móvil.</p>
-  <div class="row"><button class="acc" id="bNewBanc">Dibujar un bancal</button></div>
-  <div class="chips" id="bancFilt"><button data-bf="todos" class="acc">Todos</button><button data-bf="pend">Pendientes</button><button data-bf="hecho">Ya detectados</button><button data-bf="desc">Descartados</button></div>
-  <div id="bancList"></div>
-  <div class="row"><button id="bPlowNow">Comprobar ahora cuáles están recién labrados</button></div>
-  <h2>Buscar lugares y topónimos</h2>
-  <p class="small">Nomenclátor del IGN de toda la Región de Murcia: pueblos, parajes, casas, caminos, ramblas… Los nombres antiguos (venta, molino, era, aljibe) suelen marcar sitios con siglos de uso.</p>
-  <div class="row"><input id="qTop" placeholder="Nombre o palabra (ej. venta, molino, Perín)" enterkeyhint="search"><button id="bTop">Buscar</button></div>
-  <div class="chips" id="topChips"></div>
-  <div class="row"><button id="bTopMap">Ver resultados en el mapa</button><button id="bTopClear">Quitar del mapa</button></div>
-  <div id="topList"></div>
-  <h2>Bancales junto a caminos de 1956</h2>
-  <p class="small">Campos pegados a un camino principal de 1956 que hoy no está asfaltado, sin casas ni carretera al lado. Mucho paso entonces y pocos coches ahora. Busca a 5 km de ti (o del centro del mapa) y quita los que salen en Descartar o en zona protegida.</p>
-  <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button></div>
-  <div id="cam56L"></div>
-  <h2>Mejores zonas del mapa de calor</h2>
-  <p class="small">Los puntos más altos del mapa de calor, ordenados por cercanía a ti. Se quitan los que caen en zonas protegidas o a evitar y los que tienen relleno probable. Con el mapa de calor activo, toca cualquier sitio del mapa para ver por qué puntúa.</p>
-  <div class="row"><button class="acc" id="bTops">Ver las más cercanas</button><button id="bTopsMap">Ponerlas en el mapa</button></div>
-  <div id="topsList"></div>
-  <h2>Mis hallazgos</h2>
-  <p class="small">Solo se guardan en este móvil: nadie más los ve, ni siquiera quien abra la misma web. Con la copia de seguridad los pasas al PC.</p>
-  <div class="row"><button class="acc" id="bFindNew">Nuevo hallazgo aquí</button><button id="bFindLayer">Ver en el mapa</button></div>
-  <div id="findList"></div>
-  <h3>Aprender de mis hallazgos</h3>
-  <p class="small">Con 8 o más hallazgos, la app mira en qué se parecen los sitios donde encuentras (ramblas, caminos, nombres antiguos, parecido con 1956, basura) y ajusta el mapa de calor a tu experiencia. Los hallazgos modernos recientes no cuentan. Todo se calcula en tu móvil.</p>
-  <div class="row"><button class="acc" id="bLearn">Ajustar con mis hallazgos</button><button id="bLearnOff">Quitar ajuste</button></div>
-  <p class="small" id="learnInfo"></p>
-  <h2>Satélite reciente</h2>
-  <p class="small">Para ver qué campos están arados ahora: abre la imagen Sentinel-2 más reciente (cada 5 días, 10 m) del sitio que tienes en pantalla.</p>
-  <div class="row"><a id="aSat" target="_blank" rel="noopener" style="flex:1"><button style="width:100%">Abrir Sentinel-2 de los últimos días</button></a></div>
-  <h2>Copia de seguridad</h2>
+<section class="sheet" id="sCopia" aria-label="Copia de seguridad">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Copia de seguridad</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Un archivo con tus candidatos, pasadas, hallazgos (con fotos), ajustes de desfase y capas propias. Guárdalo en el PC o en Drive. En otro móvil o tras reinstalar, pulsa Restaurar copia y elige ese archivo. Los yacimientos no van en la copia: vuelve a cargar su KML.</p>
   <div class="row"><button class="acc" id="bBackup">Crear copia</button><button class="acc" id="bRestore">Restaurar copia</button><input type="file" id="fRestore" accept="*/*" style="display:none"></div>
   <p class="small" id="bkInfo"></p>
-  <h2>Candidatos</h2>
-  <p class="small">Mantén pulsado el mapa o pulsa Marcar para guardar un terreno. Se guarda en este móvil.</p>
-  <div id="candList"></div>
-  <div class="row"><button id="bExpKml">Exportar KML</button><button id="bExpJson">Exportar GeoJSON</button></div>
-  <div class="row"><label class="small" for="fCands">Importar candidatos (GeoJSON de esta app)</label><input type="file" id="fCands" accept=".geojson,.json"></div>
-  <h3>Ir a coordenadas</h3>
-  <div class="row"><input id="goto" placeholder="666529, 4170020  ó  37.62, -0.99"><button id="bGo">Ir</button></div>
-  <p class="small">Acepta UTM 30N (EPSG:25830, como tu QGIS) o latitud, longitud.</p>
-  <div class="row"><button id="bGuide">Guía: terrenos sin relleno</button><button id="bLegal">Ley y permisos</button></div>
+</section>
+<section class="sheet" id="sNov" aria-label="La app está más ordenada">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>La app está más ordenada</h2><button class="x" data-close>Cerrar</button></div>
+  <p>No se ha quitado nada y tus datos siguen igual. Esto es lo que ha cambiado de sitio:</p>
+  <table class="donde">
+  <tr><td>Cortina, Fundido, Lupa, 1956, Hoy, Años y los dos mapas</td><td>Arriba, en <b>Comparar</b> (antes “Con 1956”)</td></tr>
+  <tr><td>Capas</td><td>Botón redondo <b>Capas</b>, a la derecha. Están por grupos</td></tr>
+  <tr><td>Candidatos, bancales y hallazgos</td><td>Abajo, en <b>Mis sitios</b></td></tr>
+  <tr><td>Dibujar un bancal, nuevo hallazgo, pintar, restos</td><td>Abajo, en <b>Marcar</b></td></tr>
+  <tr><td>Mejores zonas y bancales junto a caminos</td><td>Salen al pulsar <b>Buscar</b> o <b>Caminos</b>, y en el <b>Menú</b></td></tr>
+  <tr><td>Nombres de lugares y coordenadas</td><td><b>Menú</b> → Ir a un lugar</td></tr>
+  <tr><td>Yacimientos y mapas guardados</td><td><b>Menú</b> → Mis yacimientos, y Mapas sin cobertura</td></tr>
+  <tr><td>Desfase y capas propias</td><td><b>Menú</b> → Ajustes</td></tr>
+  </table>
+  <p class="small">El botón atrás del móvil cierra la pantalla que tengas abierta.</p>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 
 <!-- LEYENDA -->
 <section class="sheet" id="sLegend" aria-label="Leyenda">
-  <button class="x" data-close>Cerrar</button>
-  <h2>Leyenda</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Leyenda</h2><button class="x" data-close>Cerrar</button></div>
   <table>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#c0392b 0 8px,transparent 8px 14px);height:4px"></span></td><td><b>Calzada romana.</b> Línea roja discontinua con una franja rojiza a los lados. Trazado aproximado del proyecto Itiner-e: todos los tramos de la zona son “conjeturados”, con un error posible de cientos de metros. La franja marca esa incertidumbre (unos ±200 m). Si es línea continua, el trazado es seguro. Tócala para ver su nombre.</td></tr>
 <tr><td><span class="sw" style="background:#ff7f00;height:5px"></span></td><td><b>Vía pecuaria</b> (cañada, vereda, cordel o colada), del inventario oficial del Ministerio. Son caminos de ganado de siglos: mucho tránsito y pérdidas. Lo que parece un “camino naranja” es esto.</td></tr>
@@ -297,20 +365,18 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 </section>
 <!-- GUÍA COMPLETA -->
 <section class="sheet" id="sGuideFull" aria-label="Guía completa">
-  <button class="x" data-close>Cerrar</button>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Guía completa</h2><button class="x" data-close>Cerrar</button></div>
   <iframe id="guideFrame" title="Guía completa"></iframe>
 </section>
 <!-- CRONOLOGÍA -->
 <section class="sheet" id="sChrono" aria-label="Cronología">
-  <button class="x" data-close>Cerrar</button>
-  <h2 id="chTitle">Cronología</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="chTitle">Cronología</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">El mismo sitio en cada vuelo. Si las lindes y los árboles siguen igual en todos, el suelo es el de siempre. Así ves cuándo cambió.</p>
   <div id="chGrid"></div>
 </section>
 <!-- BANCAL -->
 <section class="sheet" id="sBanc" aria-label="Bancal">
-  <button class="x" data-close>Cerrar</button>
-  <h2 id="bTitle">Nuevo bancal</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="bTitle">Nuevo bancal</h2><button class="x" data-close>Cerrar</button></div>
   <div id="bWarn" class="legal" style="display:none"></div>
   <div id="bVer"></div>
   <div class="row"><input id="bName" placeholder="Nombre (ej. Bancal del algarrobo)"></div>
@@ -325,13 +391,12 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><button id="bLanes">Calles para barrer</button><button id="bChronoB">Cronología</button></div>
   <p class="small" id="bInfo"></p>
   <p class="small" id="bRel"></p>
-  <div class="row"><button class="acc" id="bSave">Guardar</button><a id="bGo" target="_blank" rel="noopener" style="flex:1"><button style="width:100%">Cómo llegar</button></a><button class="red" id="bDel">Borrar</button></div>
+  <div class="row foot"><button class="acc" id="bSave">Guardar</button><a id="bGoMap" target="_blank" rel="noopener" style="flex:1"><button style="width:100%">Cómo llegar</button></a><button class="red" id="bDel">Borrar</button></div>
 </section>
 
 <!-- CANDIDATO -->
 <section class="sheet" id="sCand" aria-label="Candidato">
-  <button class="x" data-close>Cerrar</button>
-  <h2 id="cTitle">Nuevo candidato</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="cTitle">Nuevo candidato</h2><button class="x" data-close>Cerrar</button></div>
   <div id="cWarn" class="legal" style="display:none"></div>
   <div class="row"><input id="kName" placeholder="Nombre (ej. Bancal junto a la era)"></div>
   <div class="row"><select id="kState"><option value="pend">Pendiente de permiso</option><option value="ok">Con permiso del dueño</option><option value="hecho">Ya detectado</option><option value="desc">Descartado</option></select></div>
@@ -344,19 +409,18 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <div class="row"><textarea id="kNote" rows="3" placeholder="Notas: propietario, acceso, hallazgos…"></textarea></div>
   <p class="small" id="kPos"></p>
   <div class="row"><button id="bNewBanc2">Dibujar y colorear este bancal</button><button id="bChronoC">Cronología</button></div>
-  <div class="row"><button class="acc" id="kSave">Guardar</button><button class="red" id="kDel">Borrar</button></div>
+  <div class="row foot"><button class="acc" id="kSave">Guardar</button><button class="red" id="kDel">Borrar</button></div>
 </section>
 
 <!-- PASADAS -->
 <section class="sheet" id="sTrack" aria-label="Pasadas">
-  <button class="x" data-close>Cerrar</button>
-  <h2>Pasadas con el detector</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Pasadas con el detector</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Graba por dónde pasas y pinta en verde la franja que cubre el plato. Lo que quede sin pintar en el bancal es lo que te falta. Cuantas más pasadas, más oscuro.</p>
   <div class="row"><div><b id="tAccBig">GPS apagado</b><br><span class="small" id="tAccTxt">La precisión aparece al encender el GPS.</span></div></div>
-  <div class="row"><label class="small" for="tW">Ancho del plato / barrido (m)</label><input id="tW" type="number" min="0.2" max="5" step="0.1" value="1"></div>
-  <div class="row"><label class="small" for="tMax">Descartar puntos con error mayor de (m)</label><input id="tMax" type="number" min="0.3" max="30" step="0.1" value="3"></div>
   <div class="row"><button class="acc" id="tStart">Empezar pasada</button><button id="tPause">Pausa</button><button id="tStop">Terminar</button></div>
   <p class="small" id="tNow"></p>
+  <div class="row"><label class="small" for="tW">Ancho del plato / barrido (m)</label><input id="tW" type="number" min="0.2" max="5" step="0.1" value="1"></div>
+  <div class="row"><label class="small" for="tMax">Descartar puntos con error mayor de (m)</label><input id="tMax" type="number" min="0.3" max="30" step="0.1" value="3"></div>
   <h3>Marcar a mano lo ya revisado</h3>
   <p class="small">Más fiel que el GPS: colorea con el dedo el trozo de bancal que sabes que ya has pasado, o toca sus esquinas para marcarlo entero. Con la goma quitas lo que sobre. Se guarda en el móvil y va en la copia de seguridad.</p>
   <div class="row"><button class="acc" id="mOpen">Pintar en el mapa</button><label class="small" style="flex:0 0 auto"><input type="checkbox" id="mOn" style="width:22px;height:22px;min-height:0;accent-color:#3ddc5a;vertical-align:middle"> Mostrar</label></div>
@@ -371,8 +435,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 
 <!-- HALLAZGO -->
 <section class="sheet" id="sFind" aria-label="Hallazgo">
-  <button class="x" data-close>Cerrar</button>
-  <h2 id="fTitle">Nuevo hallazgo</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="fTitle">Nuevo hallazgo</h2><button class="x" data-close>Cerrar</button></div>
   <div class="row"><input id="fName" placeholder="Qué es (ej. moneda, botón, hebilla)"></div>
   <div class="row"><button id="fCoin">¿Es una moneda? Buscar por medidas</button></div>
   <div class="row"><select id="fMat"><option value="">Material</option><option>Cobre / bronce</option><option>Plata</option><option>Oro</option><option>Plomo</option><option>Hierro</option><option>Aluminio</option><option>Latón</option><option>Otro</option></select><select id="fEra"><option value="">Época</option><option>Moderna (s. XIX-XX)</option><option>Contemporánea reciente</option><option>Edad Moderna (s. XVI-XVIII)</option><option>Medieval</option><option>Romana</option><option>Anterior</option><option>No sé</option></select></div>
@@ -383,13 +446,12 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <label class="ck"><input type="checkbox" id="fRep"> Comunicado a la Administración (si tiene interés arqueológico)</label>
   <p class="small" id="fPos"></p>
   <div class="row"><button id="fEsc">Preparar escrito para Patrimonio (48 horas)</button></div>
-  <div class="row"><button class="acc" id="fSave">Guardar</button><button class="red" id="fDel">Borrar</button></div>
+  <div class="row foot"><button class="acc" id="fSave">Guardar</button><button class="red" id="fDel">Borrar</button></div>
 </section>
 
 <!-- GUÍA -->
 <section class="sheet guide" id="sGuide" aria-label="Guía">
-  <button class="x" data-close>Cerrar</button>
-  <h2>Cómo ver si un terreno no ha recibido tierra desde 1956</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Cómo ver si un terreno no ha recibido tierra desde 1956</h2><button class="x" data-close>Cerrar</button></div>
   <p>Pon <b>Americano 1956</b> a la izquierda y <b>PNOA actual</b> a la derecha, en modo Cortina, y pasa la línea despacio sobre la parcela. Si al cruzar la cortina todo “encaja”, el suelo es probablemente el mismo.</p>
   <h3>Señales de que el suelo es el original</h3>
   <ol>
@@ -418,14 +480,13 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
     <li>En el ordenador, abre tu mapa en mymaps.google.com.</li>
     <li>Menú de los tres puntos → <b>Exportar a KML/KMZ</b>.</li>
     <li>Elige “Todo el mapa” y <b>no</b> marques “Mantener actualizado” (eso crea un enlace sin los puntos).</li>
-    <li>Pasa el archivo .kmz al móvil y cárgalo en Capas → Mis yacimientos.</li>
+    <li>Pasa el archivo .kmz al móvil y cárgalo en Menú → Mis yacimientos.</li>
   </ol>
 </section>
 
 <!-- RESTOS -->
 <section class="sheet" id="sCoin" aria-label="Qué moneda es">
-  <button class="x" data-close>Cerrar</button>
-  <h2>¿Qué moneda es?</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>¿Qué moneda es?</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Mide el diámetro con una regla o un calibre y, si puedes, pésala. Salen las cuatro más parecidas entre 123 tipos, de los Reyes Católicos a la peseta. Funciona sin cobertura. <b>No la limpies ni la frotes</b>.</p>
   <div class="row"><label class="small" for="cnMm">Diámetro (mm)</label><input id="cnMm" type="number" inputmode="decimal" min="5" max="60" step="0.1"><label class="small" for="cnG">Peso (g)</label><input id="cnG" type="number" inputmode="decimal" min="0" max="60" step="0.01" placeholder="opcional"></div>
   <div class="row"><select id="cnCol" aria-label="Color"><option value="">Color: no lo sé</option><option value="cobre">Marrón, rojizo o verde</option><option value="gris">Plateado, gris o negro</option><option value="oro">Amarillo dorado</option><option value="hierro">Óxido naranja (se pega al imán)</option></select></div>
@@ -435,16 +496,14 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
   <p class="small" id="cnNota"></p>
 </section>
 <section class="sheet" id="sEsc" aria-label="Escrito para Patrimonio">
-  <button class="x" data-close>Cerrar</button>
-  <h2 id="eTitle">Escrito para Patrimonio</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="eTitle">Escrito para Patrimonio</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Repasa el texto, corrige lo que no sea exacto y rellena lo que va entre [corchetes]. <b>La app no envía nada</b>: lo compartes o lo guardas tú, y lo presentas a la Dirección General de Patrimonio Cultural de la Región de Murcia por registro (sede electrónica u oficina) para tener justificante con fecha.</p>
   <div class="row"><textarea id="eTxt" rows="18" style="min-height:46vh"></textarea></div>
   <p class="small" id="eInfo"></p>
   <div class="row"><button class="acc" id="eShare">Compartir</button><button id="eCopy">Copiar</button><button id="eDown">Guardar</button></div>
 </section>
 <section class="sheet" id="sRestos" aria-label="He visto restos">
-  <button class="x" data-close>Cerrar</button>
-  <h2 style="color:#ff8a80">Para de detectar aquí</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 style="color:#ff8a80">Para de detectar aquí</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">Si ves alguna de estas cosas, puede ser un yacimiento sin catalogar:</p>
   <div class="legal" style="margin-top:0">
     <label class="ck"><input type="checkbox" data-rs="Teja plana romana (tégula) o ladrillo antiguo"> Teja plana romana (tégula) o ladrillo antiguo</label>
@@ -462,8 +521,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 
 <!-- LEGAL -->
 <section class="sheet" id="sLegal" aria-label="Ley y permisos">
-  <button class="x" data-close>Cerrar</button>
-  <h2>Antes de salir con el detector</h2>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Antes de salir con el detector</h2><button class="x" data-close>Cerrar</button></div>
   <div class="legal">
     <p style="margin-top:0"><b>Autorización regional.</b> En la Región de Murcia, explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56). Hacerlo sin ella puede ser infracción grave, con multas de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). <b>Pide respuesta por escrito</b> a Patrimonio Cultural antes de salir y llévala encima. El permiso del dueño no sustituye a esa autorización.</p>
     <p><b>Playas.</b> No hay una regla que valga para todas. Las ordenanzas de playas de Cartagena y de La Unión y la Ley de Costas no nombran los detectores, pero en las playas con zona arqueológica no se puede, y buscar restos sin autorización está prohibido también en la arena. Que no haya una prohibición no es un permiso por escrito. La capa “Playas” lo dice playa por playa (comprobado el 23-12-2026). El resto de municipios no está comprobado: pregunta en su ayuntamiento.</p>
@@ -631,9 +689,11 @@ function clip(){
   div.style.left=(sz.x*st.ratio)+'px';
 }
 function applyMode(){
+  if(st.mode==='fundido')$('vivo').style.display='none';
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
   div.style.display=st.mode==='cortina'?'block':'none';
   $('opbox').style.display=st.mode==='fundido'?'block':'none';
+  cmpUI();
   $('selBefore').style.visibility=st.mode==='ahora'?'hidden':'visible';
   $('selAfter').style.visibility=st.mode==='antes'?'hidden':'visible';
   if(!LB)return;
@@ -643,7 +703,7 @@ function applyMode(){
   LB.setOpacity(st.mode==='fundido'?st.op/100:1);
   clip();
 }
-document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{tmOff();st.mode=b.dataset.m;faseOff();persist();applyMode()});
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{tmOff();st.mode=b.dataset.m;st.cmp=true;faseOff();persist();applyMode()});
 $('op').value=st.op;$('op').oninput=e=>{st.op=+e.target.value;persist();applyMode()};
 map.on('move zoom resize viewreset zoomend',clip);
 {
@@ -655,7 +715,35 @@ map.on('move zoom resize viewreset zoomend',clip);
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
 }
 
+/* ---- panel Comparar: se abre al comparar y se cierra con ✕ o volviendo a pulsar Comparar ---- */
+const cmpOn=()=>!!(st.cmp||st.mode!=='ahora'||document.body.classList.contains('tm'));
+function cmpUI(){$('cmp').style.display=cmpOn()?'':'none';$('bCmp').setAttribute('aria-pressed',cmpOn())}
+function cmpOff(){tmOff();st.cmp=false;if(st.fase==='comparar'){if(st.fasePrev)st.fasePrev.mode='ahora';fase('comparar');return}st.mode='ahora';faseOff();persist();applyMode()}
+$('cmpX').onclick=cmpOff;
+function cmpCapas(){tmOff();st.cmp=true;if(st.mode==='ahora')st.mode='cortina';faseOff();persist();applyMode()}
+$('bCmpCapas').onclick=()=>{st.before='carm56';fillSelects();cmpCapas();setBases();closeSheets()};
+function fondos(){for(const [a,b] of [['selA2','selAfter'],['selB2','selBefore']]){$(a).innerHTML=$(b).innerHTML;$(a).value=$(b).value;$(a).onchange=e=>{$(b).value=e.target.value;$(b).onchange({target:$(b)});if(b==='selBefore')cmpCapas()}}}
+
 /* ---- superposiciones ---- */
+// grupos de la lista de Capas; lo que no esté aquí sale en “Mis capas y otras”
+const GRUPOS=[['elegir','Elegir bancal',['calor','relleno','lidardif','frutales','arado','s2']],
+ ['evitar','Evitar: protegido y peligroso',['zone','yacg','arq','bienes','catal','cmuni','ring','paleo','enp','rn2000','montes','ant_sucio','ant_mil']],
+ ['caminos','Caminos y agua',['cam56','caminos','vvpp','roman','ramblas']],
+ ['antiguo','Sitios antiguos y playas',['ant_casas','ant_agua','ant_venta','ant_eras','ant_arb','ant_ermita','docs','prensa','t73_tierra','t73_sitio','playas']],
+ ['mapas','Mapas antiguos y relieve encima',['m88o','plano','minutaso','mtn25o','mtn50co','lrmo','relieve']],
+ ['nombres','Nombres y límites',['ignorto','towns','muni']],['otras','Mis capas y otras',[]]];
+st.grp=st.grp||{elegir:true};
+function agrupa(){const L=$('ovList'),G={};
+  for(const n of [...L.children])if(!n.classList.contains('lay')&&/^Info de prensa/.test(n.textContent)&&!n.id)n.remove();
+  const filas=[];for(const n of [...L.children]){if(n.classList.contains('lay'))filas.push([n.querySelector('input[type=checkbox]').id.slice(3),[n]]);else if(filas.length)filas[filas.length-1][1].push(n)}
+  for(const [k,t] of GRUPOS){const d=document.createElement('details');d.className='g';d.dataset.g=k;d.open=!!st.grp[k];d.innerHTML=`<summary><span>${t}</span><em></em></summary>`;d.addEventListener('toggle',()=>{st.grp[k]=d.open;persist()});G[k]=d}
+  const orden=(id,l)=>{const i=l.indexOf(id);return i<0?99:i};
+  for(const [k,,ids] of GRUPOS)filas.filter(f=>(GRUPOS.find(g=>g[2].includes(f[0]))||GRUPOS[GRUPOS.length-1])[0]===k).sort((a,b)=>orden(a[0],ids)-orden(b[0],ids)).forEach(f=>G[k].append(...f[1]));
+  L.replaceChildren(...GRUPOS.map(g=>G[g[0]]).filter(d=>d.children.length>1));capasOn()}
+function capasOn(){const on=[];$('ovList').querySelectorAll('details.g').forEach(d=>{const c=[...d.querySelectorAll('.lay input[type=checkbox]')].filter(i=>i.checked);const e=d.querySelector('summary em');e.textContent=c.length;e.style.display=c.length?'':'none';on.push(...c)});
+  $('ovOn').innerHTML=on.length?on.map(c=>`<button data-off="${esc(c.id)}">${esc(c.parentNode.querySelector('label').textContent.trim().replace(/^●+\s*/,'').replace(/^(.{14,34}?)(?: \(|:|,| alrededor| junto a).*$/,'$1'))} ✕</button>`).join(''):'<span class="small">Ninguna: ves solo la foto.</span>';
+  $('ovOn').querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>$(b.dataset.off).click())}
+$('ovList').addEventListener('change',e=>{if(e.target.type==='checkbox')capasOn()});
 const ANTROWS=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a','toca: 1929, 1956 y hoy; aro hueco = en pie en 1988'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8',''],['venta','Ventas, posadas y molinos antiguos','#b8730a',''],['eras','Posibles eras de trillar (vuelo 1956)','#e8d33a','compruébalas'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f',''],['ermita','Ermitas y santuarios (romerías)','#ffffff',''],['sucio','Vertederos y minas: evitar','#6b4f2a',''],['mil','Zonas militares y baterías: munición','#4b5320','']];
 const docRow=()=>`<div class="lay"><input type="checkbox" id="ov_cmuni"${st.ov.cmuni!==false?' checked':''}><label for="ov_cmuni"><span style="color:#d9467a">●</span> Catálogo municipal de Cartagena: ermitas, aljibes, molinos, chimeneas, torres…</label><span class="small">evitar; sin cobertura también</span></div><div class="lay"><input type="checkbox" id="ov_docs"${st.ov.docs?' checked':''}><label for="ov_docs">Documentos antiguos: molinos, ventas, pozos del concejo, Madoz, mojones de 1499, costa de 1801, vías pecuarias…</label><span class="small">con fuente y error</span></div>`;
 const t73Row=()=>[['tierra','Tierra sacada del casco antiguo y escombreras','#a8713a'],['sitio','Sitio de Cartagena de 1873-74: tropa y baterías','#5b7fa8']].map(([k,n,c])=>`<div class="lay"><input type="checkbox" id="ov_t73_${k}" data-t73="${k}"${st.ov['t73_'+k]?' checked':''}><label for="ov_t73_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">informativa</span></div>`).join('');
@@ -693,6 +781,7 @@ function renderOvers(){
   $('ov_cmuni').onchange=e=>{st.ov.cmuni=e.target.checked;persist();if(typeof drawDocs==='function')drawDocs()};
   $('ov_docs').onchange=e=>{st.ov.docs=e.target.checked;persist();if(typeof drawDocs==='function')drawDocs()};
   $('ovList').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const id=r.dataset.op;st.ovop[id]=+r.value;persist();ovLayers[id].setOpacity(r.value/100)});
+  agrupa();
 }
 
 /* ---- capas propias ---- */
@@ -987,7 +1076,7 @@ function showCoord(){
   $('coord').innerHTML=`<b>${Math.round(x)}, ${Math.round(y)}</b> UTM30${window.__muniAt?window.__muniAt(c.lat,c.lng):''}<br>${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}${n?` · yac. a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}`:''}`;
   st.view=[c.lat,c.lng,map.getZoom()];persist();
 }
-map.on('moveend',showCoord);map.on('moveend',()=>{if($('sLayers').classList.contains('open'))showOff()});
+map.on('moveend',showCoord);map.on('moveend',()=>{if($('sDesf').classList.contains('open'))showOff()});
 $('bGo').onclick=()=>{
   const m=$('goto').value.match(/-?\d+(?:[.,]\d+)?/g);if(!m||m.length<2){toast('Escribe dos números');return}
   const a=+m[0].replace(',','.'),b=+m[1].replace(',','.');
@@ -1105,7 +1194,8 @@ $('kSave').onclick=()=>{
 $('kDel').onclick=()=>{const b=$('kDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{b.dataset.sure='';b.textContent='Borrar'},3000);return}
   cands=cands.filter(x=>x.id!==editing.id);save('cands',cands);renderCands();closeSheets();b.dataset.sure='';b.textContent='Borrar'};
 map.on('contextmenu',e=>openCand(null,e.latlng.lat,e.latlng.lng));
-$('bMark').onclick=()=>{const p=gpsOn&&last&&follow?{lat:last[0],lng:last[1]}:map.getCenter();openCand(null,p.lat,p.lng)};
+$('bMark').onclick=()=>openSheet('sMark');
+$('bMarkCand').onclick=()=>{const p=gpsOn&&last&&follow?{lat:last[0],lng:last[1]}:map.getCenter();openCand(null,p.lat,p.lng)};
 $('cross').style.display='block';
 
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -1115,10 +1205,29 @@ $('bExpKml').onclick=()=>download(`candidatos-${stamp()}.kml`,`<?xml version="1.
 $('fCands').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;(j.features||[]).forEach(ft=>{const p=ft.properties||{},g=ft.geometry;if(!g||g.type!=='Point')return;const id=p.id||'k'+Date.now()+n;if(cands.some(c=>c.id===id))return;cands.push({id,n:p.name||'',s:p.estado||'pend',note:p.nota||'',ck:p.ck||[],lat:g.coordinates[1],lon:g.coordinates[0],t:p.fecha||''});n++});save('cands',cands);renderCands();toast(`${n} candidatos importados`)}catch(err){toast('No pude leer el archivo')}e.target.value=''};
 
 /* ---- hojas y avisos ---- */
-function openSheet(id){closeSheets();$(id).classList.add('open')}
+// Menú, Capas, Marcar y Mis sitios son las pantallas principales; lo que se abre desde ellas lleva “volver”
+const RAIZ=['sMenu','sLayers','sSit','sMark'];
+const ALABRIR={sDesf:()=>showOff(),sSect:()=>renderSectors(),sLayers:()=>{fondos();capasOn()},sSit:()=>{renderBancList();tab(st.tab||'cand')},
+  sMark:()=>{const g=gpsOn&&last;$('mkDonde').textContent=g&&follow?'En el sitio donde estás (GPS).':g?'El sitio y el bancal, donde está la cruz. El hallazgo, donde estás tú (GPS).':'Donde está la cruz del centro del mapa.'}};
+function openSheet(id){const de=document.querySelector('.sheet.open'),s=$(id);if(!de||de.id!==id){if(de&&!RAIZ.includes(id)&&(RAIZ.includes(de.id)||(['sFind','sCand','sBanc','sRestos'].includes(de.id)&&['sCoin','sChrono','sEsc'].includes(id))))s.dataset.back=de.id;else if(!de||RAIZ.includes(id))delete s.dataset.back}
+  closeSheets();s.classList.add('open');if(!RAIZ.includes(id))s.scrollTop=0;if(ALABRIR[id])ALABRIR[id]();let n=1,b=s.dataset.back;while(b&&n<4){n++;b=$(b).dataset.back}atras(n)}
+function volver(){const s=document.querySelector('.sheet.open');if(!s)return;s.dataset.back?openSheet(s.dataset.back):closeSheets()}
+document.querySelectorAll('[data-vol]').forEach(b=>b.onclick=volver);
+document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>openSheet(b.dataset.abre));
+document.querySelectorAll('[data-pulsa]').forEach(b=>b.onclick=()=>$(b.dataset.pulsa).click());
+function tab(k){st.tab=k;persist();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));document.querySelectorAll('[data-pan]').forEach(d=>d.style.display=d.dataset.pan===k?'':'none')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('bSit').onclick=()=>openSheet('sSit');
+// botón atrás del móvil: cierra la pantalla abierta (o vuelve a la anterior) en vez de salir de la app
+const nivel=()=>(history.state&&history.state.bdm)||0;
+function atras(n){while(nivel()<n)history.pushState({bdm:nivel()+1},'')}
+window.addEventListener('popstate',()=>{const s=document.querySelector('.sheet.open');if(s){if(s.dataset.back&&nivel()>0)volver();else closeSheets()}else if(nivel()>0)history.back()});
+// alto real de las barras: avisos y fichas se colocan entre ellas
+const tbH=()=>$('topbox').getBoundingClientRect().bottom+8,bbH=()=>innerHeight-$('bar').getBoundingClientRect().top+8;
+{const f=()=>{const d=document.documentElement.style;d.setProperty('--tb',tbH()+'px');d.setProperty('--bb',bbH()+'px')};const ro=new ResizeObserver(f);ro.observe($('topbox'));ro.observe($('bar'));addEventListener('resize',f);f()}
 function closeSheets(){document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
-$('bLayers').onclick=()=>{openSheet('sLayers');showOff()};
+$('bLayers').onclick=()=>openSheet('sLayers');
 $('bMenu').onclick=()=>openSheet('sMenu');
 $('bGuide').onclick=()=>openSheet('sGuide');
 $('bLegal').onclick=()=>openSheet('sLegal');
@@ -1332,7 +1441,6 @@ $('dlZ').onchange=()=>{dlPlan=null;$('bDl').textContent='Calcular descarga';$('d
 map.on('moveend',()=>{if(dlPlan&&!dlRun){dlPlan=null;$('bDl').textContent='Calcular descarga';$('dlInfo').textContent='Has movido el mapa: vuelve a calcular.'}});
 $('bDlClear').onclick=async()=>{const b=$('bDlClear');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{b.dataset.sure='';b.textContent='Borrar lo guardado automáticamente'},3000);return}
   try{await caches.delete('tiles-v1');await caches.delete('tiles-opq')}catch(e){}b.dataset.sure='';b.textContent='Borrar lo guardado automáticamente';$('dlInfo').textContent='Borrado lo guardado automáticamente. Tus sectores siguen guardados.';storageInfo()};
-$('bLayers').addEventListener('click',()=>setTimeout(renderSectors,50));
 
 /* ---- topónimos y poblaciones (Nomenclátor IGN) ---- */
 let TOP=null,topRes=[];const topLayer=L.layerGroup().addTo(map),townLayer=L.layerGroup().addTo(map);
@@ -1530,7 +1638,12 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().th
 /* ---- fases: un toque pone las capas justas y apaga el resto; otro toque en la misma vuelve a lo que tenías ---- */
 const FASES={caminos:{mode:'ahora',on:['cam56'],t:'Caminos principales de 1956 sin asfaltar. Azul: ya no existe. Amarillo: sigue de tierra. Verde: bancal pegado.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['relleno','lidardif'],t:'Descartar relleno: lo rojo y naranja es tierra echada. Toca un campo.'},
   comparar:{mode:'cortina',on:[],t:'Comparar: mueve la cortina. Izquierda 1956, derecha hoy.'},campo:{mode:'ahora',on:[],gps:1,t:'Campo: foto de hoy y GPS. El mapa avanza contigo.'}};
-function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase))}
+const CTX={buscar:['<b><i style="background:#cd1919"></i>Lo mejor</b> <b><i style="background:#ffe13c"></i>Regular</b> Toca una mancha.','Mejores zonas','bTops'],
+  caminos:['<b><i style="background:#ffd600"></i>De tierra</b> <b><i style="background:#00e5ff"></i>Ya no existe</b> <b><i style="background:#14be46"></i>Bancal</b>','Los mejores','bCam56'],
+  relleno:['<b><i style="background:#e5483b"></i>Relleno</b> <b><i style="background:#f08a24"></i>Probable</b> <b><i style="background:#e0c23a"></i>Dudoso</b> Toca un campo.']};
+function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase));$('bCmp').setAttribute('aria-pressed',cmpOn());
+  const c=CTX[st.fase],e=$('ctx');e.style.display=c?'flex':'none';e.innerHTML=c?`<span class="t">${c[0]}</span>`+(c[1]?`<button class="acc">${c[1]}</button>`:''):'';
+  if(c&&c[1])e.querySelector('button').onclick=()=>{openSheet('sMejores');$(c[2]).click();if(c[2]==='bCam56')$('hCam56').scrollIntoView();else $('sMejores').scrollTop=0}}
 function faseOff(){if(st.fase){st.fase=null;st.fasePrev=null;persist();faseBtns()}}
 function capasApply(){persist();setBases();renderOvers();drawMuni();drawTowns();drawAnt();drawDocs();drawT73();drawPrensa();drawPlayas();setRing();
   st.ov.s2?s2Layer.addTo(map):map.removeLayer(s2Layer);st.ov.roman?romanLayer.addTo(map):map.removeLayer(romanLayer);faseBtns()}
@@ -1540,8 +1653,8 @@ function fase(id){const F=FASES[id];map.closePopup();tmOff();
   const ov={muni:false};for(const o of allOvers())ov[o.id]=F.on.includes(o.id);
   // lo protegido no se quita nunca: catálogo municipal como lo tengas y, si no hay KML cargado, la capa oficial de yacimientos
   ov.cmuni=st.fasePrev.ov.cmuni!==false;if(!hard().length)ov.yacg=true;
-  Object.assign(st,{fase:id,mode:F.mode,before:'carm56',after:'pnoa',ov});capasApply();if(F.gps){if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last)}else gpsStart()}toast(F.t)}
-document.querySelectorAll('#fases [data-f]').forEach(b=>b.onclick=()=>fase(b.dataset.f));faseBtns();
+  Object.assign(st,{fase:id,cmp:false,mode:F.mode,before:'carm56',after:'pnoa',ov});capasApply();if(F.gps){if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last)}else gpsStart()}if(!CTX[id])toast(F.t)}
+document.querySelectorAll('#fases [data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='comparar'&&cmpOn()?cmpOff():fase(b.dataset.f));faseBtns();
 $('ovList').addEventListener('change',e=>{if(e.target.type==='checkbox')faseOff()});
 
 /* ---- veredicto de un bancal o de un punto ---- */
@@ -1574,7 +1687,7 @@ async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLo
 function verHtml(v,corto){const li=(a,s,c)=>a.map(x=>`<div style="margin-top:3px"><b style="color:${c}">${s}</b> ${esc(x)}</div>`).join('');
   return`<div style="border-left:6px solid ${VCOL[v.r]};padding:2px 0 4px 10px;margin:4px 0 8px"><div style="font-size:20px;font-weight:700;color:${VCOL[v.r]}">${v.r}</div><div style="font-size:14px;line-height:1.35">${li(v.mal,'✕',VCOL.Descartar)}${li(v.duda,'!',VCOL.Dudoso)}${corto?'':li(v.bien,'✓',VCOL.Bueno)}${v.falta.length?`<div class="small" style="margin-top:3px">Sin dato de: ${v.falta.join(', ')}.</div>`:''}</div>${corto?'':'<div class="small" style="margin-top:4px">Orientativo: no es un permiso. Hace falta el del dueño y, para buscar restos, el de Patrimonio.</div>'}</div>`}
 // las fichas largas caben entre las barras de arriba y de abajo; si no, se desplazan por dentro
-const popOpt=()=>({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-320),autoPanPaddingTopLeft:[10,155],autoPanPaddingBottomRight:[10,125]});
+const popOpt=()=>({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-tbH()-bbH()-50),autoPanPaddingTopLeft:[10,tbH()],autoPanPaddingBottomRight:[10,bbH()]});
 let habiaPop=false;map.on('preclick',()=>{habiaPop=!!(map._popup&&map.hasLayer(map._popup))});
 async function verTap(ll){const [v,u,c5]=await Promise.all([veredicto(cercaDe(ll.lat,ll.lng)),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng)]);if(!v.datos)return zTap(ll);
   L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)).openOn(map)}
@@ -1599,7 +1712,7 @@ const bCenter=pts=>[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p
 const fmtA=a=>a>=10000?(a/10000).toFixed(2).replace('.',',')+' ha':Math.round(a).toLocaleString('es-ES')+' m²';
 function renderBancs(){bancLayer.clearLayers();
   for(const b of bancs){const pl=L.polygon(b.pts,{color:b.col,weight:3,fillColor:b.col,fillOpacity:b.st==='desc'?.08:.3,dashArray:b.st==='pend'||b.st==='perm'?'8 6':null});
-    pl.on('click',e=>{L.DomEvent.stop(e);if(bDraw||tool)return;openBanc(b.id)});if(b.n)pl.bindTooltip(esc(b.n),{permanent:false,direction:'center'});pl.addTo(bancLayer)}
+    pl.on('click',e=>{if(bDraw||tool||measOn)return;L.DomEvent.stop(e);openBanc(b.id)});if(b.n)pl.bindTooltip(esc(b.n),{permanent:false,direction:'center'});pl.addTo(bancLayer)}
   if(bDraw&&bDraw.length){L.polyline(bDraw,{color:st.bCol,weight:3,dashArray:'6 4',interactive:false}).addTo(bancLayer);bDraw.forEach(p=>L.circleMarker(p,{radius:5,color:'#000',weight:1,fillColor:st.bCol,fillOpacity:1,interactive:false}).addTo(bancLayer))}
   renderBancList()}
 function renderBancList(){const el=$('bancList');if(!el)return;const c=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();
@@ -1620,7 +1733,7 @@ function openBancSheet(isNew){$('bTitle').textContent=isNew?'Nuevo bancal':'Edit
   $('bInfo').textContent=`${fmtA(bArea(bEdit.pts))} · ${bEdit.pts.length} esquinas · ${bEdit.t||''}`;
   $('bCols').innerHTML=BCOLS.map(c=>`<button data-col="${c}" aria-label="Color ${c}" style="flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:${c};border:3px solid ${c===bEdit.col?'#fff':'#0000'}"></button>`).join('');
   $('bCols').querySelectorAll('[data-col]').forEach(x=>x.onclick=()=>{bEdit.col=x.dataset.col;$('bCols').querySelectorAll('[data-col]').forEach(y=>y.style.borderColor=y.dataset.col===bEdit.col?'#fff':'#0000')});
-  $('bGo').href=`https://www.google.com/maps/dir/?api=1&destination=${ce[0].toFixed(6)},${ce[1].toFixed(6)}`;
+  $('bGoMap').href=`https://www.google.com/maps/dir/?api=1&destination=${ce[0].toFixed(6)},${ce[1].toFixed(6)}`;
   $('bOwner').value=bEdit.owner||'';$('bPhone').value=bEdit.phone||'';$('bPermD').value=bEdit.permD||'';$('bPermU').value=bEdit.permU||'';
   $('bCampo').innerHTML=bEdit.campo?`<b>Estado del campo</b> (${new Date(bEdit.campo.t).toLocaleDateString('es-ES')}): ${esc(bEdit.campo.txt)}`:'';aradoAt(...bCenter(bEdit.pts)).then(a=>{if(a)$('bCampo').innerHTML+=aradoTxt(a)});
   $('bDel').style.display=isNew?'none':'';$('bRel').textContent='Mirando el LiDAR…';Promise.all([relAt(ce[0],ce[1]),difAt(ce[0],ce[1]),frutAt(ce[0],ce[1])]).then(([v,q,u])=>{$('bRel').innerHTML=relText(v,ce[0],ce[1])+difText(q)+frutText(u)});openSheet('sBanc')}
@@ -1630,7 +1743,7 @@ $('bDel').onclick=()=>{const x=$('bDel');if(x.dataset.sure!=='1'){x.dataset.sure
   bancs=bancs.filter(b=>b.id!==bEdit.id);save('bancs',bancs);renderBancs();closeSheets();x.dataset.sure='';x.textContent='Borrar'};
 $('bNewBanc').onclick=startBanc;$('bNewBanc2').onclick=startBanc;
 document.querySelectorAll('#bancFilt [data-bf]').forEach(x=>x.onclick=()=>{bFilter=x.dataset.bf;document.querySelectorAll('#bancFilt [data-bf]').forEach(y=>y.classList.toggle('acc',y===x));renderBancList()});
-$('bMenu').addEventListener('click',()=>setTimeout(renderBancList,50));
+
 renderBancs();
 /* ---- leyenda y guía dentro de la app ---- */
 // la página nunca debe desplazarse (solo las hojas): si algo la mueve al enfocar un campo, se devuelve a su sitio
@@ -1670,7 +1783,7 @@ async function checkPlowed(force){if(!navigator.onLine)return;if(!force&&Date.no
   if(force)toast('Mirando el satélite de tus bancales pendientes…');const nuevos=[];
   for(const b of list){const ce=bCenter(b.pts);const t=await s2At(ce[0],ce[1]);if(!t)continue;b.campo={t:Date.now(),txt:t};if(/recién labrado/.test(t))nuevos.push(b)}
   save('bancs',bancs);save('plowChk',Date.now());renderBancList();
-  if(nuevos.length){$('plowMsg').innerHTML=`<b>Recién labrados:</b> ${nuevos.map(b=>esc(b.n||'bancal')).join(', ')}. Es buen momento para ir.`;$('plowMsg').style.display='block';toast(`${nuevos.length} de tus bancales pendientes está${nuevos.length>1?'n':''} recién labrado${nuevos.length>1?'s':''}: mira Menú → Mis bancales`)}
+  if(nuevos.length){$('plowMsg').innerHTML=`<b>Recién labrados:</b> ${nuevos.map(b=>esc(b.n||'bancal')).join(', ')}. Es buen momento para ir.`;$('plowMsg').style.display='block';toast(`${nuevos.length} de tus bancales pendientes está${nuevos.length>1?'n':''} recién labrado${nuevos.length>1?'s':''}: mira Mis sitios → Bancales`)}
   else if(force)toast('Ninguno de tus bancales pendientes sale recién labrado ahora')}
 $('bPlowNow').onclick=()=>checkPlowed(true);
 setTimeout(()=>checkPlowed(false),5000);
@@ -1795,7 +1908,7 @@ function antPopup(k,p){const ll=L.latLng(p[0],p[1]);let t='',x='';
   else if(k==='mil')t=`<b>${esc(p[2])}</b><div class="small">Zona militar o batería (ubicación aproximada, lista incompleta). Puede haber metralla, casquillos y <b>munición sin explotar</b>: no la toques ni la muevas; aléjate y llama al 112 o al 062. Muchas baterías son además bien cultural.</div>`;
   else t=`<b>Árbol grande aislado en 1956</b><div class="small">Junto a un camino antiguo: sombra de descanso. Detectado en el vuelo de 1956.</div>`;
   const half=k==='casas'?110:70,th=`<div class="row" style="gap:4px;margin-top:6px">${antThumb('carm29',p[0],p[1],half,'1929')}${antThumb('carm56',p[0],p[1],half,'1956')}${antThumb(null,p[0],p[1],half,'Hoy')}</div>`;
-  const pp=L.popup({maxWidth:320,minWidth:280,autoPanPaddingTopLeft:L.point(10,130),autoPanPaddingBottomRight:L.point(10,90)}).setLatLng(ll).setContent(t+th+x+siteNote(p[0],p[1])).openOn(map);
+  const pp=L.popup({maxWidth:320,minWidth:280,autoPanPaddingTopLeft:L.point(10,tbH()),autoPanPaddingBottomRight:L.point(10,bbH())}).setLatLng(ll).setContent(t+th+x+siteNote(p[0],p[1])).openOn(map);
   setTimeout(()=>document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{const v=b.dataset.am;
     if(v==='next'){antNext(p);return}
     if(v)antMk[antKey(p)]=v;else delete antMk[antKey(p)];save('antmk',antMk);drawAnt();toast(v?'Marcada':'Marca quitada');antNext(p)}),60)}
@@ -1907,7 +2020,7 @@ function plPop(o){const L1=(c,x)=>`<div class="small" style="margin-top:5px;colo
   +`<details style="margin-top:6px"><summary class="small" style="padding:6px 0">Qué dice la norma</summary><div class="small">• ${o.m==='La Unión'?`La ${lk(['ordenanza de playas de La Unión','https://www.aranzadilaley.es/ordenanzas-municipales/documento.php?d=LE0000451580_20110513.HTML'])} (2011) no nombra los detectores.`:`La ${lk(['ordenanza de playas de Cartagena','https://www.cartagena.es/gestion/documentos/28636.pdf'])} no nombra los detectores. Del 15 de junio al 15 de septiembre prohíbe lo que moleste a los demás bañistas.`}<br>• La ${lk(['Ley de Costas','https://www.boe.es/buscar/act.php?id=BOE-A-1988-18762'])} tampoco los nombra. Deja libres los usos comunes sin obras (art. 31). Llevarse arena sin autorización es infracción grave (art. 90).<br>• ${lk(['Ley 4/2007 de Murcia','https://www.boe.es/buscar/act.php?id=BOE-A-2008-12526'])}: buscar restos arqueológicos necesita autorización, también en la arena. Un hallazgo por azar se comunica en 48 horas; si hay que remover tierra para sacarlo, se deja donde está.<br>• Que no haya prohibición no es un permiso por escrito. Tapa los hoyos. Comprobado el ${esc(plD.comprobado)}.</div></details>`}
 async function drawPlayas(){plG.clearLayers();if(!st.ov.playas){map.removeLayer(plG);return}const d=await plLoad();if(!d||!st.ov.playas)return;plG.clearLayers();plG.addTo(map);
   for(const o of d.playas){if(o.r)L.circle(o.p,{renderer:docsR,radius:o.r,color:PLC[o.v],weight:1,fillColor:PLC[o.v],fillOpacity:.12,interactive:false}).addTo(plG);
-    L.circleMarker(o.p,{renderer:docsR,radius:o.h?9:7,color:o.h?'#ffd84d':'#fff',weight:o.h?3:2,fillColor:PLC[o.v],fillOpacity:1,bubblingMouseEvents:false}).bindPopup(plPop(o),{maxWidth:300,maxHeight:360,autoPanPaddingTopLeft:L.point(10,115),autoPanPaddingBottomRight:L.point(10,110)}).addTo(plG)}}
+    L.circleMarker(o.p,{renderer:docsR,radius:o.h?9:7,color:o.h?'#ffd84d':'#fff',weight:o.h?3:2,fillColor:PLC[o.v],fillOpacity:1,bubblingMouseEvents:false}).bindPopup(plPop(o),{maxWidth:300,maxHeight:360,autoPanPaddingTopLeft:L.point(10,tbH()),autoPanPaddingBottomRight:L.point(10,bbH())}).addTo(plG)}}
 plLoad().then(()=>{drawPlayas();checkProx()});
 
 /* -- ficha de monedas: monedas.json (medidas nominales de catálogo); siempre varias opciones, nunca una sola respuesta -- */
@@ -1964,7 +2077,7 @@ $('rsSave').onclick=async()=>{const pos=gpsOn&&last?last:[map.getCenter().lat,ma
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true)}
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true)}else if(!load('v40',false)){openSheet('sNov');save('v40',true)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
