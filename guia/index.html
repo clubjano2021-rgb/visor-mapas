@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 35 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 36 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#comofue">Cómo me fue aquí</a>: valoras los bancales donde ya has detectado y ves qué decía la app de cada uno.</li>
+<li>La ficha avisa cuando el <a href="#relleno">relleno alto</a> sale solo porque el campo está muy liso.</li>
 <li><a href="#cambio">Entre qué años cambió</a>: en Fotos por años, la app compara las fotos de 1956 a 2022 y dice entre cuáles se ve distinto el campo.</li>
 <li><a href="#satfechas">Satélite por fechas</a>: las fotos de satélite de cualquier sitio desde 2014.</li>
 <li><a href="#capas">Foto de 1999 en color</a> de la Región, en Capas, en Fotos por años y en la barra de años.</li>
@@ -193,6 +195,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Mirar el suelo</td><td><b>Marcar</b>, <b>Menú</b> → En el campo, la ficha de cualquier sitio y la de cada bancal</td></tr>
 <tr><td>Lo que has visto en el suelo</td><td><b>Mis sitios</b> → <b>Suelo</b></td></tr>
 <tr><td>Recién labrados cerca, Filtro a mi medida, Comparar bancales</td><td><b>Menú</b> → Preparar la salida</td></tr>
+<tr><td>Cómo me ha ido</td><td><b>Menú</b> → En el campo. Para valorar un bancal, tócalo en el mapa → <b>Cómo me fue aquí</b></td></tr>
 <tr><td>Guía de cerámica, Historia del sitio</td><td><b>Menú</b> → En el campo</td></tr>
 <tr><td>Dónde aparcar, Parecidos, Comparar, Historia</td><td>Al final de la ficha que sale al <b>tocar el mapa</b></td></tr>
 </table>
@@ -245,7 +248,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Historial de arado</b> o <b>Estado del campo</b>: solo ese dato.</li>
 </ul>
 <p>“Sin dato” quiere decir que ahí no se ha medido, no que esté limpio. Con <b>Lupa</b> puesta, tocar solo mueve la lupa.</p>
-<p>Al final de la ficha hay cinco botones: <kbd>Mirar el suelo</kbd>, <kbd>Dónde aparcar</kbd>, <kbd>Comparar</kbd>, <kbd>Parecidos</kbd> e <kbd>Historia</kbd>. Todos trabajan con el punto que has tocado.</p>
+<p>Al final de la ficha hay ocho botones: <kbd>Mirar el suelo</kbd>, <kbd>Guardar este bancal</kbd>, <kbd>Dónde aparcar</kbd>, <kbd>Comparar</kbd>, <kbd>Parecidos</kbd>, <kbd>Historia</kbd>, <kbd>Fotos por años</kbd> y <kbd>Cómo me fue aquí</kbd>. Todos trabajan con el punto que has tocado.</p>
 <figure><img src="img/zzo_ficha.jpg" loading="lazy"><figcaption>Ficha de un sitio sin capas encendidas: veredicto y motivos.</figcaption></figure>
 <h2 id="colores">3. Qué es cada línea y cada color</h2>
 <figure><img src="img/c_lineas.jpg" loading="lazy"><figcaption>Calzada romana (rojo discontinuo con franja rojiza), vía pecuaria (naranja) y ramblas (azul).</figcaption></figure>
@@ -623,6 +626,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>40 a 70</b>: dudoso. Un campo llano recién labrado puede dar este valor sin relleno.</li>
 <li><b>Menos de 40</b>: suelo original probable. Menos de 15, bancales con su relieve de siempre.</li>
 </ul>
+<p><b>Alto solo por liso:</b> si el número pasa de 70 pero no hay escalón en la linde ni el terreno subió entre 2009 y 2022, la ficha lo avisa. Puede ser un campo allanado sin tierra de fuera, o un relleno anterior a 2009: con el LiDAR no se distinguen. Pasa a menudo. El veredicto no cambia; míralo en <a href="#cambio">Fotos por años</a> y en el borde del campo. Solo en Cartagena, que es donde está medida la subida.</p>
 <p>Está medido en nueve municipios (<a href="#municipios">cuáles y qué falta</a>). En las huertas de riego a manta de Murcia, Lorca y Alhama, un naranja no quiere decir tierra echada.</p>
 <figure><img src="img/zzo_murcia.jpg" loading="lazy"><figcaption>Riesgo de relleno en Murcia. Sin color, relleno bajo o parcela sin medir: toca y te lo dice.</figcaption></figure>
 <h3 id="lidardif">Tierra echada o quitada desde 2009</h3>
@@ -891,4 +895,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Cuando tienes 3 sitios apuntados y al menos 2 son malos (mucha basura, o no salió nada), la app baja la nota de los que se les parecen, en Mejores zonas y en la ficha del mapa de calor. Los buenos también cuentan. En <kbd>Mis sitios</kbd> → <b>Suelo</b> ves cuántos lleva, y con <kbd>No usar lo apuntado</kbd> lo apagas.</p>
 <p>Los sitios donde paraste por cerámica antigua o con dudas no cuentan nunca, ni para bien ni para mal. Todo se calcula en tu móvil.</p>
 <p class="small">Esta guía se actualiza con cada cambio de la app.</p>
-</main></body></html>
+</main><h3 id="comofue">Cómo me fue aquí</h3>
+<p>Toca en el mapa un bancal donde ya hayas detectado, aunque fuera hace años, y pulsa <kbd>Cómo me fue aquí</kbd>. Di si fue bueno, regular o malo y, si te acuerdas, cuánta basura salió. Queda en el mapa con una letra: B, R o M.</p>
+<figure><img src="img/v49_fue.jpg" loading="lazy"></figure>
+<p>En <b>Menú → Cómo me ha ido</b> salen todos juntos con lo que dice la app de cada uno: veredicto, calor, relleno, basura y parecido con 1956. Así se ve si acierta contigo. También entran los sitios de <b>Mirar el suelo</b> donde apuntaste el resultado de la prueba.</p>
+<ul class="small"><li><b>Apunta también los malos.</b> Con solo buenos no se puede saber qué los distingue. Con 5 y 5 ya se empieza a ver.</li>
+<li><kbd>Enviar el resumen</kbd> prepara un texto con la situación exacta de cada bancal. Mándalo solo a quien tú quieras; la app no lo envía sola.</li>
+<li>No cambia la nota ni el calor. «Los mejores con todo junto» no vuelve a proponerte esos bancales si tienes marcado no repetir.</li>
+<li>Va en la copia de seguridad.</li></ul>
+</body></html>
