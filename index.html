@@ -472,6 +472,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov65" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Veredicto</b></td><td>Si con mala cobertura falta algún dato, ya no dice Bueno: dice Dudoso y qué es lo que falta</td></tr>
+  <tr><td><b>Copia de seguridad</b></td><td>Restaurar una copia vieja ya no pisa los hallazgos que hayas cambiado después. Y si no puede leer tus hallazgos, avisa en vez de hacer una copia a medias</td></tr>
+  <tr><td><b>Mapas sin cobertura</b></td><td>Si una zona guardada ha perdido sus mapas, la app te lo dice antes de que salgas</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov64" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -1447,7 +1456,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(q=>{q.onchange=()=>{if(q.state==='granted'&&gpsEspera){gpsEspera=false;if($('sGps').classList.contains('open'))closeSheets();gpsStart()}else if(q.state==='denied'&&gpsOn)gpsNo()}}).catch(()=>{});
 $('gpsOtra').onclick=()=>{closeSheets();gpsEspera=false;if(gpsOn){gpsVe=0;gpsT0=Date.now();follow=true;gpsMal='';gpsBtn();gpsVigila();gpsEst()}else gpsStart();if(gpsOn&&!gpsVe)toast('Buscando señal GPS…')};
 $('bGpsAyuda').onclick=()=>gpsAyuda(gpsEstado()||(gpsEspera?'permiso':gpsOn&&gpsVe?'ok':'nada'));
-function gpsStart(){
+function gpsStart(){cargaAvisos().then(()=>{if(gpsOn&&!zD)toast('OJO: no se han podido leer las zonas protegidas. El GPS no te avisará de ellas hasta que abras la app con cobertura',9000)});
   if(gpsOn)return true;
   if(!navigator.geolocation){toast('Este navegador no da GPS');return false}gpsEspera=false;
   ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
@@ -1557,7 +1566,7 @@ function relText(v,la,lo){if(!v)return relSin(la,lo)?`<div class="small" style="
 /* ---- resta de dos vuelos LiDAR, 2009 y 2022 (tiles/lidardif: amarillo-rojo = subió, azul = bajó, transparente o sin tesela = sin cambio medible) ---- */
 const DIF_B=[37.511,-1.233,37.753,-.682],difImg=new Map();
 function difTile(z,x,y){const k=z+'/'+x+'/'+y;if(!difImg.has(k))difImg.set(k,(!hayT(`tiles/lidardif/${k}.png`)?Promise.resolve({status:404}):fetch(`tiles/lidardif/${k}.png?v=1`)).then(async r=>{if(r.status===404)return'vacia';if(!r.ok)throw 0;
-    const im=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);return g}).catch(()=>{difImg.delete(k);return null}));return difImg.get(k)}
+    const im=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);return g}).catch(()=>{datFallos++;difImg.delete(k);return null}));return difImg.get(k)}
 // signo por mayoría en un cuadro de (2R+1) píxeles. null = sin dato (fuera de zona o sin conexión)
 /* tres relieves láser: 2009, hacia 2016 y 2022 (tiles/tierra3/12-15). Color = periodo; transparente = no se movió; alfa 1 = sin medir */
 const T3B=[37.526, -1.231, 37.752, -0.848];
@@ -1937,7 +1946,7 @@ function tileUrls(maxZ){
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
 async function storageInfo(){try{const e=await navigator.storage.estimate();$('sectStore').textContent=`Espacio usado por la app en el móvil: ${mb(e.usage||0)} de ${mb(e.quota||0)} disponibles.`}catch(e){}}
 function renderSectors(){
-  $('sectList').innerHTML=sectors.length?sectors.map(s=>`<div class="cand"><span class="t">${esc(s.n)}<br><span class="small">${s.count} imágenes · ${mb(s.bytes)} · zoom ${s.z} · ${esc(s.date)}<br>${esc(s.layers.join(', '))}</span></span><button data-sgo="${s.id}">Ver</button>${s.suelto?'':`<button data-sup="${s.id}">Actualizar</button>`}<button data-sdel="${s.id}">✕</button></div>`).join(''):'<p class="small">Aún no has guardado sectores.</p>';
+  $('sectList').innerHTML=sectors.length?sectors.map(s=>`<div class="cand"><span class="t">${esc(s.n)}<br><span class="small">${s.count} imágenes · ${mb(s.bytes)} · zoom ${s.z} · ${esc(s.date)}<br>${esc(s.layers.join(', '))}</span>${sectSin.has(s.id)?`<br><b style="color:#ff8a80">Sus mapas no están en este móvil. ${s.suelto?'Vuelve a guardarlos desde Los mejores':'Pulsa Actualizar con cobertura'}</b>`:''}</span><button data-sgo="${s.id}">Ver</button>${s.suelto?'':`<button data-sup="${s.id}">Actualizar</button>`}<button data-sdel="${s.id}">✕</button></div>`).join(''):'<p class="small">Aún no has guardado sectores.</p>';
   const f=id=>sectors.find(x=>x.id===id);
   $('sectList').querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{const s=f(b.dataset.sgo);follow=false;closeSheets();map.fitBounds(s.b);showSectors(true)});
   $('sectList').querySelectorAll('[data-sup]').forEach(b=>b.onclick=()=>{const s=f(b.dataset.sup);follow=false;map.fitBounds(s.b);$('dlZ').value=s.z;$('sectName').value=s.n;dlPlan=null;toast('Pulsa “Calcular descarga” para volver a bajar este sector con las capas que tengas puestas')});
@@ -1945,6 +1954,10 @@ function renderSectors(){
     try{await caches.delete('sector-'+b.dataset.sdel)}catch(e){}sectors=sectors.filter(x=>x.id!==b.dataset.sdel);save('sectors',sectors);renderSectors();showSectors(map.hasLayer(sectLayer));storageInfo()});
   storageInfo();
 }
+// un sector de la lista puede no tener ya sus mapas: copia restaurada en otro móvil, o el móvil los borró por falta de sitio
+let sectSin=new Set();async function sectMira(avisa){if(!('caches'in window))return;const S=new Set();try{for(const s of sectors)if(!await caches.has('sector-'+s.id))S.add(s.id)}catch(e){return}
+  const dif=S.size!==sectSin.size||[...S].some(i=>!sectSin.has(i));sectSin=S;if(dif)renderSectors();if(avisa&&S.size)toast(`${S.size===1?'Una zona guardada ha perdido':S.size+' zonas guardadas han perdido'} sus mapas en este móvil. Vuelve a bajarla con cobertura: Menú → Mapas sin cobertura`,9000)}
+setTimeout(sectMira,3000);setTimeout(()=>sectMira(true),14000);
 function showSectors(on){sectLayer.clearLayers();sectors.forEach(s=>L.rectangle(s.b,{color:'#2f9bff',weight:2,dashArray:'4 4',fill:false,interactive:false}).bindTooltip(esc(s.n),{permanent:true,direction:'center',className:'lbl'}).addTo(sectLayer));on?sectLayer.addTo(map):map.removeLayer(sectLayer)}
 $('bSectShow').onclick=()=>{const on=!map.hasLayer(sectLayer);showSectors(on);$('bSectShow').textContent=on?'Ocultar sectores del mapa':'Ver sectores en el mapa';if(on)closeSheets()};
 $('bDl').onclick=async()=>{
@@ -1962,7 +1975,7 @@ $('bDl').onclick=async()=>{
   await Promise.all(Array.from({length:6},work));
   const d=new Date(),nm=$('sectName').value.trim()||'Sector '+d.toLocaleDateString('es-ES'),b=map.getBounds();
   const rec={id,n:nm,b:[[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]],z:+$('dlZ').value,layers:dlPlan.names,count:done-fail,bytes,date:d.toLocaleDateString('es-ES')};
-  sectors=sectors.filter(s=>s.id!==id).concat(rec);save('sectors',sectors);renderSectors();
+  sectors=sectors.filter(s=>s.id!==id).concat(rec);save('sectors',sectors);renderSectors();sectMira();
   $('dlInfo').textContent=`Sector “${nm}” guardado: ${done-fail} imágenes, ${mb(bytes)}${fail?`. ${fail} fallaron: vuelve a pulsar para reintentar`:''}.`;
   dlRun=false;dlPlan=null;$('bDl').textContent='Calcular descarga';$('sectName').value='';
 };
@@ -2062,7 +2075,7 @@ $('bFindLayer').onclick=()=>{showFinds=!showFinds;save('showFinds',showFinds);re
 /* ---- copia de seguridad ---- */
 $('bBackup').onclick=async()=>{
   const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('bdm.'))ls[k]=localStorage.getItem(k)}}catch(e){}
-  delete ls['bdm.recU'];ls['bdm.tracks']=JSON.stringify(tracks);let fs=[];try{fs=await fAll()}catch(e){}
+  delete ls['bdm.recU'];ls['bdm.tracks']=JSON.stringify(tracks);let fs=[];try{fs=await fAll()}catch(e){try{idb=null;fs=await fAll()}catch(e2){$('bkInfo').textContent='No he podido leer tus hallazgos, así que no he hecho la copia. Cierra la app del todo, ábrela y prueba otra vez.';toast('Copia sin hacer: no he podido leer tus hallazgos');return}}
   const data={app:'bancales',v:1,fecha:new Date().toISOString(),ls,hallazgos:fs};
   const txt=JSON.stringify(data),name=`copia-mapa-detector-${stamp()}.json`;
   const file=new File([txt],name,{type:'application/json'});
@@ -2076,8 +2089,11 @@ $('fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       else if(k==='bdm.cands'||k==='bdm.marks'||k==='bdm.bancs'||k==='bdm.suelo'||k==='bdm.val'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));if(!save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id)))))mal=true}
       // los yacimientos no van en la copia: se respetan los ya cargados y los que falten quedan en la lista como pendientes de cargar
       else if(k==='bdm.siteFiles'){const names=new Set(siteFiles.map(x=>x.name));siteFiles=siteFiles.concat(JSON.parse(v).filter(x=>!names.has(x.name)));save('siteFiles',siteFiles)}
+      else if(k==='bdm.antmk'){antMk=Object.assign(JSON.parse(v)||{},antMk);if(!save('antmk',antMk))mal=true}
+      else if(k==='bdm.sectors'){const ids=new Set(sectors.map(x=>x.id));sectors=sectors.concat((JSON.parse(v)||[]).filter(x=>!ids.has(x.id)));if(!save('sectors',sectors))mal=true}
+      else if(k==='bdm.lastBackup'||k==='bdm.sectV'||(k==='bdm.pru'&&pru)||(k==='bdm.lanes'&&lanes))continue;
       else localStorage.setItem(k,v)}
-    for(const h of d.hallazgos||[])await fPut(h);
+    const hay=new Set((await fAll()).map(x=>x.id));for(const h of d.hallazgos||[])if(!hay.has(h.id))await fPut(h);
     if(mal)throw new Error('no cabe todo en el móvil. Libera sitio en Menú → Mapas sin cobertura y vuelve a probar');
     toast('Copia restaurada. Recargando…');setTimeout(()=>location.reload(),1200);
   }catch(err){toast('No se pudo restaurar: '+err.message)}e.target.value=''};
@@ -2212,12 +2228,15 @@ function dentroDe(ps){const y=ps.map(p=>p[0]),x=ps.map(p=>p[1]),a=Math.min(...y)
 // ¿el archivo cargado abarca esta zona? Fuera de su recuadro, la falta de avisos no quiere decir nada
 let yacB=null,yacH=null;function yacCubre(ps){const h=hard();if(!h.length)return false;if(yacH!==h){yacH=h;yacB=[90,180,-90,-180];for(const s of h)for(const c of s.c){yacB[0]=Math.min(yacB[0],c[0]);yacB[1]=Math.min(yacB[1],c[1]);yacB[2]=Math.max(yacB[2],c[0]);yacB[3]=Math.max(yacB[3],c[1])}}
   return ps.every(([a,b])=>a>=yacB[0]-.02&&a<=yacB[2]+.02&&b>=yacB[1]-.02&&b<=yacB[3]+.02)}
-async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),plLoad()]);
+const avFalta=()=>[[zD,'bienes protegidos y espacios naturales'],[docsData,'documentos antiguos'],[t73D,'sitio de 1873'],[prD,'prensa antigua'],[plD,'playas']].filter(x=>!x[0]).map(x=>x[1]);
+async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),plLoad()]);const sinAv=avFalta(),fa0=datFallos;
   const D=await Promise.all(ps.map(p=>Promise.all([facAt(...p),relAt(...p),difAt(...p),aradoAt(...p),frutAt(...p)]))),mal=[],duda=[],bien=[],falta=[];let k=0,tope=false;
   const col=i=>D.map(d=>d[i]).filter(Boolean),med=(a,q)=>a.reduce((s,v)=>s+v[q],0)/a.length,F=col(0).filter(v=>v.p||v.t||v.r||v.c||v.n),R=col(1),Q=col(2),W=col(3),U=col(4),fijo=U.filter(frutFijo).length>=ps.length/2,des=!fijo&&[2,3].find(c=>U.filter(v=>v.c===c).length>=ps.length/2);
   let av=null;for(const [la,lo] of [...ps,...bordes]){const a=danger(la,lo)||docsAviso(la,lo)||__zonaAviso(la,lo,2)||__t73Aviso(la,lo)||__prensaAviso(la,lo)||__playaAviso(la,lo)||__zonaAviso(la,lo,1);if(a&&(!av||a.lvl>av.lvl))av=a;if(av&&av.lvl===2)break}
   if(av&&(av.lvl===2||av.mina)){mal.push(av.t);k+=9}else if(av){duda.push(av.t);tope=true}
-  else if(hard().length&&yacCubre(ps))bien.push('Sin zonas protegidas de las que tiene la app');
+  else if(hard().length&&yacCubre(ps)&&!sinAv.length)bien.push('Sin zonas protegidas de las que tiene la app');
+  if(sinAv.length){duda.push('No he podido leer los avisos de '+sinAv.join(', ')+'. Vuelve a tocar con cobertura');tope=true}
+  if(datFallos>fa0){duda.push('Parte de los datos no se ha podido descargar: vuelve a tocar con mejor cobertura');tope=true}
   if(!hard().length){duda.push('No tienes cargado tu archivo de yacimientos: no puedo comprobarlos');tope=true}
   else if(!yacCubre(ps)){duda.push('Tu archivo de yacimientos no llega hasta aquí: carga el de toda la Región');tope=true}
   if(R.length){const m=med(R,'i'),n=Math.round(m*100),sh=R.filter(v=>v.i>=.7).length/R.length;const quieto=Q.length&&Q.every(v=>v.ok);if(m>=.7){duda.push(quieto?`Campo muy liso o con escalón (relleno ${n}/100), pero el láser no ve que subiera desde 2009. Si es relleno, es de antes`:Q.some(v=>v.d||v.leve)?`Campo muy liso o con escalón (relleno ${n}/100), y el láser ve que el terreno se movió`:Q.some(v=>v.ok)?`Campo muy liso o con escalón (relleno ${n}/100): puede tener tierra echada. El láser solo mide una parte`:`Campo muy liso o con escalón (relleno ${n}/100): puede tener tierra echada, y aquí no hay láser de varias fechas que lo confirme`);k+=quieto?2:3;tope=true}else if(m>=.4&&sh<.25&&fijo)bien.push(`Relleno dudoso (${n}/100), pero no resta: los árboles son los mismos que en 1956`);else if(m>=.4||sh>=.25){duda.push(sh>=.25?'Parte del campo muy lisa o con escalón: puede tener tierra echada':`Relleno dudoso (${n}/100)`);k+=1;tope=true}else if(!fijo&&F.length&&med(F,'p')<.5)duda.push(`Relleno bajo (${n}/100), pero el campo ha cambiado: en frutales plantados en caballones ese número engaña`);else bien.push(`Superficie normal (relleno ${n}/100)`)}else falta.push(relSin(...ps[0])?'relleno (sin medir en este municipio)':'relleno');
@@ -3068,7 +3087,7 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
     const w=async()=>{while(list.length){const [u,cors]=list.pop();try{let r=await c.match(u);if(r)bytes+=+(r.headers.get('content-length')||35000);else{r=await fetch(u,{mode:cors?'cors':'no-cors'});if(r.ok||r.status===404&&u.startsWith(location.origin)){if(r.ok)bytes+=(await r.clone().blob()).size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
       if(++done%10===0)el.textContent=`Guardando ${done} de ${tot}. No cierres la app.`}};
     await Promise.all(Array.from({length:6},w));
-    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date();sectors=sectors.filter(s=>s.id!==id).concat({id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:done-fail,bytes,date:d.toLocaleDateString('es-ES'),suelto:1});save('sectors',sectors);renderSectors();
+    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date();sectors=sectors.filter(s=>s.id!==id).concat({id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:done-fail,bytes,date:d.toLocaleDateString('es-ES'),suelto:1});save('sectors',sectors);renderSectors();sectMira();
     el.textContent=fail>tot*.02?`Se ha quedado a medias: faltan ${fail} imágenes de ${tot}. Pulsa otra vez.`:`Guardado para el campo: ${P.length} sitio${P.length===1?'':'s'}, ${mb(bytes)}. Se borra en Menú → Mapas sin cobertura.`;
   }catch(e){el.textContent='No he podido guardarlo: '+(e.name==='QuotaExceededError'?'el móvil no tiene sitio.':'prueba con mejor conexión.')}finally{guaRun=false;btn.disabled=false;btn.textContent=txt}}
 $('bTodoGua').onclick=()=>{if(todo)guardaCampo(todo.l.map(t=>[t.lat,t.lon]),'todo','Los mejores con todo junto',$('todoGua'),$('bTodoGua'))};
@@ -3086,7 +3105,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
