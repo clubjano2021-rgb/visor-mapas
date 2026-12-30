@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 29 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 30 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#gpsfalla">El GPS avisa cuando falla</a>: si falta el permiso, no llega la posición o solo llega aproximada, sale una tira fija con el botón <kbd>Arreglarlo</kbd> y los pasos. Y si la posición se para, la app la vuelve a pedir sola.</li>
 <li><a href="#pistas">Pistas de paso antiguo</a>: la app dice qué bancales, además de tocar un camino de 1956 sin asfaltar, tienen al lado una rambla, una vía pecuaria o un camino que ya salía en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta.</li>
 <li>El botón <kbd>Caminos</kbd> enciende también las ramblas y las vías pecuarias, y el <a href="#filtro">Filtro a mi medida</a> tiene dos casillas nuevas.</li>
 </ul>
@@ -104,7 +105,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="inicio">1. Primeros pasos</h2>
 <ol>
 <li><b>Instalar:</b> abre la web en Chrome del móvil, menú ⋮ → <b>Añadir a pantalla de inicio → Instalar</b>. Se abre como una app, sin barra del navegador.</li>
-<li><b>Ubicación:</b> la primera vez que pulses <kbd>GPS</kbd> o el botón redondo de ubicación, acepta el permiso de ubicación (“Mientras se usa la app”).</li>
+<li><b>Ubicación:</b> la primera vez que pulses <kbd>GPS</kbd> o el botón redondo de ubicación, acepta el permiso de ubicación (“Mientras se usa la app”) y elige <b>Precisa</b> si te lo pregunta. Si no se mueve, mira <a href="#gpsfalla">El GPS no se mueve</a>.</li>
 <li><b>Cargar tus yacimientos:</b> mientras no los cargues sale un aviso rojo arriba. Pulsa <kbd>Cargar</kbd> y elige tu archivo KML/KMZ de My Maps (también vale CSV de Takeout o GeoJSON). Se guardan solo en tu móvil: nunca se suben a la web.</li>
 <li><b>Actualizar:</b> cuando se publica una versión nueva, cierra la app del todo y vuelve a abrirla.</li>
 </ol>
@@ -197,8 +198,26 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Puedes acercar o alejar el mapa y te sigue igual.</li>
 <li>Si mueves el mapa con el dedo, deja de seguirte y el botón pasa a decir <kbd>Centrar</kbd>. Púlsalo y vuelve contigo. Con el botón en <kbd>GPS</kbd>, otro toque lo apaga.</li>
 <li>Abajo sale el <b>veredicto</b> de lo que tienes a unos 60 m <b>a tu izquierda</b> y <b>a tu derecha</b>. Parado, el de donde estás. Toca uno y ves los motivos. Mientras grabas una pasada no sale.</li>
-<li>La pantalla no se apaga mientras el GPS esté puesto. Gasta más batería: en el coche, enchúfalo. Si cambias de app o bloqueas el móvil, se para hasta que vuelvas.</li>
+<li>La pantalla no se apaga mientras el GPS esté puesto. Gasta más batería: en el coche, enchúfalo. Si cambias de app o bloqueas el móvil, se para. Al volver se pone en marcha solo.</li>
 </ul>
+<h3 id="gpsfalla">El GPS no se mueve</h3>
+<p>Cuando algo falla, sale una tira arriba que dice qué pasa:</p>
+<ul>
+<li><b>GPS sin permiso</b>: el móvil no deja que la app sepa dónde estás. El botón <kbd>GPS</kbd> se apaga.</li>
+<li><b>Sin señal GPS</b> o <b>GPS parado</b>: no llega la posición. La app la sigue pidiendo sola.</li>
+<li><b>Ubicación aproximada</b>: el móvil solo da una zona de cientos de metros, y el punto no se mueve contigo.</li>
+<li><b>Señal GPS floja</b>: hay posición, pero con más de 60 m de error. A cielo abierto mejora.</li>
+<li><b>El mapa no te sigue</b>: moviste el mapa con el dedo. Pulsa <kbd>Centrar</kbd>.</li>
+</ul>
+<p>Para arreglarlo, <b>siempre en el móvil</b>, no en el ordenador:</p>
+<ol>
+<li>Desliza desde arriba y enciende <b>Ubicación</b>.</li>
+<li>Ajustes del móvil → Aplicaciones → <b>Chrome</b> → Permisos → Ubicación → <b>Permitir solo mientras se usa la aplicación</b>, con <b>Usar ubicación precisa</b> encendido.</li>
+<li>Chrome → ⋮ → Configuración → Configuración de sitios → Ubicación. Si la web sale como no permitida o bloqueada, tócala y pon <b>Permitir</b>. Si te deja elegir, <b>Precisa</b>.</li>
+<li>Cierra la app del todo, ábrela y pulsa <kbd>GPS</kbd> a cielo abierto.</li>
+</ol>
+<p>Los pasos están también en la app: Menú → <b>El GPS no se mueve</b>, con un botón para probar otra vez. Los nombres de los ajustes pueden cambiar un poco según la versión del móvil.</p>
+<figure><img src="img/v43_gps.jpg" loading="lazy"><figcaption>La tira roja y los pasos cuando falta el permiso.</figcaption></figure>
 <div class="box warn"><b>Conduciendo, no mires el móvil.</b> Que lo lleve el copiloto, o para en un sitio seguro y revisa.</div>
 <figure><img src="img/zzj_vivo.jpg" loading="lazy"><figcaption>En marcha: la cruz en tu posición y el veredicto a cada lado.</figcaption></figure>
 <h3 id="ficha">Qué sale al tocar el mapa</h3>

@@ -26,6 +26,7 @@ select,input,textarea{background:#16130f;border:1px solid var(--line);border-rad
 .ic:before{content:"";display:block;width:24px;height:24px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #cmp{background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 2px 8px #0008}#cmp .f{display:flex;gap:6px}#cmp .f>button{padding:0 9px;font-size:14px}#cmpX{min-width:44px}
 #ctx{display:none;gap:8px;align-items:center;background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px #0008;font-size:13.5px;line-height:1.35}#ctx span.t{flex:1}#ctx b{font-weight:400;white-space:nowrap;margin-right:6px}#ctx i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}#ctx button{flex:none;min-height:46px;padding:0 12px;font-size:14px}
+#gpsEst{display:none;gap:8px;align-items:center;background:#7a4a08;color:#fff;border:1px solid #f0a63a;border-radius:12px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px #0008;font-size:14.5px;line-height:1.3}#gpsEst.mal{background:#8f1f16;border-color:#ff8a80}#gpsEst span{flex:1}#gpsEst button{flex:none;min-height:46px;padding:0 12px;background:#fff;color:#1d1a16;border:0;font-weight:700}
 body.sun #cmp,body.sun #ctx{background:#fff;border:2px solid #000}body.sun #ctx{font-weight:600}
 #modes{display:flex;flex:1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #modes button{flex:1 1 auto;border:0;border-radius:0;padding:0 3px;font-size:14px}
@@ -146,6 +147,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
     </div>
   </div>
   <div id="ctx"></div>
+  <div id="gpsEst" role="status"></div>
 </div>
 <button id="bLayers" class="ic red2" style="--i:var(--i-capas)">Capas</button>
 <div id="tm" role="group" aria-label="Máquina del tiempo"><div class="f"><button id="tmA" aria-label="Año anterior">◀</button><div id="tmY"></div><button id="tmS" aria-label="Año siguiente">▶</button><button id="tmX" aria-label="Cerrar">✕</button></div><input id="tmR" type="range" min="0" step="0.01" aria-label="Año"></div>
@@ -238,7 +240,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>En el campo</h3>
   <div class="tiles"><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
   <h3>Ayuda y ley</h3>
-  <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
+  <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGpsAyuda" data-d="Permisos, paso a paso">El GPS no se mueve</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
   <h3>Ajustes</h3>
   <div class="tiles"><button class="tile" data-abre="sCopia" data-d="Guardar o recuperar tus datos">Copia de seguridad</button><button class="tile" data-abre="sDesf" data-d="Si un mapa antiguo no encaja">Corregir un mapa movido</button><button class="tile" data-abre="sPropia" data-d="De QGIS u otra web">Añadir una capa propia</button></div>
 </section>
@@ -377,6 +379,23 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <p><b>Si salen varios trozos antiguos juntos</b>, no sigas ni aunque el mapa diga que es bueno: haz foto, apunta el sitio y avisa a Patrimonio. Si no sabes qué es, trátalo como antiguo.</p>
   <p class="small">Que la cerámica sea reciente no es un permiso: sigue haciendo falta el del dueño y, para buscar restos, el de Patrimonio.</p>
   <div class="row"><button class="acc" id="cerSuelo">Mirar el suelo aquí</button><button id="cerRestos" style="border-color:#e5483b;color:#ff8a80;font-weight:600">He visto restos: parar</button></div>
+</section>
+<section class="sheet" id="sGps" aria-label="Arreglar el GPS">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>El GPS no funciona</h2><button class="x" data-close>Cerrar</button></div>
+  <div class="legal" id="gpsDiag" style="font-size:16px"></div>
+  <div class="row" style="margin-top:12px"><button class="acc" id="gpsOtra">Probar otra vez</button></div>
+  <p class="small">Todo se hace en este móvil, no en el ordenador. Haz los pasos en orden y, al acabar cada uno, vuelve aquí y pulsa Probar otra vez.</p>
+  <h3>1. Enciende la ubicación del móvil</h3>
+  <p>Desliza el dedo desde arriba de la pantalla y mira que <b>Ubicación</b> esté encendida.</p>
+  <h3>2. Dale permiso a Chrome</h3>
+  <p>Ajustes del móvil → <b>Aplicaciones</b> → <b>Chrome</b> → <b>Permisos</b> → <b>Ubicación</b> → <b>Permitir solo mientras se usa la aplicación</b>. Ahí mismo, deja encendido <b>Usar ubicación precisa</b>.</p>
+  <p class="small">Si en la lista de aplicaciones también sale <b>Mapa detector</b> y tiene Permisos → Ubicación, haz lo mismo.</p>
+  <h3>3. Dale permiso a esta web</h3>
+  <p>Abre <b>Chrome</b> → <b>⋮</b> (arriba a la derecha) → <b>Configuración</b> → <b>Configuración de sitios</b> → <b>Ubicación</b>. Si en No permitido o Bloqueados sale <b id="gpsHost"></b>, tócala y pon <b>Permitir</b>.</p>
+  <p class="small">Otra forma: abre la web en Chrome, toca el candado o el icono que hay a la izquierda de la dirección → Permisos → Ubicación.</p>
+  <p>Si Chrome te da a elegir entre <b>Precisa</b> y <b>Aproximada</b>, elige <b>Precisa</b>. Con la aproximada el punto no se mueve contigo.</p>
+  <h3>4. Cierra la app del todo y ábrela</h3>
+  <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
 <section class="sheet" id="sNov41" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1078,7 +1097,7 @@ $('fSites').onchange=async e=>{
 /* ---- GPS y avisos ---- */
 let gpsOn=false,watch=null,me=null,meAcc=null,follow=true,last=null,lastBuzz=0;
 let lastAcc=null;
-function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);gpsOn=false;syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}gpsBtn()}
+function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);watch=null;gpsOn=false;gpsEst();syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}gpsBtn()}
 // el botón dice qué hará: GPS (encender o apagar) o Centrar (volver a seguirte después de mover el mapa con el dedo)
 function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.classList.toggle('acc',gpsOn);b.textContent=gpsOn&&!follow?'Centrar':'GPS';sigoUI()}
 // mientras te sigue, tu punto se queda quieto en la cruz y es el mapa el que se desliza por debajo, como en un navegador
@@ -1087,11 +1106,10 @@ function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){co
 const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0,fixT=0;
 function pintaYo(){if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:lastAcc,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
   me.setLatLng(last);meAcc.setLatLng(last).setRadius(lastAcc)}
-function gpsStart(){
-  if(gpsOn)return true;
-  if(!navigator.geolocation){toast('Este navegador no da GPS');return false}
-  ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;syncLock();gpsBtn();
-  watch=navigator.geolocation.watchPosition(p=>{
+// el seguimiento se vuelve a pedir si deja de llegar la posición o al volver a la app: Android lo para en segundo plano y no siempre lo reanuda
+let gpsVe=0,gpsT0=0,gpsVuelta=0,gpsMal='',gpsHtml='',sueltaP=null,gpsEspera=false;
+function gpsVigila(){if(watch!==null)navigator.geolocation.clearWatch(watch);gpsVuelta=Date.now();watch=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;gpsVe=Date.now();gpsMal='';gpsEspera=false;
     last=[p.coords.latitude,p.coords.longitude];lastAcc=p.coords.accuracy;
     pintaYo();
     calcRumbo(p);
@@ -1100,20 +1118,51 @@ function gpsStart(){
     fixT=p.timestamp;sigoUI();
     vivo();
     checkProx();if(typeof zMunGps==='function')zMunGps();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
-  },err=>{if(err.code===1)toast('Sin permiso de ubicación: actívalo para esta web');else if(err.code===2)toast('Sin señal GPS');},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  if(uno&&lastAcc<=60)toast(`GPS funcionando (±${Math.round(lastAcc)} m)`);gpsEst();
+}
+function gpsErr(e){if(!gpsOn)return;if(e.code===1){gpsNo();return}if(e.code===2)gpsMal='pos';gpsEst()}
+// sin permiso: se apaga (el botón no puede quedarse azul sin hacer nada), se para la pasada y salen los pasos
+function gpsNo(){if(rec&&!paused)$('tPause').click();gpsStop();gpsEspera=true;gpsEst('permiso');gpsAyuda('permiso')}
+const GPSD={permiso:'<b>Falta el permiso de ubicación.</b> El móvil no deja que la app sepa dónde estás. Haz los pasos 2 y 3.',
+  senal:'<b>No llega la posición.</b> Puede ser que la ubicación del móvil esté apagada (paso 1) o que estés bajo techo. Sal a cielo abierto y espera medio minuto.',
+  aprox:'<b>Solo llega una ubicación aproximada.</b> Por eso el punto no se mueve contigo. Enciende la ubicación precisa: pasos 2 y 3.',
+  ok:'<b>El GPS está funcionando.</b> Si el mapa no te sigue, pulsa <b>Centrar</b>, abajo a la izquierda.',nada:'Pulsa Probar otra vez y te digo qué falla.'};
+function gpsAyuda(k){$('gpsHost').textContent=location.hostname;$('gpsDiag').innerHTML=GPSD[k]||GPSD.nada;openSheet('sGps')}
+function gpsEstado(){const t=Date.now();if(!gpsOn)return'';const q=t-(gpsVe||gpsT0);
+  if(!gpsVe)return gpsMal||q>20000?'senal':'';if(q>30000)return'senal';if(lastAcc>=500&&t-gpsT0>15000)return'aprox';if(lastAcc>60&&t-gpsT0>15000)return'floja';return''}
+// tira fija bajo los botones: solo sale cuando algo falla o el mapa se ha quedado atrás
+function gpsEst(k){const e=$('gpsEst'),t=Date.now();k=k||gpsEstado()||(gpsEspera?'permiso':'');let h='',mal=true;
+  if(k==='permiso')h='<span><b>GPS sin permiso.</b> No sé dónde estás.</span><button data-g="permiso">Arreglarlo</button><button data-g="x" aria-label="Quitar el aviso">✕</button>';
+  else if(k==='senal')h=`<span><b>${gpsVe?'GPS parado':'Sin señal GPS'}.</b> ${gpsVe?'Sin posición nueva desde hace '+(t-gpsVe<120000?Math.round((t-gpsVe)/10000)*10+' s':Math.round((t-gpsVe)/60000)+' min')+'.':'Sigo buscando.'}</span><button data-g="senal">Qué hago</button>`;
+  else if(k==='aprox')h=`<span><b>Ubicación aproximada</b> (±${lastAcc>=1000?(lastAcc/1000).toFixed(1).replace('.',',')+' km':Math.round(lastAcc)+' m'}). No se moverá contigo.</span><button data-g="aprox">Arreglarlo</button>`;
+  else if(k==='floja'){mal=false;h=`<span><b>Señal GPS floja</b> (±${Math.round(lastAcc)} m). A cielo abierto mejora.</span>`}
+  else if(gpsOn&&!follow&&last&&$('lanebar').style.display!=='flex'){if(!sueltaP)sueltaP=last;if(Math.hypot(...toXY(last[0],last[1],sueltaP[0],sueltaP[1]))>25){mal=false;h='<span>Te estás moviendo, pero <b>el mapa no te sigue</b>.</span><button data-g="c">Centrar</button>'}}
+  if(follow||!gpsOn)sueltaP=null;
+  if(h===gpsHtml)return;gpsHtml=h;e.innerHTML=h;e.className=mal?'mal':'';e.style.display=h?'flex':'none';
+  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='x'){gpsEspera=false;gpsEst()}else if(g==='c'){follow=true;gpsBtn();map.panTo(last);gpsEst()}else gpsAyuda(g)})}
+setInterval(()=>{if(!gpsOn||document.visibilityState!=='visible')return;const t=Date.now();if(t-(gpsVe||gpsT0)>15000&&t-gpsVuelta>25000)gpsVigila();if(!wake||wake.released)syncLock();gpsEst()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gpsOn){gpsVe=gpsVe&&Date.now();gpsT0=Date.now();gpsVigila();gpsEst()}});
+// si das el permiso en Ajustes y vuelves, el GPS se enciende solo
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(q=>{q.onchange=()=>{if(q.state==='granted'&&gpsEspera){gpsEspera=false;if($('sGps').classList.contains('open'))closeSheets();gpsStart()}else if(q.state==='denied'&&gpsOn)gpsNo()}}).catch(()=>{});
+$('gpsOtra').onclick=()=>{closeSheets();gpsEspera=false;if(gpsOn){gpsVe=0;gpsT0=Date.now();follow=true;gpsMal='';gpsBtn();gpsVigila();gpsEst()}else gpsStart();if(gpsOn&&!gpsVe)toast('Buscando señal GPS…')};
+$('bGpsAyuda').onclick=()=>gpsAyuda(gpsEstado()||(gpsEspera?'permiso':gpsOn&&gpsVe?'ok':'nada'));
+function gpsStart(){
+  if(gpsOn)return true;
+  if(!navigator.geolocation){toast('Este navegador no da GPS');return false}gpsEspera=false;
+  ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
   return true;
 }
 $('bGps').onclick=()=>{if(gpsOn){if(rec){toast('Para la pasada antes de apagar el GPS');return}gpsStop()}else gpsStart()};
-$('bGps').addEventListener('click',e=>{if(gpsOn&&!follow){e.stopImmediatePropagation();follow=true;gpsBtn();if(last)map.panTo(last)}},true);
+$('bGps').addEventListener('click',e=>{if(gpsOn&&!follow){e.stopImmediatePropagation();follow=true;gpsBtn();if(last)map.panTo(last);gpsEst()}},true);
 // Mi ubicación: un toque lleva la cruz a donde estás. No enciende el seguimiento; si el GPS ya estaba puesto, vuelve a centrarte. Nunca lo apaga.
 let ubiW=null,ubiT=null,ubiBest=0,ubiAviso=false;
 function ubiFin(){if(ubiW===null)return;navigator.geolocation.clearWatch(ubiW);clearTimeout(ubiT);ubiW=null;$('bUbi').classList.remove('busca')}
 function ubiListo(){ubiFin();map.panTo(last);const a=Math.round(lastAcc);toast(a>50?`Ubicación poco precisa (±${a} m). A cielo abierto mejora: vuelve a pulsar`:`Estás en la cruz (±${a} m)`)}
 $('bUbi').onclick=()=>{
   if(!navigator.geolocation){toast('Este navegador no da GPS');return}
-  if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last);if(!last||Date.now()-fixT>30000)toast('Buscando señal GPS…');return}
+  if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last);if(!gpsVe||Date.now()-gpsVe>30000)toast('Buscando señal GPS…');gpsEst();return}
   ubiFin();ubiBest=0;$('bUbi').classList.add('busca');toast('Buscando tu ubicación…');
-  const falla=()=>{ubiFin();toast('Sin señal GPS. Mira que la ubicación del móvil esté encendida')};
+  const falla=()=>{ubiFin();gpsAyuda('senal')};
   ubiT=setTimeout(falla,25000);
   ubiW=navigator.geolocation.watchPosition(p=>{
     if(ubiW===null)return;const a=p.coords.accuracy,uno=!ubiBest;
@@ -1121,7 +1170,7 @@ $('bUbi').onclick=()=>{
     if(uno||a<=Math.max(ubiBest,20)){ubiBest=uno?a:Math.min(ubiBest,a);last=[p.coords.latitude,p.coords.longitude];lastAcc=a;pintaYo();ubiAviso=true;checkProx();
       if(uno)map.setView(last,Math.max(map.getZoom(),17));else if(!pinza)map.panTo(last)}
     if(a<=10)ubiListo();else if(uno){clearTimeout(ubiT);ubiT=setTimeout(ubiListo,12000);toast(`Afinando tu ubicación… (±${Math.round(a)} m)`)}
-  },e=>{if(ubiW===null)return;if(e.code===1){ubiFin();toast('Sin permiso de ubicación: actívalo para esta web')}else if(!ubiBest)falla()},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  },e=>{if(ubiW===null)return;if(e.code===1){ubiFin();gpsAyuda('permiso')}else if(!ubiBest)falla()},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
 };
 // al irte a mirar otro sitio se deja de afinar y se quita el aviso de donde estabas
 map.on('dragstart',()=>{ubiFin();if(ubiAviso&&!gpsOn)$('alert').style.display='none';ubiAviso=false});
@@ -1790,7 +1839,7 @@ async function verTap(ll){const [v,u,c5]=await Promise.all([veredicto(cercaDe(ll
 // por donde pasas: a los dos lados si vas en marcha, o donde estás si vas parado
 let vivoP=null,vivoT=0,vivoN=0;
 function vivoOff(){vivoN++;vivoP=null;$('vivo').style.display='none'}
-async function vivo(){const el=$('vivo');if(!gpsOn||rec||ocupado()||st.mode==='fundido'||tmOn||$('lanebar').style.display==='flex'){vivoOff();return}
+async function vivo(){const el=$('vivo');if(!gpsOn||lastAcc>100||rec||ocupado()||st.mode==='fundido'||tmOn||$('lanebar').style.display==='flex'){vivoOff();return}
   const t=Date.now();if(vivoP&&(t-vivoT<2000||Math.hypot(...toXY(last[0],last[1],vivoP[0],vivoP[1]))<15))return;vivoP=last;vivoT=t;const id=++vivoN,[la,lo]=last;
   const lado=s=>{const a=rumbo+s*Math.PI/2;return[la+60*Math.cos(a)/110574,lo+60*Math.sin(a)/(111320*Math.cos(la*Math.PI/180))]},P=rumbo===null?[['Aquí',last]]:[['A tu izquierda',lado(-1)],['A tu derecha',lado(1)]];
   const V=await Promise.all(P.map(q=>veredicto(cercaDe(...q[1]))));if(id!==vivoN||!gpsOn)return;
