@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 30 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 31 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -29,7 +29,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
 <li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a><ul class="small"><li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a></li></ul></li>
 <li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li><li><a href="#historia">Historia del sitio</a></li></ul></li>
-<li><a href="#mejores">Mejores zonas</a><ul class="small"><li><a href="#filtro">Filtro a mi medida</a></li><li><a href="#parecidos">Bancales parecidos a este</a></li><li><a href="#vs">Comparar bancales</a></li></ul></li>
+<li><a href="#mejores">Mejores zonas</a> y <a href="#todo">los mejores con todo junto</a><ul class="small"><li><a href="#filtro">Filtro a mi medida</a></li><li><a href="#parecidos">Bancales parecidos a este</a></li><li><a href="#vs">Comparar bancales</a></li></ul></li>
 <li><a href="#relleno">Riesgo de relleno (tierra echada)</a><ul class="small"><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
 <li><a href="#campo">Estado del campo por satélite</a><ul class="small"><li><a href="#labcerca">Recién labrados cerca</a></li></ul></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#todo">Los mejores con todo junto</a>: una sola lista que suma todas las pistas, solo en tierras de cultivo y sin repetir los sitios donde ya has estado. También te dice en qué <b>rincones</b> hay varios juntos.</li>
+<li><a href="#prueba">Prueba de 15 minutos</a>: cuentas las señales buenas y la basura con dos botones grandes, y la app aprende.</li>
+<li><b>Fotos por años</b> al tocar cualquier sitio del mapa, sin tener que guardarlo antes.</li>
 <li><a href="#gpsfalla">El GPS avisa cuando falla</a>: si falta el permiso, no llega la posición o solo llega aproximada, sale una tira fija con el botón <kbd>Arreglarlo</kbd> y los pasos. Y si la posición se para, la app la vuelve a pedir sola.</li>
 <li><a href="#pistas">Pistas de paso antiguo</a>: la app dice qué bancales, además de tocar un camino de 1956 sin asfaltar, tienen al lado una rambla, una vía pecuaria o un camino que ya salía en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta.</li>
 <li>El botón <kbd>Caminos</kbd> enciende también las ramblas y las vías pecuarias, y el <a href="#filtro">Filtro a mi medida</a> tiene dos casillas nuevas.</li>
@@ -524,6 +527,37 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/v41_historia.jpg" loading="lazy"><figcaption>Historia del sitio: el nombre, las fechas y las fuentes.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
+<h3 id="todo">Los mejores con todo junto</h3>
+<p>Menú → <b>Los mejores con todo junto</b>. Busca a 5 o 10 km de ti (o del centro del mapa) y te da hasta 25 sitios, de mejor a peor, con el motivo de cada uno. Es la forma más rápida de empezar.</p>
+<p><b>Para entrar en la lista</b> un sitio tiene que cumplir todo esto:</p>
+<ul>
+<li>Es tierra de cultivo en el SIGPAC de 2019. Los montes, eriales, caminos y ramblas se quitan.</li>
+<li>El relleno está medido y sale por debajo de 40, o por debajo de 70 si los árboles son los mismos que en 1956.</li>
+<li>El veredicto no es Descartar y no está en ninguna zona a evitar.</li>
+<li>Está a 500 m o más de los yacimientos de tu archivo. Los yacimientos solo quitan: nunca dan puntos.</li>
+<li>No has estado ya: ni suelo apuntado, ni pasadas, ni hallazgos, ni marcado como detectado o descartado. Esto lo puedes apagar.</li>
+</ul>
+<table>
+<tr><th>Pista</th><th>Puntos</th></tr>
+<tr><td>Se parece a 1956</td><td>2 (1 si se parece algo)</td></tr>
+<tr><td>Poca basura moderna</td><td>2 si es muy poca, 1 si es poca</td></tr>
+<tr><td>Relleno bajo</td><td>2 por debajo de 20, 1 de 20 a 40</td></tr>
+<tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2 (1 si solo hay caminos antiguos cerca)</td></tr>
+<tr><td>Los mismos árboles que en 1956</td><td>2</td></tr>
+<tr><td>Rambla al lado</td><td>1</td></tr>
+<tr><td>Vía pecuaria a menos de 100 m</td><td>1</td></tr>
+<tr><td>El camino ya salía hacia 1900</td><td>1</td></tr>
+<tr><td>Se labra 3 o más de cada 5 años</td><td>1</td></tr>
+</table>
+<ul>
+<li><b>Rincones</b>: arriba de la lista salen los sitios donde hay 3 o más a unos 600 m. Dejas el coche una vez y miras varios.</li>
+<li><kbd>Ver</kbd> te lleva al sitio. <kbd>Fotos</kbd> enseña ese punto desde 1929 hasta hoy: míralas siempre antes de ir.</li>
+<li><kbd>Poner los números en el mapa</kbd> los pinta todos. Con la tira de arriba vuelves a la lista o los quitas.</li>
+<li>La última lista se queda guardada en el móvil: hazla en casa y ábrela en el campo sin cobertura.</li>
+</ul>
+<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 75 sitios de tres listas, unos 6 de cada 7 eran bancales claros; el resto, bancales abandonados o ladera: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El camino de hacia 1900 y el arado solo están medidos cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
+<figure><img src="img/v44_todo.jpg" loading="lazy"><figcaption>La lista, con los rincones arriba.</figcaption></figure>
+<h3 id="mejcalor">Del mapa de calor</h3>
 <p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
 <li>Cada uno lleva su puntuación, la distancia y el motivo: rambla, camino antiguo, nombres antiguos o poca basura moderna.</li>
@@ -670,7 +704,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si te desvías a la izquierda o a la derecha. <kbd>Saltar a la siguiente</kbd> y <kbd>Terminar calles</kbd>. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
 <figure><img src="img/zk_calles.jpg" loading="lazy"><figcaption>Calles para barrer sobre un bancal.</figcaption></figure>
 <h3 id="crono">Cronología</h3>
-<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) enseña el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
+<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) y <kbd>Fotos por años</kbd> (al tocar cualquier sitio del mapa) enseñan el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
 <figure><img src="img/zl_crono.jpg" loading="lazy"><figcaption>Cronología de un bancal.</figcaption></figure>
 <p>La lista está en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
 <figure><img src="img/zc_bancal_ficha.jpg" loading="lazy"><figcaption>Ficha de un bancal nuevo con sus colores.</figcaption></figure>
@@ -760,7 +794,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="flujo">23. Cómo usarlo todo junto para elegir un bancal</h2>
 <ol>
-<li><b>En casa:</b> enciende el mapa de calor y mira Menú → Mejores zonas. Toca las zonas rojas para leer el desglose.</li>
+<li><b>En casa:</b> Menú → <b>Los mejores con todo junto</b>. Si quieres mirar tú, enciende el mapa de calor y toca las zonas rojas para leer el desglose.</li>
 <li>Descarta lo que tenga <b>relleno</b> por encima de 70, mucha <b>basura moderna</b>, o que caiga en <b>espacios protegidos</b> o <b>bienes culturales</b>.</li>
 <li>Compara con la <b>cortina</b> o la <b>lupa</b> 1956/hoy, la <b>cronología</b> y el <b>relieve LiDAR</b>: mismas lindes, árboles y muros, sin taludes rectos nuevos.</li>
 <li>Enciende <b>lo antiguo</b> (casas, caminos, eras, pozos, ventas) y repasa las casas con <kbd>Siguiente ›</kbd>.</li>
@@ -783,6 +817,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Pulsa <kbd>Guardar</kbd> y se queda en el mapa y en <kbd>Mis sitios</kbd> → <b>Suelo</b>. Va en la copia de seguridad. Si ya has probado, di cómo fue: salió bien, solo basura o nada.</p>
 <p>Donde apuntaste <b>Para</b> o <b>Para y sal de dudas</b>, el veredicto de alrededor pasa a Descartar.</p>
 <figure><img src="img/v41_suelo.jpg" loading="lazy"><figcaption>Tres preguntas y una respuesta.</figcaption></figure>
+<h3 id="prueba">Prueba de 15 minutos</h3>
+<p>Cuando la respuesta es seguir o hacer una prueba, sale <kbd>Contar una prueba de 15 minutos</kbd>. Cruza el bancal en X, de esquina a esquina, y toca <b>Buena</b> o <b>Basura</b> por cada señal que saques. A los 15 minutos el móvil vibra.</p>
+<ul>
+<li><kbd>Terminar y ver el resultado</kbd> rellena cómo fue: salió bien si hay al menos una buena por cada cinco de basura. Puedes cambiarlo antes de pulsar <kbd>Guardar</kbd>.</li>
+<li>Si el móvil cierra la app a media prueba, al abrirla sigues donde ibas.</li>
+<li>Si ves algo antiguo, pulsa <kbd>He visto algo antiguo: parar</kbd>.</li>
+</ul>
+<figure><img src="img/v44_prueba.jpg" loading="lazy"><figcaption>Los dos botones para contar.</figcaption></figure>
 <h3 id="ceramica">Guía de cerámica</h3>
 <p>Menú → <b>Guía de cerámica</b>. Tiene fotos en tres grupos, y funciona sin cobertura si has abierto la app antes con internet:</p>
 <ul>
