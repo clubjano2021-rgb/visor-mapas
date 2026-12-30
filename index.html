@@ -14,6 +14,8 @@
 #fases,#bar,#cmp,.tabs,#bLayers,.leaflet-control{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sheet button,.sheet .small,.sheet label,.sheet h2,.sheet h3,.sheet p,.sheet b{overflow-wrap:break-word;min-width:0}
 .sheet .row button{hyphens:auto}
+#protB{display:none;background:#5a1a14;color:#fff;border:1px solid #ff8a80;border-radius:12px;padding:8px 10px;gap:8px;align-items:center;font-size:14px;line-height:1.25}#protB span{flex:1}#protB button{min-height:44px}
+.foE{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:8px;display:flex;align-items:flex-end;justify-content:center;text-align:center;line-height:1.25;background:none;border:0;color:#e8e2d6;font-size:13px;white-space:normal}.fo:not([src]){visibility:hidden}figure:has(>.foE:enabled) .chm{display:none}figure:has(>.foE:enabled) .fo{opacity:0}figure:has(>.foE){background:#000;border-radius:8px}.foE:disabled{opacity:.75}body.sun .foE{background:none;color:#e8e2d6}
 </style>
 <style>
 :root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-negra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'/%3E%3C/svg%3E");--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
@@ -162,6 +164,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   </div>
   <div id="ctx"></div>
   <div id="gpsEst" role="status"></div>
+  <div id="protB" role="status"><span>Faltan zonas protegidas por cargar. Que no se vean no quiere decir que no las haya.</span><button id="bProt">Reintentar</button></div>
 </div>
 <button id="bLayers" class="ic red2" style="--i:var(--i-capas)">Capas</button>
 <div id="tm" role="group" aria-label="Máquina del tiempo"><div class="f"><button id="tmA" aria-label="Año anterior">◀</button><div id="tmY"></div><button id="tmS" aria-label="Año siguiente">▶</button><button id="tmX" aria-label="Cerrar">✕</button></div><input id="tmR" type="range" min="0" step="0.01" aria-label="Año"></div>
@@ -468,6 +471,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov64" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Fotos por años</b></td><td>Con mala cobertura, cada foto dice si está cargando o si ha fallado. Lo intenta sola otra vez, y si no puede la tocas para reintentar</td></tr>
+  <tr><td><b>Zonas protegidas</b></td><td>Si el servidor de la CARM falla y faltan manchas de yacimientos o bienes, la app lo avisa y lo vuelve a intentar sola. Antes parecía que no había nada</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov63" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1026,10 +1037,19 @@ function mk(d,pane,op){
   const cors=/^https:\/\/(www\.ign\.es|servicios\.idee\.es|wmts-mapa-lidar\.idee\.es|iepnb\.gob\.es)\//.test(d.u); // estos servidores permiten guardar teselas en caché
   const o={pane,opacity:op??1,maxZoom:21,attribution:d.a||'',className:d.cls||'',updateWhenIdle:false,keepBuffer:3,crossOrigin:cors?'anonymous':undefined};
   if(d.t==='xyz') return new (/^tiles\//.test(d.u)?PropL:L.TileLayer)(d.u,Object.assign(o,/^tiles\//.test(d.u)?{errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='}:{},{subdomains:d.s||'abc',maxNativeZoom:d.mz||19,minNativeZoom:d.minNZ||0},d.b?{bounds:L.latLngBounds(d.b)}:{}));
-  const w=new WMSOff(d.u,Object.assign(o,{lid:d.id,ex:d.ex,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));if(d.id==='carm56'&&pane!=='tiempo')conRepuesto(w,pane);return w;
+  const w=new WMSOff(d.u,Object.assign(o,{lid:d.id,ex:d.ex,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));if(d.id==='carm56'&&pane!=='tiempo')conRepuesto(w,pane);else if(/carm\.es/.test(d.u)&&pane!=='tiempo')conReintento(w,d.id);return w;
 }
 // el servidor de la CARM a veces corta la conexión: la misma foto de 1956 está en el IGN. Se cambia tesela a tesela, y si falla mucho se va directo al IGN durante tres minutos
 let carmMal=0,carmN=0;
+// las demás capas de la CARM no tienen repuesto: se reintentan solas. Si faltan las de yacimientos y bienes se avisa, porque un hueco parecería una zona limpia
+const PROT=['yacg','bienes','catal','arq'],protF={};
+function conReintento(w,id){const F=new Set(),prot=PROT.includes(id),K=c=>w._tileCoordsToKey(c),viva=(t,k)=>w._map&&w._tiles[k]&&w._tiles[k].el===t,pon=()=>{if(prot){protF[id]=F.size;protPinta()}};
+  w.on('tileloadstart',e=>{const t=e.tile,k=K(e.coords);setTimeout(()=>{if(!t._ok&&viva(t,k)){F.add(k);pon()}},9000)});
+  w.on('tileerror',e=>{const t=e.tile,k=K(e.coords),n=t._re=(t._re||0)+1;if(!viva(t,k))return;F.add(k);pon();if(n<4)setTimeout(()=>{if(viva(t,k)&&!t._ok){const u=w.getTileUrl(e.coords);t.src=u}},[2000,6000,15000][n-1])});
+  w.on('tileload',e=>{e.tile._ok=1;if(F.delete(K(e.coords)))pon()});w.on('tileunload',e=>{if(F.delete(K(e.coords)))pon()});w.on('remove',()=>{F.clear();pon()})}
+let protT=0;function protPinta(){clearTimeout(protT);protT=setTimeout(()=>{const b=$('protB');if(b)b.style.display=PROT.some(i=>protF[i])?'flex':'none'},150)}
+const protOtra=()=>{for(const i of PROT)if(protF[i]&&ovLayers[i]&&map.hasLayer(ovLayers[i]))ovLayers[i].redraw()};
+addEventListener('online',()=>setTimeout(protOtra,800));
 function carm56Alt(w,pane){if(!w._alt)w._alt=mk(BASES.find(b=>b.id==='ams56'),pane);const a=w._alt;a._map=w._map;a._crs=w._crs||w._map.options.crs;a._wmsVersion=parseFloat(a.wmsParams.version);a.wmsParams[a._wmsVersion>=1.3?'crs':'srs']=a._crs.code;a._tileZoom=w._tileZoom;a._globalTileRange=w._globalTileRange;return a}
 function carmFalla(){if(++carmN<4)return;carmN=0;if(Date.now()>carmMal&&navigator.onLine)toast('La foto de 1956 de la CARM no responde. Pongo la del IGN, que es la misma y tarda algo más');carmMal=Date.now()+180000}
 function conRepuesto(w,pane){const pide=w.getTileUrl.bind(w),alt=c=>{try{return carm56Alt(w,pane).getTileUrl(c)}catch(e){return''}};
@@ -1992,6 +2012,7 @@ $('bTopMap').onclick=()=>{if(!topRes.length){toast('Busca algo primero');return}
 $('bTopClear').onclick=()=>topLayer.clearLayers();
 
 /* ---- botón visible para cargar yacimientos ---- */
+$('bProt').onclick=protOtra;
 function kmlBanner(){let later=false;try{later=!!sessionStorage.getItem('kmlLater')}catch(e){}$('kmlBanner').style.display=(!sites.length&&!later)?'flex':'none'}
 const pickKml=()=>$('fSites').click();
 $('bKmlNow').onclick=pickKml;$('bMenuKml').onclick=pickKml;
@@ -2396,6 +2417,14 @@ function tlHtml(o,como){const R=o.R.map(r=>({...r,n:tlNiv(r)})),pr=R[0].a,ul=R[R
   return`<div>${t}</div>${R.map(r=>`<button class="tlf" data-tl="${r.a},${r.b}" style="display:flex;width:100%;gap:8px;align-items:center;padding:8px 6px;margin:4px 0;background:none;border:0;border-left:5px solid ${TLC[r.n]};color:inherit;font:inherit;text-align:left"><span style="flex:0 0 6.4em">${r.a} a ${r.b}</span><b style="color:${TLC[r.n]}">${TLN[r.n]}</b></button>`).join('')}
   <p class="small">Toca una fila para ver esas dos fotos juntas. ${como} "Distinto" no siempre es tierra movida: muchas veces es otro cultivo, árboles nuevos o el campo recién labrado. Lo malo es que desaparezcan lindes o escalones. No cambia la nota.${o.blanco.length?` Sin foto aquí en ${o.blanco.join(' y ')}.`:''}${o.falta.length?` No se ha podido cargar ${o.falta.join(', ')}.`:''}</p>`}
 let chN=0;
+/* cada foto dice si está cargando o si ha fallado: antes se quedaba en un cuadro negro. Reintenta sola una vez, y la de 1956 de la CARM se cambia por la del IGN */
+const foAlt=i=>{if(i._alt||!i.src.includes('1956-USAF'))return false;i._alt=1;const q=new URL(i.src).searchParams;i.src=fotoUrl(BASES.find(b=>b.id==='ams56'),q.get('BBOX').split(',').map(Number),q.get('WIDTH'),q.get('HEIGHT'));return true};
+const foOtra=(i,ms)=>{const u=i.src,b=i.parentNode.querySelector('.foE');b.disabled=true;b.textContent='Cargando…';b.style.display='';setTimeout(()=>{if(!i.isConnected)return;i.removeAttribute('src');i.src=u},ms)};
+$('sChrono').addEventListener('load',e=>{const i=e.target;if(i.classList.contains('fo')){i._mal=0;i.parentNode.querySelector('.foE').style.display='none'}},true);
+$('sChrono').addEventListener('error',e=>{const i=e.target;if(!i.classList.contains('fo')||foAlt(i))return;if(!i._mal&&navigator.onLine){i._mal=1;foOtra(i,1500);return}
+  i._mal=2;const b=i.parentNode.querySelector('.foE');b.disabled=false;b.textContent=navigator.onLine?'No ha cargado. Toca para reintentar':'Sin conexión. Toca para reintentar'},true);
+$('sChrono').addEventListener('click',e=>{const b=e.target.closest('.foE');if(b){const i=b.parentNode.querySelector('.fo');i._mal=0;foOtra(i,0)}});
+addEventListener('online',()=>document.querySelectorAll('#sChrono .fo').forEach(i=>{if(i._mal===2){i._mal=0;foOtra(i,500)}}));
 async function tlVer(lat,lon,pts,n,C){const D=$('chTl');D.innerHTML='<div class="small">Comparando las fotos de 1956 a 2022…</div>';let como='Se compara lo de dentro del contorno.';
   try{if(!pts){const q=await parcelaEn(lat,lon).catch(()=>null);if(n!==chN)return;if(q&&q.pts){pts=q.pts;C.marca(pts)}else{const a=40/111320,b=a/Math.cos(lat*Math.PI/180);pts=[[lat-a,lon-b],[lat-a,lon+b],[lat+a,lon+b],[lat+a,lon-b]];C.marca(pts);como='Aquí no hay contorno del campo: se compara un cuadro de 80 m.'}}
     const o=await tlCalc(lat,lon,pts);if(n!==chN)return;
@@ -2422,11 +2451,12 @@ function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=
   let mk=pts?svg(pts):'<span class="chm" style="position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #ffe14d;border-radius:50%"></span>';
   const n=++chN,un=(x,y)=>L.CRS.EPSG3857.unproject(L.point(x,y)),A=un(bb[0],bb[1]),B=un(bb[2],bb[3]),C={bb,h:half,ll:[[A.lat,A.lng],[B.lat,B.lng]],
     caja:(q,y)=>`<figure style="margin:0;position:relative">${q}${mk}<figcaption style="position:absolute;left:6px;top:4px;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000">${y}</figcaption></figure>`,
-    fig:(u,y)=>C.caja(`<img src="${u}" alt="${y}" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000">`,y),
+    fig:(u,y)=>C.caja(`<img class="fo" src="${u}" alt="" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000"><button type="button" class="foE" disabled>Cargando…</button>`,y),
     marca:q=>{mk=svg(q);document.querySelectorAll('#sChrono .chm').forEach(e=>e.outerHTML=mk)}};
   $('chTitle').textContent=title||'Cronología';
   $('chGrid').innerHTML=CHRONO.map(([id,y])=>C.fig(fotoUrl(id?BASES.find(x=>x.id===id):{u:IGN_PNOA,l:'OI.OrthoimageCoverage',v:'1.3.0'},bb,360,360),y)).join('');
   $('chWb').innerHTML='<button class="acc" id="chWbB">Ver el satélite por fechas (2014 a hoy)</button>';$('chWbB').onclick=()=>wbVer(lat,lon,n,C);
+  const f56=$('chGrid').querySelector('.fo[src*="1956-USAF"]');if(f56){if(Date.now()<carmMal)foAlt(f56);else setTimeout(()=>{if(f56.isConnected&&!(f56.complete&&f56.naturalWidth))foAlt(f56)},9000)}
   tlVer(lat,lon,pts,n,C);
   openSheet('sChrono')}
 $('bBSuelo').onclick=()=>{const c=bCenter(bEdit.pts);sueloOpen(null,c[0],c[1])};$('bBPar').onclick=()=>parOpen(bEdit.pts);$('bBVs').onclick=()=>{const c=bCenter(bEdit.pts);vsAdd({n:$('bName').value.trim()||'Bancal',la:c[0],lo:c[1],pts:bEdit.pts})};$('bBHist').onclick=()=>{const c=bCenter(bEdit.pts);$('hiAqui').style.display='';histOpen(c[0],c[1])};
@@ -3056,7 +3086,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
