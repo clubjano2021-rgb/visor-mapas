@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 48 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 49 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#olvidados">Avisos nuevos</a>: aeródromos de la guerra, tren militar desmontado, balsas y escombreras mineras, y lo que se inundó en 2019. Son avisos: no suman en la nota.</li>
+<li><b>Foto de 1956 de repuesto</b>: si el servidor de la CARM no responde, la app pone sola la misma foto desde el IGN.</li>
+<li><b>Modo sol</b>: se leen los textos que salían negro sobre oscuro, como el de la ley.</li>
 <li><a href="#pasadas">Pasadas que salían vacías</a>: la app descartaba los puntos con más de 3 m de error, y un móvil normal da de 3 a 5. Ahora el límite es de 8 m, y si algo no se pinta te lo dice en rojo.</li>
 <li><b>La ficha del bancal se queda quieta</b>: con el GPS puesto se iba de la pantalla mientras la leías. Al cerrarla, el mapa vuelve a donde estás.</li>
 <li><a href="#paran">Si te paran</a>: qué enseñar y qué decir.</li>
@@ -558,6 +561,15 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><span style="color:#888">┄</span> <b>Caminos reales en esquema</b>: una línea recta entre los lugares que nombra Madoz. <b>No es el trazado</b>: sirve para adivinar cuál de los caminos muertos de las Minutas era el camino real.</li>
 </ul>
 <div class="box"><b>Círculo discontinuo = solo se sabe el paraje.</b> Muchos documentos dicen “en el paraje de…” sin más. Esos sitios se dibujan como un círculo del tamaño del error (de 800 m a 3 km), nunca como un punto: no vayas al centro como si fuera el sitio exacto. Úsalos para saber por dónde mirar en el vuelo de 1956 y en las Minutas.</div>
+<h3 id="olvidados">Avisos: guerra, minas, tren y riada de 2019</h3>
+<p>Salen solos en la ficha cuando tocas un sitio al que le afectan. Para verlos en el mapa: <kbd>Capas</kbd> → <b>Documentos antiguos</b>, y para la riada su propia casilla.</p>
+<table><tr><th>Qué es</th><th>Qué hace la app</th></tr>
+<tr><td><b>Guerra Civil</b> (amarillo, círculo a rayas): 11 aeródromos, un campo de tiro y 4 sitios donde han salido explosivos</td><td>Avisa de que puede haber munición. El círculo marca la zona donde estuvo, no un punto. Si ves algo raro: no lo toques, no lo muevas, señálalo y llama al 062 o al 112</td></tr>
+<tr><td><b>Balsas y escombreras mineras</b> (marrón): 309</td><td>Tierra echada y metales pesados. A menos de 200 o 300 m, el veredicto es Descartar, y no salen en Los mejores</td></tr>
+<tr><td><b>Tren militar</b> de Torre Pacheco a La Ribera, 1937-1970 (línea gris)</td><td>A menos de 70 m avisa de que habrá mucho hierro, piedra de la vía y tierra traída</td></tr>
+<tr><td><b>Riada de septiembre de 2019</b> (turquesa): lo que vio el satélite alrededor de Torre Pacheco</td><td>Avisa de que puede haber barro encima. No descarta el bancal. Fuera de la raya no hay dato, así que no dice nada</td></tr></table>
+<figure><img src="img/zz9_riada.jpg" loading="lazy"><figcaption>Lo que se inundó en septiembre de 2019, cerca de Torre Pacheco.</figcaption></figure>
+<p class="small">Fuentes: Copernicus EMS (EMSR388), IGME (balsas de 2002 y escombreras de 1989), Confederación Hidrográfica del Segura, vuelo de 1956-57 y estudios locales citados en cada ficha.</p>
 <figure><img src="img/zw_docs_mapa.jpg" loading="lazy"><figcaption>Documentos antiguos encendidos: molinos (marrón), vías pecuarias (naranja), caminos vecinales (morado) y círculos discontinuos de paraje.</figcaption></figure>
 <figure><img src="img/zx_docs_molino.jpg" loading="lazy"><figcaption>Ficha de un molino: fuente, año, margen de error y zona a evitar de 150 m.</figcaption></figure>
 <figure><img src="img/zy_docs_pozo.jpg" loading="lazy"><figcaption>Círculos discontinuos: pozos del concejo y mojones de 1499 de los que solo se conoce el paraje.</figcaption></figure>
