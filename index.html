@@ -73,7 +73,7 @@ body.sun #vivo button{background:#fff;border-left:9px solid var(--c)}body.sun #v
 #lupaRing{position:absolute;z-index:450;display:none;border:3px solid #ffe14d;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #0008}
 #measbar,#lanebar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid #ffe14d;border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
 #measbar button,#lanebar button{min-height:44px;padding:0 12px}#measTxt,#laneTxt{flex-basis:100%;font-weight:600}
-#chGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#chGrid,.chg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 body.sun{--bg:#ffffff;--panel:#ffffff;--ink:#000000;--mute:#222222;--line:#000000;--acc:#b45a00}
 body.sun .sheet,body.sun #coord,body.sun button,body.sun select,body.sun input,body.sun textarea{background:#fff;color:#000;border:2px solid #000;font-weight:600}
 body.sun button.acc,body.sun #modes button[aria-pressed=true]{background:#b45a00;color:#fff}body.sun .small{color:#111}
@@ -429,6 +429,15 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>4. Cierra la app del todo y ábrela</h3>
   <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
+<section class="sheet" id="sNov48" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Entre qué años cambió</b></td><td>Toca un campo y pulsa <b>Fotos por años</b>. La app compara las fotos de 1956 a 2022 y te dice entre cuáles se ve distinto</td></tr>
+  <tr><td><b>Satélite por fechas</b></td><td>En esa misma pantalla, abajo: las fotos de satélite de ese sitio desde 2014</td></tr>
+  <tr><td><b>Foto de 1999 en color</b></td><td>En <b>Capas</b>, en <b>Fotos por años</b> y en la barra de años</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov47" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -547,7 +556,12 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
 <section class="sheet" id="sChrono" aria-label="Cronología">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="chTitle">Cronología</h2><button class="x" data-close>Cerrar</button></div>
   <p class="small">El mismo sitio en cada vuelo. Si las lindes y los árboles siguen igual en todos, el suelo es el de siempre. Así ves cuándo cambió.</p>
-  <div id="chGrid"></div>
+  <h3>Entre qué años cambió</h3>
+  <div id="chTl" aria-live="polite"></div>
+  <h3>Todas las fotos</h3>
+  <div id="chGrid" class="chg"></div>
+  <h3>Satélite por fechas</h3>
+  <div id="chWb"></div>
 </section>
 <!-- BANCAL -->
 <section class="sheet" id="sBanc" aria-label="Bancal">
@@ -744,6 +758,7 @@ const BASES=[
  {id:'m88',g:'antes',n:'Mapa regional de 1988: lindes, casas y caminos (CARM)',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_CubiertaTer_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_EdiPobCons_pol,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RedViaria_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RelieveM_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_Relieve_pun,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_NomGeo_pun',f:'image/png',v:'1.1.1',a:A_CARM},
  {id:'olistat',g:'antes',n:'OLISTAT 1997-98',t:'wms',u:IGN_HIST,l:'OLISTAT',a:A_IGN},
  {id:'sigpac',g:'antes',n:'SIGPAC 1997-2003',t:'wms',u:IGN_HIST,l:'SIGPAC',a:A_IGN},
+ {id:'chs99',g:'antes',n:'Región de Murcia 1999, en color (CHS)',t:'wms',ex:1,u:'https://www.chsegura.es/server/rest/services/VISOR_CHSIC3/VISOR_PUBLICO_ETRS89_v5_MURCIA99/MapServer/export',l:'MURCIA99',a:'© Confederación Hidrográfica del Segura'},
  {id:'carm03',g:'antes',n:'QuickBird 2003 (CARM)',t:'wms',u:CARM_ORT,l:'2003_QuickBird',v:'1.1.1',a:A_CARM},
  {id:'pnoa04',g:'antes',n:'PNOA 2004',t:'wms',u:IGN_HIST,l:'PNOA2004',a:A_IGN},
  {id:'carm07',g:'antes',n:'PNOA 2007 (CARM)',t:'wms',u:CARM_ORT,l:'2007_PNOA',v:'1.1.1',a:A_CARM},
@@ -826,13 +841,14 @@ const WMSOff=L.TileLayer.WMS.extend({getTileUrl(c){
   const nwse=this._tileCoordsToNwSe(c),crs=this._crs,b=L.bounds(crs.project(nwse[0]),crs.project(nwse[1]));
   const ce=nwse[0],o=offAt(this.options.okey,(nwse[0].lat+nwse[1].lat)/2,(nwse[0].lng+nwse[1].lng)/2),k=1/Math.cos(nwse[0].lat*Math.PI/180),ox=-(o.e||0)*k,oy=-(o.n||0)*k;
   const bbox=[b.min.x+ox,b.min.y+oy,b.max.x+ox,b.max.y+oy].join(',');
+  if(this.options.ex)return`${this._url}?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image`;
   const url=L.TileLayer.prototype.getTileUrl.call(this,c);
   return url+L.Util.getParamString(this.wmsParams,url,this.options.uppercase)+(this.options.uppercase?'&BBOX=':'&bbox=')+bbox;}});
 function mk(d,pane,op){
   const cors=/^https:\/\/(www\.ign\.es|servicios\.idee\.es|wmts-mapa-lidar\.idee\.es|iepnb\.gob\.es)\//.test(d.u); // estos servidores permiten guardar teselas en caché
   const o={pane,opacity:op??1,maxZoom:21,attribution:d.a||'',className:d.cls||'',updateWhenIdle:false,keepBuffer:3,crossOrigin:cors?'anonymous':undefined};
   if(d.t==='xyz') return L.tileLayer(d.u,Object.assign(o,/^tiles\//.test(d.u)?{errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='}:{},{subdomains:d.s||'abc',maxNativeZoom:d.mz||19,minNativeZoom:d.minNZ||0},d.b?{bounds:L.latLngBounds(d.b)}:{}));
-  return new WMSOff(d.u,Object.assign(o,{lid:d.id,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));
+  return new WMSOff(d.u,Object.assign(o,{lid:d.id,ex:d.ex,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));
 }
 
 /* ---- selects ---- */
@@ -2036,7 +2052,7 @@ $('laneNext').onclick=()=>{if(!lanes)return;lanes.cur=(lanes.cur+1)%lanes.segs.l
 $('laneEnd').onclick=()=>{lanes=null;save('lanes',null);drawLanes();$('lanebar').style.display='none'};
 {const l=load('lanes',null);if(l&&l.segs){lanes=l;$('lanebar').style.display='flex';drawLanes()}}
 /* -- cronología de un sitio -- */
-const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['chs25','2025']];
+const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['chs99','1999'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['pnoa19','2019'],['pnoa22','2022'],['chs25','2025']];
 /* -- máquina del tiempo: todo el mapa pasa de 1929 a hoy con el dedo. El mapa de 1988 no entra: son líneas, no una foto -- */
 const TM=CHRONO.filter(c=>c[0]!=='m88').map(([id,y])=>({id,y,d:BASES.find(b=>b.id===id)})).filter(o=>o.d);map.createPane('tiempo').style.zIndex=260;
 let tmOn=false,tmV=2,tmPrev=null,tmT=null;const tmL=new Map();
@@ -2057,13 +2073,75 @@ function tmOff(){if(!tmOn)return;tmOn=false;clearTimeout(tmT);for(const l of tmL
 $('bTm').onclick=()=>tmOn?tmOff():tmStart();$('tmX').onclick=tmOff;$('tmA').onclick=()=>tmGo(Math.ceil(tmV-.001)-1);$('tmS').onclick=()=>tmGo(Math.floor(tmV+.001)+1);
 $('tmR').oninput=e=>{tmV=+e.target.value;tmPaint()};$('tmR').onchange=()=>tmGo(Math.round(tmV)); // al soltar se queda en el año más cercano, nítido
 L.DomEvent.disableClickPropagation($('tm'));
+/* ==== mejoras v48: entre qué años cambió el campo ==== */
+/* Compara cada foto con la siguiente dentro del bancal: quita luz y contraste, prueba a moverla hasta 8 m y se queda con el mejor parecido (0 a 1). No toca la nota, el calor ni el veredicto. */
+const TLA=[['ams56',1956],['chs77',1977],['chs99',1999],['pnoa04',2004],['pnoa09',2009],['pnoa13',2013],['pnoa19',2019],['pnoa22',2022]];
+const fotoUrl=(d,bb,w,h)=>{const ver=d.v||'1.3.0';return d.ex?`${d.u}?bbox=${bb.join(',')}&bboxSR=3857&imageSR=3857&size=${w},${h}&format=jpg&f=image`:d.u+'?'+new URLSearchParams({SERVICE:'WMS',REQUEST:'GetMap',VERSION:ver,LAYERS:d.l,STYLES:'',FORMAT:'image/jpeg',WIDTH:w,HEIGHT:h,[ver==='1.1.1'?'SRS':'CRS']:'EPSG:3857',BBOX:bb.join(',')})};
+const tlImg=(u,ms=20000)=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';const t=setTimeout(()=>{i.src='';no()},ms);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no()};i.src=u});
+// desenfoque: tres medias móviles seguidas se parecen mucho a una campana de Gauss
+function tlBlur(a,w,h,s){const r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),k=1/(2*r+1),b=new Float32Array(a.length);let A=Float32Array.from(a),B=b;
+  for(let n=0;n<3;n++){for(let y=0;y<h;y++){const o=y*w;let v=A[o]*r;for(let i=0;i<r;i++)v+=A[o+Math.min(i,w-1)];for(let x=0;x<w;x++){v+=A[o+Math.min(x+r,w-1)];B[o+x]=v*k;v-=A[o+Math.max(x-r,0)]}}
+    for(let x=0;x<w;x++){let v=B[x]*r;for(let i=0;i<r;i++)v+=B[Math.min(i,h-1)*w+x];for(let y=0;y<h;y++){v+=B[Math.min(y+r,h-1)*w+x];A[y*w+x]=v*k;v-=B[Math.max(y-r,0)*w+x]}}}
+  return A}
+function tlNorm(img,w,h,M){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data,a=new Float32Array(w*h);let m=0,q=0;for(let i=0;i<a.length;i++){a[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];m+=a[i];q+=a[i]*a[i]}
+  m/=a.length;if(q/a.length-m*m<4)return null;let bl=0;for(const i of M)if(a[i]>253||a[i]<1)bl++;if(bl>M.length*.12)return null;// foto en blanco: ahí no hubo vuelo
+  const p=tlBlur(a,w,h,1.5),z=tlBlur(a,w,h,7),b=new Float32Array(a.length),e=new Float32Array(a.length);for(let i=0;i<a.length;i++){b[i]=p[i]-z[i];e[i]=b[i]*b[i]}
+  const s=tlBlur(e,w,h,25);for(let i=0;i<b.length;i++)b[i]=Math.max(-3,Math.min(3,b[i]/(Math.sqrt(Math.max(0,s[i]))+1.5)));return{b,t:N=>{let v=0;for(const i of N)v+=e[i];return Math.sqrt(v/N.length)}}}
+function tlNcc(A,B,M,N,w){// M: campo con sus linderos (para encajar); N: solo el interior (para puntuar)
+  const f=(dx,dy,st,M)=>{let n=0,a=0,b=0,aa=0,bb=0,ab=0;const o=dy*w+dx;for(let k=0;k<M.length;k+=st){const i=M[k],x=A[i],y=B[i+o];n++;a+=x;b+=y;aa+=x*x;bb+=y*y;ab+=x*y}return[(ab-a*b/n)/Math.sqrt(Math.max(1e-6,(aa-a*a/n)*(bb-b*b/n))),Math.sqrt(aa/n-a*a/n/n),Math.sqrt(bb/n-b*b/n/n)]};
+  const st=Math.max(1,Math.floor(M.length/9000));let m=-1,X=0,Y=0;for(let y=-8;y<=8;y+=2)for(let x=-8;x<=8;x+=2){const v=f(x,y,st,M)[0];if(v>m){m=v;X=x;Y=y}}
+  m=-1;let bx=X,by=Y;for(let y=Math.max(-8,Y-1);y<=Math.min(8,Y+1);y++)for(let x=Math.max(-8,X-1);x<=Math.min(8,X+1);x++){const v=f(x,y,st,M)[0];if(v>m){m=v;bx=x;by=y}}
+  const q=f(bx,by,1,N);return{v:q[0],e:m,sa:q[1],sb:q[2]}}
+async function tlCalc(lat,lon,pts){// pts: contorno; devuelve [{a,b,v}] por parejas de años, v null si falta una foto
+  const c=L.CRS.EPSG3857.project(L.latLng(lat,lon)),k=1/Math.cos(lat*Math.PI/180),P=pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[(q.x-c.x)/k,(c.y-q.y)/k]});
+  const lim=(i,s)=>s*Math.min(200,Math.max(20,Math.max(...P.map(p=>s*p[i]))+6)),x0=Math.floor(lim(0,-1))-12,x1=Math.ceil(lim(0,1))+12,y0=Math.floor(lim(1,-1))-12,y1=Math.ceil(lim(1,1))+12,w=x1-x0,h=y1-y0;
+  const bb=[c.x+x0*k,c.y-y1*k,c.x+x1*k,c.y-y0*k],Q=document.createElement('canvas');Q.width=w;Q.height=h;const g=Q.getContext('2d',{willReadFrequently:true});g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]-x0,p[1]-y0));g.closePath();g.fillStyle=g.strokeStyle='#fff';g.lineWidth=10;g.fill();g.stroke();
+  const D=g.getImageData(0,0,w,h).data,M=[];for(let y=9;y<h-9;y++)for(let x=9;x<w-9;x++)if(D[(y*w+x)*4+3]>127)M.push(y*w+x);if(M.length<600)return null;
+  g.globalCompositeOperation='destination-out';g.lineWidth=8;g.stroke();const E=g.getImageData(0,0,w,h).data;let N=M.filter(i=>E[i*4+3]>127);if(N.length<400)N=M;
+  const I=await Promise.all(TLA.map(async([id])=>{const d=BASES.find(b=>b.id===id),u=fotoUrl(d,bb,w,h);for(let n=0;n<2;n++)try{return tlNorm(await tlImg(u),w,h,M)}catch(e){}return undefined}));
+  const R=[];let j=-1;for(let i=0;i<I.length;i++){if(!I[i])continue;if(j>=0)R.push({a:TLA[j][1],b:TLA[i][1],...tlNcc(I[j].b,I[i].b,M,N,w),ta:I[j].t(N),tb:I[i].t(N)});j=i}
+  return{R,falta:TLA.filter((_,i)=>I[i]===undefined).map(q=>q[1]),blanco:TLA.filter((_,i)=>I[i]===null).map(q=>q[1])}}
+/* pantalla: una fila por pareja de fotos */
+const tlNiv=r=>{const s=r.b<=1999?.4:.5,d=r.b<=1999?.2:.25;return r.v>=s?0:Math.max(r.ta,r.tb)<5?3:r.v>=d?1:2};// 0 igual, 1 algo, 2 distinto, 3 campo liso
+const TLN=['Sigue igual','Algo distinto','Se ve distinto','Liso, sin marcas que comparar'],TLC=['#7ddc83','#ffd166','#ff7a6b','#8c95a1'];
+function tlHtml(o,como){const R=o.R.map(r=>({...r,n:tlNiv(r)})),pr=R[0].a,ul=R[R.length-1].b;let i=R.length;while(i&&R[i-1].n!==2)i--;
+  const u=i?R[i-1]:null,seg=R.slice(i),ig=seg.length&&seg.every(r=>r.n===0);
+  const t=!u?`<b>No se ve ningún cambio grande entre ${pr} y ${ul}.</b>`:u.b===ul?`<b>El último cambio que se ve es reciente: entre ${u.a} y ${u.b}.</b>`:`<b>El último cambio que se ve es entre ${u.a} y ${u.b}.</b> ${ig?'Desde entonces sigue igual.':'Desde entonces, nada grande.'}`;
+  return`<div>${t}</div>${R.map(r=>`<button class="tlf" data-tl="${r.a},${r.b}" style="display:flex;width:100%;gap:8px;align-items:center;padding:8px 6px;margin:4px 0;background:none;border:0;border-left:5px solid ${TLC[r.n]};color:inherit;font:inherit;text-align:left"><span style="flex:0 0 6.4em">${r.a} a ${r.b}</span><b style="color:${TLC[r.n]}">${TLN[r.n]}</b></button>`).join('')}
+  <p class="small">Toca una fila para ver esas dos fotos juntas. ${como} "Distinto" no siempre es tierra movida: muchas veces es otro cultivo, árboles nuevos o el campo recién labrado. Lo malo es que desaparezcan lindes o escalones. No cambia la nota.${o.blanco.length?` Sin foto aquí en ${o.blanco.join(' y ')}.`:''}${o.falta.length?` No se ha podido cargar ${o.falta.join(', ')}.`:''}</p>`}
+let chN=0;
+async function tlVer(lat,lon,pts,n,C){const D=$('chTl');D.innerHTML='<div class="small">Comparando las fotos de 1956 a 2022…</div>';let como='Se compara lo de dentro del contorno.';
+  try{if(!pts){const q=await parcelaEn(lat,lon).catch(()=>null);if(n!==chN)return;if(q&&q.pts){pts=q.pts;C.marca(pts)}else{const a=40/111320,b=a/Math.cos(lat*Math.PI/180);pts=[[lat-a,lon-b],[lat-a,lon+b],[lat+a,lon+b],[lat+a,lon-b]];C.marca(pts);como='Aquí no hay contorno del campo: se compara un cuadro de 80 m.'}}
+    const o=await tlCalc(lat,lon,pts);if(n!==chN)return;
+    if(!o){D.innerHTML='<div class="small">Este campo es demasiado pequeño o estrecho para compararlo. Míralo en las fotos.</div>';return}
+    if(o.R.length<3){D.innerHTML=`<div class="small">${o.blanco.length>4?'Aquí no hay fotos para comparar.':navigator.onLine?'Los servidores de fotos no contestan ahora.':'Hace falta internet para comparar las fotos.'}</div><button id="chTlR">Reintentar</button>`;$('chTlR').onclick=()=>tlVer(lat,lon,pts,n,C);return}
+    D.innerHTML=tlHtml(o,como);D.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{const y=b.dataset.tl.split(',').map(Number),h=b.nextElementSibling;if(h&&h.classList.contains('tl2')){h.remove();return}D.querySelectorAll('.tl2').forEach(e=>e.remove());
+      const e=document.createElement('div');e.className='tl2';e.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 8px';e.innerHTML=y.map(a=>C.fig(fotoUrl(BASES.find(q=>q.id===TLA.find(t=>t[1]===a)[0]),C.bb,480,480),a)).join('');b.after(e)})}
+  catch(e){console.warn('tl',e);if(n===chN)D.innerHTML='<div class="small">No se ha podido comparar. Míralo en las fotos.</div>'}}
+/* satélite por fechas: Esri Wayback guarda las versiones de su mapa; se queda con las que cambian en este sitio */
+const WBK='https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/';let wbC=null;
+const wbJ=u=>fetch(u,{signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+async function wbFechas(lat,lon,z=17){if(!wbC)wbC=(await wbJ(WBK+'MapServer?f=json')).Selection.map(s=>({m:+s.M,f:(s.Name.match(/\d{4}-\d\d-\d\d/)||[''])[0]})).filter(s=>s.f).sort((a,b)=>a.f<b.f?1:-1);
+  const [fx,fy]=XY(lat,lon,z),x=Math.floor(fx),y=Math.floor(fy),R=[];let i=0;while(i<wbC.length&&R.length<40){const j=await wbJ(`${WBK}MapServer/tilemap/${wbC[i].m}/${z}/${y}/${x}`);if(!j.data||!j.data[0])break;const s=j.select&&+j.select[0]||wbC[i].m,k=wbC.findIndex(q=>q.m===s);if(k<0)break;R.push(wbC[k]);i=Math.max(i,k)+1}return R}
+function wbFig(w,C){const [a,b]=C.ll,z=C.h>220?16:17,[x0,y0]=XY(b[0],a[1],z),[x1,y1]=XY(a[0],b[1],z),W=x1-x0,H=y1-y0;let t='';
+  for(let x=Math.floor(x0);x<x1;x++)for(let y=Math.floor(y0);y<y1;y++)t+=`<img alt="" loading="lazy" src="${WBK}WMTS/1.0.0/default028mm/MapServer/tile/${w.m}/${z}/${y}/${x}" style="position:absolute;left:${((x-x0)/W*100).toFixed(3)}%;top:${((y-y0)/H*100).toFixed(3)}%;width:${(100/W+.3).toFixed(3)}%;height:${(100/H+.3).toFixed(3)}%;max-width:none">`;
+  const [Y,M]=w.f.split('-');return C.caja(`<div style="position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#000">${t}</div>`,M+'/'+Y)}
+async function wbVer(lat,lon,n,C){const D=$('chWb');D.innerHTML='<div class="small">Buscando fechas…</div>';
+  try{const R=await wbFechas(lat,lon);if(n!==chN)return;if(!R.length)throw 0;D.innerHTML=`<p class="small">${R.length} fotos distintas de este sitio, de la más nueva a la más vieja. La fecha es la de publicación: la foto suele ser de unos meses o algún año antes.</p><div class="chg">${R.map(w=>wbFig(w,C)).join('')}</div>`}
+  catch(e){if(n!==chN)return;D.innerHTML=`<div class="small">${navigator.onLine?'El servidor de Esri no contesta ahora.':'Hace falta internet.'}</div><button id="chWbR">Reintentar</button>`;$('chWbR').onclick=()=>wbVer(lat,lon,n,C)}}
 function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=>Math.hypot(...toXY(p[0],p[1],lat,lon))))*1.25:150;
   const c=L.CRS.EPSG3857.project(L.latLng(lat,lon)),k=1/Math.cos(lat*Math.PI/180),h=half*k,bb=[c.x-h,c.y-h,c.x+h,c.y+h];
-  const poly=pts?pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[((q.x-bb[0])/(2*h)*100).toFixed(2),((bb[3]-q.y)/(2*h)*100).toFixed(2)].join(',')}).join(' '):null;
+  const poly=pts=>pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[((q.x-bb[0])/(2*h)*100).toFixed(2),((bb[3]-q.y)/(2*h)*100).toFixed(2)].join(',')}).join(' ');
+  const svg=q=>`<svg class="chm" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><polygon points="${poly(q)}" fill="none" stroke="#ffe14d" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>`;
+  let mk=pts?svg(pts):'<span class="chm" style="position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #ffe14d;border-radius:50%"></span>';
+  const n=++chN,un=(x,y)=>L.CRS.EPSG3857.unproject(L.point(x,y)),A=un(bb[0],bb[1]),B=un(bb[2],bb[3]),C={bb,h:half,ll:[[A.lat,A.lng],[B.lat,B.lng]],
+    caja:(q,y)=>`<figure style="margin:0;position:relative">${q}${mk}<figcaption style="position:absolute;left:6px;top:4px;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000">${y}</figcaption></figure>`,
+    fig:(u,y)=>C.caja(`<img src="${u}" alt="${y}" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000">`,y),
+    marca:q=>{mk=svg(q);document.querySelectorAll('#sChrono .chm').forEach(e=>e.outerHTML=mk)}};
   $('chTitle').textContent=title||'Cronología';
-  $('chGrid').innerHTML=CHRONO.map(([id,y])=>{const d=id?BASES.find(x=>x.id===id):{u:IGN_PNOA,l:'OI.OrthoimageCoverage',v:'1.3.0'};
-    const ver=d.v||'1.3.0',url=d.u+'?'+new URLSearchParams({SERVICE:'WMS',REQUEST:'GetMap',VERSION:ver,LAYERS:d.l,STYLES:'',FORMAT:'image/jpeg',WIDTH:360,HEIGHT:360,[ver==='1.1.1'?'SRS':'CRS']:'EPSG:3857',BBOX:bb.join(',')});
-    return`<figure style="margin:0;position:relative"><img src="${url}" alt="${y}" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000">${poly?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><polygon points="${poly}" fill="none" stroke="#ffe14d" stroke-width=".8" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>`:'<span style="position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #ffe14d;border-radius:50%"></span>'}<figcaption style="position:absolute;left:6px;top:4px;font-weight:700;text-shadow:0 0 3px #000,0 0 3px #000">${y}</figcaption></figure>`}).join('');
+  $('chGrid').innerHTML=CHRONO.map(([id,y])=>C.fig(fotoUrl(id?BASES.find(x=>x.id===id):{u:IGN_PNOA,l:'OI.OrthoimageCoverage',v:'1.3.0'},bb,360,360),y)).join('');
+  $('chWb').innerHTML='<button class="acc" id="chWbB">Ver el satélite por fechas (2014 a hoy)</button>';$('chWbB').onclick=()=>wbVer(lat,lon,n,C);
+  tlVer(lat,lon,pts,n,C);
   openSheet('sChrono')}
 $('bBSuelo').onclick=()=>{const c=bCenter(bEdit.pts);sueloOpen(null,c[0],c[1])};$('bBPar').onclick=()=>parOpen(bEdit.pts);$('bBVs').onclick=()=>{const c=bCenter(bEdit.pts);vsAdd({n:$('bName').value.trim()||'Bancal',la:c[0],lo:c[1],pts:bEdit.pts})};$('bBHist').onclick=()=>{const c=bCenter(bEdit.pts);$('hiAqui').style.display='';histOpen(c[0],c[1])};
 $('bChronoB').onclick=()=>{const ce=bCenter(bEdit.pts);chronoOpen(ce[0],ce[1],bEdit.pts,'Cronología: '+(bEdit.n||'bancal'))};
@@ -2632,7 +2710,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true);save('v48',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}else if(!load('v48',false)){openSheet('sNov48');save('v48',true)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 34 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 35 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#cambio">Entre qué años cambió</a>: en Fotos por años, la app compara las fotos de 1956 a 2022 y dice entre cuáles se ve distinto el campo.</li>
+<li><a href="#satfechas">Satélite por fechas</a>: las fotos de satélite de cualquier sitio desde 2014.</li>
+<li><a href="#capas">Foto de 1999 en color</a> de la Región, en Capas, en Fotos por años y en la barra de años.</li>
 <li><a href="#antiguo">Caminos de hacia 1900</a> en los nueve municipios, trazados de nuevo y mejor colocados. En morado fuerte, los que ya no existen. Tocando el mapa, la ficha dice si tienes uno al lado.</li>
 <li><a href="#todo">Los mejores con todo junto</a> puede enseñar solo los bancales que están junto a un camino que ya no existe.</li>
 <li><a href="#antiguo">Pozos y norias</a> de los mapas antiguos: 1.867, donde antes había 624.</li>
@@ -156,7 +159,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="anos">Años: la máquina del tiempo</h3>
 <p>Pulsa <kbd>Comparar</kbd> → <kbd>Años</kbd> y sale una barra abajo. Muévela con el dedo y todo el mapa pasa de 1929 a 2025, fundiendo una foto con la siguiente. Al soltar se queda en el año más cercano. Con <kbd>◀</kbd> y <kbd>▶</kbd> vas de uno en uno, y con <kbd>✕</kbd> vuelves a lo que tenías.</p>
 <ul>
-<li>Años que hay: 1929, 1945, 1956, 1977, 1981, 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025. El mapa de 1988 no está porque son líneas, no una foto; lo tienes en la Cronología.</li>
+<li>Años que hay: 1929, 1945, 1956, 1977, 1981, 1997, 1999, 2003, 2004, 2007, 2009, 2011, 2013, 2016, 2019, 2022 y 2025. El mapa de 1988 no está porque son líneas, no una foto; lo tienes en la Cronología.</li>
 <li>Puedes mover y acercar el mapa sin cerrar la barra.</li>
 <li>La primera vez cada año tarda unos segundos en cargar. Si un trozo sale oscuro, ese año no tiene foto ahí (pasa en 1929) o falta conexión.</li>
 <li>Gasta datos: cada año es un mapa distinto. Mejor en casa con wifi.</li>
@@ -306,6 +309,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Americano 1956 (CARM, rápido)</b>: el que sale por defecto. <b>Americano 1956-57 (IGN)</b> es el mismo vuelo, más lento de cargar.</li>
 <li><b>Minutas MTN50 (catastrones)</b>, <b>Primera edición MTN25</b>, <b>Primera edición MTN50</b> y <b>MTN50 1ª ed. corregido</b> (el MTN50 con su desfase ya arreglado).</li>
 <li><b>Interministerial 1977</b> (Confederación del Segura): el campo justo antes del Trasvase (el agua llegó en 1979 y con el regadío se rehicieron muchos bancales). Si un bancal es igual en 1956, 1977 y hoy, muy buena señal.</li>
+<li><b>Región de Murcia 1999, en color</b> (Confederación del Segura): la foto en color más antigua de la app. Sirve para ver cómo estaba el campo antes de las obras de los años 2000.</li>
 <li><b>Mapa regional de 1988</b> (CARM): dibuja las lindes, los edificios, los caminos, los nombres y las cotas de hace casi 40 años. También se puede poner encima de la foto, en amarillo, con <b>Mapa de 1988 encima</b>. Si una linde de 1988 ya no está hoy, el bancal se ha rehecho después. En los campos, <b>Tc</b> y <b>F</b> son claves del tipo de cultivo.</li>
 <li><b>Ortofoto 1981</b>, <b>OLISTAT 1997-98</b>, <b>SIGPAC 1997-2003</b>, <b>QuickBird 2003</b>, <b>PNOA 2004, 2007, 2009, 2011 y 2013</b>: para ver cuándo empezó un cambio.</li>
 </ul>
@@ -736,8 +740,25 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si te desvías a la izquierda o a la derecha. <kbd>Saltar a la siguiente</kbd> y <kbd>Terminar calles</kbd>. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
 <figure><img src="img/zk_calles.jpg" loading="lazy"><figcaption>Calles para barrer sobre un bancal.</figcaption></figure>
 <h3 id="crono">Cronología</h3>
-<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) y <kbd>Fotos por años</kbd> (al tocar cualquier sitio del mapa) enseñan el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 2003, 2004, 2007, 2009, 2011, 2013, 2016 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
+<p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) y <kbd>Fotos por años</kbd> (al tocar cualquier sitio del mapa) enseñan el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 1999, 2003, 2004, 2007, 2009, 2011, 2013, 2016, 2019, 2022 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
 <figure><img src="img/zl_crono.jpg" loading="lazy"><figcaption>Cronología de un bancal.</figcaption></figure>
+<h4 id="cambio">Entre qué años cambió</h4>
+<p>Sale arriba en esa misma pantalla. La app compara lo de dentro del campo en ocho fotos (1956, 1977, 1999, 2004, 2009, 2013, 2019 y 2022), cada una con la siguiente, y pone una fila por cada salto. Tarda unos segundos y hace falta internet.</p>
+<table><tr><th>Sale</th><th>Qué quiere decir</th></tr>
+<tr><td><b>Sigue igual</b> (verde)</td><td>Las mismas marcas en el mismo sitio: árboles, lindes, escalones</td></tr>
+<tr><td><b>Algo distinto</b> (amarillo)</td><td>Se parece solo en parte</td></tr>
+<tr><td><b>Se ve distinto</b> (rojo)</td><td>Casi nada coincide. Mira las dos fotos</td></tr>
+<tr><td><b>Liso</b> (gris)</td><td>Campo sin marcas en ninguna de las dos fotos: no se puede decir</td></tr></table>
+<p><b>Toca una fila</b> y salen esas dos fotos juntas. Lo malo es que hayan desaparecido lindes, escalones o árboles viejos, porque suele querer decir que entró maquinaria.</p>
+<figure><img src="img/v48_cambio.jpg" loading="lazy"><figcaption>Al tocar "1956 a 1977" se abren las dos fotos.</figcaption></figure>
+<ul class="small"><li>Fíate más del verde que del rojo. De 32 verdes mirados a ojo, 30 seguían igual. De 32 rojos, solo unos 13 eran un cambio de verdad del campo; el resto era otro cultivo, el campo recién labrado o una foto muy distinta.</li>
+<li>No mide tierra echada. Para eso está el <a href="#relleno">riesgo de relleno</a>.</li>
+<li>No cambia la nota, el mapa de calor ni el veredicto.</li>
+<li>El contorno del campo es automático en los nueve municipios. Fuera de ellos se compara un cuadro de 80 m, y en tus bancales guardados, lo que tú dibujaste.</li></ul>
+<h4 id="satfechas">Satélite por fechas</h4>
+<p>Abajo del todo, pulsa <kbd>Ver el satélite por fechas (2014 a hoy)</kbd>. Salen las fotos distintas que el mapa de Esri ha tenido de ese sitio, normalmente unas 15. Sirve para ver lo de los últimos años: si han labrado, plantado, echado tierra o puesto una nave.</p>
+<p class="small">La fecha es la de publicación en el mapa. La foto suele ser de unos meses antes, y a veces de más de un año.</p>
+<figure><img src="img/v48_satelite.jpg" loading="lazy"><figcaption>El mismo campo entre 2021 y 2026.</figcaption></figure>
 <p>La lista está en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Puedes filtrar Todos / Pendientes / Ya detectados / Descartados; van ordenados por cercanía. <kbd>Ver</kbd> lo enseña en el mapa e <kbd>Ir</kbd> abre la ruta en Google Maps. Se guardan solo en tu móvil y van en la copia de seguridad.</p>
 <figure><img src="img/zc_bancal_ficha.jpg" loading="lazy"><figcaption>Ficha de un bancal nuevo con sus colores.</figcaption></figure>
 <figure><img src="img/zd_bancales_mapa.jpg" loading="lazy"><figcaption>Dos bancales: rojo pendiente de ir (borde discontinuo) y verde con permiso.</figcaption></figure>
@@ -818,7 +839,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ol>
 <li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales. Otra forma de empezar es el botón <kbd>Caminos</kbd>: los bancales verdes junto a caminos principales de 1956.</li>
 <li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. Si es un frutal, mira también <b>Frutales: mismos árboles</b>: el verde oscuro es la mejor señal. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
-<li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien.</li>
+<li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien. Ahí mismo, <a href="#cambio">Entre qué años cambió</a> te dice dónde mirar.</li>
 <li><b>Buscar el “porqué” histórico.</b> Enciende solo las capas de <b>lo antiguo</b> que te interesen: caminos muertos en morado fuerte, casas y ventas desaparecidas, pozos, paradas y eras. Un bancal pegado a un camino muerto o a una casa que ya no está vale más que uno igual sin nada.</li>
 <li><b>Filtro final.</b> Comprueba <b>Yacimientos</b> (que no esté en rojo), <b>Espacios protegidos</b>, vertederos y zonas militares, y mira <b>Estado del campo ahora</b>: si está recién labrado, sube al primer puesto.</li>
 <li><b>Guardarlo y salir.</b> Dibuja el bancal en <b>Mis bancales</b> con su color y estado, y descarga su sector en <b>Mapas sin datos</b>. En el campo lleva solo foto de hoy, GPS, yacimientos y <b>Pasadas</b>; lo demás apagado para ahorrar batería y datos.</li>
