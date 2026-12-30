@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 41 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 42 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -26,7 +26,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#colores">Qué es cada línea y cada color</a></li>
 <li><a href="#capas">Todas las capas</a><ul class="small"><li><a href="#oficiales">Capas oficiales: patrimonio, naturaleza y municipios</a></li></ul></li>
 <li><a href="#yac">Tus yacimientos y los avisos</a><ul class="small"><li><a href="#avisos">Todos los avisos, en una tabla</a></li><li><a href="#grados">Archivo de yacimientos por grado</a></li><li><a href="#restos">He visto restos aquí</a></li></ul></li>
-<li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#tamano">Tamaño del bancal</a></li><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
+<li><a href="#calor">Mapa de calor y por qué puntúa un sitio</a><ul class="small"><li><a href="#tamano">Tamaño del bancal</a></li><li><a href="#ctierra">Camino de tierra al lado</a></li><li><a href="#municipios">Qué hay en cada municipio</a></li></ul></li>
 <li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a><ul class="small"><li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a></li></ul></li>
 <li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li><li><a href="#historia">Historia del sitio</a></li></ul></li>
 <li><a href="#mejores">Mejores zonas</a> y <a href="#todo">los mejores con todo junto</a><ul class="small"><li><a href="#filtro">Filtro a mi medida</a></li><li><a href="#parecidos">Bancales parecidos a este</a></li><li><a href="#vs">Comparar bancales</a></li></ul></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#ctierra">Camino de tierra al lado</a>: suma un poco en la nota y la ficha dice a cuántos metros está. Casilla <b>Solo junto a un camino de tierra</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
 <li><a href="#tamano">Tamaño del bancal</a>: los pequeños suman en la nota y los grandes restan. Casilla <b>Solo bancales pequeños</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
 <li><a href="#tierra3">Tierra echada, medida con tres láser</a>: dice si el terreno subió antes o después de 2016. El <a href="#relleno">índice de relleno</a> pesa ahora mucho menos, porque fallaba a menudo.</li>
 <li><a href="#calor">Nota nueva en el mapa de calor</a>: dice de cuántos campos de cada 100 es mejor, y un solo dato malo ya no la hunde. Si tenías sectores guardados, vuelve a descargarlos.</li>
@@ -406,7 +407,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>2. Que se labre casi todos los años</b> (3 de las 5 campañas miradas, o más). El arado sube a la superficie lo que hay debajo. Solo está medido cerca de Cartagena: fuera se pone la media y no sube ni baja.</li>
 <li><b>3. Que el bancal sea pequeño:</b> hasta 50 m entre ribazos suma del todo; a partir de 120 m no suma nada. Más abajo, <a href="#tamano">cómo se mide</a>.</li>
 <li><b>4. Caminos de hacia 1900, vías pecuarias y bordes de rambla</b> cerca.</li>
-<li><b>5. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco.</li>
+<li><b>5. Un camino de tierra al lado:</b> hasta 15 m suma del todo; a partir de 60 m no suma nada. Más abajo, <a href="#ctierra">cómo se mide</a>.</li>
+<li><b>6. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco.</li>
 <li><b>Cuentan muy poco:</b> que siga igual que en 1956 y los llanos donde la rambla deja material.</li>
 <li><b>No puntúan:</b> los nombres antiguos, las eras y casas antiguas, las calzadas romanas ni los yacimientos. Los nombres salen en el desglose solo como información.</li>
 <li><b>Nota 0:</b> zonas a evitar y lo que no es cultivo. El campo abandonado se queda con la mitad de puntos.</li>
@@ -422,6 +424,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Por qué suma:</b> los bancales pequeños se parecen algo más a 1956 que los grandes, donde a menudo se juntaron campos para cultivar con máquinas.</li>
 <li><b>Lo que no dice:</b> que no haya tierra echada. Desde 2009 han subido igual de pocos los pequeños que los grandes. Para eso mira la <a href="#tierra3">medida láser</a>.</li>
 <li>Puede fallar: un ribazo muy bajo se le escapa, y una rodada honda le puede parecer uno. Las franjas de menos de 15 m suelen ser márgenes, y en la lista no ganan puntos.</li>
+</ul>
+<h3 id="ctierra">Camino de tierra al lado</h3>
+<p>Al tocar un campo en el mapa de calor, la ficha dice a cuántos metros está el camino sin asfaltar más cercano, si hay alguno a menos de 150 m. Está medido en los nueve municipios.</p>
+<ul>
+<li><b>De dónde sale:</b> de los caminos y carreteras del Instituto Geográfico Nacional, que dicen cuáles son de tierra. Si alguno se asfaltó hace poco, puede seguir saliendo como de tierra: mira la foto.</li>
+<li><b>Por qué suma poco:</b> los bancales buenos conocidos suelen tener uno pegado, pero cerca de la mitad de los malos también. Es una ayuda, no una prueba.</li>
+<li>Se mide desde el punto que tocas, no desde la linde. En un bancal ancho, el centro puede quedar lejos aunque el camino pase por el borde.</li>
 </ul>
 <h3 id="municipios">Qué hay en cada municipio</h3>
 <table>
@@ -583,6 +592,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><th>Pista</th><th>Puntos</th></tr>
 <tr><td>Se parece a 1956</td><td>2 (1 si se parece algo)</td></tr>
 <tr><td>Poca basura moderna</td><td>2 si es muy poca, 1 si es poca</td></tr>
+<tr><td>Camino de tierra al lado</td><td>2 hasta 30 m, 1 hasta 60 m. Uno menos si ya puntúa como camino de 1956 que sigue de tierra</td></tr>
 <tr><td>Bancal pequeño</td><td>2 hasta 50 m entre ribazos, 1 hasta 80 m</td></tr>
 <tr><td>Relleno muy bajo</td><td>1 por debajo de 20</td></tr>
 <tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2</td></tr>
@@ -594,6 +604,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Se labra 3 o más de cada 5 años</td><td>1</td></tr>
 </table>
 <p><b>Era o casa antigua cerca:</b> cada sitio dice en amarillo si tiene una <a href="#antiguo">posible era, casa, pozo o venta</a> a 250 m o menos. No suma puntos, porque aún no está contrastado en el campo. Marca <b>Solo con una era de 1956 o una casa antigua cerca</b> para ver solo esos.</p>
+<p><b>Solo junto a un camino de tierra:</b> marca la casilla y salen solo los que tienen un <a href="#ctierra">camino sin asfaltar</a> a 30 m o menos. Se puede combinar con las otras casillas.</p>
 <p><b>Solo bancales pequeños:</b> marca la casilla y salen solo los de hasta 50 m entre ribazos o lindes. Más sobre el <a href="#tamano">tamaño del bancal</a>.</p>
 <p><b>Junto a un camino perdido:</b> marca <b>Solo junto a un camino que ya no existe</b> y salen los que tocan un camino de 1956 desaparecido o tienen a 80 m o menos uno de hacia 1900 que ya no está. Puede dar menos de 25.</p>
 <ul>
