@@ -260,7 +260,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3 id="hCam56" style="margin-top:28px">Bancales junto a caminos de 1956</h3>
   <p class="small">Campos pegados a un camino principal de 1956 que hoy no está asfaltado, sin casas ni carretera al lado. Mucho paso entonces y pocos coches ahora. Busca a 5 km de ti (o del centro del mapa) y quita los que salen en Descartar o en zona protegida.</p>
   <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button><button id="bCam56P">Solo con 2 pistas o más (10 km)</button></div>
-  <p class="small"><b style="color:#d08bff">Pistas de paso antiguo:</b> rambla a menos de 150 m, vía pecuaria a menos de 100 m, y que el camino ya saliera en el mapa de hacia 1900 (esto último, solo cerca de Cartagena). Los que juntan dos o tres llevan el borde violeta en el mapa.</p>
+  <p class="small"><b style="color:#d08bff">Pistas de paso antiguo:</b> rambla a menos de 150 m, vía pecuaria a menos de 100 m, y que el camino ya saliera en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta en el mapa.</p>
   <div id="cam56L"></div>
 </section>
 <section class="sheet" id="sTodo" aria-label="Los mejores con todo junto">
@@ -270,6 +270,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="row"><label class="small" for="todoKm">Buscar a</label><select id="todoKm"><option value="5">5 km de aquí</option><option value="10">10 km de aquí (tarda más)</option></select></div>
   <label class="ck"><input type="checkbox" id="todoVisto"><span>No repetir sitios donde ya he estado<br><span class="small">Los que tienen suelo apuntado, pasadas o hallazgos, y los marcados como detectados o descartados</span></span></label>
   <label class="ck"><input type="checkbox" id="todoEra"><span>Solo con una era de 1956 o una casa antigua cerca<br><span class="small">A 250 m o menos. Hubo gente trabajando allí. No suma puntos: está sin contrastar en el campo</span></span></label>
+  <label class="ck"><input type="checkbox" id="todoCm"><span>Solo junto a un camino que ya no existe<br><span class="small">De 1956, o de los mapas de hacia 1900 a 80 m o menos. Mucho paso entonces y ningún coche ahora</span></span></label>
   <div class="row"><button class="acc" id="bTodo">Buscar los mejores</button><button id="bTodoMap">Poner los números en el mapa</button></div>
   <div class="row" id="todoGuaR"><button id="bTodoGua">Guardarlos para el campo (con wifi)</button></div>
   <p class="small" id="todoGua"></p>
@@ -428,6 +429,15 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>4. Cierra la app del todo y ábrela</h3>
   <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
+<section class="sheet" id="sNov47" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Caminos de hacia 1900</b></td><td>Ahora en los nueve municipios y mejor colocados. En <b>morado fuerte</b>, los que ya no existen. Se ponen en <b>Capas</b> y salen en la ficha al tocar el mapa</td></tr>
+  <tr><td><b>Los mejores con todo junto</b></td><td>Puedes pedir solo los que están junto a un camino que ya no existe</td></tr>
+  <tr><td><b>Pozos y norias</b></td><td>1.867 sacados de los mapas antiguos; antes eran 624</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov46" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -494,7 +504,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
-<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera hoy. Mucho paso antiguo y ningún coche.</td></tr>
+<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe.</td></tr>
 <tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
@@ -770,8 +780,8 @@ const OVERS=[
  {id:'enp',n:'Espacios naturales protegidos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:ENP',f:'image/png',tr:1,v:'1.1.1',op:45,a:'© CARM'},
  {id:'rn2000',n:'Red Natura 2000: LIC/ZEC y ZEPA (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:RN2000',f:'image/png',tr:1,v:'1.1.1',op:40,a:'© CARM'},
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
- {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=2',mz:16,minNZ:13,b:[[37.50,-1.32],[37.77,-0.74]],op:85,a:'Minutas © IGN · trazado propio'},
- {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=2',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
+ {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=3',mz:15,minNZ:13,b:[[37.35,-2.04],[38.15,-0.65]],op:85,a:'Minutas © IGN · trazado propio'},
+ {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=3',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
  {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=11',mz:15,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
@@ -1326,7 +1336,13 @@ function frutText(v,siempre){if(!v)return siempre?'<div class="small">Frutales: 
 async function cam56At(lat,lon){const n=2**15,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g)return null;const px=q=>q.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data,d=px(g);if(!d[0])return null;const p=await cam56P(x,y);return cam56V(d,p&&px(p))}
 // pistas (tiles/cam56p/15): R y G = 1 + metros a la rambla y a la vía pecuaria / 2 (255 = más de 500 m), B = 1 +2 si el camino ya salía en los mapas de h. 1900 +4 si allí hay mapa trazado. Las calzadas romanas no entran: son posible yacimiento
-const cam56P=(x,y)=>dataTile(`tiles/cam56p/15/${x}/${y}.png?v=1`,'cp'+x+'/'+y);
+// caminos de h. 1900 (tiles/cam19/14): R = 1 + metros/2 al que ya no existe (hasta 150 m), G = lo mismo al que sigue (hasta 60 m), en pasos de 20 m
+const c19Tile=(x,y)=>dataTile(`tiles/cam19/14/${x}/${y}.png?v=1`,'c9'+x+'/'+y);
+const c19De=d=>d&&(d[0]||d[1])?{m:d[0]?(d[0]-1)*2:null,s:d[1]?(d[1]-1)*2:null}:null;
+async function c19At(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math.floor(fy),g=await c19Tile(x,y);if(!g)return null;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4,d=pxDe(g);return c19De([d[i],d[i+1]])}
+const c19Dist=m=>m<15?'al lado':'a unos '+m+' m';
+const c19Text=c=>!c?'':c.m!==null?`<div class="small"><b style="color:#e45bd8">Camino de hacia 1900 que ya no existe:</b> ${c19Dist(c.m)}.</div>`:`<div class="small">Camino de hacia 1900 que sigue existiendo: ${c19Dist(c.s)}.</div>`;
+const cam56P=(x,y)=>dataTile(`tiles/cam56p/15/${x}/${y}.png?v=2`,'cp'+x+'/'+y);
 const cam56Q=p=>{if(!p||!p[2])return{};const m=v=>v===255?null:(v-1)*2,r=m(p[0]),v=m(p[1]),j=!!(p[2]&2);return{pr:r,pv:v,pj:j,pz:!!(p[2]&4),w:(r!==null&&r<=150)+(v!==null&&v<=100)+j}};
 const cam56V=(d,p)=>({...cam56Q(p),n:Math.round(d[0]/2.5),m:d[1]*4,no:d[2]>=100,c:(d[2]%100)*10});
 const cam56Casa=v=>v.c>=990?'sin casas a menos de 1 km':'casa más cercana a unos '+v.c+' m';
@@ -1606,7 +1622,7 @@ function tileUrls(maxZ){
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
   const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/uso/14/${x}/${y}.png?v=3`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
+  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=2`);add(14,(x,y)=>`tiles/cam19/14/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/uso/14/${x}/${y}.png?v=3`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1895,8 +1911,8 @@ function verHtml(v,corto){const li=(a,s,c)=>a.map(x=>`<div style="margin-top:3px
 // las fichas largas caben entre las barras de arriba y de abajo; si no, se desplazan por dentro
 const popOpt=()=>({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-tbH()-bbH()-50),autoPanPaddingTopLeft:[10,tbH()],autoPanPaddingBottomRight:[10,bbH()]});
 let habiaPop=false;map.on('preclick',()=>{habiaPop=!!(map._popup&&map.hasLayer(map._popup))});
-async function verTap(ll){const [v,u,c5,ab]=await Promise.all([veredicto(cercaDe(ll.lat,ll.lng)),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng),abandAt(ll.lat,ll.lng)]);if(!v.datos)return zTap(ll);
-  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+antNear(ll.lat,ll.lng)+(ab?'<div class="small" style="color:#f0a030">En la foto aérea parece un bancal abandonado o monte: míralo antes de ir.</div>':'')+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
+async function verTap(ll){const [v,u,c5,ab,c9]=await Promise.all([veredicto(cercaDe(ll.lat,ll.lng)),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng),abandAt(ll.lat,ll.lng),c19At(ll.lat,ll.lng)]);if(!v.datos)return zTap(ll);
+  L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+antNear(ll.lat,ll.lng)+c19Text(c9)+(ab?'<div class="small" style="color:#f0a030">En la foto aérea parece un bancal abandonado o monte: míralo antes de ir.</div>':'')+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
 // por donde pasas: a los dos lados si vas en marcha, o donde estás si vas parado
 let vivoP=null,vivoT=0,vivoN=0;
 function vivoOff(){vivoN++;vivoP=null;$('vivo').style.display='none'}
@@ -2351,7 +2367,7 @@ $('bSueloNo').onclick=()=>{st.sueloNo=!st.sueloNo;persist();sueloInfo()};
 /* -- lectura rápida de los datos de los mapas, para buscar en muchos puntos a la vez -- */
 const crudo=new WeakMap(),pxDe=g=>{let d=crudo.get(g);if(!d){d=g.getImageData(0,0,256,256).data;crudo.set(g,d)}return d};
 const XY=(la,lo,z)=>{const n=2**z;return[(lo+180)/360*n,(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n]},LL=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI-2*Math.PI*y/n))*180/Math.PI,x/n*360-180]};
-const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],rel:[15,(x,y)=>dataTile(`tiles/rellenof/15/${x}/${y}.png?v=6`,x+'/'+y)],c5:[15,(x,y)=>dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y)],cp:[15,cam56P],fr:[15,(x,y)=>dataTile(`tiles/frutalesf/15/${x}/${y}.png?v=1`,'fr'+x+'/'+y)],us:[14,(x,y)=>dataTile(`tiles/uso/14/${x}/${y}.png?v=3`,'us'+x+'/'+y)],ar:[14,(x,y)=>dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y)]};
+const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],rel:[15,(x,y)=>dataTile(`tiles/rellenof/15/${x}/${y}.png?v=6`,x+'/'+y)],c5:[15,(x,y)=>dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y)],cp:[15,cam56P],c9:[14,c19Tile],fr:[15,(x,y)=>dataTile(`tiles/frutalesf/15/${x}/${y}.png?v=1`,'fr'+x+'/'+y)],us:[14,(x,y)=>dataTile(`tiles/uso/14/${x}/${y}.png?v=3`,'us'+x+'/'+y)],ar:[14,(x,y)=>dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y)]};
 // lector(caja [s,o,n,e], capas): baja lo necesario y devuelve una función que lee cualquier punto sin esperar
 async function lector(b,ks){const M={};await Promise.all(ks.map(async k=>{const [z,f]=CAPD[k],m=M[k]=new Map(),[x0,y0]=XY(b[2],b[1],z),[x1,y1]=XY(b[0],b[3],z),J=[];
     for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)J.push(f(x,y).then(g=>{if(g)m.set(x+'/'+y,pxDe(g))}));await Promise.all(J)}));
@@ -2487,10 +2503,10 @@ function yaVisto(){const P=[],R=new Set(),k=(a,b)=>Math.round(a*2500)+','+Math.r
   for(const t of tracks)for(const s of t.segs||[])for(const p of s)for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)R.add(k(p[0]+a*4e-4,p[1]+b*5e-4));
   return(la,lo)=>R.has(k(la,lo))||P.some(p=>Math.hypot(...toXY(p[0],p[1],la,lo))<p[2])||B.some(b=>inPoly([0,0],b.pts.map(p=>toXY(p[0],p[1],la,lo))))}
 // v = mapa de calor, c = camino de 1956, q = rambla y vía pecuaria, x = relleno, árboles y arado (solo cuando ya se han mirado)
-function todoPt(v,c,q,x){const w=[];let n=0;const m=(k,t)=>{n+=k;w.push(t)};
+function todoPt(v,c,q,x,k){const w=[];let n=0;const m=(k,t)=>{n+=k;w.push(t)};
   if(v.p>=.5)m(2,'se parece a 1956');else if(v.p>=.33)m(1,'se parece algo a 1956');
   if(v.t<.25)m(2,'muy poca basura moderna');else if(v.t<.4)m(1,'poca basura moderna');
-  if(c)m(2,c[2]>=100?'pegado a un camino de 1956 que ya no existe':'pegado a un camino de 1956 que sigue de tierra');else if(v.c>=.5)m(1,'caminos antiguos cerca');
+  if(c)m(2,c[2]>=100?'pegado a un camino de 1956 que ya no existe':'pegado a un camino de 1956 que sigue de tierra');else if(k&&k.m!==null&&k.m<=80)m(1,'camino de hacia 1900 que ya no existe, '+c19Dist(k.m));else if(v.c>=.5)m(1,'caminos antiguos cerca');
   if(q.pr!=null&&q.pr<=150)m(1,q.pr<10?'pegado a una rambla':'rambla a '+q.pr+' m');else if(v.r>=.5)m(1,'junto a rambla');
   if(q.pv!=null&&q.pv<=100)m(1,q.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+q.pv+' m');if(q.pj)m(1,'el camino ya salía hacia 1900');
   if(x){if(x.fijo)m(2,'los mismos árboles que en 1956');const r=Math.round(x.rel*100);if(x.rel<.2)m(2,`relleno muy bajo (${r}/100)`);else if(x.rel<.4)m(1,`relleno bajo (${r}/100)`);if(x.ar)m(1,`se labra a menudo (${x.ar} de 5 años)`)}
@@ -2500,25 +2516,25 @@ let antIdx=null;const ANTC=[['eras','posible era de 1956'],['casas','casa de map
 async function antRej(){if(antIdx)return antIdx;const d=await antLoad();if(!d)return null;const g={};for(const [k] of ANTC)for(const p of d[k]||[]){const c=Math.floor(p[0]*200)+'/'+Math.floor(p[1]*200);(g[c]=g[c]||[]).push([k,p])}return antIdx=g}
 function antCerca(la,lo){if(!antIdx)return[];const m={},y=Math.floor(la*200),x=Math.floor(lo*200);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const [k,p] of antIdx[(y+i)+'/'+(x+j)]||[]){const d=Math.hypot(...toXY(p[0],p[1],la,lo));if(d<=250&&!(m[k]<=d))m[k]=d}
   return ANTC.filter(([k])=>k in m).map(([k,n])=>n+' a '+Math.round(m[k])+' m')}
-async function todoBusca(o,km,saltar,era){await cargaAvisos();const ant=await antRej();if(era&&!ant){toast('No se han podido cargar las eras y casas antiguas. Prueba con conexión.');return{t:Date.now(),o,km,l:[],hay:0,vis:0}}const R=km*1000,dy=R/110574,dx=R/(111320*Math.cos(o.lat*Math.PI/180)),b=[o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx],f=await lector(b,['a','b','c5','cp','us']);
+async function todoBusca(o,km,saltar,era,cm){await cargaAvisos();const ant=await antRej();if(era&&!ant){toast('No se han podido cargar las eras y casas antiguas. Prueba con conexión.');return{t:Date.now(),o,km,l:[],hay:0,vis:0}}const R=km*1000,dy=R/110574,dx=R/(111320*Math.cos(o.lat*Math.PI/180)),b=[o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx],f=await lector(b,['a','b','c5','cp','us','c9']);
   // tiles/uso (SIGPAC 2019): rojo = cultivo, azul = monte, pasto, camino, casa, agua o algo construido después. Verde = cultivo que en la foto parece abandonado. El centro y cuatro de cinco puntos tienen que ser rojos
   let sinUso=0;const cult=(la,lo)=>{let n=0,i=0;for(const p of cercaDe(la,lo)){const u=f('us',...p);if(!u){sinUso++;return false}if(!i++&&!(u[0]>100))return false;n+=u[0]>100}return n>=4};
   const visto=saltar?yaVisto():()=>false,[x0,y0]=XY(b[2],b[1],12),[x1,y1]=XY(b[0],b[3],12),C=[];let vis=0,hay=0;
   for(let y=Math.floor(y0*256);y<=y1*256;y++)for(let x=Math.floor(x0*256);x<=x1*256;x++){const [la,lo]=LL((x+.5)/256,(y+.5)/256,12),d=Math.hypot(...toXY(la,lo,o.lat,o.lon));if(d>R)continue;const A=f('a',la,lo),B=A&&f('b',la,lo);if(!B)continue;hay++;const v=facDe(A,B);if(v.s<=.06||v.t>=.66||!cult(la,lo))continue;
-    let c=f('c5',la,lo);if(c&&!c[0])c=null;const q=c?cam56Q(f('cp',la,lo)):{},n=todoPt(v,c,q).n;if(n<4||era&&!antCerca(la,lo).length)continue;C.push({lat:la,lon:lo,v,c,q,d,o:n+Math.min(1,v.s*learnAdj(v))*.9})}
+    let c=f('c5',la,lo);if(c&&!c[0])c=null;const q=c?cam56Q(f('cp',la,lo)):{},k=c19De(f('c9',la,lo)),n=todoPt(v,c,q,null,k).n;if(n<4||era&&!antCerca(la,lo).length||cm&&!(k&&k.m!==null&&k.m<=80||c&&c[2]>=100))continue;C.push({lat:la,lon:lo,v,c,q,d,k,o:n+Math.min(1,v.s*learnAdj(v))*.9})}
   C.sort((a,b)=>b.o-a.o||a.d-b.d);const out=[],mirados=[];
   for(let i=0;i<C.length&&out.length<45&&mirados.length<600;){const L0=[];while(i<C.length&&L0.length<20){const c=C[i++];if([...out,...L0].some(p=>Math.hypot(...toXY(p.lat,p.lon,c.lat,c.lon))<220))continue;if(visto(c.lat,c.lon)){vis++;continue}L0.push(c)}
     mirados.push(...L0);await Promise.all(L0.map(async c=>{if(avisoEn(c.lat,c.lon))return;const y=hard().length?nearest(c.lat,c.lon):null;if(y&&y.d<TODO_YAC)return;
       const [r,fr,ar]=await Promise.all([relAt(c.lat,c.lon),frutAt(c.lat,c.lon),aradoAt(c.lat,c.lon)]),fijo=!!fr&&frutFijo(fr);if(!r||r.i>=(fijo?.7:.4))return;
-      const w=await veredicto(cercaDe(c.lat,c.lon));if(w.r==='Descartar')return;const t=todoPt(c.v,c.c,c.q,{rel:r.i,fijo,ar:ar&&ar.bare<=.85&&ar.n>=3?ar.n:0});
-      out.push({lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6),an:ant?antCerca(c.lat,c.lon):[],n:t.n,w:t.w,r:w.r,ojo:w.duda.slice(0,3),o:t.n+(w.r==='Bueno'?1.5:0)+Math.min(1,c.v.s*learnAdj(c.v))*.9-c.d/R*.3})}))}
+      const w=await veredicto(cercaDe(c.lat,c.lon));if(w.r==='Descartar')return;const t=todoPt(c.v,c.c,c.q,{rel:r.i,fijo,ar:ar&&ar.bare<=.85&&ar.n>=3?ar.n:0},c.k);
+      out.push({lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6),an:[...(ant?antCerca(c.lat,c.lon):[]),...(c.c&&c.c[2]<100&&c.k&&c.k.m!==null?['camino de hacia 1900 que ya no existe, '+c19Dist(c.k.m)]:[])],n:t.n,w:t.w,r:w.r,ojo:w.duda.slice(0,3),o:t.n+(w.r==='Bueno'?1.5:0)+Math.min(1,c.v.s*learnAdj(c.v))*.9-c.d/R*.3})}))}
   const l=out.sort((a,b)=>b.o-a.o).slice(0,25);await Promise.all(l.map(async t=>{const a=await asfAt(t.lat,t.lon);t.as=a?a.lejos?-1:Math.round(a.d):null}));
   return{t:Date.now(),o,km,l,hay,vis,inc:sinUso>0||undefined}}
 // rincones: grupos de 3 o más de la lista a menos de 600 m de uno de ellos
 function todoGrupos(l){const G=[],us=new Set();while(G.length<4){let m=null;l.forEach((t,i)=>{if(us.has(i))return;const g=l.map((q,j)=>j).filter(j=>!us.has(j)&&Math.hypot(...toXY(l[j].lat,l[j].lon,t.lat,t.lon))<=600);if(g.length>=3&&(!m||g.length>m.length))m=g});if(!m)break;m.forEach(j=>us.add(j));G.push(m)}return G}
 const encaja=(P,z)=>{follow=false;closeSheets();map.closePopup();map.fitBounds(P.map(t=>[t.lat,t.lon]),{paddingTopLeft:[40,tbH()+30],paddingBottomRight:[70,bbH()+30],maxZoom:z})};
 function todoMapa(on){todoOn=on;if(on){todoLayer.clearLayers();todo.l.forEach((t,i)=>L.marker([t.lat,t.lon],{icon:L.divIcon({className:'lbl',html:`<span class="suM" style="background:${VCOL[t.r]};color:#14110d">${i+1}</span>`,iconSize:[0,0]})}).on('click',()=>verTap(L.latLng(t.lat,t.lon))).addTo(todoLayer));todoLayer.addTo(map);const T0=todo;T0.l.forEach(t=>parcelaEn(t.lat,t.lon).then(q=>{if(q&&q.pts&&todoOn&&todo===T0)L.polygon(q.pts,{color:'#ffe14d',weight:2,fill:false,interactive:false}).addTo(todoLayer)}).catch(()=>{}))}else map.removeLayer(todoLayer);$('bTodoMap').textContent=on?'Quitar los números':'Poner los números en el mapa';faseBtns()}
-function todoPinta(){const T=todo,h=aqui();$('todoKm').value=st.todo.km;$('todoVisto').checked=!!st.todo.visto;$('todoEra').checked=!!st.todo.era;$('todoAv').style.display=hard().length?'none':'';$('bTodoMap').style.display=$('todoGuaR').style.display=T&&T.l.length?'':'none';
+function todoPinta(){const T=todo,h=aqui();$('todoKm').value=st.todo.km;$('todoVisto').checked=!!st.todo.visto;$('todoEra').checked=!!st.todo.era;$('todoCm').checked=!!st.todo.cm;$('todoAv').style.display=hard().length?'none':'';$('bTodoMap').style.display=$('todoGuaR').style.display=T&&T.l.length?'':'none';
   if(!T){$('todoInfo').textContent='';$('todoList').innerHTML='';return}
   $('todoInfo').textContent=`Búsqueda del ${new Date(T.t).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}, a ${T.km} km. La lista se queda guardada.${T.vis?' He quitado sitios donde ya has estado.':''}${T.inc?' Lista incompleta: parte de los datos no se ha podido descargar. Búscala otra vez con mejor cobertura.':''}`;
   if(!T.l.length){$('todoList').innerHTML=`<p>${T.hay?'Nada pasa el corte por aquí. Prueba con 10 km o mueve el mapa.':'Aquí no hay datos, o no hay conexión. Mueve el mapa o prueba con mejor cobertura.'}</p>`;return}
@@ -2529,8 +2545,8 @@ function todoPinta(){const T=todo,h=aqui();$('todoKm').value=st.todo.km;$('todoV
   $('todoList').querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tf,t=T.l[i];chronoOpen(t.lat,t.lon,null,'Número '+(i+1)+': fotos por años')});
   $('todoList').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{todoMapa(true);encaja(G[+b.dataset.tg].map(j=>T.l[j]),17)})}
 ALABRIR.sTodo=todoPinta;
-$('bTodo').onclick=unaVez(async()=>{const b=$('bTodo');b.disabled=true;b.textContent='Buscando… puede tardar';try{const T=await todoBusca(aqui(),st.todo.km,st.todo.visto,st.todo.era);if(!T.hay&&todo&&todo.l.length){toast('Aquí no hay datos o no hay conexión. Te dejo la lista anterior.');return}todo=T;save('todo',T);$('todoGua').textContent='';if(todoOn)todoMapa(T.l.length>0);todoPinta()}finally{b.disabled=false;b.textContent='Buscar los mejores'}});
-$('todoKm').onchange=e=>{st.todo.km=+e.target.value;persist()};$('todoEra').onchange=e=>{st.todo.era=e.target.checked?1:0;persist()};$('todoVisto').onchange=e=>{st.todo.visto=e.target.checked?1:0;persist()};
+$('bTodo').onclick=unaVez(async()=>{const b=$('bTodo');b.disabled=true;b.textContent='Buscando… puede tardar';try{const T=await todoBusca(aqui(),st.todo.km,st.todo.visto,st.todo.era,st.todo.cm);if(!T.hay&&todo&&todo.l.length){toast('Aquí no hay datos o no hay conexión. Te dejo la lista anterior.');return}todo=T;save('todo',T);$('todoGua').textContent='';if(todoOn)todoMapa(T.l.length>0);todoPinta()}finally{b.disabled=false;b.textContent='Buscar los mejores'}});
+$('todoKm').onchange=e=>{st.todo.km=+e.target.value;persist()};$('todoCm').onchange=e=>{st.todo.cm=e.target.checked?1:0;persist()};$('todoEra').onchange=e=>{st.todo.era=e.target.checked?1:0;persist()};$('todoVisto').onchange=e=>{st.todo.visto=e.target.checked?1:0;persist()};
 $('bTodoMap').onclick=()=>{todoMapa(!todoOn);if(todoOn)encaja(todo.l,16)};
 $('bTodoIr').onclick=()=>openSheet('sTodo');
 
@@ -2591,8 +2607,8 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
     const foto=(q,la,lo,z,r)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;U.set(wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options)),/^https:\/\/www\.ign\.es/.test(q.l._url))}};
     const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))U.set(abs(u),true)};
     for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r);
-      dato(la,lo,12,60,(x,y)=>[`tiles/fac/a/12/${x}/${y}.png?v=11`,`tiles/fac/b/12/${x}/${y}.png?v=11`,`tiles/asfalto/12/${x}/${y}.json?v=1`]);dato(la,lo,14,60,(x,y)=>[`tiles/uso/14/${x}/${y}.png?v=3`,`tiles/aradof/14/${x}/${y}.png?v=1`]);
-      dato(la,lo,15,r,(x,y)=>[`tiles/rellenof/15/${x}/${y}.png?v=6`,`tiles/cam56f/15/${x}/${y}.png?v=1`,`tiles/cam56p/15/${x}/${y}.png?v=1`,`tiles/frutalesf/15/${x}/${y}.png?v=1`]);dato(la,lo,16,r,(x,y)=>[`tiles/lidardif/16/${x}/${y}.png?v=1`])}
+      dato(la,lo,12,60,(x,y)=>[`tiles/fac/a/12/${x}/${y}.png?v=11`,`tiles/fac/b/12/${x}/${y}.png?v=11`,`tiles/asfalto/12/${x}/${y}.json?v=1`]);dato(la,lo,14,60,(x,y)=>[`tiles/uso/14/${x}/${y}.png?v=3`,`tiles/aradof/14/${x}/${y}.png?v=1`,`tiles/cam19/14/${x}/${y}.png?v=1`]);
+      dato(la,lo,15,r,(x,y)=>[`tiles/rellenof/15/${x}/${y}.png?v=6`,`tiles/cam56f/15/${x}/${y}.png?v=1`,`tiles/cam56p/15/${x}/${y}.png?v=2`,`tiles/frutalesf/15/${x}/${y}.png?v=1`]);dato(la,lo,16,r,(x,y)=>[`tiles/lidardif/16/${x}/${y}.png?v=1`])}
     try{await navigator.storage?.persist?.()}catch(e){}
     const c=await caches.open('sector-'+id),list=[...U],tot=list.length;let done=0,fail=0,bytes=0;
     const w=async()=>{while(list.length){const [u,cors]=list.pop();try{let r=await c.match(u);if(r)bytes+=+(r.headers.get('content-length')||35000);else{r=await fetch(u,{mode:cors?'cors':'no-cors'});if(r.ok){bytes+=(await r.clone().blob()).size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
@@ -2616,7 +2632,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

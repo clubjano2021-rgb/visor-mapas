@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 33 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 34 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#antiguo">Caminos de hacia 1900</a> en los nueve municipios, trazados de nuevo y mejor colocados. En morado fuerte, los que ya no existen. Tocando el mapa, la ficha dice si tienes uno al lado.</li>
+<li><a href="#todo">Los mejores con todo junto</a> puede enseñar solo los bancales que están junto a un camino que ya no existe.</li>
+<li><a href="#antiguo">Pozos y norias</a> de los mapas antiguos: 1.867, donde antes había 624.</li>
 <li><a href="#antiguo">Eras, casas, pozos y ventas antiguos</a> en los nueve municipios. Antes solo estaban cerca de Cartagena. Son 3.155 posibles eras y 30.633 casas de mapas antiguos.</li>
 <li><a href="#todo">Los mejores con todo junto</a> dice si hay una era o una casa antigua cerca, y puedes pedir solo esos. Ya quita lo construido: naves, invernaderos y casi todas las placas solares.</li>
 <li>Al <a href="#unbancal">guardar un bancal</a>, el contorno se ve entero en el mapa antes de pulsar <kbd>Guardar</kbd>.</li>
@@ -259,7 +262,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
-<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera hoy. Mucho paso antiguo y ningún coche.</td></tr>
+<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe (apartado 7).</td></tr>
 <tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
@@ -416,8 +419,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Los demás municipios</b>: no están calculados.</li>
 <li><b>Frutales con los mismos árboles</b>: solo Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón.</li>
 <li><b>Tierra echada o quitada desde 2009</b>: solo Cartagena.</li>
-<li><b>Casas, ventas y eras antiguas</b>: los nueve municipios. De los pozos, fuera de la zona de Cartagena solo salen los que tienen nombre en el nomenclátor.</li>
-<li><b>Caminos de los mapas antiguos, árboles de 1956, casas en pie en 1988 e historial de arado</b>: Cartagena, La Unión y la parte más cercana de Fuente Álamo, Torre-Pacheco, Mazarrón y Los Alcázares. Más lejos, que no salga nada no quiere decir que no haya.</li>
+<li><b>Caminos de hacia 1900, casas, pozos, ventas y eras antiguas</b>: los nueve municipios.</li>
+<li><b>Árboles de 1956, casas en pie en 1988 e historial de arado</b>: Cartagena, La Unión y la parte más cercana de Fuente Álamo, Torre-Pacheco, Mazarrón y Los Alcázares. Más lejos, que no salga nada no quiere decir que no haya.</li>
 </ul>
 <div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Comparar</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
 <p><b>Un rojo tampoco es seguro del todo.</b> En Fuente Álamo se miraron con fotos 24 parcelas de valor alto: unas 19 estaban claramente transformadas y unas 5 eran dudosas, porque son llanos lisos de por sí. En la <b>huerta de Murcia</b> y en la <b>vega del Guadalentín</b> (Lorca y Alhama) los bancales son llanos de siempre, por el riego a manta: ahí un naranja (dudoso) no significa tierra echada. Confírmalo con la foto de 1956.</p>
@@ -427,10 +430,14 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="antiguo">7. Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</h2>
 <p>En <kbd>Capas</kbd> hay seis capas sacadas de los mapas antiguos y del vuelo de 1956, para buscar sitios donde hubo gente y ya no la hay. Los puntos se ven a partir de cierto zoom.</p>
+<figure><img src="img/v47_caminos.jpg" loading="lazy"><figcaption>Morado fuerte: caminos de hacia 1900 que ya no existen. Morado claro: los que siguen. En azul, las ramblas.</figcaption></figure>
 <ul>
-<li><b>Caminos de los mapas antiguos (h. 1900-1920)</b>: los caminos y sendas de las Minutas del Instituto Geográfico. En <b>morado fuerte</b>, los <b>caminos muertos</b>: no hay camino ni carretera hoy a menos de 40 m. Siglos de paso de gente y carros y ningún coche: son los que más valen. En <b>morado claro</b>, los que siguen existiendo (más paso antiguo, pero cunetas con latas). Pueden ir desplazados unos metros.</li>
+<li><b>Caminos de los mapas antiguos (h. 1900-1920)</b>: los caminos dibujados con dos rayas en las Minutas del Instituto Geográfico, en los nueve municipios. En <b>morado fuerte</b>, los <b>caminos muertos</b>: en el mapa oficial no hay hoy camino ni carretera a menos de 40 m. Siglos de paso de gente y carros y ningún coche: son los que más valen. En <b>morado claro</b>, los que siguen existiendo (más paso antiguo, pero cunetas con latas).
+<ul class="small"><li>El mapa antiguo está algo movido. La app lo recoloca con los caminos que siguen en su sitio, pero aún puede fallar unos 20 o 30 m.</li>
+<li>Mirando 24 caminos muertos en la foto de hoy, en 20 no quedaba nada y en 4 había una pista de tierra que el mapa oficial no recoge.</li>
+<li>Los ha trazado un programa: alguna rambla o alguna letra del mapa se ha colado como camino, más o menos 1 de cada 10. Las sendas de una sola raya no salen.</li></ul></li>
 <li><span style="color:#e0533a">●</span> <b>Casas de los mapas antiguos (h. 1900-1930)</b>: casas que salen en las Minutas o en el MTN50 de 1ª edición, fuera de los pueblos. Si el punto es un <b>aro casi hueco</b>, en el mapa regional de 1988 hay un edificio en ese sitio: puede haber más basura moderna.</li>
-<li><span style="color:#2f8fd8">●</span> <b>Pozos, aljibes, norias y fuentes antiguos</b>: el símbolo de pozo de las Minutas y los nombres del nomenclátor. Con <b>borde amarillo</b>, las <b>paradas del camino</b>: pozos junto a una vereda o camino antiguo, donde se paraba a beber y tratar. El pozo en sí es patrimonio: busca en los bancales de alrededor.</li>
+<li><span style="color:#2f8fd8">●</span> <b>Pozos, aljibes, norias y fuentes antiguos</b>: el círculo con que las Minutas marcan los pozos y norias, y los nombres del nomenclátor. De 300 mirados a ojo, más de 9 de cada 10 eran pozos claros. Con <b>borde amarillo</b>, las <b>paradas del camino</b>: pozos junto a una vereda o camino antiguo, donde se paraba a beber y tratar. El pozo en sí es patrimonio: busca en los bancales de alrededor.</li>
 <li><span style="color:#b8730a">●</span> <b>Ventas, posadas y molinos antiguos</b>: sitios de paso y parada, por su nombre.</li>
 <li><span style="color:#e8d33a">●</span> <b>Posibles eras de trillar</b>: círculos claros detectados en el vuelo de 1956. Mirando 156 al azar en la foto, casi 9 de cada 10 eran eras claras; el resto, tejados o manchas de tierra: compruébalo en la ficha. Faltan las que en 1956 no se veían bien.</li>
 <li><span style="color:#2e9e4f">●</span> <b>Árboles grandes aislados de 1956 junto a caminos</b>: sombras de descanso.</li>
@@ -465,9 +472,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ul>
 <li><b>Rambla</b> a menos de 150 m. La tienen unos 1.180 de los 2.920 bancales.</li>
 <li><b>Vía pecuaria</b> (cañada, cordel, vereda o colada del inventario oficial) a menos de 100 m. Unos 445.</li>
-<li><b>El camino ya salía en el mapa de hacia 1900.</b> Unos 145. Solo se sabe cerca de Cartagena, donde ese mapa está trazado; en el resto no puede salir.</li>
+<li><b>El camino ya salía en el mapa de hacia 1900.</b> Unos 1.470, en los nueve municipios.</li>
 </ul>
-<p>Los que juntan dos o tres, unos 225, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia: mide sobre todo que haya poca basura moderna. Mira las dos cosas, y el veredicto.</p>
+<p>Los que juntan dos o tres, unos 790, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia: mide sobre todo que haya poca basura moderna. Mira las dos cosas, y el veredicto.</p>
 <p><b>Las calzadas romanas no cuentan como pista.</b> Un bancal junto a una calzada tiene más probabilidad de ser yacimiento, aunque no esté catalogado, y ahí no se puede detectar. Además, las de esta zona están dibujadas con un error de cientos de metros. Su capa sirve para saber dónde ir con más cuidado: si ves teja plana o cerámica roja brillante, para y avisa a Patrimonio.</p>
 <div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
 <figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, en verde los bancales pegados y con borde violeta los que juntan dos pistas o más.</figcaption></figure>
@@ -552,7 +559,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Se parece a 1956</td><td>2 (1 si se parece algo)</td></tr>
 <tr><td>Poca basura moderna</td><td>2 si es muy poca, 1 si es poca</td></tr>
 <tr><td>Relleno bajo</td><td>2 por debajo de 20, 1 de 20 a 40</td></tr>
-<tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2 (1 si solo hay caminos antiguos cerca)</td></tr>
+<tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2</td></tr>
+<tr><td>Si no lo hay: camino de hacia 1900 que ya no existe, a 80 m o menos, u otros caminos antiguos cerca</td><td>1</td></tr>
 <tr><td>Los mismos árboles que en 1956</td><td>2</td></tr>
 <tr><td>Rambla al lado</td><td>1</td></tr>
 <tr><td>Vía pecuaria a menos de 100 m</td><td>1</td></tr>
@@ -560,6 +568,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Se labra 3 o más de cada 5 años</td><td>1</td></tr>
 </table>
 <p><b>Era o casa antigua cerca:</b> cada sitio dice en amarillo si tiene una <a href="#antiguo">posible era, casa, pozo o venta</a> a 250 m o menos. No suma puntos, porque aún no está contrastado en el campo. Marca <b>Solo con una era de 1956 o una casa antigua cerca</b> para ver solo esos.</p>
+<p><b>Junto a un camino perdido:</b> marca <b>Solo junto a un camino que ya no existe</b> y salen los que tocan un camino de 1956 desaparecido o tienen a 80 m o menos uno de hacia 1900 que ya no está. Puede dar menos de 25.</p>
 <ul>
 <li><b>Rincones</b>: arriba de la lista salen los sitios donde hay 3 o más a unos 600 m. Dejas el coche una vez y miras varios.</li>
 <li><kbd>Ver</kbd> te lleva al sitio. <kbd>Fotos</kbd> enseña ese punto desde 1929 hasta hoy: míralas siempre antes de ir.</li>
@@ -567,7 +576,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Con los números puestos, el contorno de cada bancal sale en amarillo.</li>
 <li>La última lista se queda guardada en el móvil: hazla en casa y ábrela en el campo sin cobertura.</li>
 </ul>
-<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 200 sitios de ocho listas de toda la zona, unos 9 de cada 10 eran tierra de cultivo clara; el resto, bancales abandonados, ladera o alguna granja: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El camino de hacia 1900 y el arado solo están medidos cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
+<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 200 sitios de ocho listas de toda la zona, unos 9 de cada 10 eran tierra de cultivo clara; el resto, bancales abandonados, ladera o alguna granja: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El arado solo está medido cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
 <figure><img src="img/v44_todo.jpg" loading="lazy"><figcaption>La lista, con los rincones arriba.</figcaption></figure>
 <h3 id="paracampo">Guardar para el campo</h3>
 <p>Hazlo en casa, con wifi. <kbd>Guardarlos para el campo</kbd> está en <b>Los mejores con todo junto</b>, y <kbd>Guardar para el campo los que me faltan</kbd>, en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Baja la foto de hoy, la de 1956 y los datos de las fichas alrededor de cada sitio, unos 200 m con todo el detalle.</p>
