@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-negra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'/%3E%3C/svg%3E");--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;overflow:clip}
 #map{position:absolute;inset:0;background:#2b2620}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
@@ -60,6 +60,7 @@ body.tm #sides,body.tm #divider,body.tm #opbox{display:none!important}body.sun #
 #fases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 #fases button{min-height:58px;padding:4px 0;font-size:13px;letter-spacing:-.1px;line-height:1.1;box-shadow:0 2px 8px #0008}#fases button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:600}
 body.sun #fases button[aria-pressed=true]{background:#b45a00;color:#fff}
+body.fich #vivo,body.fich #bLayers,body.fich #bUbi,body.fich #cross{display:none!important}
 #vivo{position:absolute;z-index:1001;left:8px;right:8px;bottom:var(--bb);display:none;gap:6px}
 #vivo button{flex:1;text-align:left;padding:6px 10px;line-height:1.25;font-size:13px;background:#1d1a16f2;border-left:7px solid var(--c);box-shadow:0 2px 8px #0008}#vivo b{display:block;font-size:17px;color:var(--c)}
 body.sun #vivo button{background:#fff;border-left:9px solid var(--c)}body.sun #vivo b{color:#000}
@@ -71,6 +72,7 @@ body.sun #vivo button{background:#fff;border-left:9px solid var(--c)}body.sun #v
 #negra b{display:block;font-size:44px;line-height:1.15;color:#a89f8f}#negra #neTxt{font-size:18px;line-height:1.7;white-space:pre-line}#negra.mal #neTxt{color:#e5483b}
 #neOn{position:absolute;bottom:36px;width:112px;height:112px;border-radius:50%;border:2px solid #4a443b;background:conic-gradient(#8d8577 calc(var(--p,0)*1%),#000 0);color:#8d8577;font-size:15px;min-height:0;padding:0}#neOn i{position:absolute;inset:7px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-style:normal}
 body.ne #map{visibility:hidden}body.ne #alert{z-index:3001;top:24px}
+#trk.no{background:#7a1c14!important;border-color:#e5483b!important;right:8px}
 #trk{position:absolute;z-index:1000;left:8px;bottom:var(--bb);display:none;background:#1f3a1a;border:2px solid var(--ok);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
 .lbl{background:none;border:0}.lbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;font-size:13px}.lbl.big span{font-size:16px;font-weight:800}
 #nl-badge-frame{display:none!important}
@@ -460,6 +462,16 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov61" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Pasadas</b></td><td>Con el límite de 3 m, el GPS del móvil dejaba muchas sin pintar. Ahora es de 8 m, y si algo no se pinta te lo dice en rojo</td></tr>
+  <tr><td><b>Ficha del bancal</b></td><td>Ya no se va de la pantalla mientras andas, y los botones no la tapan</td></tr>
+  <tr><td><b>Pantalla negra</b></td><td>En Menú, para llevar el móvil en el bolsillo. Siguen el GPS y los avisos</td></tr>
+  <tr><td><b>Si te paran</b></td><td>Qué enseñar y qué decir: Menú → Ley y permisos</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov60" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -736,10 +748,10 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="row"><div><b id="tAccBig">GPS apagado</b><br><span class="small" id="tAccTxt">La precisión aparece al encender el GPS.</span></div></div>
   <div class="row"><button class="acc" id="tStart">Empezar pasada</button><button id="tPause">Pausa</button><button id="tStop">Terminar</button></div>
   <p class="small" id="tNow"></p>
-  <button data-negra class="ic" style="--i:var(--i-negra)">Pantalla negra (ahorra batería)</button>
+  <div class="row"><button data-negra>Pantalla negra (ahorra batería)</button></div>
   <p class="small">Para llevar el móvil en el bolsillo o en la funda: la pantalla se queda en negro, el GPS sigue y los avisos de yacimientos siguen saltando y vibrando.</p>
   <div class="row"><label class="small" for="tW">Ancho del plato / barrido (m)</label><input id="tW" type="number" min="0.2" max="5" step="0.1" value="1"></div>
-  <div class="row"><label class="small" for="tMax">Descartar puntos con error mayor de (m)</label><input id="tMax" type="number" min="0.3" max="30" step="0.1" value="3"></div>
+  <div class="row"><label class="small" for="tMax">Descartar puntos con error mayor de (m)</label><input id="tMax" type="number" min="0.3" max="30" step="0.1" value="8"></div>
   <h3>Marcar a mano lo ya revisado</h3>
   <p class="small">Más fiel que el GPS: colorea con el dedo el trozo de bancal que sabes que ya has pasado, o toca sus esquinas para marcarlo entero. Con la goma quitas lo que sobre. Se guarda en el móvil y va en la copia de seguridad.</p>
   <div class="row"><button class="acc" id="mOpen">Pintar en el mapa</button><label class="small" style="flex:0 0 auto"><input type="checkbox" id="mOn" style="width:22px;height:22px;min-height:0;accent-color:#3ddc5a;vertical-align:middle"> Mostrar</label></div>
@@ -844,10 +856,19 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="legal">
     <p style="margin-top:0"><b>Autorización regional.</b> En la Región de Murcia, explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56). Hacerlo sin ella puede ser infracción grave, con multas de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). <b>Pide respuesta por escrito</b> a Patrimonio Cultural antes de salir y llévala encima. El permiso del dueño no sustituye a esa autorización.</p>
     <p><b>Playas.</b> No hay una regla que valga para todas. Las ordenanzas de playas de Cartagena y de La Unión y la Ley de Costas no nombran los detectores, pero en las playas con zona arqueológica no se puede, y buscar restos sin autorización está prohibido también en la arena. Que no haya una prohibición no es un permiso por escrito. La capa “Playas” lo dice playa por playa (comprobado el 23-12-2026). El resto de municipios no está comprobado: pregunta en su ayuntamiento.</p>
-    <p><b>Permiso del propietario</b> de cada parcela, mejor por escrito. Usa el estado “Con permiso del dueño” en cada candidato.</p>
+    <p><b>Permiso del propietario</b> de cada parcela, mejor por escrito. Pregúntale si la finca tiene alguna restricción. Usa el estado “Con permiso del dueño” en cada candidato.</p>
     <p><b>Nunca</b> en yacimientos catalogados, BIC ni zonas de protección arqueológica del planeamiento. Esta app es una ayuda, no un catálogo oficial: si hay dudas, no se detecta.</p>
     <p style="margin-bottom:0"><b>Hallazgos.</b> Si aparece algo con interés arqueológico, para. Comunícalo a Patrimonio Cultural en 48 horas; si para sacarlo hay que remover tierra, déjalo en su sitio (Ley 4/2007 de Murcia, art. 58; Ley 16/1985, art. 44). Usa el botón del menú “He visto restos aquí”.</p>
   </div>
+  <h3 id="hParan">Si te paran</h3>
+  <ul class="small" style="padding-left:20px;margin-top:4px">
+    <li>Apaga el detector y atiende. Si te mandan parar, para, aunque no estés de acuerdo: lo discutes después por escrito.</li>
+    <li>Enseña el permiso del dueño y la respuesta de Patrimonio, si la tienes. Si no la tienes, dilo tal cual.</li>
+    <li>Explica qué haces y dónde. Puedes enseñar en la app que tienes cargados los yacimientos y que te mantienes lejos.</li>
+    <li>Enseña lo que has sacado si te lo piden. No escondas nada. Si llevas algo que pueda ser antiguo, dilo en ese momento.</li>
+    <li>Pregunta con educación qué norma se aplica y pide copia de la denuncia, si la hay. Apunta el día, la hora y el sitio.</li>
+    <li>La ley de Murcia no nombra el detector, pero eso no es un permiso: lo que exige autorización es buscar restos.</li>
+  </ul>
   <div class="row"><button class="acc" id="bConsulta">Preparar la consulta a Patrimonio</button></div>
   <p class="small">La capa “Protección arqueológica (planeamiento CARM)” viene del servicio oficial de la Región de Murcia y puede no estar al día. Tu capa de yacimientos de Google My Maps solo es tan buena como los datos que hayas metido.</p>
 </section>
@@ -1324,6 +1345,8 @@ function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.class
 function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){const q=map.latLngToContainerPoint(last),z=map.getSize();s=Math.hypot(q.x-z.x/2,q.y-z.y/2)<90}
   $('cross').classList.toggle('sigo',s);if(me)me.setStyle({opacity:s?0:1,fillOpacity:s?0:1});if(flecha)flecha.setOpacity(s?0:1);$('yo').classList.toggle('va',rumbo!==null);if(rumbo!==null)$('yo').querySelector('i').style.transform=`rotate(${rumbo*180/Math.PI}deg)`}
 const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0,fixT=0;
+// con una ficha abierta el mapa no te sigue (se iba de la pantalla mientras la leías) y se apartan los botones que la tapaban; al cerrarla vuelve a ti
+let fichaAb=false;map.on('popupopen',()=>{fichaAb=true;document.body.classList.add('fich')});map.on('popupclose',()=>{fichaAb=false;document.body.classList.remove('fich');setTimeout(()=>{if(!fichaAb&&gpsOn&&follow&&last&&!ocupado()&&!negra){map.panTo(last);sigoUI()}},60)});
 function pintaYo(){if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:lastAcc,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
   me.setLatLng(last);meAcc.setLatLng(last).setRadius(lastAcc)}
 // el seguimiento se vuelve a pedir si deja de llegar la posición o al volver a la app: Android lo para en segundo plano y no siempre lo reanuda
@@ -1334,7 +1357,7 @@ function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;gpsVe=Date.now();gpsMal='';
     pintaYo();
     calcRumbo(p);
     // el mapa avanza contigo y respeta el zoom que pongas; solo se acerca solo al encender el GPS
-    if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom&&!negra){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else{
+    if(follow&&!fichaAb&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom&&!negra){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else{
       // mover el mapa es lo que más batería gasta: parado o casi, el mapa se queda quieto; a pie da pasos cortos; en coche, seguido
       const q=map.latLngToContainerPoint(last),z=map.getSize(),d=Math.hypot(q.x-z.x/2,q.y-z.y/2);
       if(d>8&&!negra)map.panTo(last,{animate:true,duration:d>25?Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)):.25,easeLinearity:1})}}
@@ -1359,10 +1382,10 @@ function gpsEst(k){const e=$('gpsEst'),t=Date.now();k=k||gpsEstado()||(gpsEspera
   else if(k==='senal')h=`<span><b>${gpsVe?'GPS parado':'Sin señal GPS'}.</b> ${gpsVe?'Sin posición nueva desde hace '+(t-gpsVe<120000?Math.round((t-gpsVe)/10000)*10+' s':Math.round((t-gpsVe)/60000)+' min')+'.':'Sigo buscando.'}</span><button data-g="senal">Qué hago</button>`;
   else if(k==='aprox')h=`<span><b>Ubicación aproximada</b> (±${lastAcc>=1000?(lastAcc/1000).toFixed(1).replace('.',',')+' km':Math.round(lastAcc)+' m'}). No se moverá contigo.</span><button data-g="aprox">Arreglarlo</button>`;
   else if(k==='floja'){mal=false;h=`<span><b>Señal GPS floja</b> (±${Math.round(lastAcc)} m). A cielo abierto mejora.</span>`}
-  else if(gpsOn&&!follow&&last&&$('lanebar').style.display!=='flex'){if(!sueltaP)sueltaP=last;if(Math.hypot(...toXY(last[0],last[1],sueltaP[0],sueltaP[1]))>25){mal=false;h='<span>Te estás moviendo, pero <b>el mapa no te sigue</b>.</span><button data-g="c">Centrar</button>'}}
-  if(follow||!gpsOn)sueltaP=null;
+  else if(gpsOn&&(!follow||fichaAb)&&last&&$('lanebar').style.display!=='flex'){if(!sueltaP)sueltaP=last;if(Math.hypot(...toXY(last[0],last[1],sueltaP[0],sueltaP[1]))>25){mal=false;h='<span>Te estás moviendo, pero <b>el mapa no te sigue</b>.</span><button data-g="c">Centrar</button>'}}
+  if(follow&&!fichaAb||!gpsOn)sueltaP=null;
   if(h===gpsHtml)return;gpsHtml=h;e.innerHTML=h;e.className=mal?'mal':'';e.style.display=h?'flex':'none';
-  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='x'){gpsEspera=false;gpsEst()}else if(g==='c'){follow=true;gpsBtn();map.panTo(last);gpsEst()}else gpsAyuda(g)})}
+  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='x'){gpsEspera=false;gpsEst()}else if(g==='c'){map.closePopup();follow=true;gpsBtn();map.panTo(last);gpsEst()}else gpsAyuda(g)})}
 setInterval(()=>{if(!gpsOn||document.visibilityState!=='visible')return;const t=Date.now();if(t-(gpsVe||gpsT0)>15000&&t-gpsVuelta>25000)gpsVigila();if(!wake||wake.released)syncLock();gpsEst()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gpsOn){gpsVe=gpsVe&&Date.now();gpsT0=Date.now();gpsVigila();gpsEst()}});
 // si das el permiso en Ajustes y vuelves, el GPS se enciende solo
@@ -1478,7 +1501,7 @@ function relText(v,la,lo){if(!v)return relSin(la,lo)?`<div class="small" style="
   return`<div><b style="color:${c}">Riesgo de relleno ${Math.round(v.i*100)}/100</b>${lab}${why?`<br><span class="small">Motivo: ${why}</span>`:''}</div>`}
 /* ---- resta de dos vuelos LiDAR, 2009 y 2022 (tiles/lidardif: amarillo-rojo = subió, azul = bajó, transparente o sin tesela = sin cambio medible) ---- */
 const DIF_B=[37.511,-1.233,37.753,-.682],difImg=new Map();
-function difTile(z,x,y){const k=z+'/'+x+'/'+y;if(!difImg.has(k))difImg.set(k,fetch(`tiles/lidardif/${k}.png?v=1`).then(async r=>{if(r.status===404)return'vacia';if(!r.ok)throw 0;
+function difTile(z,x,y){const k=z+'/'+x+'/'+y;if(!difImg.has(k))difImg.set(k,(!hayT(`tiles/lidardif/${k}.png`)?Promise.resolve({status:404}):fetch(`tiles/lidardif/${k}.png?v=1`)).then(async r=>{if(r.status===404)return'vacia';if(!r.ok)throw 0;
     const im=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);return g}).catch(()=>{difImg.delete(k);return null}));return difImg.get(k)}
 // signo por mayoría en un cuadro de (2R+1) píxeles. null = sin dato (fuera de zona o sin conexión)
 /* tres relieves láser: 2009, hacia 2016 y 2022 (tiles/tierra3/12-15). Color = periodo; transparente = no se movió; alfa 1 = sin medir */
@@ -1645,9 +1668,10 @@ async function tCarga(){const v=load('tracks',[]);try{
   renderTracks();if(document.querySelector('#sTrack.open'))renderTrackList();cortada()}
 let tracks=[];  // [{id,n,t,w,on,segs:[[[lat,lon,acc],...]]}]
 let negra=false,recL=null,rec=null,paused=false,lastPt=null,lastT=0,wake=null;
-st.tW=st.tW||1;st.tMax=st.tMax||3;$('tW').value=st.tW;$('tMax').value=st.tMax;
+st.tW=st.tW||1;if(!st.tM2){if(!st.tMax||st.tMax===3)st.tMax=8;st.tM2=1} // con 3 m un móvil normal (3-5 m) tiraba casi todos los puntos y la pasada salía vacía
+$('tW').value=st.tW;$('tMax').value=st.tMax;
 $('tW').onchange=e=>{st.tW=Math.max(.2,+e.target.value||1);persist();if(rec){rec.w=st.tW}renderTracks()};
-$('tMax').onchange=e=>{st.tMax=Math.max(.3,+e.target.value||3);persist()};
+$('tMax').onchange=e=>{tiraT=0;tira=false;st.tMax=Math.max(.3,+e.target.value||8);persist();showAcc()};
 const trackLayer=L.layerGroup().addTo(map);
 map.createPane('track').style.zIndex=320;
 const trend=L.canvas({pane:'track',padding:.3});
@@ -1673,13 +1697,14 @@ function coveredArea(t){
 }
 const areaDe=t=>{const n=t.segs.reduce((a,s)=>a+s.length,0)+'/'+t.w;if(!t.ca||t.ca[0]!==n)t.ca=[n,coveredArea(t)];return t.ca[1]};
 const dur=t=>{const m=Math.round(((t.t1||Date.now())-t.t)/60000);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
-function accLabel(a){if(a==null)return['GPS apagado',''];return a<=.1?['±'+(a*100).toFixed(0)+' cm','RTK fijo: precisión centimétrica']:a<=.6?['±'+a.toFixed(1)+' m','Alta precisión (RTK o similar): vale para ver huecos']:a<=3?['±'+a.toFixed(1)+' m','GPS normal bueno: zonas, no huecos finos']:['±'+Math.round(a)+' m','Precisión baja: los puntos se descartan si superan el límite']}
+function accLabel(a){if(a==null)return['GPS apagado',''];return a<=.1?['±'+(a*100).toFixed(0)+' cm','RTK fijo: precisión centimétrica']:a<=.6?['±'+a.toFixed(1)+' m','Alta precisión (RTK o similar): vale para ver huecos']:a<=3?['±'+a.toFixed(1)+' m','GPS normal bueno: zonas, no huecos finos']:['±'+Math.round(a)+' m',a<=st.tMax?'GPS normal de móvil: vale para ver qué zonas has pasado':'Precisión baja: no se pinta mientras pase del límite de abajo']}
 function showAcc(){const [b,t]=accLabel(gpsOn?lastAcc:null);$('tAccBig').textContent=b;$('tAccTxt').textContent=t;
-  if(rec){const tr=$('trk');tr.style.display='block';tr.textContent=(paused?'En pausa · ':'Grabando · ')+b+' · '+dur(rec)}else $('trk').style.display='none'}
+  if(rec){const tr=$('trk'),no=tira&&!paused;tr.style.display='block';tr.classList.toggle('no',no);tr.textContent=no?`No se está pintando: el GPS falla ${b} y tu límite es ±${st.tMax} m. Toca para cambiarlo`:(paused?'En pausa · ':'Grabando · ')+b+' · '+dur(rec)}else $('trk').style.display='none'}
 function trackPoint(p){
   showAcc();if(!rec||paused)return;
   const a=p.coords.accuracy,pt=[+p.coords.latitude.toFixed(7),+p.coords.longitude.toFixed(7),+a.toFixed(2)];
-  if(a>st.tMax){rec.drop=(rec.drop||0)+1;return}
+  if(a>st.tMax){rec.drop=(rec.drop||0)+1;if(!tiraT)tiraT=Date.now();if(Date.now()-tiraT>20000&&!tira){tira=true;showAcc();if(negra)nePinta();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}return}
+  tiraT=0;if(tira){tira=false;showAcc()}
   const seg=rec.segs[rec.segs.length-1];
   if(lastPt){const [x,y]=toXY(pt[0],pt[1],lastPt[0],lastPt[1]),d=Math.hypot(x,y),dt=(p.timestamp-lastT)/1000;
     if(d<Math.max(.15,a/3))return;                       // quieto: ruido
@@ -1689,7 +1714,7 @@ function trackPoint(p){
   if(++recN%5===0)saveRec();
   const sg=rec.segs[rec.segs.length-1];if(negra)return;recL&&recL.sg===sg?recL.l.addLatLng([pt[0],pt[1]]):renderTracks(); // solo se alarga la línea: redibujar todo en cada punto gastaba batería
 }
-let recN=0;function saveRec(){const i=tracks.findIndex(t=>t.id===rec.id);rec.t1=Date.now();i>=0?tracks[i]=rec:tracks.push(rec);tPon(rec)}
+let recN=0,tiraT=0,tira=false;function saveRec(){const i=tracks.findIndex(t=>t.id===rec.id);rec.t1=Date.now();i>=0?tracks[i]=rec:tracks.push(rec);tPon(rec)}
 // si la app se oculta o se cierra, se guarda lo que haya
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guardaYa()});window.addEventListener('pagehide',guardaYa);
 function guardaYa(){if(!rec)return;saveRec();if(!tLS)try{localStorage.setItem('bdm.recU',JSON.stringify(rec))}catch(e){try{localStorage.removeItem('bdm.recU')}catch(x){}}}
@@ -1724,7 +1749,7 @@ setInterval(()=>{if(rec)showAcc()},30000);
 let neT=null,neP=null,neMal=false;
 function neYac(){if(!last||!sites.length)return sites.length?'':'\nSin archivo de yacimientos: no puede avisarte de ellos';const n=nearest(last[0],last[1]);return n?`\nYacimiento más cercano: ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1).replace('.',',')+' km'}`:''}
 function nePinta(){if(!negra)return;const d=new Date(),k=gpsEstado(),mal=!gpsOn||k==='senal'||k==='aprox';$('neHora').textContent=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  $('neTxt').textContent=(mal?'SIN GPS: ahora no hay avisos':!gpsVe?'Buscando señal GPS…':`GPS ±${Math.round(lastAcc)} m`)+(rec?`\n${paused?'Pasada en pausa':'Grabando la pasada'} · ${dur({t:rec.t})}`:'')+(gpsVe&&!mal?neYac():'');
+  $('neTxt').textContent=(mal?'SIN GPS: ahora no hay avisos':!gpsVe?'Buscando señal GPS…':`GPS ±${Math.round(lastAcc)} m`)+(rec?`\n${paused?'Pasada en pausa':tira?'NO se pinta la pasada: GPS poco preciso':'Grabando la pasada'} · ${dur({t:rec.t})}`:'')+(gpsVe&&!mal?neYac():'');
   $('negra').classList.toggle('mal',mal);if(mal&&!neMal)try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}neMal=mal;
   const m=d.getMinutes();$('neCaja').style.transform=`translate(${m%5*8-16}px,${m%7*14-120}px)`} // se mueve para no marcar la pantalla
 function neEntra(){if(!gpsOn&&!gpsStart())return;closeSheets();vivoOff();negra=true;neMal=false;document.body.classList.add('ne');$('negra').style.display='flex';syncLock();nePinta();clearInterval(neT);neT=setInterval(nePinta,5000);
@@ -2976,7 +3001,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

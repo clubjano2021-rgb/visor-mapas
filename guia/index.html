@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 47 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 48 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#pasadas">Pasadas que salían vacías</a>: la app descartaba los puntos con más de 3 m de error, y un móvil normal da de 3 a 5. Ahora el límite es de 8 m, y si algo no se pinta te lo dice en rojo.</li>
+<li><b>La ficha del bancal se queda quieta</b>: con el GPS puesto se iba de la pantalla mientras la leías. Al cerrarla, el mapa vuelve a donde estás.</li>
+<li><a href="#paran">Si te paran</a>: qué enseñar y qué decir.</li>
 <li><a href="#negra">Pantalla negra</a>: para llevar el móvil en el bolsillo o en la funda. Siguen el GPS, la pasada y los avisos.</li>
 <li><b>Menos batería con el GPS puesto</b>: el mapa ya no se redibuja sin parar. Parado se queda quieto y andando avanza a pasos cortos.</li>
 <li><b>Los mejores con todo junto a 10 km</b>: ya no sale «Aquí no hay datos» habiéndolos. La app pide muchos menos archivos y gasta menos datos.</li>
@@ -413,6 +416,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zu_restos.jpg" loading="lazy"><figcaption>“He visto restos aquí”: marcar, foto y zona roja.</figcaption></figure>
 <div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
 
+<h3 id="paran">Si te paran</h3>
+<p>También está en la app, sin cobertura: <kbd>Menú</kbd> → <kbd>Ley y permisos</kbd>.</p>
+<ul>
+<li>Apaga el detector y atiende. Si te mandan parar, para, aunque no estés de acuerdo: lo discutes después por escrito.</li>
+<li>Enseña el permiso del dueño y la respuesta de Patrimonio, si la tienes. Si no la tienes, dilo tal cual.</li>
+<li>Explica qué haces y dónde. Puedes enseñar en la app que tienes cargados los yacimientos y que te mantienes lejos.</li>
+<li>Enseña lo que has sacado si te lo piden. No escondas nada. Si llevas algo que pueda ser antiguo, dilo en ese momento.</li>
+<li>Pregunta con educación qué norma se aplica y pide copia de la denuncia, si la hay. Apunta el día, la hora y el sitio.</li>
+</ul>
+<p>Que la ley de Murcia no nombre el detector no es un permiso: lo que exige autorización es buscar restos. Si preguntaste a Patrimonio y no te ha contestado, tampoco es un sí: la falta de respuesta a una solicitud cuenta como un no (art. 56). Y al pedir permiso al dueño, pregúntale si la finca tiene alguna restricción.</p>
+<p class="small">Texto de la ley: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-12526" target="_blank" rel="noopener">Ley 4/2007, de Patrimonio Cultural de la Región de Murcia</a>. Esto es una orientación, no asesoramiento legal.</p>
+
 <h2 id="calor">6. Mapa de calor y por qué puntúa un sitio</h2>
 <p>Enciéndelo con <kbd>Buscar</kbd>, o en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>.</p>
 <p><b>Qué quiere decir la nota.</b> Va de 0 a 100 y compara cada campo con toda la tierra de cultivo de esos municipios: 80 es mejor que 80 de cada 100 campos. Solo se pinta la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores.</p>
@@ -746,7 +761,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="pasadas">13. Pasadas con el detector y marcado a mano</h2>
 <h3>Pasadas por GPS</h3>
-<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del que marques y mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
+<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del límite, que viene en 8 m (si llevas un receptor de precisión, bájalo): si el GPS lo pasa más de 20 segundos, la etiqueta de abajo se pone en rojo y el móvil vibra, porque ese trozo no se pinta. Tócala para cambiar el límite. La app mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
 <h3 id="negra">Pantalla negra</h3>
 <p><kbd>Menú</kbd> → <kbd>Pantalla negra</kbd>, o desde <kbd>Pasadas</kbd>. La pantalla se queda en negro con la hora, la precisión del GPS, lo que llevas de pasada y los metros al yacimiento más cercano de tu archivo. Úsala en vez de bloquear el móvil: bloqueado, el GPS se para y no hay avisos.</p>
 <ul><li>Si entras en una zona protegida sale el aviso rojo y el móvil vibra, igual que con el mapa.</li>
