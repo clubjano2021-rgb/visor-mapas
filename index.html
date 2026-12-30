@@ -251,7 +251,8 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div id="topsList"></div>
   <h3 id="hCam56" style="margin-top:28px">Bancales junto a caminos de 1956</h3>
   <p class="small">Campos pegados a un camino principal de 1956 que hoy no está asfaltado, sin casas ni carretera al lado. Mucho paso entonces y pocos coches ahora. Busca a 5 km de ti (o del centro del mapa) y quita los que salen en Descartar o en zona protegida.</p>
-  <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button></div>
+  <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button><button id="bCam56P">Solo con 2 pistas o más (10 km)</button></div>
+  <p class="small"><b style="color:#d08bff">Pistas de paso antiguo:</b> rambla a menos de 150 m, vía pecuaria a menos de 100 m, y que el camino ya saliera en el mapa de hacia 1900 (esto último, solo cerca de Cartagena). Los que juntan dos o tres llevan el borde violeta en el mapa.</p>
   <div id="cam56L"></div>
 </section>
 <section class="sheet" id="sLugar" aria-label="Ir a un lugar">
@@ -420,6 +421,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe.</td></tr>
 <tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#a0e678,#14be46)"></span></td><td><b>Bancal verde</b>: pegado a uno de esos caminos y sin casas ni asfalto al lado. Más oscuro, mejor nota.</td></tr>
+<tr><td><span class="sw" style="background:#14be46;box-shadow:0 0 0 3px #c040ff"></span></td><td><b>Borde violeta</b>: ese bancal junta al menos dos pistas de paso antiguo: rambla a menos de 150 m, vía pecuaria a menos de 100 m, o camino que ya salía en el mapa de hacia 1900.</td></tr>
 <tr><td><span class="sw" style="background:#e0533a;border-radius:50%"></span></td><td><b>Punto rojo</b>: casa de un mapa antiguo. Tócala para ver 1929, 1956 y hoy y marcarla: <span style="color:#d6249f">●</span> ya no está, <span style="color:#f08a24">●</span> ruina, <span style="color:#bbb">●</span> sigue. <b>Aro rojo casi hueco</b>: en el mapa de 1988 hay un edificio en ese sitio.</td></tr>
 <tr><td><span class="sw" style="background:#2f8fd8;border-radius:50%"></span></td><td><b>Punto azul</b>: pozo, aljibe, noria o fuente antiguos.</td></tr>
 <tr><td><span class="sw" style="background:#b8730a;border-radius:50%"></span></td><td><b>Punto marrón</b>: venta, posada o molino antiguos.</td></tr>
@@ -691,7 +693,7 @@ const OVERS=[
  {id:'rn2000',n:'Red Natura 2000: LIC/ZEC y ZEPA (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:RN2000',f:'image/png',tr:1,v:'1.1.1',op:40,a:'© CARM'},
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
  {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=2',mz:16,minNZ:13,b:[[37.50,-1.32],[37.77,-0.74]],op:85,a:'Minutas © IGN · trazado propio'},
- {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=1',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
+ {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=2',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
  {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=11',mz:15,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
@@ -1214,26 +1216,31 @@ function frutText(v,siempre){if(!v)return siempre?'<div class="small">Frutales: 
   return`<div style="margin-top:4px"><b style="color:${FRUT[v.c][0]}">${FRUT[v.c][1]}</b><br><span class="small">${v.c<=3&&(v.g||v.b)?`De los árboles de hoy, el ${v.g} % ya estaba. De los de entonces, queda el ${v.b} %. `:''}${FRUTX[v.c]}${v.c<=3?' Compruébalo en las fotos: a veces confunde matorral con árboles.':''}</span></div>`}
 /* ---- caminos principales de 1956 sin asfaltar hoy y bancales pegados (tiles/cam56f/15: R = nota*2,5, G = metros junto al camino/4, B = distancia a casas/10, +100 si ese tramo ya no existe) ---- */
 async function cam56At(lat,lon){const n=2**15,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
-  const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g)return null;const d=g.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data;return d[0]?cam56V(d):null}
-const cam56V=d=>({n:Math.round(d[0]/2.5),m:d[1]*4,no:d[2]>=100,c:(d[2]%100)*10});
+  const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g)return null;const px=q=>q.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data,d=px(g);if(!d[0])return null;const p=await cam56P(x,y);return cam56V(d,p&&px(p))}
+// pistas (tiles/cam56p/15): R y G = 1 + metros a la rambla y a la vía pecuaria / 2 (255 = más de 500 m), B = 1 +2 si el camino ya salía en los mapas de h. 1900 +4 si allí hay mapa trazado. Las calzadas romanas no entran: son posible yacimiento
+const cam56P=(x,y)=>dataTile(`tiles/cam56p/15/${x}/${y}.png?v=1`,'cp'+x+'/'+y);
+const cam56Q=p=>{if(!p||!p[2])return{};const m=v=>v===255?null:(v-1)*2,r=m(p[0]),v=m(p[1]),j=!!(p[2]&2);return{pr:r,pv:v,pj:j,pz:!!(p[2]&4),w:(r!==null&&r<=150)+(v!==null&&v<=100)+j}};
+const cam56V=(d,p)=>({...cam56Q(p),n:Math.round(d[0]/2.5),m:d[1]*4,no:d[2]>=100,c:(d[2]%100)*10});
 const cam56Casa=v=>v.c>=990?'sin casas a menos de 1 km':'casa más cercana a unos '+v.c+' m';
+const cam56Pis=v=>[v.pr!=null&&v.pr<=150?(v.pr<10?'pegado a una rambla':'rambla a '+v.pr+' m'):'',v.pv!=null&&v.pv<=100?(v.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+v.pv+' m'):'',v.pj?'el camino ya salía en el mapa de hacia 1900':''].filter(Boolean);
 function cam56Text(v,siempre){if(!v)return siempre?'<div class="small">Caminos de 1956: aquí no hay ningún bancal señalado.</div>':'';
-  return`<div style="margin-top:4px"><b style="color:#5fd68a">Junto a un camino principal de 1956 · nota ${v.n}/100</b><br><span class="small">${v.no?'Hoy ese camino ya no existe, o le falta un trozo.':'Hoy sigue siendo de tierra.'} Lo toca a lo largo de unos ${v.m>=1000?'1.000 m o más':v.m+' m'}; ${cam56Casa(v)}. Compruébalo con la cortina de 1956.</span></div>`}
+  return`<div style="margin-top:4px"><b style="color:#5fd68a">Junto a un camino principal de 1956 · nota ${v.n}/100</b><br><span class="small">${v.no?'Hoy ese camino ya no existe, o le falta un trozo.':'Hoy sigue siendo de tierra.'} Lo toca a lo largo de unos ${v.m>=1000?'1.000 m o más':v.m+' m'}; ${cam56Casa(v)}. Compruébalo con la cortina de 1956.</span>${v.w===undefined?'':v.w?`<br><b style="color:#d08bff">${v.w} pista${v.w>1?'s':''} de paso antiguo:</b> <span class="small">${cam56Pis(v).join('; ')}.</span>`:'<br><span class="small">Sin rambla a menos de 150 m ni vía pecuaria a menos de 100 m.</span>'}</div>`}
 // lista calculada en el móvil: bancales de las teselas de alrededor, sin los que caen en zona protegida, con relleno o con veredicto Descartar
-async function cam56List(lat,lon){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),antLoad()]);const n=2**15,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),J=[],out=[];let fallos=0;
-  for(let dx=-5;dx<=5;dx++)for(let dy=-5;dy<=5;dy++)J.push([cx+dx,cy+dy]);
-  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g){if(!relImg.has('cm'+x+'/'+y))fallos++;return}const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
+async function cam56List(lat,lon,km=5,pis=0){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),antLoad()]);const n=2**15,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),J=[],out=[],T=Math.ceil(km*1.04);let fallos=0;
+  for(let dx=-T;dx<=T;dx++)for(let dy=-T;dy<=T;dy++)J.push([cx+dx,cy+dy]);
+  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g){if(!relImg.has('cm'+x+'/'+y))fallos++;return}const pg=await cam56P(x,y),PD=pg&&pg.getImageData(0,0,256,256).data;if(!pg&&!relImg.has('cp'+x+'/'+y))fallos++;const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
     for(let i=0;i<65536;i++){if(S[i]||!D[i*4])continue;const c=k(i),q=[i];S[i]=1;let sx=0,sy=0;for(let j=0;j<q.length;j++){const p=q[j],a=p&255,b=p>>8;sx+=a;sy+=b;for(const w of[a?p-1:-1,a<255?p+1:-1,b?p-256:-1,b<255?p+256:-1])if(w>=0&&!S[w]&&D[w*4]&&k(w)===c){S[w]=1;q.push(w)}}
       if(q.length<60)continue;sx/=q.length;sy/=q.length;let bp=q[0],bd=1e9;for(const p of q){const e=((p&255)-sx)**2+((p>>8)-sy)**2;if(e<bd){bd=e;bp=p}}
-      const gx=x+((bp&255)+.5)/256,gy=y+((bp>>8)+.5)/256;out.push({lat:Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lon:gx/n*360-180,...cam56V([c>>16,c>>8&255,c&255])})}}));
+      const gx=x+((bp&255)+.5)/256,gy=y+((bp>>8)+.5)/256;out.push({lat:Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lon:gx/n*360-180,...cam56V([c>>16,c>>8&255,c&255],PD&&PD.subarray(bp*4,bp*4+3))})}}));
   for(const t of out)t.d=Math.hypot(...toXY(t.lat,t.lon,lat,lon));
-  let L=out.filter(t=>t.d<=5000&&!danger(t.lat,t.lon)&&!docsAviso(t.lat,t.lon)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon))).sort((a,b)=>b.n-a.n).slice(0,40);
+  let L=out.filter(t=>t.d<=km*1000&&(t.w||0)>=pis&&!danger(t.lat,t.lon)&&!docsAviso(t.lat,t.lon)&&!(window.__zonaAviso&&window.__zonaAviso(t.lat,t.lon))&&!(window.__t73Aviso&&window.__t73Aviso(t.lat,t.lon))&&!(window.__prensaAviso&&window.__prensaAviso(t.lat,t.lon))).sort((a,b)=>b.n-a.n).slice(0,60);
   const V=await Promise.all(L.map(t=>veredicto(cercaDe(t.lat,t.lon))));L.forEach((t,i)=>t.v=V[i].r);
   // un campo partido entre dos imágenes sale una sola vez
   const F=[];for(const t of L)if(t.v!=='Descartar'&&!F.some(o=>o.n===t.n&&o.m===t.m&&Math.hypot(...toXY(t.lat,t.lon,o.lat,o.lon))<700))F.push(t);const S=F.slice(0,25);S.fallos=fallos;return S}
-$('bCam56').onclick=async()=>{const el=$('cam56L'),o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();el.innerHTML='<p class="small">Buscando…</p>';const L=await cam56List(o.lat,o.lng);
-  el.innerHTML=(L.fallos?'<p class="small"><b>Lista incompleta:</b> parte de los datos no se ha podido descargar. Pulsa otra vez cuando tengas mejor cobertura.</p>':'')+(L.length?L.map((t,i)=>`<div class="cand"><span class="dot" style="background:${VCOL[t.v]}"></span><span class="t">Nota ${t.n} · ${t.v} · a ${t.d<1000?Math.round(t.d)+' m':(t.d/1000).toFixed(1).replace('.',',')+' km'}<br><span class="small">${t.no?'camino que ya no existe':'camino que sigue de tierra'}, ${cam56Casa(t)}</span></span><button data-cm="${i}">Ver</button></div>`).join(''):'<p class="small">No hay bancales de este tipo a menos de 5 km. Mueve el mapa a otra zona y vuelve a pulsar.</p>');
-  el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const t=L[+b.dataset.cm];follow=false;closeSheets();if(st.fase!=='caminos')fase('caminos');map.setView([t.lat,t.lon],17);setTimeout(()=>cam56Pop(L_(t)),400)})};
+$('bCam56').onclick=()=>cam56Ver();$('bCam56P').onclick=()=>cam56Ver(10,2);
+async function cam56Ver(km=5,pis=0){const el=$('cam56L'),o=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();el.innerHTML='<p class="small">Buscando…</p>';const L=await cam56List(o.lat,o.lng,km,pis);
+  el.innerHTML=(L.fallos?'<p class="small"><b>Lista incompleta:</b> parte de los datos no se ha podido descargar. Pulsa otra vez cuando tengas mejor cobertura.</p>':'')+(L.length?L.map((t,i)=>`<div class="cand"><span class="dot" style="background:${VCOL[t.v]}"></span><span class="t">Nota ${t.n} · ${t.v} · a ${t.d<1000?Math.round(t.d)+' m':(t.d/1000).toFixed(1).replace('.',',')+' km'}<br><span class="small">${t.no?'camino que ya no existe':'camino que sigue de tierra'}, ${cam56Casa(t)}${t.w?`<br><b style="color:#d08bff">${cam56Pis(t).join('; ')}</b>`:''}</span></span><button data-cm="${i}">Ver</button></div>`).join(''):'<p class="small">No hay bancales de este tipo a menos de '+km+' km. Mueve el mapa a otra zona y vuelve a pulsar.</p>');
+  el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const t=L[+b.dataset.cm];follow=false;closeSheets();if(st.fase!=='caminos')fase('caminos');map.setView([t.lat,t.lon],17);setTimeout(()=>cam56Pop(L_(t)),400)})}
 const L_=t=>L.latLng(t.lat,t.lon);
 async function cam56Pop(ll){const [c,w,v,q,u]=await Promise.all([cam56At(ll.lat,ll.lng),veredicto(cercaDe(ll.lat,ll.lng)),relAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng)]);
   L.popup(popOpt()).setLatLng(ll).setContent(verHtml(w,true)+cam56Text(c,true)+siteNote(ll.lat,ll.lng)+relText(v,ll.lat,ll.lng)+difText(q)+frutText(u)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
@@ -1490,7 +1497,7 @@ function tileUrls(maxZ){
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
   const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
+  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=11`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=11`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1724,10 +1731,10 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().th
 {const lb=load('lastBackup',0);if((tracks.length||marks.length||cands.length)&&Date.now()-lb>14*864e5)setTimeout(()=>toast('Consejo: haz una copia de seguridad (Menú → Copia de seguridad)'),6000)}
 
 /* ---- fases: un toque pone las capas justas y apaga el resto; otro toque en la misma vuelve a lo que tenías ---- */
-const FASES={caminos:{mode:'ahora',on:['cam56'],t:'Caminos principales de 1956 sin asfaltar. Azul: ya no existe. Amarillo: sigue de tierra. Verde: bancal pegado.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['relleno','lidardif'],t:'Descartar relleno: lo rojo y naranja es tierra echada. Toca un campo.'},
+const FASES={caminos:{mode:'ahora',on:['vvpp','ramblas','cam56'],t:'Caminos principales de 1956 sin asfaltar. Verde: bancal pegado. Borde violeta: además junta rambla, vía pecuaria o camino de hacia 1900.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['relleno','lidardif'],t:'Descartar relleno: lo rojo y naranja es tierra echada. Toca un campo.'},
   comparar:{mode:'cortina',on:[],t:'Comparar: mueve la cortina. Izquierda 1956, derecha hoy.'},campo:{mode:'ahora',on:[],gps:1,t:'Campo: foto de hoy y GPS. El mapa avanza contigo.'}};
 const CTX={buscar:['<b><i style="background:#cd1919"></i>Lo mejor</b> <b><i style="background:#ffe13c"></i>Regular</b> Toca una mancha.','Mejores zonas','bTops'],
-  caminos:['<b><i style="background:#ffd600"></i>De tierra</b> <b><i style="background:#00e5ff"></i>Ya no existe</b> <b><i style="background:#14be46"></i>Bancal</b>','Los mejores','bCam56'],
+  caminos:['<b><i style="background:#ffd600"></i>De tierra</b> <b><i style="background:#00e5ff"></i>Ya no existe</b> <b><i style="background:#14be46"></i>Bancal</b> <b><i style="background:#14be46;box-shadow:0 0 0 2px #c040ff"></i>Con pistas</b>','Los mejores','bCam56'],
   relleno:['<b><i style="background:#e5483b"></i>Relleno</b> <b><i style="background:#f08a24"></i>Probable</b> <b><i style="background:#e0c23a"></i>Dudoso</b> Toca un campo.']};
 function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.fase));$('bCmp').setAttribute('aria-pressed',cmpOn());
   const c=CTX[st.fase],e=$('ctx');e.style.display=c?'flex':'none';e.innerHTML=c?`<span class="t">${c[0]}</span>`+(c[1]?`<button class="acc">${c[1]}</button>`:''):'';
@@ -2232,7 +2239,7 @@ $('bSueloNo').onclick=()=>{st.sueloNo=!st.sueloNo;persist();sueloInfo()};
 /* -- lectura rápida de los datos de los mapas, para buscar en muchos puntos a la vez -- */
 const crudo=new WeakMap(),pxDe=g=>{let d=crudo.get(g);if(!d){d=g.getImageData(0,0,256,256).data;crudo.set(g,d)}return d};
 const XY=(la,lo,z)=>{const n=2**z;return[(lo+180)/360*n,(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n]},LL=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI-2*Math.PI*y/n))*180/Math.PI,x/n*360-180]};
-const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],rel:[15,(x,y)=>dataTile(`tiles/rellenof/15/${x}/${y}.png?v=6`,x+'/'+y)],c5:[15,(x,y)=>dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y)],fr:[15,(x,y)=>dataTile(`tiles/frutalesf/15/${x}/${y}.png?v=1`,'fr'+x+'/'+y)],ar:[14,(x,y)=>dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y)]};
+const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],rel:[15,(x,y)=>dataTile(`tiles/rellenof/15/${x}/${y}.png?v=6`,x+'/'+y)],c5:[15,(x,y)=>dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y)],cp:[15,cam56P],fr:[15,(x,y)=>dataTile(`tiles/frutalesf/15/${x}/${y}.png?v=1`,'fr'+x+'/'+y)],ar:[14,(x,y)=>dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y)]};
 // lector(caja [s,o,n,e], capas): baja lo necesario y devuelve una función que lee cualquier punto sin esperar
 async function lector(b,ks){const M={};await Promise.all(ks.map(async k=>{const [z,f]=CAPD[k],m=M[k]=new Map(),[x0,y0]=XY(b[2],b[1],z),[x1,y1]=XY(b[0],b[3],z),J=[];
     for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)J.push(f(x,y).then(g=>{if(g)m.set(x+'/'+y,pxDe(g))}));await Promise.all(J)}));
@@ -2240,13 +2247,13 @@ async function lector(b,ks){const M={};await Promise.all(ks.map(async k=>{const 
 const facDe=(A,B)=>({s:A[0]/255,p:Math.min(1,A[1]/255/.35),t:A[2]/255,r:B[0]/255,c:B[1]/255,n:B[2]/255});
 
 /* -- 4. filtro a medida -- */
-const FIL=[['rel','Sin tierra echada','Riesgo de relleno por debajo de 40',['rel','fr']],['p56','Igual que en 1956','El campo se parece a la foto antigua',[]],['bas','Poca basura moderna','Lejos de carreteras, casas e invernaderos',[]],['cam','Cerca de caminos antiguos','Caminos viejos, cañadas y bordes de rambla',[]],['c56','Pegado a un camino principal de 1956','Que hoy no esté asfaltado',['c5']],['ram','Junto a rambla','Donde las riadas dejaron tierra',[]],['ara','Se labra a menudo','3 o más de las 5 últimas campañas. Solo hay datos de Cartagena y alrededores',['ar']],['fru','Mismos árboles que en 1956','Frutales viejos. No hay datos en Murcia, Los Alcázares, Lorca ni Alhama',['fr']]];
+const FIL=[['rel','Sin tierra echada','Riesgo de relleno por debajo de 40',['rel','fr']],['p56','Igual que en 1956','El campo se parece a la foto antigua',[]],['bas','Poca basura moderna','Lejos de carreteras, casas e invernaderos',[]],['cam','Cerca de caminos antiguos','Caminos viejos, cañadas y bordes de rambla',[]],['c56','Pegado a un camino principal de 1956','Que hoy no esté asfaltado',['c5']],['c56r','Camino de 1956 junto a rambla','El bancal toca el camino y tiene una rambla a menos de 150 m',['cp']],['c56v','Camino de 1956 junto a vía pecuaria','El bancal toca el camino y tiene una cañada, vereda o colada a menos de 100 m',['cp']],['ram','Junto a rambla','Donde las riadas dejaron tierra',[]],['ara','Se labra a menudo','3 o más de las 5 últimas campañas. Solo hay datos de Cartagena y alrededores',['ar']],['fru','Mismos árboles que en 1956','Frutales viejos. No hay datos en Murcia, Los Alcázares, Lorca ni Alhama',['fr']]];
 st.fil=st.fil||{rel:1,p56:1,bas:1};
 const filOn=()=>FIL.filter(f=>st.fil[f[0]]),filCapas=()=>[...new Set(filOn().flatMap(f=>f[3]))];
 const facPasa=v=>v.s>.06&&(!st.fil.p56||v.p>=.5)&&(!st.fil.bas||v.t<.4)&&(!st.fil.cam||v.c>=.5)&&(!st.fil.ram||v.r>=.5);
 function datPasa(rd,la,lo){const F=st.fil,fr=F.rel||F.fru?rd('fr',la,lo):null,fijo=!!fr&&Math.round(fr[0]/40)===1&&fr[1]>=30&&fr[2]>=30;
   if(F.rel){const r=rd('rel',la,lo);if(!r||!(r[0]|r[1]|r[2]))return false;if(r[0]/255>=(fijo?.7:.4))return false}
-  if(F.fru&&!fijo)return false;if(F.c56){const c=rd('c5',la,lo);if(!c||!c[0])return false}
+  if(F.fru&&!fijo)return false;if(F.c56){const c=rd('c5',la,lo);if(!c||!c[0])return false}if(F.c56r||F.c56v){const c=cam56Q(rd('cp',la,lo));if(F.c56r&&!(c.pr!=null&&c.pr<=150)||F.c56v&&!(c.pv!=null&&c.pv<=100))return false}
   if(F.ara){const a=rd('ar',la,lo);if(!a||!a[0]||Math.round((a[0]-1)/40)<3||a[1]/255>.85)return false}return true}
 const FilLayer=L.GridLayer.extend({createTile(c,done){const t=document.createElement('canvas');t.width=t.height=256;const N=64,P=4;
   (async()=>{await cargaAvisos();const q=this._tileCoordsToBounds(c),b=[q.getSouth(),q.getWest(),q.getNorth(),q.getEast()],f=await lector(b,['a','b']),ok=new Uint8Array(N*N);let hay=0;const pt=(i,j)=>LL(c.x+(i+.5)/N,c.y+(j+.5)/N,c.z);

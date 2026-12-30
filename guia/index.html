@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 28 de diciembre de 2026, revisión 28 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 29 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -49,6 +49,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="novedades">Novedades de diciembre</h2>
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
+<h3>30 de diciembre</h3>
+<ul>
+<li><a href="#pistas">Pistas de paso antiguo</a>: la app dice qué bancales, además de tocar un camino de 1956 sin asfaltar, tienen al lado una rambla, una vía pecuaria o un camino que ya salía en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta.</li>
+<li>El botón <kbd>Caminos</kbd> enciende también las ramblas y las vías pecuarias, y el <a href="#filtro">Filtro a mi medida</a> tiene dos casillas nuevas.</li>
+</ul>
 <h3>28 de diciembre</h3>
 <ul>
 <li><a href="#suelo">Mirar el suelo</a>: dices cuánta cerámica y basura ves y la app te contesta si sigues, haces una prueba, te vas o paras.</li>
@@ -425,8 +430,17 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Los caminos de 1956 que hoy están asfaltados no salen. Solo cuentan los <b>principales</b>: los que en la foto de 1956 siguen seguidos al menos medio kilómetro, saltando huecos pequeños. Los caminillos y sendas cortas quedan fuera.</p>
 <p><b>Toca un bancal verde</b> y sale su nota de 0 a 100, si el camino existe todavía, cuántos metros lo toca y a qué distancia está la casa más cercana, además del veredicto y el relleno. La nota sube con los metros de camino, lo largo que era, la distancia a casas y asfalto y el parecido con 1956. Baja con el relleno, y con 70 o más no se pinta.</p>
 <p>Con <kbd>Caminos</kbd> puesto, pulsa <kbd>Los mejores</kbd> (también en Menú → <b>Mejores zonas</b>, abajo del todo) y salen hasta 25, los de mejor nota a 5 km de ti (con el GPS encendido) o del centro del mapa. Quita los de zona protegida, los que caen en la zona roja de tus yacimientos y los que dan Descartar. Si avisa de <b>Lista incompleta</b>, es que falló la cobertura: vuelve a pulsar.</p>
+<h4 id="pistas">Pistas de paso antiguo</h4>
+<p>Un camino de 1956 vale más si por ahí ya se pasaba mucho antes. La app mira tres cosas en cada bancal verde:</p>
+<ul>
+<li><b>Rambla</b> a menos de 150 m. La tienen unos 1.180 de los 2.920 bancales.</li>
+<li><b>Vía pecuaria</b> (cañada, cordel, vereda o colada del inventario oficial) a menos de 100 m. Unos 445.</li>
+<li><b>El camino ya salía en el mapa de hacia 1900.</b> Unos 145. Solo se sabe cerca de Cartagena, donde ese mapa está trazado; en el resto no puede salir.</li>
+</ul>
+<p>Los que juntan dos o tres, unos 225, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia: mide sobre todo que haya poca basura moderna. Mira las dos cosas, y el veredicto.</p>
+<p><b>Las calzadas romanas no cuentan como pista.</b> Un bancal junto a una calzada tiene más probabilidad de ser yacimiento, aunque no esté catalogado, y ahí no se puede detectar. Además, las de esta zona están dibujadas con un error de cientos de metros. Su capa sirve para saber dónde ir con más cuidado: si ves teja plana o cerámica roja brillante, para y avisa a Patrimonio.</p>
 <div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
-<figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, y en verde los bancales pegados.</figcaption></figure>
+<figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, en verde los bancales pegados y con borde violeta los que juntan dos pistas o más.</figcaption></figure>
 <figure><img src="img/zzp_cam56f.jpg" loading="lazy"><figcaption>Ficha de un bancal junto a un camino de 1956.</figcaption></figure>
 <figure><img src="img/zzp_cam56l.jpg" loading="lazy"><figcaption>La lista de los mejores, con la nota y el veredicto de cada uno.</figcaption></figure>
 
@@ -502,7 +516,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/l_mejores.jpg" loading="lazy"><figcaption>Lista de mejores zonas con distancia y motivo.</figcaption></figure>
 
 <h3 id="filtro">Filtro a mi medida</h3>
-<p>Menú → <b>Filtro a mi medida</b>. Marcas lo que quieres y sale solo lo que lo cumple <b>todo</b>: sin tierra echada, igual que en 1956, poca basura moderna, cerca de caminos antiguos, pegado a un camino principal de 1956, junto a rambla, que se labre a menudo o con los mismos árboles que en 1956.</p>
+<p>Menú → <b>Filtro a mi medida</b>. Marcas lo que quieres y sale solo lo que lo cumple <b>todo</b>: sin tierra echada, igual que en 1956, poca basura moderna, cerca de caminos antiguos, pegado a un camino principal de 1956, que ese camino tenga al lado una rambla o una vía pecuaria, junto a rambla, que se labre a menudo o con los mismos árboles que en 1956.</p>
 <ul>
 <li>El botón de la <b>lista</b> te da los sitios más cercanos que cumplen, con su veredicto.</li>
 <li><kbd>Pintar en el mapa</kbd> los pone en verde. Con la tira de arriba lo cambias o lo quitas.</li>
