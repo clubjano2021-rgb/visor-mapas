@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 42 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 43 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#lineas2">Vías pecuarias, calzadas y ramblas, repasadas</a>: vías pecuarias de los planes urbanísticos que faltaban, cinco tramos más de calzada en el norte de la Región y una capa nueva de cauces pequeños. La nota no cambia.</li>
 <li><a href="#ctierra">Camino de tierra al lado</a>: suma un poco en la nota y la ficha dice a cuántos metros está. Casilla <b>Solo junto a un camino de tierra</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
 <li><a href="#tamano">Tamaño del bancal</a>: los pequeños suman en la nota y los grandes restan. Casilla <b>Solo bancales pequeños</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
 <li><a href="#tierra3">Tierra echada, medida con tres láser</a>: dice si el terreno subió antes o después de 2016. El <a href="#relleno">índice de relleno</a> pesa ahora mucho menos, porque fallaba a menudo.</li>
@@ -259,8 +260,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/c_lineas.jpg" loading="lazy"><figcaption>Calzada romana (rojo discontinuo con franja rojiza), vía pecuaria (naranja) y ramblas (azul).</figcaption></figure>
 <table>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#c0392b 0 8px,transparent 8px 14px);height:4px"></span></td><td><b>Calzada romana.</b> Línea roja discontinua con una franja rojiza a los lados. Trazado aproximado del proyecto Itiner-e: todos los tramos de la zona son “conjeturados”, con un error posible de cientos de metros. La franja marca esa incertidumbre (unos ±200 m). Si es línea continua, el trazado es seguro. Tócala para ver su nombre.</td></tr>
-<tr><td><span class="sw" style="background:#ff7f00;height:5px"></span></td><td><b>Vía pecuaria</b> (cañada, vereda, cordel o colada), del inventario oficial del Ministerio. Son caminos de ganado de siglos: mucho tránsito y pérdidas. Lo que parece un “camino naranja” es esto.</td></tr>
+<tr><td><span class="sw" style="background:#ff7f00;height:5px"></span></td><td><b>Vía pecuaria</b> (cañada, vereda, cordel o colada), del inventario oficial del Ministerio. Son caminos de ganado de siglos: mucho tránsito y pérdidas. Lo que parece un “camino naranja” es esto. <b>A rayas:</b> sale en el plan urbanístico del municipio y no en ese inventario; trazado sin confirmar.</td></tr>
 <tr><td><span class="sw" style="background:#2f9bff;height:5px"></span></td><td><b>Ramblas y cauces</b> (IGN), con su nombre en azul.</td></tr>
+<tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#7cc4ff 0 6px,transparent 6px 11px);height:3px"></span></td><td><b>Cauces pequeños y vaguadas</b> (CARM). Capa apagada de serie. A rayas = vaguada.</td></tr>
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
@@ -301,6 +303,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#2f80ed;border-radius:50%;width:14px;height:14px"></span></td><td><b>Tú</b> (GPS).</td></tr>
 <tr><td>● ● ●</td><td><b>Puntos de candidatos</b>: verde con 6 o más señales buenas, ámbar 4-5, naranja menos; gris descartado o con señales de relleno; morado ya detectado. <b>Puntos amarillos</b>: resultados de topónimos. <b>Rojos/naranjas</b>: mejores zonas.</td></tr>
 </table>
+<h3 id="lineas2">Qué líneas tiene la app y de dónde salen</h3>
+<ul>
+<li><b>Vías pecuarias:</b> el inventario del Ministerio y, a rayas, las que solo salen en los planes urbanísticos que publica la CARM. Las añadidas están en Murcia y en municipios del norte (Mula, Abarán, Cieza, Ricote, Molina, Pliego). En Cartagena no falta ninguna de esas dos fuentes.</li>
+<li><b>Calzadas romanas:</b> todas las del atlas Itiner-e en la Región. En Cartagena, Lorca, Murcia y los demás municipios con mapa de calor ya estaban completas. Pueden existir otras que ese atlas no recoge. Son trazados aproximados: no suman ni restan en la nota, y no sirven para elegir bancal.</li>
+<li><b>Ramblas:</b> la red oficial del IGN. Comparada con el inventario de cauces de la CARM, lo que faltaba son sobre todo cauces calculados con el relieve. En la foto aérea, casi ninguno de los 23 mirados se veía como una rambla de verdad. Por eso van en una capa aparte: Capas → Caminos y agua → <b>Cauces pequeños y vaguadas</b>. Se pinta al acercarse y solo cubre los nueve municipios.</li>
+</ul>
+
 <figure><img src="img/v_zonas.jpg" loading="lazy"><figcaption>Yacimientos de ejemplo: recinto y punto amarillos con su zona de bloqueo, franja verde, referencia naranja de 500 m y una calzada romana.</figcaption></figure>
 
 <figure><img src="img/zzo_leyenda.jpg" loading="lazy"><figcaption>La leyenda dentro de la app: botón Leyenda, en el Menú y en Capas.</figcaption></figure>

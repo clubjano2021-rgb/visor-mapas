@@ -450,6 +450,16 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>4. Cierra la app del todo y ábrela</h3>
   <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
+<section class="sheet" id="sNov56" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Vías pecuarias</b></td><td>Se añaden las que salen en los planes urbanísticos y no en el inventario del Ministerio, sobre todo en Murcia. Van en naranja a rayas</td></tr>
+  <tr><td><b>Calzadas romanas</b></td><td>Cinco tramos más en el norte de la Región. En Cartagena, Lorca, Murcia y el resto de municipios con mapa de calor ya estaban todas las de esa fuente</td></tr>
+  <tr><td><b>Ramblas</b></td><td>Las ramblas siguen igual. Hay una capa nueva, apagada, con cauces pequeños y vaguadas: Capas → Caminos y agua</td></tr>
+  </table>
+  <p class="small">La nota de los bancales no cambia. No hace falta volver a guardar las zonas sin cobertura.</p>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov55" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -575,8 +585,9 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Leyenda</h2><button class="x" data-close>Cerrar</button></div>
   <table>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#c0392b 0 8px,transparent 8px 14px);height:4px"></span></td><td><b>Calzada romana.</b> Línea roja discontinua con una franja rojiza a los lados. Trazado aproximado del proyecto Itiner-e: todos los tramos de la zona son “conjeturados”, con un error posible de cientos de metros. La franja marca esa incertidumbre (unos ±200 m). Si es línea continua, el trazado es seguro. Tócala para ver su nombre.</td></tr>
-<tr><td><span class="sw" style="background:#ff7f00;height:5px"></span></td><td><b>Vía pecuaria</b> (cañada, vereda, cordel o colada), del inventario oficial del Ministerio. Son caminos de ganado de siglos: mucho tránsito y pérdidas. Lo que parece un “camino naranja” es esto.</td></tr>
+<tr><td><span class="sw" style="background:#ff7f00;height:5px"></span></td><td><b>Vía pecuaria</b> (cañada, vereda, cordel o colada), del inventario oficial del Ministerio. Son caminos de ganado de siglos: mucho tránsito y pérdidas. Lo que parece un “camino naranja” es esto. <b>A rayas:</b> sale en el plan urbanístico del municipio y no en ese inventario; trazado sin confirmar.</td></tr>
 <tr><td><span class="sw" style="background:#2f9bff;height:5px"></span></td><td><b>Ramblas y cauces</b> (IGN), con su nombre en azul.</td></tr>
+<tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#7cc4ff 0 6px,transparent 6px 11px);height:3px"></span></td><td><b>Cauces pequeños y vaguadas</b> (CARM), apagada de serie. Por dónde correría el agua según el relieve; muchos no se ven en el campo. A rayas = vaguada.</td></tr>
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
@@ -989,7 +1000,7 @@ function fondos(){for(const [a,b] of [['selA2','selAfter'],['selB2','selBefore']
 // grupos de la lista de Capas; lo que no esté aquí sale en “Mis capas y otras”
 const GRUPOS=[['elegir','Elegir bancal',['calor','relleno','tierra3','lidardif','frutales','arado','s2']],
  ['evitar','Evitar: protegido y peligroso',['zone','yacg','arq','bienes','catal','cmuni','ring','paleo','enp','rn2000','montes','ant_sucio','ant_mil']],
- ['caminos','Caminos y agua',['cam56','caminos','vvpp','roman','ramblas']],
+ ['caminos','Caminos y agua',['cam56','caminos','vvpp','roman','ramblas','vagu']],
  ['antiguo','Sitios antiguos y playas',['ant_casas','ant_agua','ant_venta','ant_eras','ant_arb','ant_ermita','docs','prensa','t73_tierra','t73_sitio','playas']],
  ['mapas','Mapas antiguos y relieve encima',['m88o','plano','minutaso','mtn25o','mtn50co','lrmo','relieve']],
  ['nombres','Nombres y límites',['ignorto','towns','muni']],['otras','Mis capas y otras',[]]];
@@ -1019,10 +1030,11 @@ function renderOvers(){
   const muniRow=`<div class="lay"><input type="checkbox" id="ov_muni"${st.ov.muni!==false?' checked':''}><label for="ov_muni">Límites de municipios (La Unión, Cartagena…)</label><span class="small">sin cobertura también</span></div>`;
   const townRow=`<div class="lay"><input type="checkbox" id="ov_towns"${st.ov.towns?' checked':''}><label for="ov_towns">Nombres de poblaciones</label><span class="small">Nomenclátor IGN</span></div>`;
   const romanRow=`<div class="lay"><input type="checkbox" id="ov_roman"${st.ov.roman?' checked':''}><label for="ov_roman">Calzadas romanas (Itiner-e, trazado aproximado)</label><span class="small">± cientos de m</span></div>`;
+  const vaguRow=`<div class="lay"><input type="checkbox" id="ov_vagu"${st.ov.vagu?' checked':''}><label for="ov_vagu">Cauces pequeños y vaguadas (CARM)</label><span class="small">calculados; muchos no se ven en el campo</span></div>`;
   $('ovList').innerHTML=list.map(o=>{const leg=o.id==='tierra3'?`<div class="small" style="margin:0 0 8px 34px">El terreno subió 30 cm o más: <span style="color:#c8141e">■</span> entre 2009 y 2016 &nbsp;<span style="color:#ff9600">■</span> entre 2016 y 2022 &nbsp;<span style="color:#e10082">■</span> en los dos<br>Bajó: <span style="color:#1432c8">■</span> antes &nbsp;<span style="color:#50b4ff">■</span> después &nbsp;<span style="color:#7846dc">■</span> en los dos · Sin color: no se movió o no se mide. Toca y te lo dice.</div>`:o.id==='lidardif'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#ffd21e">■</span><span style="color:#dc1400">■</span> el terreno subió: tierra echada, de 0,5 a 3 m o más &nbsp;<span style="color:#5ab4ff">■</span><span style="color:#0a32c8">■</span> bajó: tierra quitada · Sin color: no se ve cambio, o no se mide (balsas, zonas urbanas, laderas fuertes).</div>`:o.id==='frutales'?`<div class="small" style="margin:0 0 8px 34px">Los mismos árboles desde: <span style="color:#006837">■</span> 1956 &nbsp;<span style="color:#31b654">■</span> 1981 &nbsp;<span style="color:#b2df6e">■</span> 1997 o 2002<br><span style="color:#4292c6">■</span> hay árboles, pero son otros &nbsp;<span style="color:#9e78c8">■</span> plantado después de 1981 &nbsp;<span style="color:#999999">■</span> hoy sin árboles · toca una parcela para ver los datos</div>`:o.id==='cam56'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#00e5ff">■</span> el camino ya no existe &nbsp;<span style="color:#ffd600">■</span> sigue, pero de tierra (más apagado: con casas o asfalto cerca)<br><span style="color:#14be46">■</span> bancal pegado al camino, sin casas ni asfalto al lado: cuanto más oscuro, mejor · toca uno para ver los datos</div>`:o.id==='arado'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#783c1e">■</span> se labra casi todos los años &nbsp;<span style="color:#d7a05a">■</span> a veces &nbsp;<span style="color:#78966a">■</span> sin labrar / abandonado</div>`:o.id==='yacg'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e5483b">■</span> A: núcleo, máxima protección &nbsp;<span style="color:#7f8cf5">■</span> B: hay restos &nbsp;<span style="color:#8fdc84">■</span> C: entorno · No detectar en ninguno. Toca una zona para abrir su ficha oficial.</div>`:o.id==='catal'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#35d52b">●</span> BIC &nbsp;<span style="color:#4a5cf0">●</span> catalogado &nbsp;<span style="color:#ff8a1f">●</span> inventariado</div>`:['enp','rn2000','montes'].includes(o.id)?`<div class="small" style="margin:0 0 8px 34px">Hace falta permiso específico o está prohibido detectar.</div>`:o.id==='relleno'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e0c23a">■</span> algo raro &nbsp;<span style="color:#f08a24">■</span> bastante &nbsp;<span style="color:#e5483b">■</span> mucho · Solo es una sospecha: campo muy liso o con escalón. Falla a menudo</div>`:'';
     const on=st.ov[o.id]??!!o.on, op=st.ovop[o.id]??o.op??70;
     return `<div class="lay"><input type="checkbox" id="ov_${esc(o.id)}" data-id="${esc(o.id)}"${on?' checked':''}><label for="ov_${esc(o.id)}">${esc(o.n)}</label><input type="range" min="10" max="100" value="${op}" data-op="${esc(o.id)}" aria-label="Opacidad ${esc(o.n)}"></div>${leg}`;
-  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+muniRow+townRow+romanRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Franja de interés junto a yacimientos (verde, de la zona roja a +100 m)</label><span class="small">Solo con tus datos</span></div>`;
+  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+muniRow+townRow+romanRow+vaguRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Franja de interés junto a yacimientos (verde, de la zona roja a +100 m)</label><span class="small">Solo con tus datos</span></div>`;
   $('ov_muni').onchange=e=>{st.ov.muni=e.target.checked;persist();if(typeof drawMuni==='function')drawMuni()};
   $('ov_towns').onchange=e=>{st.ov.towns=e.target.checked;persist();if(typeof drawTowns==='function')drawTowns()};
   $('ov_s2').onchange=e=>{st.ov.s2=e.target.checked;persist();$('s2Leg').style.display=st.ov.s2?'block':'none';if(typeof s2Layer!=='undefined'){st.ov.s2?(s2Layer.addTo(map),s2Legend()):map.removeLayer(s2Layer)}};
@@ -1031,10 +1043,12 @@ function renderOvers(){
   document.querySelectorAll('[data-t73]').forEach(c=>c.onchange=()=>{st.ov['t73_'+c.dataset.t73]=c.checked;persist();if(typeof drawT73==='function')drawT73()});
   $('ov_prensa').onchange=e=>{st.ov.prensa=e.target.checked;persist();if(typeof drawPrensa==='function')drawPrensa()};if(typeof prList==='function')prList();
   $('ov_ring').onchange=e=>{st.ov.ring=e.target.checked;persist();if(typeof setRing==='function')setRing()};
+  $('ov_vagu').onchange=e=>{st.ov.vagu=e.target.checked;persist();if(typeof vaguSet==='function')vaguSet(1)};
   $('ov_roman').onchange=e=>{st.ov.roman=e.target.checked;persist();if(typeof romanLayer!=='undefined')e.target.checked?romanLayer.addTo(map):map.removeLayer(romanLayer)};
   list.forEach(o=>{
     const on=st.ov[o.id]??!!o.on;
     ovLayers[o.id]=mk(o,o.blend?'blend':'over',(st.ovop[o.id]??o.op??70)/100);
+    if(o.id==='vvpp')ovLayers.vvpp.on('add',()=>{if(typeof viasG!=='undefined')viasG.addTo(map)}).on('remove',()=>{if(typeof viasG!=='undefined')map.removeLayer(viasG)});
     if(on)ovLayers[o.id].addTo(map);
   });
   $('ovList').querySelectorAll('input[type=checkbox][data-id]').forEach(c=>c.onchange=()=>{const id=c.dataset.id;st.ov[id]=c.checked;persist();c.checked?ovLayers[id].addTo(map):map.removeLayer(ovLayers[id])});
@@ -1695,6 +1709,18 @@ fetch('roman.geojson').then(r=>r.json()).then(j=>{
   ROMAN_READY=true;if(st.ov.roman)romanLayer.addTo(map);
 }).catch(()=>{});
 let ROMAN_READY=false;
+/* ---- vías pecuarias del planeamiento urbanístico que no están en el inventario del Ministerio (vias2.json, CARM). Van con la capa vvpp ---- */
+var viasG=L.layerGroup();
+fetch('vias2.json').then(r=>r.json()).then(j=>{for(const v of j.v)L.polyline(v.l,{color:'#ff7f00',weight:4,opacity:.9,dashArray:'10 6',bubblingMouseEvents:false}).bindPopup(`<b>${esc(v.n)}</b><br><span class="small">${esc(v.t)} · ${esc(v.m)}<br>Sale en el plan urbanístico del municipio, no en el inventario del Ministerio. Trazado sin confirmar. Fuente: CARM.</span>`).addTo(viasG);
+  if(ovLayers.vvpp&&map.hasLayer(ovLayers.vvpp))viasG.addTo(map)}).catch(()=>{});
+/* ---- cauces pequeños y vaguadas (ramblas2.json, inventario de cauces de la CARM). Por dónde correría el agua según el relieve: s 1 y 3 = la CARM dice que hay cauce, 0 y 2 = vaguada. Solo se pintan los de la pantalla, desde zoom 13 ---- */
+var vaguG=L.layerGroup(),vaguD=null,vaguP=null,vaguOn=false;const vaguR=L.canvas({padding:.3});
+function vaguPinta(){vaguG.clearLayers();if(!st.ov.vagu||!vaguD||map.getZoom()<13)return;const b=map.getBounds().pad(.3),a=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()];
+  for(const o of vaguD){const q=o.b;if(q[2]<a[0]||q[0]>a[2]||q[3]<a[1]||q[1]>a[3])continue;const c=o.s%2;L.polyline(o.l,{renderer:vaguR,color:'#7cc4ff',weight:c?2.5:1.5,opacity:c?.95:.75,dashArray:c?null:'5 5',bubblingMouseEvents:false}).bindPopup(`<b>${c?'Cauce pequeño':'Vaguada'}</b><br><span class="small">${o.n?'Cuenca o tramo: '+esc(o.n)+'<br>':''}Línea calculada con el relieve: por ahí correría el agua. Muchas veces no se ve nada en el campo. Fuente: inventario de cauces de la CARM.</span>`).addTo(vaguG)}}
+async function vaguSet(aviso){if(!st.ov.vagu){map.removeLayer(vaguG);vaguG.clearLayers();return}
+  if(!vaguD){vaguP=vaguP||fetch('ramblas2.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.c.flatMap(x=>x.l.map(l=>({n:x.n,s:x.s,l,b:sbb(l)})))).catch(()=>{vaguP=null;return null});vaguD=await vaguP;if(!vaguD){if(aviso)toast('No se han podido cargar los cauces pequeños. Prueba con conexión.');return}}
+  if(!st.ov.vagu)return;vaguG.addTo(map);vaguPinta();if(aviso&&map.getZoom()<13)toast('Acércate un poco para ver los cauces pequeños')}
+map.on('moveend',()=>{if(st.ov.vagu&&vaguD)vaguPinta()});setTimeout(()=>vaguSet(),1500);
 
 /* ---- sectores guardados sin conexión: cada sector en su propia caché ---- */
 let dlPlan=null,dlRun=false,sectors=load('sectors',[]);const sectLayer=L.layerGroup();
@@ -1963,7 +1989,7 @@ function faseBtns(){document.querySelectorAll('#fases [data-f]').forEach(b=>b.se
   if(c&&c[1])e.querySelector('button').onclick=()=>{openSheet('sMejores');$(c[2]).click();if(c[2]==='bCam56')$('hCam56').scrollIntoView();else $('sMejores').scrollTop=0}}
 function faseOff(){if(st.fase){st.fase=null;st.fasePrev=null;persist();faseBtns()}}
 function capasApply(){persist();setBases();renderOvers();drawMuni();drawTowns();drawAnt();drawDocs();drawT73();drawPrensa();drawPlayas();setRing();
-  st.ov.s2?s2Layer.addTo(map):map.removeLayer(s2Layer);st.ov.roman?romanLayer.addTo(map):map.removeLayer(romanLayer);faseBtns()}
+  st.ov.s2?s2Layer.addTo(map):map.removeLayer(s2Layer);st.ov.roman?romanLayer.addTo(map):map.removeLayer(romanLayer);vaguSet();faseBtns()}
 function fase(id){const F=FASES[id];map.closePopup();tmOff();if(filAct)filPon(false);
   if(st.fase===id){const q=st.fasePrev;st.fase=st.fasePrev=null;if(q)Object.assign(st,{mode:q.mode,before:q.before,after:q.after,ov:q.ov});capasApply();toast('Vuelves a las capas que tenías');return}
   if(!st.fase||!st.fasePrev)st.fasePrev={mode:st.mode,before:st.before,after:st.after,ov:{...st.ov}};
@@ -2830,7 +2856,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true);save('v48',true);save('v49',true);save('v50',true);save('v52',true);save('v54',true);save('v55',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}else if(!load('v48',false)){openSheet('sNov48');save('v48',true)}else if(!load('v49',false)){openSheet('sNov49');save('v49',true)}else if(!load('v50',false)){openSheet('sNov50');save('v50',true)}else if(!load('v52',false)){openSheet('sNov52');save('v52',true)}else if(!load('v54',false)){openSheet('sNov54');save('v54',true)}else if(!load('v55',false)){openSheet('sNov55');save('v55',true)}
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true);save('v48',true);save('v49',true);save('v50',true);save('v52',true);save('v54',true);save('v55',true);save('v56',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}else if(!load('v48',false)){openSheet('sNov48');save('v48',true)}else if(!load('v49',false)){openSheet('sNov49');save('v49',true)}else if(!load('v50',false)){openSheet('sNov50');save('v50',true)}else if(!load('v52',false)){openSheet('sNov52');save('v52',true)}else if(!load('v54',false)){openSheet('sNov54');save('v54',true)}else if(!load('v55',false)){openSheet('sNov55');save('v55',true)}else if(!load('v56',false)){openSheet('sNov56');save('v56',true)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
