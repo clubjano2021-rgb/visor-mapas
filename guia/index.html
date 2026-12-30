@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 44 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 45 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,12 +51,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#offline">Zonas guardadas al día</a>: cuando cambian los datos de la app, las zonas que tienes guardadas se actualizan solas. Ya no hay que descargarlas otra vez.</li>
 <li><a href="#malared">Abre aunque la cobertura sea mala</a>: a los pocos segundos usa lo que tiene guardado. Y la búsqueda de Los mejores ya no congela la pantalla.</li>
 <li><a href="#lineas2">Vías pecuarias, calzadas y ramblas, repasadas</a>: vías pecuarias de los planes urbanísticos que faltaban, cinco tramos más de calzada en el norte de la Región y una capa nueva de cauces pequeños. La nota no cambia.</li>
-<li><a href="#ctierra">Camino de tierra al lado</a>: suma un poco en la nota y la ficha dice a cuántos metros está. Casilla <b>Solo junto a un camino de tierra</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
-<li><a href="#tamano">Tamaño del bancal</a>: los pequeños suman en la nota y los grandes restan. Casilla <b>Solo bancales pequeños</b> en <a href="#todo">Los mejores con todo junto</a>. Si tenías sectores guardados, vuelve a descargarlos.</li>
+<li><a href="#ctierra">Camino de tierra al lado</a>: suma un poco en la nota y la ficha dice a cuántos metros está. Casilla <b>Solo junto a un camino de tierra</b> en <a href="#todo">Los mejores con todo junto</a>.</li>
+<li><a href="#tamano">Tamaño del bancal</a>: los pequeños suman en la nota y los grandes restan. Casilla <b>Solo bancales pequeños</b> en <a href="#todo">Los mejores con todo junto</a>.</li>
 <li><a href="#tierra3">Tierra echada, medida con tres láser</a>: dice si el terreno subió antes o después de 2016. El <a href="#relleno">índice de relleno</a> pesa ahora mucho menos, porque fallaba a menudo.</li>
-<li><a href="#calor">Nota nueva en el mapa de calor</a>: dice de cuántos campos de cada 100 es mejor, y un solo dato malo ya no la hunde. Si tenías sectores guardados, vuelve a descargarlos.</li>
+<li><a href="#calor">Nota nueva en el mapa de calor</a>: dice de cuántos campos de cada 100 es mejor, y un solo dato malo ya no la hunde.</li>
 <li><a href="#veredicto">Veredicto</a>: un campo muy liso, o con otro cultivo que en 1956, sale Dudoso si no hay más pruebas en contra.</li>
 <li><a href="#comofue">Cómo me fue aquí</a>: valoras los bancales donde ya has detectado y ves qué decía la app de cada uno.</li>
 <li>La ficha avisa cuando el <a href="#relleno">relleno alto</a> sale solo porque el campo está muy liso.</li>
@@ -469,7 +470,6 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Comparar</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
 <p><b>Un rojo tampoco es seguro del todo.</b> En Fuente Álamo se miraron con fotos 24 parcelas de valor alto: unas 19 estaban claramente transformadas y unas 5 eran dudosas, porque son llanos lisos de por sí. En la <b>huerta de Murcia</b> y en la <b>vega del Guadalentín</b> (Lorca y Alhama) los bancales son llanos de siempre, por el riego a manta: ahí un naranja (dudoso) no significa tierra echada. Confírmalo con la foto de 1956.</p>
 <div class="box warn"><b>Carga el archivo de yacimientos de toda la Región.</b> El de Cartagena no llega al oeste de Mazarrón. Si tocas un sitio al que tu archivo no llega, el veredicto te lo dice y no pasa de Dudoso. Los bienes culturales protegidos de todos estos municipios sí avisan siempre. Cada ayuntamiento puede tener su propia norma: pregúntala antes de ir.</div>
-<p class="small">Si tenías sectores guardados para usar sin cobertura, vuelve a descargarlos: el mapa de calor es nuevo.</p>
 <figure><img src="img/zzm_municipios.jpg" loading="lazy"><figcaption>Ficha de un sitio en Lorca, con su veredicto y su relleno. Sale Dudoso porque en este móvil no se había cargado el archivo de yacimientos.</figcaption></figure>
 
 <h2 id="antiguo">7. Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</h2>
@@ -851,6 +851,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ul><li><b>Automático:</b> lo que consultas queda guardado en el móvil. Al volver a esa zona, los mapas salen de la memoria y apenas se gastan datos.</li>
 <li><b>Sectores:</b> en Menú → <b>Mapas sin cobertura</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona, para que la ficha y el veredicto salgan sin cobertura. Así funciona aunque no haya cobertura.</li>
 <li>Cada sector sale en la lista con su tamaño, fecha y capas: <kbd>Ver</kbd> lo enseña, <kbd>Actualizar</kbd> lo vuelve a bajar y <kbd>✕</kbd> lo borra. <kbd>Ver sectores en el mapa</kbd> dibuja sus recuadros. Abajo pone cuánto espacio usa la app. <b>Borrar lo guardado automáticamente</b> libera sitio sin tocar tus sectores.</li>
+<li><b>Se ponen al día solos.</b> Cuando una versión trae datos nuevos (mapa de calor, relleno, caminos…), la app actualiza los de tus zonas guardadas al abrirla con internet, unos segundos después de arrancar, y te avisa. Las fotos no se vuelven a bajar.</li>
 <li>El <b>estado del campo</b> por satélite necesita conexión, porque cambia cada pocos días.</li></ul>
 <figure><img src="img/zg_sectores.jpg" loading="lazy"><figcaption>Un sector guardado, con su tamaño y sus capas.</figcaption></figure>
 

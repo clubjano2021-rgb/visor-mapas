@@ -450,6 +450,16 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>4. Cierra la app del todo y ábrela</h3>
   <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
+<section class="sheet" id="sNov58" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Zonas guardadas</b></td><td>Cuando el mapa de calor cambie, tus zonas guardadas se pondrán al día solas al abrir la app con internet. Ya no hay que descargarlas otra vez</td></tr>
+  <tr><td><b>Abre con mala cobertura</b></td><td>Si la red va muy lenta, abre a los pocos segundos con lo guardado en el móvil</td></tr>
+  <tr><td><b>Los mejores</b></td><td>La búsqueda ya no congela la pantalla</td></tr>
+  <tr><td><b>Vías pecuarias y cauces</b></td><td>Más vías pecuarias, en naranja a rayas. Y los cauces pequeños en Capas → Caminos y agua</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov57" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -1731,6 +1741,9 @@ async function vaguSet(aviso){if(!st.ov.vagu){map.removeLayer(vaguG);vaguG.clear
 map.on('moveend',()=>{if(st.ov.vagu&&vaguD)vaguPinta()});setTimeout(()=>vaguSet(),1500);
 
 /* ---- sectores guardados sin conexión: cada sector en su propia caché ---- */
+// teselas de datos que necesita la ficha, por zoom, con su versión. Al cambiar una versión aquí hay que cambiarla también donde se lee
+const DATOS={12:['fac/a:16','fac/b:16','asfalto:1:json'],14:['uso:3','ancho:1','ctierra:1','aradof:1','cam19:1'],15:['rellenof:6','tierra3:1','cam56f:1','cam56p:2','frutalesf:1'],16:['lidardif:1']},PINTA={calor:16,cam56:3,caminos:3,relleno:6};
+const datoU=(f,z,x,y)=>{const [n,v,e]=f.split(':');return`tiles/${n}/${z}/${x}/${y}.${e||'png'}?v=${v}`};
 let dlPlan=null,dlRun=false,sectors=load('sectors',[]);const sectLayer=L.layerGroup();
 const lname=l=>{const id=l.options.lid||Object.keys(ovLayers).find(k=>ovLayers[k]===l);const d=allBases().concat(allOvers()).find(x=>x.id===id)||(l===LB?allBases().find(b=>b.id===st.before):l===LA?allBases().find(b=>b.id===st.after):null);return d?d.n:'capa'};
 function tileUrls(maxZ){
@@ -1750,8 +1763,8 @@ function tileUrls(maxZ){
     }
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
-  const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=16`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=16`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/tierra3/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=2`);add(14,(x,y)=>`tiles/cam19/14/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/uso/14/${x}/${y}.png?v=3`);add(14,(x,y)=>`tiles/ancho/14/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/ctierra/14/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
+  const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)for(const u of tpl(x,y))urls.set(new URL(u,location.href).href,true)};
+  for(const z of [12,14,15,16])add(z,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)));
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1769,7 +1782,7 @@ function showSectors(on){sectLayer.clearLayers();sectors.forEach(s=>L.rectangle(
 $('bSectShow').onclick=()=>{const on=!map.hasLayer(sectLayer);showSectors(on);$('bSectShow').textContent=on?'Ocultar sectores del mapa':'Ver sectores en el mapa';if(on)closeSheets()};
 $('bDl').onclick=async()=>{
   if(!('caches' in window)){$('dlInfo').textContent='Este navegador no permite guardar mapas.';return}
-  if(dlRun)return;
+  if(dlRun||sectBusy){if(sectBusy)toast('Espera un momento: estoy poniendo al día tus zonas guardadas');return}
   if(!dlPlan){const m=tileUrls(+$('dlZ').value),n=m.urls.size;
     if(n>9000){$('dlInfo').textContent=`Son ${n} imágenes: demasiadas para un sector. Acerca más el mapa, baja el detalle o quita capas.`;return}
     dlPlan=m;$('dlInfo').textContent=`${n} imágenes (unos ${Math.round(n*0.035)} MB) de: ${m.names.join(', ')}. Pulsa Descargar para empezar.`;$('bDl').textContent='Descargar';return}
@@ -1777,7 +1790,7 @@ $('bDl').onclick=async()=>{
   const old=sectors.find(s=>s.n===($('sectName').value.trim()||'')),id=old?old.id:'s'+Date.now();
   const c=await caches.open('sector-'+id),list=[...dlPlan.urls];let done=0,fail=0,bytes=0;
   const work=async()=>{while(list.length){const [u,cors]=list.pop();try{const hit=await c.match(u);if(hit){bytes+=+(hit.headers.get('content-length')||35000)}else{const r=await fetch(u,{mode:cors?'cors':'no-cors'});
-    if(r.ok){const bl=await r.clone().blob();bytes+=bl.size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
+    if(r.ok||r.status===404&&u.startsWith(location.origin)){const bl=await r.clone().blob();if(r.ok)bytes+=bl.size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
     done++;if(done%10===0)$('dlInfo').textContent=`Descargadas ${done} de ${dlPlan.urls.size}…`}};
   await Promise.all(Array.from({length:6},work));
   const d=new Date(),nm=$('sectName').value.trim()||'Sector '+d.toLocaleDateString('es-ES'),b=map.getBounds();
@@ -1786,6 +1799,17 @@ $('bDl').onclick=async()=>{
   $('dlInfo').textContent=`Sector “${nm}” guardado: ${done-fail} imágenes, ${mb(bytes)}${fail?`. ${fail} fallaron: vuelve a pulsar para reintentar`:''}.`;
   dlRun=false;dlPlan=null;$('bDl').textContent='Calcular descarga';$('sectName').value='';
 };
+// al salir una versión con datos nuevos, los sectores guardados se ponen al día solos: solo las teselas de la app, no las fotos
+let sectBusy=false;
+async function sectAlDia(){const V=JSON.stringify([DATOS,PINTA]);if(sectBusy||dlRun||guaRun||!sectors.length||!('caches'in window)||!navigator.onLine||load('sectV','')===V)return;
+  sectBusy=true;let nuevas=0,mal=0;try{for(const s of [...sectors]){const n='sector-'+s.id;if(!await caches.has(n))continue;const c=await caches.open(n),K=(await c.keys()).map(k=>k.url),hay=new Set(K),Q=new Map(),A={};
+      for(const u of K){const m=u.startsWith(location.origin)&&u.match(/\/tiles\/([a-z0-9]+(?:\/[ab])?)\/(\d+)\/(\d+)\/(\d+)\.(\w+)(?:\?v=(\d+))?$/);if(!m)continue;const [,f,z,x,y,e,v]=m;
+        if(DATOS[z]&&DATOS[z].some(d=>d.split(':')[0]===f)){(A[z]=A[z]||new Set()).add(x+'/'+y);const w=DATOS[z].find(d=>d.split(':')[0]===f).split(':')[1];if(v!==w)Q.set(u,new URL(datoU(DATOS[z].find(d=>d.split(':')[0]===f),z,x,y),location.href).href)}
+        else if(PINTA[f]&&+v!==PINTA[f])Q.set(u,u.replace(/\?v=\d+$/,'?v='+PINTA[f]))}
+      const J=[...Q].map(([a,b])=>[b,a]),ya=new Set(J.map(j=>j[0]));for(const z in A)for(const k of A[z])for(const f of DATOS[z]){const u=new URL(datoU(f,z,...k.split('/')),location.href).href;if(!hay.has(u)&&!ya.has(u))J.push([u,null])}
+      const w=async()=>{while(J.length){const [u,a]=J.pop();try{if(!hay.has(u)){const r=await fetch(u);if(!r.ok&&r.status!==404)throw 0;await c.put(u,r);nuevas++}if(a)await c.delete(a)}catch(e){mal++}}};await Promise.all([w(),w(),w(),w()])}
+    if(!mal)save('sectV',V);if(nuevas&&!mal){relImg.clear();toast('He puesto al día los datos de tus zonas guardadas')}}catch(e){}finally{sectBusy=false}}
+setTimeout(sectAlDia,12000);window.addEventListener('online',()=>setTimeout(sectAlDia,5000));
 $('dlZ').onchange=()=>{dlPlan=null;$('bDl').textContent='Calcular descarga';$('dlInfo').textContent=''};
 map.on('moveend',()=>{if(dlPlan&&!dlRun){dlPlan=null;$('bDl').textContent='Calcular descarga';$('dlInfo').textContent='Has movido el mapa: vuelve a calcular.'}});
 $('bDlClear').onclick=async()=>{const b=$('bDlClear');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{b.dataset.sure='';b.textContent='Borrar lo guardado automáticamente'},3000);return}
@@ -2831,7 +2855,7 @@ async function abandAt(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math
 
 /* -- guardar para el campo: fotos y datos de unos sitios sueltos, en un sector propio -- */
 let guaRun=false;
-async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textContent='Este navegador no permite guardar mapas.';return}if(!P.length){toast('No hay sitios que guardar');return}if(guaRun||dlRun){toast('Espera, ya estoy guardando');return}
+async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textContent='Este navegador no permite guardar mapas.';return}if(!P.length){toast('No hay sitios que guardar');return}if(guaRun||dlRun||sectBusy){toast('Espera, ya estoy guardando');return}
   if(!navigator.onLine){el.textContent='Hace falta conexión. Hazlo en casa, con wifi.';return}
   guaRun=true;const txt=btn.textContent;btn.disabled=true;btn.textContent='Guardando…';const U=new Map(),abs=u=>new URL(u,location.href).href;
   try{const cap=i=>{const d=allBases().find(b=>b.id===i);if(!d)return null;const l=mk({...d},'before');l.setOpacity(0);l.addTo(map);map.removeLayer(l);l._map=map;return{l,d}};
@@ -2839,11 +2863,10 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
     const foto=(q,la,lo,z,r)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;U.set(wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options)),/^https:\/\/www\.ign\.es/.test(q.l._url))}};
     const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))U.set(abs(u),true)};
     for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r);
-      dato(la,lo,12,60,(x,y)=>[`tiles/fac/a/12/${x}/${y}.png?v=16`,`tiles/fac/b/12/${x}/${y}.png?v=16`,`tiles/asfalto/12/${x}/${y}.json?v=1`]);dato(la,lo,14,60,(x,y)=>[`tiles/uso/14/${x}/${y}.png?v=3`,`tiles/ancho/14/${x}/${y}.png?v=1`,`tiles/ctierra/14/${x}/${y}.png?v=1`,`tiles/aradof/14/${x}/${y}.png?v=1`,`tiles/cam19/14/${x}/${y}.png?v=1`]);
-      dato(la,lo,15,r,(x,y)=>[`tiles/rellenof/15/${x}/${y}.png?v=6`,`tiles/tierra3/15/${x}/${y}.png?v=1`,`tiles/cam56f/15/${x}/${y}.png?v=1`,`tiles/cam56p/15/${x}/${y}.png?v=2`,`tiles/frutalesf/15/${x}/${y}.png?v=1`]);dato(la,lo,16,r,(x,y)=>[`tiles/lidardif/16/${x}/${y}.png?v=1`])}
+      for(const z of [12,14,15,16])dato(la,lo,z,z<15?60:r,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)))}
     try{await navigator.storage?.persist?.()}catch(e){}
     const c=await caches.open('sector-'+id),list=[...U],tot=list.length;let done=0,fail=0,bytes=0;
-    const w=async()=>{while(list.length){const [u,cors]=list.pop();try{let r=await c.match(u);if(r)bytes+=+(r.headers.get('content-length')||35000);else{r=await fetch(u,{mode:cors?'cors':'no-cors'});if(r.ok){bytes+=(await r.clone().blob()).size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
+    const w=async()=>{while(list.length){const [u,cors]=list.pop();try{let r=await c.match(u);if(r)bytes+=+(r.headers.get('content-length')||35000);else{r=await fetch(u,{mode:cors?'cors':'no-cors'});if(r.ok||r.status===404&&u.startsWith(location.origin)){if(r.ok)bytes+=(await r.clone().blob()).size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
       if(++done%10===0)el.textContent=`Guardando ${done} de ${tot}. No cierres la app.`}};
     await Promise.all(Array.from({length:6},w));
     const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date();sectors=sectors.filter(s=>s.id!==id).concat({id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:done-fail,bytes,date:d.toLocaleDateString('es-ES'),suelto:1});save('sectors',sectors);renderSectors();
@@ -2864,7 +2887,8 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);save('v40',true);save('v41',true);save('v44',true);save('v45',true);save('v46',true);save('v47',true);save('v48',true);save('v49',true);save('v50',true);save('v52',true);save('v54',true);save('v55',true);save('v56',true);save('v57',true)}else if(!load('v41',false)){openSheet('sNov41');save('v40',true);save('v41',true)}else if(!load('v44',false)){openSheet('sNov44');save('v44',true)}else if(!load('v45',false)){openSheet('sNov45');save('v45',true)}else if(!load('v46',false)){openSheet('sNov46');save('v46',true)}else if(!load('v47',false)){openSheet('sNov47');save('v47',true)}else if(!load('v48',false)){openSheet('sNov48');save('v48',true)}else if(!load('v49',false)){openSheet('sNov49');save('v49',true)}else if(!load('v50',false)){openSheet('sNov50');save('v50',true)}else if(!load('v52',false)){openSheet('sNov52');save('v52',true)}else if(!load('v54',false)){openSheet('sNov54');save('v54',true)}else if(!load('v55',false)){openSheet('sNov55');save('v55',true)}else if(!load('v56',false)){openSheet('sNov56');save('v56',true)}else if(!load('v57',false)){openSheet('sNov57');save('v57',true)}
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

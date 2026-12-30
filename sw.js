@@ -1,5 +1,5 @@
 // Bancales 1956: guarda la app y las teselas de los mapas para que carguen rápido y sin cobertura
-const C='bancales-v57',T='tiles-v1',MAXT=8000,TO='tiles-opq',MAXO=1500; // TO: mapas sin CORS (CARM, Google), que el móvil cuenta como más pesados
+const C='bancales-v58',T='tiles-v1',MAXT=8000,TO='tiles-opq',MAXO=1500; // TO: mapas sin CORS (CARM, Google), que el móvil cuenta como más pesados
 const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable.png','roman.geojson','vias2.json','ramblas2.json','toponimos.json','antiguo.json','docs.json','zonas.json','tierras1873.json','monedas.json','playas.json','prensa.json','historia.json','ceramica/amistad.jpg','ceramica/anf.jpg','ceramica/bald.jpg','ceramica/botijo.jpg','ceramica/camp.jpg','ceramica/ibe2.jpg','ceramica/isl3.jpg','ceramica/post.jpg','ceramica/sello.jpg','ceramica/sig.jpg','ceramica/teg2.jpg','ceramica/vid.jpg','guia/','lib/leaflet.js','lib/leaflet.css','lib/jszip.min.js','lib/archivo-400.woff2','lib/archivo-600.woff2','lib/archivo-800.woff2'];
 const TILE=/^https:\/\/(www\.ign\.es\/(wms|wmts)\/|iepnb\.gob\.es\/|servicios\.idee\.es\/|wmts-mapa-lidar\.idee\.es\/|ortofotos-gis\.carm\.es\/|mapas-gis-inter\.carm\.es\/|www\.chsegura\.es\/server\/(services|rest)\/|mt\d\.google\.com\/|sentinel\.arcgis\.com\/.*\/exportImage)|\/tiles\/(mtn50c|lrm|calor|fac|relleno|rellenof|arado|aradof|caminos|lidardif|tierra3|ancho|ctierra|frutales|frutalesf|cam56|cam56f|cam56p|cam19|uso|asfalto)\//;
 // sin estos archivos la app no arranca: si alguno no baja, no se instala la versión nueva y sigue la que había
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
       // lo consultado se guarda solo: al volver a la zona apenas se gastan datos (los sectores van en sus propias cachés)
       if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(res.type==='opaque'?TO:T).then(c=>c.put(u,cp)).then(()=>{if(++puts%200===0)trim()}).catch(()=>{})}
       return res;
-    })));
+    }).catch(async er=>{const v=u.startsWith(self.location.origin)&&await caches.match(u,{ignoreSearch:true,ignoreVary:true});if(v)return v;throw er}))); // sin red, mejor el dato de la versión anterior que ninguno
     return;
   }
   if(/\/(guia\/img|ceramica)\//.test(u)){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res})));return}
