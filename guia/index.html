@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 36 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 37 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#calor">Nota nueva en el mapa de calor</a>: dice de cuántos campos de cada 100 es mejor, y un solo dato malo ya no la hunde. Si tenías sectores guardados, vuelve a descargarlos.</li>
+<li><a href="#veredicto">Veredicto</a>: un campo muy liso, o con otro cultivo que en 1956, sale Dudoso si no hay más pruebas en contra.</li>
 <li><a href="#comofue">Cómo me fue aquí</a>: valoras los bancales donde ya has detectado y ves qué decía la app de cada uno.</li>
 <li>La ficha avisa cuando el <a href="#relleno">relleno alto</a> sale solo porque el campo está muy liso.</li>
 <li><a href="#cambio">Entre qué años cambió</a>: en Fotos por años, la app compara las fotos de 1956 a 2022 y dice entre cuáles se ve distinto el campo.</li>
@@ -261,7 +263,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 7px,transparent 7px 12px);height:3px"></span></td><td><b>Naranja discontinuo fino</b> alrededor de un yacimiento: tu referencia de 500 m. Solo informa, no bloquea ni avisa.</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.35"></span></td><td><b>Verde translúcido ancho</b>: tus pasadas con el detector y lo que has marcado a mano como revisado.</td></tr>
-<tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo prometedor) a rojo (muy prometedor).</td></tr>
+<tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo mejor que la media) a rojo (de los mejores). Lo que no se pinta está en la mitad mala o no es cultivo.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#e0c23a,#f08a24,#e5483b)"></span></td><td><b>Riesgo de relleno</b>: amarillo dudoso, naranja probable, rojo relleno seguro.</td></tr>
 <tr><td><span class="sw" style="background:#006837"></span><br><span class="sw" style="background:#31b654"></span><br><span class="sw" style="background:#b2df6e"></span></td><td><b>Frutales con los mismos árboles</b> desde 1956, 1981 y 1997 o 2002, de verde oscuro a claro. Azul: hay árboles, pero son otros. Morado: plantados después de 1981. Gris: hoy sin árboles (apartado 10).</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffd21e,#ff8c00,#dc1400)"></span><br><span class="sw" style="background:linear-gradient(90deg,#5ab4ff,#0a32c8)"></span></td><td><b>Tierra echada o quitada desde 2009</b>: de amarillo a rojo, el terreno subió (de medio metro a 3 m o más). De azul claro a oscuro, bajó lo mismo. Sin color, no se ve cambio o no se mide (balsas, zonas urbanas, polígonos y laderas fuertes).</td></tr>
@@ -394,16 +396,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <div class="box warn"><b>La ley en Murcia.</b> Explorar para buscar restos arqueológicos es una prospección y necesita autorización de la Dirección General de Patrimonio Cultural (Ley 4/2007, arts. 55 y 56); sin ella puede ser infracción grave, de 100.001 a 200.000 € (art. 76). La ley regional no nombra los detectores, pero algunas resoluciones que protegen yacimientos concretos sí: en Lo Poyo II (Cartagena), por ejemplo, está <b>prohibido usar detectores de metales</b> en el área arqueológica salvo autorización (BORM de 15-6-2012). Pide respuesta por escrito a Patrimonio Cultural antes de salir: la app te prepara la consulta. El permiso del dueño no la sustituye. Lo encontrado por azar se comunica en 48 horas, y si para sacarlo hay que remover tierra, se deja en el sitio (art. 58).</div>
 
 <h2 id="calor">6. Mapa de calor y por qué puntúa un sitio</h2>
-<p>Enciéndelo con <kbd>Buscar</kbd>, o en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>. Puntúa alto donde:</p>
+<p>Enciéndelo con <kbd>Buscar</kbd>, o en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>.</p>
+<p><b>Qué quiere decir la nota.</b> Va de 0 a 100 y compara cada campo con toda la tierra de cultivo de esos municipios: 80 es mejor que 80 de cada 100 campos. Solo se pinta la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores.</p>
 <ul>
-<li>el terreno <b>sigue igual que en 1956</b> (lindes, árboles, bancales);</li>
-<li>hay <b>bancales y caminos que bordean una rambla</b> (de 20 a 200 m del cauce), llanos donde las riadas dejan material durante siglos (calculado con el relieve del IGN) y abanicos donde la rambla sale al llano. El <b>cauce</b> en sí puntúa bajo: ahí se acumula basura moderna;</li>
-<li>hay <b>caminos antiguos</b>: calzadas, los caminos de las Minutas de hacia 1900 y las <b>vías pecuarias</b>. En las vías puntúa la franja de <b>20 a 150 m</b> a cada lado (la vía es pública: lo que vale son los bancales de al lado, con permiso del dueño). El desvío de 2012 de la Colada del Puerto del Saladillo no cuenta. Junto a los <b>caminos vecinales</b> antiguos que hoy son carretera (RM-E17, E20, E24 y F21), entre 30 y 150 m, la carretera resta menos;</li>
-<li>hay <b>sitios antiguos</b> cerca: eras de 1956, pozos, aljibes, ventas, molinos, casas de los mapas antiguos y nombres antiguos (ermita, torre…).</li>
+<li><b>Lo que más pesa:</b> que no haya tierra echada (<a href="#relleno">relleno</a> bajo) y que haya <b>poca basura moderna</b>, lejos de carreteras, pueblos, urbanizaciones e invernaderos.</li>
+<li><b>Suma un poco:</b> que siga igual que en 1956; las vías pecuarias, los caminos de hacia 1900 y los bordes de rambla; y los llanos y abanicos donde la rambla deja material.</li>
+<li><b>Relleno alto solo por liso:</b> baja la nota, pero menos que si además hay un escalón en la linde.</li>
+<li><b>No puntúan:</b> los nombres antiguos, las eras y casas antiguas, las calzadas romanas ni los yacimientos. Los nombres salen en el desglose solo como información.</li>
+<li><b>Nota 0:</b> zonas a evitar y lo que no es cultivo. El campo abandonado se queda con la mitad de puntos.</li>
 </ul>
-<p>Puntúa bajo cerca de <b>carreteras, pueblos, urbanizaciones e invernaderos</b> (latas y chapas), en pendientes fuertes y donde hay <b>relleno</b>. Dentro de las <b>zonas a evitar</b> de los documentos antiguos (molinos del expediente BIC, ventas y torres) puntúa cero.</p>
+<p>Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en las pruebas, dentro de una misma zona no separó bien los campos buenos de los malos.</p>
 <p><b>Toca cualquier sitio</b> con la capa encendida y te da la puntuación y el desglose de cada factor, el riesgo de relleno, el estado del campo por satélite y la distancia al yacimiento más cercano.</p>
-<figure><img src="img/e_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor.</figcaption></figure>
+<figure><img src="img/v50_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor, con la nota. Mira siempre también el veredicto: la nota puede ser buena y el veredicto no.</figcaption></figure>
 
 <h3 id="municipios">Qué hay en cada municipio</h3>
 <table>
@@ -461,7 +465,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zr_era.jpg" loading="lazy"><figcaption>Una posible era de 1956.</figcaption></figure>
 <figure><img src="img/zs_muertos.jpg" loading="lazy"><figcaption>Caminos muertos (morado fuerte) y caminos que siguen (morado claro), con una parada del camino.</figcaption></figure>
 <figure><img src="img/zt_militar.jpg" loading="lazy"><figcaption>Aviso naranja cerca de una batería de costa.</figcaption></figure>
-<p>El mapa de calor suma puntos por los caminos muertos, las paradas del camino y las ermitas, y resta junto a vertederos, minas y zonas militares. En los llanos de riada, los más bajos y planos (donde la rambla deja limo y entierra lo antiguo) puntúan menos que los que la riada lava. En el desglose del mapa de calor sale también lo antiguo que hay cerca (“Cerca: era de 1956 a 80 m…”).</p>
+<p>El mapa de calor resta junto a vertederos, minas y zonas militares. En el desglose del mapa de calor sale también lo antiguo que hay cerca (“Cerca: era de 1956 a 80 m…”).</p>
 
 <h3 id="cam56">Caminos principales de 1956 sin asfaltar</h3>
 <p>En 1956 casi no había latas, chapas ni plásticos. Un bancal pegado a un camino con mucho paso entonces, y con pocos coches y casas después, debería tener menos basura moderna. Esta capa los busca. Se enciende con el botón <kbd>Caminos</kbd> o en <kbd>Capas</kbd>.</p>
@@ -583,7 +587,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Con los números puestos, el contorno de cada bancal sale en amarillo.</li>
 <li>La última lista se queda guardada en el móvil: hazla en casa y ábrela en el campo sin cobertura.</li>
 </ul>
-<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 200 sitios de ocho listas de toda la zona, unos 9 de cada 10 eran tierra de cultivo clara; el resto, bancales abandonados, ladera o alguna granja: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El arado solo está medido cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
+<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 200 sitios de ocho listas de toda la zona, unos 9 de cada 10 eran tierra de cultivo clara; el resto, bancales abandonados, ladera o alguna granja: por eso conviene ver las fotos. El arado solo está medido cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
 <figure><img src="img/v44_todo.jpg" loading="lazy"><figcaption>La lista, con los rincones arriba.</figcaption></figure>
 <h3 id="paracampo">Guardar para el campo</h3>
 <p>Hazlo en casa, con wifi. <kbd>Guardarlos para el campo</kbd> está en <b>Los mejores con todo junto</b>, y <kbd>Guardar para el campo los que me faltan</kbd>, en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Baja la foto de hoy, la de 1956 y los datos de las fichas alrededor de cada sitio, unos 200 m con todo el detalle.</p>
@@ -595,7 +599,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="mejcalor">Del mapa de calor</h3>
 <p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
-<li>Cada uno lleva su puntuación, la distancia y el motivo: rambla, camino antiguo, nombres antiguos o poca basura moderna.</li>
+<li>Cada uno lleva su nota, la distancia y el motivo: rambla, camino antiguo o poca basura moderna. Salen los que son mejores que 85 de cada 100 campos.</li>
 <li><b>Ver</b> te lleva al sitio y abre su ficha con el veredicto.</li>
 <li>Quita solo lo que cae en tu zona roja, bienes protegidos, espacios naturales, documentos y prensa a evitar, donde el terreno subió desde 2009 y donde el relleno es de 70 o más.</li>
 <li>Si pone <b>sin dato de relleno</b>, ahí no se ha podido comprobar la tierra echada: míralo tú con 1956.</li>
@@ -626,7 +630,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>40 a 70</b>: dudoso. Un campo llano recién labrado puede dar este valor sin relleno.</li>
 <li><b>Menos de 40</b>: suelo original probable. Menos de 15, bancales con su relieve de siempre.</li>
 </ul>
-<p><b>Alto solo por liso:</b> si el número pasa de 70 pero no hay escalón en la linde ni el terreno subió entre 2009 y 2022, la ficha lo avisa. Puede ser un campo allanado sin tierra de fuera, o un relleno anterior a 2009: con el LiDAR no se distinguen. Pasa a menudo. El veredicto no cambia; míralo en <a href="#cambio">Fotos por años</a> y en el borde del campo. Solo en Cartagena, que es donde está medida la subida.</p>
+<p><b>Alto solo por liso:</b> si el número pasa de 70 pero no hay escalón en la linde ni el terreno subió entre 2009 y 2022, la ficha lo avisa. Puede ser un campo allanado sin tierra de fuera, o un relleno anterior a 2009: con el LiDAR no se distinguen. Pasa a menudo. El veredicto se queda en Dudoso en vez de Descartar, si no hay más pegas; míralo en <a href="#cambio">Fotos por años</a> y en el borde del campo. Solo en Cartagena, que es donde está medida la subida.</p>
 <p>Está medido en nueve municipios (<a href="#municipios">cuáles y qué falta</a>). En las huertas de riego a manta de Murcia, Lorca y Alhama, un naranja no quiere decir tierra echada.</p>
 <figure><img src="img/zzo_murcia.jpg" loading="lazy"><figcaption>Riesgo de relleno en Murcia. Sin color, relleno bajo o parcela sin medir: toca y te lo dice.</figcaption></figure>
 <h3 id="lidardif">Tierra echada o quitada desde 2009</h3>
@@ -716,18 +720,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
-<li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, es probable la tierra echada (relleno de 70 o más, o el terreno subió desde 2009), o se juntan varias dudas.</li>
-<li><b style="color:#f0a030">Dudoso</b>: ha cambiado mucho desde 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70 (salvo que los árboles sean los mismos que en 1956), es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
+<li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, es probable la tierra echada (relleno de 70 o más que no sea solo por liso, o el terreno subió desde 2009), o se juntan varias dudas.</li>
+<li><b style="color:#f0a030">Dudoso</b>: se ve muy distinto a 1956, el relleno es alto solo porque el campo está liso, hay mucha basura moderna probable, el relleno sale entre 40 y 70 (salvo que los árboles sean los mismos que en 1956), es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
 <li><b style="color:#6fbf5a">Bueno</b>: nada de lo anterior, o solo una pega pequeña.</li>
 </ul>
 <p><b>Cómo se suma.</b> Cada pega da puntos: de 0 a 1 sale Bueno, 2 o 3 Dudoso, y 4 o más Descartar.</p>
 <ul>
 <li><b>Descartar directo</b>: zona protegida o a evitar, relleno de 70 o más, o terreno que subió desde 2009.</li>
-<li><b>2 puntos</b>: relleno de 40 a 70, muy distinto de 1956, mucha basura moderna probable, le quitaron tierra, un trozo subió, o suelo casi siempre desnudo.</li>
-<li><b>1 punto</b>: algo de basura moderna probable, o algo distinto de 1956 (2 puntos fuera de Cartagena y La Unión).</li>
-<li><b>Nunca pasa de Dudoso</b>: sin tu archivo de yacimientos, si tu archivo no llega hasta ahí, en un espacio natural, o si falta el dato de relleno o el parecido con 1956.</li>
+<li><b>2 puntos</b>: relleno de 40 a 70, relleno de 70 o más solo por liso (sin escalón y sin subida desde 2009; solo en Cartagena, que es donde está medida la subida), mucha basura moderna probable, le quitaron tierra, un trozo subió, o suelo casi siempre desnudo.</li>
+<li><b>1 punto</b>: algo de basura moderna probable, o distinto de 1956, sea algo o mucho.</li>
+<li><b>Nunca pasa de Dudoso</b>: sin tu archivo de yacimientos, si tu archivo no llega hasta ahí, en un espacio natural, si se ve muy distinto a 1956 (o algo distinto, fuera de Cartagena y La Unión), con relleno alto solo por liso, o si falta el dato de relleno o el parecido con 1956.</li>
 </ul>
-<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Ha cambiado mucho desde 1956” puede ser solo otro cultivo: compruébalo con <kbd>Comparar</kbd>.</p>
+<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Se ve muy distinto a 1956” puede ser solo otro cultivo: compruébalo con <kbd>Comparar</kbd>.</p>
 <div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
 <figure><img src="img/zzk_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
 <h3>Permiso</h3>
@@ -841,7 +845,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/ly_lidar.jpg" loading="lazy"><figcaption>Bien: foto de hoy + relieve LiDAR. Saca escalones y taludes; mejor sola.</figcaption></figure>
 <figure><img src="img/ly_mucho.jpg" loading="lazy"><figcaption>Mal: todo encendido a la vez. No se sabe qué color es de qué capa.</figcaption></figure>
 <ol>
-<li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el motivo te dice si es por rambla, camino o nombre antiguo. Apunta 3 o 4 bancales. Otra forma de empezar es el botón <kbd>Caminos</kbd>: los bancales verdes junto a caminos principales de 1956.</li>
+<li><b>Encontrar candidatos (en casa, con wifi).</b> Solo <b>Mapa de calor</b> sobre la foto de hoy, o Menú → <b>Mejores zonas</b>. Toca las manchas rojas: el desglose te dice por qué puntúa. Apunta 3 o 4 bancales. Otra forma de empezar es el botón <kbd>Caminos</kbd>: los bancales verdes junto a caminos principales de 1956.</li>
 <li><b>Descartar relleno.</b> Apaga el calor y enciende <b>Riesgo de relleno</b>: fuera lo que pase de 70. Luego cámbiala por <b>Tierra echada o quitada desde 2009</b>: fuera lo amarillo, naranja o rojo que no sea balsa ni edificio. Si es un frutal, mira también <b>Frutales: mismos árboles</b>: el verde oscuro es la mejor señal. En los dudosos (40 a 70), abre la ficha y mira el índice, y comprueba con el <b>Relieve LiDAR</b> si la superficie está demasiado lisa o con escalón recto.</li>
 <li><b>Confirmar que está igual que en 1956.</b> Apaga el LiDAR. Con la <b>Lupa</b> o la <b>cortina</b>, compara 1956 con hoy, y la <b>Cronología</b> del bancal para ver si cambió en los 70, 80 o 90. Si las lindes y los árboles son los mismos, bien. Ahí mismo, <a href="#cambio">Entre qué años cambió</a> te dice dónde mirar.</li>
 <li><b>Buscar el “porqué” histórico.</b> Enciende solo las capas de <b>lo antiguo</b> que te interesen: caminos muertos en morado fuerte, casas y ventas desaparecidas, pozos, paradas y eras. Un bancal pegado a un camino muerto o a una casa que ya no está vale más que uno igual sin nada.</li>
