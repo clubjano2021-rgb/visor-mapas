@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 31 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 32 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#unbancal">Guardar un bancal con un toque</a>: tocas el mapa y la app dibuja sola el contorno.</li>
+<li><a href="#paracampo">Guardar para el campo</a>: con wifi, baja de una vez las fotos y los datos de los mejores sitios o de tus bancales.</li>
+<li><a href="#todo">Los mejores con todo junto</a> ya quita casi todos los bancales abandonados, y en el mapa enseña el contorno de cada uno.</li>
+<li>En Comparar, ya se puede tocar justo encima de la línea de la cortina para abrir la ficha.</li>
 <li><a href="#todo">Los mejores con todo junto</a>: una sola lista que suma todas las pistas, solo en tierras de cultivo y sin repetir los sitios donde ya has estado. También te dice en qué <b>rincones</b> hay varios juntos.</li>
 <li><a href="#prueba">Prueba de 15 minutos</a>: cuentas las señales buenas y la basura con dos botones grandes, y la app aprende.</li>
 <li><b>Fotos por años</b> al tocar cualquier sitio del mapa, sin tener que guardarlo antes.</li>
@@ -532,6 +536,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p><b>Para entrar en la lista</b> un sitio tiene que cumplir todo esto:</p>
 <ul>
 <li>Es tierra de cultivo en el SIGPAC de 2019. Los montes, eriales, caminos y ramblas se quitan.</li>
+<li>En la foto aérea no parece abandonado. La app lo ha mirado en los nueve municipios. En las pruebas reconoce unos 87 de cada 100 trozos de monte, y marca por error como mucho 4 de cada 100 de cultivo. Al tocar uno de esos en el mapa, la ficha lo avisa. La lista es más estricta y quita también los que le dejan dudas.</li>
 <li>El relleno está medido y sale por debajo de 40, o por debajo de 70 si los árboles son los mismos que en 1956.</li>
 <li>El veredicto no es Descartar y no está en ninguna zona a evitar.</li>
 <li>Está a 500 m o más de los yacimientos de tu archivo. Los yacimientos solo quitan: nunca dan puntos.</li>
@@ -553,10 +558,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Rincones</b>: arriba de la lista salen los sitios donde hay 3 o más a unos 600 m. Dejas el coche una vez y miras varios.</li>
 <li><kbd>Ver</kbd> te lleva al sitio. <kbd>Fotos</kbd> enseña ese punto desde 1929 hasta hoy: míralas siempre antes de ir.</li>
 <li><kbd>Poner los números en el mapa</kbd> los pinta todos. Con la tira de arriba vuelves a la lista o los quitas.</li>
+<li>Con los números puestos, el contorno de cada bancal sale en amarillo.</li>
 <li>La última lista se queda guardada en el móvil: hazla en casa y ábrela en el campo sin cobertura.</li>
 </ul>
-<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 75 sitios de tres listas, unos 6 de cada 7 eran bancales claros; el resto, bancales abandonados o ladera: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El camino de hacia 1900 y el arado solo están medidos cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
+<p>Los puntos los ha elegido la app y aún no están contrastados en el campo. Mirando en la foto aérea 175 sitios de siete listas de toda la zona, unos 9 de cada 10 eran tierra de cultivo clara; el resto, bancales abandonados, ladera, o naves y placas solares nuevas: por eso conviene ver las fotos. El mapa de calor y el veredicto siguen igual que antes. El camino de hacia 1900 y el arado solo están medidos cerca de Cartagena, y los árboles no están en todos los municipios: fuera de ahí las notas salen más bajas.</p>
 <figure><img src="img/v44_todo.jpg" loading="lazy"><figcaption>La lista, con los rincones arriba.</figcaption></figure>
+<h3 id="paracampo">Guardar para el campo</h3>
+<p>Hazlo en casa, con wifi. <kbd>Guardarlos para el campo</kbd> está en <b>Los mejores con todo junto</b>, y <kbd>Guardar para el campo los que me faltan</kbd>, en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Baja la foto de hoy, la de 1956 y los datos de las fichas alrededor de cada sitio, unos 200 m con todo el detalle.</p>
+<ul>
+<li>No cierres la app hasta que ponga <b>Guardado para el campo</b>. Si se queda a medias, pulsa otra vez.</li>
+<li>Fuera de esos sitios no habrá foto sin cobertura. Para guardar una zona entera, usa los <a href="#offline">sectores</a>.</li>
+<li>Se ve y se borra en Menú → <b>Mapas sin cobertura</b>.</li>
+</ul>
 <h3 id="mejcalor">Del mapa de calor</h3>
 <p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
@@ -673,6 +686,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ol><li>Toca las esquinas del bancal una a una (<kbd>Deshacer</kbd> quita la última, <kbd>Cancelar</kbd> lo deja).</li>
 <li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, uno de los 8 colores, estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
 <li><kbd>Guardar</kbd>. Tocándolo en el mapa vuelves a abrir su ficha para cambiar color o estado.</li></ol>
+<h3 id="unbancal">Guardar un bancal con un toque</h3>
+<p>Toca el bancal en el mapa y pulsa <kbd>Guardar este bancal</kbd>. El contorno sale solo, con su superficie y el veredicto de todo el bancal. Ponle nombre y color y pulsa <kbd>Guardar</kbd>. También está en <kbd>Marcar</kbd> y en <kbd>Mis sitios</kbd> → <b>Bancales</b>: ahí coge el de la cruz, o donde estás si llevas el GPS.</p>
+<p>El contorno es el del SIGPAC. En una prueba con 1.400 parcelas, la superficie cuadró en unas 95 de cada 100. A veces junta dos bancales vecinos o parte uno en dos: míralo en la foto y, si no cuadra, bórralo y dibújalo a mano. Funciona en los nueve municipios.</p>
+<figure><img src="img/v45_bancal.jpg" loading="lazy"><figcaption>Un bancal guardado con un toque.</figcaption></figure>
 <h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
