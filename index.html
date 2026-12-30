@@ -451,8 +451,8 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
 <section class="sheet" id="sNov50" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
-  <tr><td><b>Nota nueva</b></td><td>Hecha de nuevo con tus mejores bancales delante. Nota 80 quiere decir mejor que 80 de cada 100 campos. Un solo dato malo ya no la hunde</td></tr>
-  <tr><td><b>Lo que más pesa</b></td><td>Que no haya tierra echada y que haya poca basura moderna</td></tr>
+  <tr><td><b>Nota nueva</b></td><td>Hecha de nuevo comparando bancales buenos con sus vecinos malos. Nota 80 quiere decir mejor que 80 de cada 100 campos. Un solo dato malo ya no la hunde</td></tr>
+  <tr><td><b>Lo que más pesa</b></td><td>Por orden: que no haya tierra echada, que haya poca basura moderna, que se labre casi todos los años y que haya caminos antiguos cerca</td></tr>
   <tr><td><b>Menos «Descartar»</b></td><td>Un campo muy liso, o con otro cultivo que en 1956, sale Dudoso si no hay más pruebas</td></tr>
   </table>
   <p class="small">Si tenías zonas guardadas para ir sin cobertura, guárdalas otra vez: el mapa de calor es nuevo.</p>
@@ -701,7 +701,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
     <li>Entorno de carreteras, autovías y urbanizaciones posteriores.</li>
   </ol>
   <h3>Mapa de calor de parcelas prometedoras</h3>
-  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia. La nota va de 0 a 100 y dice de cuántos campos de cada 100 es mejor. Lo que más pesa es que no haya tierra echada y que haya poca basura moderna (carreteras, casas, invernaderos). Suman un poco los caminos antiguos, las vías pecuarias, las ramblas y que siga igual que en 1956. No cuentan los nombres antiguos, las calzadas romanas ni los yacimientos. Solo se pinta la tierra de cultivo que está en la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores. Toca el mapa con la capa activa para ver el desglose. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
+  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia. La nota va de 0 a 100 y dice de cuántos campos de cada 100 es mejor. Por orden de peso: que no haya tierra echada, que haya poca basura moderna (carreteras, casas, invernaderos), que se labre casi todos los años y que haya caminos antiguos o vías pecuarias cerca. Las ramblas y que siga igual que en 1956 cuentan muy poco. El labrado solo está medido cerca de Cartagena; fuera se pone la media. No cuentan los nombres antiguos, las calzadas romanas ni los yacimientos. Solo se pinta la tierra de cultivo que está en la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores. Toca el mapa con la capa activa para ver el desglose. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
   <h3>Comparar con más fechas</h3>
   <p>Si dudas, compara también con <b>OLISTAT 1997-98</b>, <b>PNOA 2004</b>, <b>2009</b> y <b>2013</b>: te dicen cuándo empezó el cambio. Una parcela que no cambia en ninguna fecha es la mejor candidata.</p>
   <h3>Cómo exportar tus yacimientos de Google My Maps</h3>
@@ -835,7 +835,7 @@ const OVERS=[
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
  {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=3',mz:15,minNZ:13,b:[[37.35,-2.04],[38.15,-0.65]],op:85,a:'Minutas © IGN · trazado propio'},
  {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=3',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
- {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=12',mz:14,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
+ {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=13',mz:14,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
  {id:'mtn25o',n:'MTN25 1ª edición encima',t:'xyz',u:WMTS('primera-edicion-mtn','mtn25-edicion1'),mz:19,op:50,blend:'multiply',a:A_IGN},
@@ -1676,7 +1676,7 @@ function tileUrls(maxZ){
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
   const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)urls.set(new URL(tpl(x,y),location.href).href,true)};
-  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=12`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=12`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=2`);add(14,(x,y)=>`tiles/cam19/14/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/uso/14/${x}/${y}.png?v=3`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
+  add(12,(x,y)=>`tiles/fac/a/12/${x}/${y}.png?v=13`);add(12,(x,y)=>`tiles/fac/b/12/${x}/${y}.png?v=13`);add(15,(x,y)=>`tiles/rellenof/15/${x}/${y}.png?v=6`);add(15,(x,y)=>`tiles/cam56f/15/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/cam56p/15/${x}/${y}.png?v=2`);add(14,(x,y)=>`tiles/cam19/14/${x}/${y}.png?v=1`);add(15,(x,y)=>`tiles/frutalesf/15/${x}/${y}.png?v=1`);add(14,(x,y)=>`tiles/uso/14/${x}/${y}.png?v=3`);add(14,(x,y)=>`tiles/aradof/14/${x}/${y}.png?v=1`);add(12,(x,y)=>`tiles/asfalto/12/${x}/${y}.json?v=1`);
   return{urls,names:names.filter(Boolean)};
 }
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
@@ -1843,7 +1843,7 @@ async function s2At(lat,lon){const p=L.CRS.EPSG3857.project(L.latLng(lat,lon)),r
 
 /* ---- por qué puntúa (mapa de calor) y mejores zonas ---- */
 const FAC_Z=12,facImg=new Map();
-function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>{facImg.delete(k);res(null)};im.src=`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=12`}));return facImg.get(k)}
+function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>{facImg.delete(k);res(null)};im.src=`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=13`}));return facImg.get(k)}
 async function facAt(lat,lon){const n=2**FAC_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy),px=Math.min(255,Math.floor((fx-x)*256)),py=Math.min(255,Math.floor((fy-y)*256));
   const [a,b]=await Promise.all([facTile('a',x,y),facTile('b',x,y)]);if(!a||!b)return null;
   const p=a.getImageData(px,py,1,1).data,q=b.getImageData(px,py,1,1).data;
@@ -2187,7 +2187,7 @@ $('bChronoC').onclick=()=>chronoOpen(editing.lat,editing.lon,null,'Cronología: 
 /* -- historial de arado (tiles/aradof/14: R=campañas*40+1, G=fracción desnudo, B=campañas verdes*50) -- */
 async function aradoAt(lat,lon){const n=2**14,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const g=await dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y);if(!g)return null;const d=g.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data;if(!d[0])return null;return{n:Math.round((d[0]-1)/40),bare:d[1]/255}}
-const aradoTxt=a=>!a?'':a.bare>.85?'<div class="small">Historial: casi siempre desnudo (camino, roca o construido)</div>':`<div class="small"><b>Historial de arado:</b> labrado ${a.n} de 5 campañas${a.n>=4?' (se labra casi todos los años: remueve y sube material)':a.n<=1?' (abandonado o sin labrar)':''}</div>`;
+const aradoTxt=a=>!a?'':a.bare>.85?'<div class="small">Historial: casi siempre desnudo (camino, roca o construido)</div>':`<div class="small"><b>Historial de arado:</b> labrado ${a.n} de 5 campañas${a.n>=4?' (se labra casi todos los años: remueve y sube material; suma en la nota)':a.n<=1?' (abandonado o sin labrar)':''}</div>`;
 /* -- aprender de tus hallazgos -- */
 const FK=[['p','parecido con 1956'],['t','basura moderna'],['r','ramblas y riadas'],['c','caminos antiguos'],['n','nombres antiguos']];
 async function learnFinds(){let fs=[];try{fs=await fAll()}catch(e){}fs=fs.filter(f=>f.lat&&!/Contemporánea reciente/.test(f.era||''));
@@ -2756,7 +2756,7 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
     const foto=(q,la,lo,z,r)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;U.set(wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options)),/^https:\/\/www\.ign\.es/.test(q.l._url))}};
     const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))U.set(abs(u),true)};
     for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r);
-      dato(la,lo,12,60,(x,y)=>[`tiles/fac/a/12/${x}/${y}.png?v=12`,`tiles/fac/b/12/${x}/${y}.png?v=12`,`tiles/asfalto/12/${x}/${y}.json?v=1`]);dato(la,lo,14,60,(x,y)=>[`tiles/uso/14/${x}/${y}.png?v=3`,`tiles/aradof/14/${x}/${y}.png?v=1`,`tiles/cam19/14/${x}/${y}.png?v=1`]);
+      dato(la,lo,12,60,(x,y)=>[`tiles/fac/a/12/${x}/${y}.png?v=13`,`tiles/fac/b/12/${x}/${y}.png?v=13`,`tiles/asfalto/12/${x}/${y}.json?v=1`]);dato(la,lo,14,60,(x,y)=>[`tiles/uso/14/${x}/${y}.png?v=3`,`tiles/aradof/14/${x}/${y}.png?v=1`,`tiles/cam19/14/${x}/${y}.png?v=1`]);
       dato(la,lo,15,r,(x,y)=>[`tiles/rellenof/15/${x}/${y}.png?v=6`,`tiles/cam56f/15/${x}/${y}.png?v=1`,`tiles/cam56p/15/${x}/${y}.png?v=2`,`tiles/frutalesf/15/${x}/${y}.png?v=1`]);dato(la,lo,16,r,(x,y)=>[`tiles/lidardif/16/${x}/${y}.png?v=1`])}
     try{await navigator.storage?.persist?.()}catch(e){}
     const c=await caches.open('sector-'+id),list=[...U],tot=list.length;let done=0,fail=0,bytes=0;

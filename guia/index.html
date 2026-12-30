@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 37 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 38 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -399,13 +399,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Enciéndelo con <kbd>Buscar</kbd>, o en Capas → <b>Mapa de calor: parcelas prometedoras</b>. Cubre <b>Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>.</p>
 <p><b>Qué quiere decir la nota.</b> Va de 0 a 100 y compara cada campo con toda la tierra de cultivo de esos municipios: 80 es mejor que 80 de cada 100 campos. Solo se pinta la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores.</p>
 <ul>
-<li><b>Lo que más pesa:</b> que no haya tierra echada (<a href="#relleno">relleno</a> bajo) y que haya <b>poca basura moderna</b>, lejos de carreteras, pueblos, urbanizaciones e invernaderos.</li>
-<li><b>Suma un poco:</b> que siga igual que en 1956; las vías pecuarias, los caminos de hacia 1900 y los bordes de rambla; y los llanos y abanicos donde la rambla deja material.</li>
+<li><b>1. Que no haya tierra echada.</b> Es lo que más pesa: <a href="#relleno">relleno</a> bajo.</li>
+<li><b>2. Poca basura moderna:</b> lejos de carreteras, pueblos, urbanizaciones e invernaderos.</li>
+<li><b>3. Que se labre casi todos los años</b> (3 de las 5 campañas miradas, o más). El arado sube a la superficie lo que hay debajo; en un campo sin labrar se queda enterrado. Solo está medido cerca de Cartagena: fuera se pone la media y no sube ni baja.</li>
+<li><b>4. Caminos de hacia 1900, vías pecuarias y bordes de rambla</b> cerca.</li>
+<li><b>Cuentan muy poco:</b> que siga igual que en 1956 y los llanos donde la rambla deja material.</li>
 <li><b>Relleno alto solo por liso:</b> baja la nota, pero menos que si además hay un escalón en la linde.</li>
 <li><b>No puntúan:</b> los nombres antiguos, las eras y casas antiguas, las calzadas romanas ni los yacimientos. Los nombres salen en el desglose solo como información.</li>
 <li><b>Nota 0:</b> zonas a evitar y lo que no es cultivo. El campo abandonado se queda con la mitad de puntos.</li>
 </ul>
-<p>Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en las pruebas, dentro de una misma zona no separó bien los campos buenos de los malos.</p>
+<p>Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en las pruebas, comparando bancales buenos con sus vecinos malos, en una zona los puso casi los primeros y en otra no los separó.</p>
 <p><b>Toca cualquier sitio</b> con la capa encendida y te da la puntuación y el desglose de cada factor, el riesgo de relleno, el estado del campo por satélite y la distancia al yacimiento más cercano.</p>
 <figure><img src="img/v50_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor, con la nota. Mira siempre también el veredicto: la nota puede ser buena y el veredicto no.</figcaption></figure>
 
