@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(lib/archivo-400.woff2) format('woff2')}@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(lib/archivo-600.woff2) format('woff2')}@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(lib/archivo-800.woff2) format('woff2')}</style>
 <style>
-:root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
+:root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-negra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'/%3E%3C/svg%3E");--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;position:fixed;inset:0;width:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
 #map{position:absolute;inset:0;background:#2b2620}
@@ -67,6 +67,10 @@ body.sun #vivo button{background:#fff;border-left:9px solid var(--c)}body.sun #v
 #alert.warn{background:#c77d14}
 #dragbar{position:absolute;z-index:1250;left:8px;right:8px;top:var(--tb);display:none;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px 10px}#dragbar span{flex:1;font-size:14px}
 .hy{filter:drop-shadow(0 0 1px #0a6cff) drop-shadow(0 0 1px #0a6cff) drop-shadow(0 0 1px #3fa9ff) saturate(3)}
+#negra{position:fixed;inset:0;z-index:3000;background:#000;color:#8d8577;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;padding:20px}
+#negra b{display:block;font-size:44px;line-height:1.15;color:#a89f8f}#negra #neTxt{font-size:18px;line-height:1.7;white-space:pre-line}#negra.mal #neTxt{color:#e5483b}
+#neOn{position:absolute;bottom:36px;width:112px;height:112px;border-radius:50%;border:2px solid #4a443b;background:conic-gradient(#8d8577 calc(var(--p,0)*1%),#000 0);color:#8d8577;font-size:15px;min-height:0;padding:0}#neOn i{position:absolute;inset:7px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-style:normal}
+body.ne #map{visibility:hidden}body.ne #alert{z-index:3001;top:24px}
 #trk{position:absolute;z-index:1000;left:8px;bottom:var(--bb);display:none;background:#1f3a1a;border:2px solid var(--ok);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
 .lbl{background:none;border:0}.lbl span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;font-size:13px}.lbl.big span{font-size:16px;font-weight:800}
 #nl-badge-frame{display:none!important}
@@ -157,7 +161,8 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
 <div id="alert" role="alert"></div>
 <div id="toast" role="status"></div>
 <div id="paintbar" role="toolbar" aria-label="Marcar a mano"><button data-tool="b">Pincel</button><button data-tool="p">Polígono</button><button data-tool="e">Goma</button><button data-tool="m">Mover</button><label class="small" for="pW">Ancho (m)</label><input id="pW" type="number" min="0.5" max="30" step="0.5" value="4"><button id="pClose" style="display:none">Cerrar</button><button id="pUndo">Deshacer</button><button class="acc" id="pDone">Listo</button><span id="pHint"></span></div>
-<div id="trk"></div>
+<div id="trk" role="button"></div>
+<div id="negra" aria-label="Pantalla negra"><div id="neCaja"><b id="neHora"></b><div id="neTxt"></div></div><button id="neOn"><i>Mantén<br>pulsado</i></button></div>
 <div id="measbar" role="toolbar" aria-label="Medir"><span id="measTxt"></span><button id="mUndo2">Deshacer</button><button id="mClear2">Empezar de nuevo</button><button class="acc" id="mDone2">Terminar</button></div>
 <div id="lanebar" role="toolbar" aria-label="Calles para barrer"><span id="laneTxt"></span><button id="laneNext">Saltar a la siguiente</button><button class="acc" id="laneEnd">Terminar calles</button></div>
 <div id="prebar" role="toolbar" aria-label="Guardar este bancal"><span id="pbTxt"></span><button id="pbNo" aria-label="Cancelar">✕</button><button class="acc" id="pbOk">Guardar</button><button id="pbFicha">Nombre y ficha</button><button id="pbMano">A mano</button></div>
@@ -243,7 +248,7 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sTodo" data-d="Relleno, basura, caminos de 1956, ramblas, árboles y arado, en una sola lista">Los mejores con todo junto</button></div>
   <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
   <h3>En el campo</h3>
-  <div class="tiles"><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" data-abre="sBal" data-d="Tus bancales buenos y malos, y qué decía la app">Cómo me ha ido</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
+  <div class="tiles"><button class="tile" data-negra data-d="Móvil en el bolsillo: siguen el GPS y los avisos">Pantalla negra</button><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" data-abre="sBal" data-d="Tus bancales buenos y malos, y qué decía la app">Cómo me ha ido</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
   <h3>Ayuda y ley</h3>
   <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGpsAyuda" data-d="Permisos, paso a paso">El GPS no se mueve</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
   <h3>Ajustes</h3>
@@ -454,6 +459,16 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov60" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Gasta menos batería</b></td><td>Con el GPS puesto el mapa ya no se redibuja sin parar. Avanza a pasos cortos</td></tr>
+  <tr><td><b>Pantalla negra</b></td><td>Menú → Pantalla negra. El GPS, la pasada y los avisos siguen; los toques en el bolsillo no hacen nada</td></tr>
+  <tr><td><b>Pasadas a salvo</b></td><td>Caben todas, y si el móvil cierra la app mientras grabas puedes seguir la misma</td></tr>
+  <tr><td><b>Zonas guardadas</b></td><td>Se ponen al día solas. Y la app abre en segundos con mala cobertura</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov59" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -721,6 +736,8 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <div class="row"><div><b id="tAccBig">GPS apagado</b><br><span class="small" id="tAccTxt">La precisión aparece al encender el GPS.</span></div></div>
   <div class="row"><button class="acc" id="tStart">Empezar pasada</button><button id="tPause">Pausa</button><button id="tStop">Terminar</button></div>
   <p class="small" id="tNow"></p>
+  <button data-negra class="ic" style="--i:var(--i-negra)">Pantalla negra (ahorra batería)</button>
+  <p class="small">Para llevar el móvil en el bolsillo o en la funda: la pantalla se queda en negro, el GPS sigue y los avisos de yacimientos siguen saltando y vibrando.</p>
   <div class="row"><label class="small" for="tW">Ancho del plato / barrido (m)</label><input id="tW" type="number" min="0.2" max="5" step="0.1" value="1"></div>
   <div class="row"><label class="small" for="tMax">Descartar puntos con error mayor de (m)</label><input id="tMax" type="number" min="0.3" max="30" step="0.1" value="3"></div>
   <h3>Marcar a mano lo ya revisado</h3>
@@ -956,10 +973,13 @@ const WMSOff=L.TileLayer.WMS.extend({getTileUrl(c){
   if(this.options.ex)return`${this._url}?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image`;
   const url=L.TileLayer.prototype.getTileUrl.call(this,c);
   return url+L.Util.getParamString(this.wmsParams,url,this.options.uppercase)+(this.options.uppercase?'&BBOX=':'&bbox=')+bbox;}});
+// capas propias: lo que no está en el índice no se pide
+const PropL=L.TileLayer.extend({getTileUrl(c){const u=L.TileLayer.prototype.getTileUrl.call(this,c);return hayT(u)?u:this.options.errorTileUrl},
+  createTile(c,done){if(TES)return L.TileLayer.prototype.createTile.call(this,c,done);const t=document.createElement('img');t.alt='';L.DomEvent.on(t,'load',L.Util.bind(this._tileOnLoad,this,done,t));L.DomEvent.on(t,'error',L.Util.bind(this._tileOnError,this,done,t));Promise.race([TESP,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(t.onload!==L.Util.falseFn)t.src=this.getTileUrl(c)});return t}});
 function mk(d,pane,op){
   const cors=/^https:\/\/(www\.ign\.es|servicios\.idee\.es|wmts-mapa-lidar\.idee\.es|iepnb\.gob\.es)\//.test(d.u); // estos servidores permiten guardar teselas en caché
   const o={pane,opacity:op??1,maxZoom:21,attribution:d.a||'',className:d.cls||'',updateWhenIdle:false,keepBuffer:3,crossOrigin:cors?'anonymous':undefined};
-  if(d.t==='xyz') return L.tileLayer(d.u,Object.assign(o,/^tiles\//.test(d.u)?{errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='}:{},{subdomains:d.s||'abc',maxNativeZoom:d.mz||19,minNativeZoom:d.minNZ||0},d.b?{bounds:L.latLngBounds(d.b)}:{}));
+  if(d.t==='xyz') return new (/^tiles\//.test(d.u)?PropL:L.TileLayer)(d.u,Object.assign(o,/^tiles\//.test(d.u)?{errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='}:{},{subdomains:d.s||'abc',maxNativeZoom:d.mz||19,minNativeZoom:d.minNZ||0},d.b?{bounds:L.latLngBounds(d.b)}:{}));
   return new WMSOff(d.u,Object.assign(o,{lid:d.id,ex:d.ex,okey:d.u+'|'+d.l,layers:d.l,format:d.f||'image/jpeg',transparent:!!d.tr,version:d.v||'1.3.0',tileSize:512,maxNativeZoom:20,styles:''}));
 }
 
@@ -1314,7 +1334,10 @@ function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;gpsVe=Date.now();gpsMal='';
     pintaYo();
     calcRumbo(p);
     // el mapa avanza contigo y respeta el zoom que pongas; solo se acerca solo al encender el GPS
-    if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else map.panTo(last,{animate:true,duration:Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)),easeLinearity:1})}
+    if(follow&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom&&!negra){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else{
+      // mover el mapa es lo que más batería gasta: parado o casi, el mapa se queda quieto; a pie da pasos cortos; en coche, seguido
+      const q=map.latLngToContainerPoint(last),z=map.getSize(),d=Math.hypot(q.x-z.x/2,q.y-z.y/2);
+      if(d>8&&!negra)map.panTo(last,{animate:true,duration:d>25?Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)):.25,easeLinearity:1})}}
     fixT=p.timestamp;sigoUI();
     vivo();
     checkProx();if(typeof zMunGps==='function')zMunGps();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
@@ -1327,7 +1350,7 @@ const GPSD={permiso:'<b>Falta el permiso de ubicación.</b> El móvil no deja qu
   senal:'<b>No llega la posición.</b> Puede ser que la ubicación del móvil esté apagada (paso 1) o que estés bajo techo. Sal a cielo abierto y espera medio minuto.',
   aprox:'<b>Solo llega una ubicación aproximada.</b> Por eso el punto no se mueve contigo. Enciende la ubicación precisa: pasos 2 y 3.',
   ok:'<b>El GPS está funcionando.</b> Si el mapa no te sigue, pulsa <b>Centrar</b>, abajo a la izquierda.',nada:'Pulsa Probar otra vez y te digo qué falla.'};
-function gpsAyuda(k){$('gpsHost').textContent=location.hostname;$('gpsDiag').innerHTML=GPSD[k]||GPSD.nada;openSheet('sGps')}
+function gpsAyuda(k){neSale();$('gpsHost').textContent=location.hostname;$('gpsDiag').innerHTML=GPSD[k]||GPSD.nada;openSheet('sGps')}
 function gpsEstado(){const t=Date.now();if(!gpsOn)return'';const q=t-(gpsVe||gpsT0);
   if(!gpsVe)return gpsMal||q>20000?'senal':'';if(q>30000)return'senal';if(lastAcc>=500&&t-gpsT0>15000)return'aprox';if(lastAcc>60&&t-gpsT0>15000)return'floja';return''}
 // tira fija bajo los botones: solo sale cuando algo falla o el mapa se ha quedado atrás
@@ -1426,9 +1449,21 @@ $('bGo').onclick=()=>{
 /* ---- riesgo de relleno (índice LiDAR del PC: tiles/rellenof/15, R=índice, G=lisura, B=salto de cota) ---- */
 const REL_Z=15,relImg=new Map();
 // 404 = tesela vacía y se recuerda; un corte de red se reintenta una vez y no se recuerda, para que la siguiente consulta la vuelva a pedir
-function dataTile(path,k){if(relImg.has(k)){const v=relImg.get(k);relImg.delete(k);relImg.set(k,v)}else{while(relImg.size>=360)relImg.delete(relImg.keys().next().value);const pide=async()=>{const r=await fetch(path,{signal:AbortSignal.timeout(12000)});if(r.status===404)return null;if(!r.ok)throw 0;
+// teselas.json dice qué teselas propias existen: sin él, buscar a 10 km pedía cientos que no hay y el servidor cortaba el paso (429)
+let TES=null;const tesC={},TESP=fetch('teselas.json').then(r=>r.ok?r.json():null).then(j=>{TES=j},()=>{});
+function hayT(u){if(!TES)return true;const m=/(?:^|\/)tiles\/([a-z0-9]+(?:\/[ab])?)\/(\d+)\/(\d+)\/(\d+)\./.exec(u);if(!m||!TES[m[1]])return true;const e=TES[m[1]][m[2]];if(!e)return false;
+  const k=m[1]+m[2],C=tesC[k]||(tesC[k]=e[2].split(';').map(c=>c?c.split(',').map(r=>{const [a,b]=r.split('-');return[parseInt(a,36),parseInt(b||a,36)]}):[])),y=+m[4]-e[1];return(C[m[3]-e[0]]||[]).some(r=>y>=r[0]&&y<=r[1])}
+// como mucho 16 a la vez: el límite de 12 s cuenta desde que sale la petición, no desde que entra en la cola
+const colaQ=[];let colaN=0,colaT=0,datFallos=0;
+function colaVa(){while(colaN<16&&colaQ.length){colaN++;const [f,ok,ko]=colaQ.shift(),d=Math.max(0,colaT-Date.now());(d?new Promise(r=>setTimeout(r,d)):Promise.resolve()).then(f).then(ok,ko).finally(()=>{colaN--;colaVa()})}}
+const enCola=f=>new Promise((ok,ko)=>{colaQ.push([f,ok,ko]);colaVa()});
+const sinT=new Set(); // no existen: no es un fallo ni hay que volver a pedirlas
+async function pideT(path,k){await Promise.race([TESP,new Promise(r=>setTimeout(r,4000))]);if(!hayT(path)){sinT.add(k);return null}
+  const f=async()=>{const r=await fetch(path,{signal:AbortSignal.timeout(12000)});if(r.status===404){sinT.add(k);return null}if(r.status===429)colaT=Date.now()+5000;if(!r.ok)throw 0;
     const im=await createImageBitmap(await r.blob()),c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);return g};
-  relImg.set(k,pide().catch(()=>new Promise(r=>setTimeout(r,600)).then(pide)).catch(()=>{relImg.delete(k);return null}))}return relImg.get(k)}
+  return enCola(f).catch(()=>new Promise(r=>setTimeout(r,600)).then(()=>enCola(f))).catch(e=>{datFallos++;throw e})}
+function dataTile(path,k){if(sinT.has(k))return Promise.resolve(null);if(relImg.has(k)){const v=relImg.get(k);relImg.delete(k);relImg.set(k,v)}else{while(relImg.size>=360)relImg.delete(relImg.keys().next().value);
+  relImg.set(k,pideT(path,k).then(g=>{if(!g)relImg.delete(k);return g},()=>{relImg.delete(k);return null}))}return relImg.get(k)}
 async function relAt(lat,lon){const n=2**REL_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const g=await dataTile(`tiles/rellenof/${REL_Z}/${x}/${y}.png?v=6`,x+'/'+y);if(!g)return null;
   // media de 5x5 píxeles (~25 m) para no depender de un solo píxel
@@ -1494,7 +1529,7 @@ function cam56Text(v,siempre){if(!v)return siempre?'<div class="small">Caminos d
 // lista calculada en el móvil: bancales de las teselas de alrededor, sin los que caen en zona protegida, con relleno o con veredicto Descartar
 async function cam56List(lat,lon,km=5,pis=0){await Promise.all([zLoad(),t73Load(),prLoad(),docsLoad(),antLoad()]);const n=2**15,cx=Math.floor((lon+180)/360*n),cy=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n),J=[],out=[],T=Math.ceil(km*1.04);let fallos=0;
   for(let dx=-T;dx<=T;dx++)for(let dy=-T;dy<=T;dy++)J.push([cx+dx,cy+dy]);
-  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g){if(!relImg.has('cm'+x+'/'+y))fallos++;return}const pg=await cam56P(x,y),PD=pg&&pg.getImageData(0,0,256,256).data;if(!pg&&!relImg.has('cp'+x+'/'+y))fallos++;const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
+  await Promise.all(J.map(async([x,y])=>{const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g){if(!sinT.has('cm'+x+'/'+y))fallos++;return}const pg=await cam56P(x,y),PD=pg&&pg.getImageData(0,0,256,256).data;if(!pg&&!sinT.has('cp'+x+'/'+y))fallos++;const D=g.getImageData(0,0,256,256).data,S=new Uint8Array(65536),k=i=>D[i*4]<<16|D[i*4+1]<<8|D[i*4+2];
     for(let i=0;i<65536;i++){if(S[i]||!D[i*4])continue;const c=k(i),q=[i];S[i]=1;let sx=0,sy=0;for(let j=0;j<q.length;j++){const p=q[j],a=p&255,b=p>>8;sx+=a;sy+=b;for(const w of[a?p-1:-1,a<255?p+1:-1,b?p-256:-1,b<255?p+256:-1])if(w>=0&&!S[w]&&D[w*4]&&k(w)===c){S[w]=1;q.push(w)}}
       if(q.length<60)continue;sx/=q.length;sy/=q.length;let bp=q[0],bd=1e9;for(const p of q){const e=((p&255)-sx)**2+((p>>8)-sy)**2;if(e<bd){bd=e;bp=p}}
       const gx=x+((bp&255)+.5)/256,gy=y+((bp>>8)+.5)/256;out.push({lat:Math.atan(Math.sinh(Math.PI-2*Math.PI*gy/n))*180/Math.PI,lon:gx/n*360-180,...cam56V([c>>16,c>>8&255,c&255],PD&&PD.subarray(bp*4,bp*4+3))})}}));
@@ -1582,7 +1617,7 @@ $('bSit').onclick=()=>openSheet('sSit');
 // botón atrás del móvil: cierra la pantalla abierta (o vuelve a la anterior) en vez de salir de la app
 const nivel=()=>(history.state&&history.state.bdm)||0;
 function atras(n){while(nivel()<n)history.pushState({bdm:nivel()+1},'')}
-window.addEventListener('popstate',()=>{const s=document.querySelector('.sheet.open');if(s){if(s.dataset.back&&nivel()>0)volver();else closeSheets()}else if(nivel()>0)history.back()});
+window.addEventListener('popstate',()=>{if(negra){atras(1);return}const s=document.querySelector('.sheet.open');if(s){if(s.dataset.back&&nivel()>0)volver();else closeSheets()}else if(nivel()>0)history.back()});
 // alto real de las barras: avisos y fichas se colocan entre ellas
 const tbH=()=>$('topbox').getBoundingClientRect().bottom+8,bbH=()=>innerHeight-$('bar').getBoundingClientRect().top+8;
 {const f=()=>{const d=document.documentElement.style;d.setProperty('--tb',tbH()+'px');d.setProperty('--bb',bbH()+'px')};const ro=new ResizeObserver(f);ro.observe($('topbox'));ro.observe($('bar'));addEventListener('resize',f);f()}
@@ -1609,7 +1644,7 @@ async function tCarga(){const v=load('tracks',[]);try{
   }catch(e){tLS=true;tracks=v.length?v:tracks}
   renderTracks();if(document.querySelector('#sTrack.open'))renderTrackList();cortada()}
 let tracks=[];  // [{id,n,t,w,on,segs:[[[lat,lon,acc],...]]}]
-let recL=null,rec=null,paused=false,lastPt=null,lastT=0,wake=null;
+let negra=false,recL=null,rec=null,paused=false,lastPt=null,lastT=0,wake=null;
 st.tW=st.tW||1;st.tMax=st.tMax||3;$('tW').value=st.tW;$('tMax').value=st.tMax;
 $('tW').onchange=e=>{st.tW=Math.max(.2,+e.target.value||1);persist();if(rec){rec.w=st.tW}renderTracks()};
 $('tMax').onchange=e=>{st.tMax=Math.max(.3,+e.target.value||3);persist()};
@@ -1652,7 +1687,7 @@ function trackPoint(p){
   }
   rec.segs[rec.segs.length-1].push(pt);lastPt=pt;lastT=p.timestamp;
   if(++recN%5===0)saveRec();
-  const sg=rec.segs[rec.segs.length-1];recL&&recL.sg===sg?recL.l.addLatLng([pt[0],pt[1]]):renderTracks(); // solo se alarga la línea: redibujar todo en cada punto gastaba batería
+  const sg=rec.segs[rec.segs.length-1];if(negra)return;recL&&recL.sg===sg?recL.l.addLatLng([pt[0],pt[1]]):renderTracks(); // solo se alarga la línea: redibujar todo en cada punto gastaba batería
 }
 let recN=0;function saveRec(){const i=tracks.findIndex(t=>t.id===rec.id);rec.t1=Date.now();i>=0?tracks[i]=rec:tracks.push(rec);tPon(rec)}
 // si la app se oculta o se cierra, se guarda lo que haya
@@ -1685,6 +1720,22 @@ function renderTrackList(){
 }
 $('bTrack').onclick=()=>{openSheet('sTrack');showAcc();renderTrackList();$('tStart').textContent=rec?(paused?'Seguir':'Grabando…'):'Empezar pasada'};
 setInterval(()=>{if(rec)showAcc()},30000);
+/* ---- pantalla negra: el GPS y los avisos siguen, el mapa no se pinta y los toques del bolsillo no hacen nada ---- */
+let neT=null,neP=null,neMal=false;
+function neYac(){if(!last||!sites.length)return sites.length?'':'\nSin archivo de yacimientos: no puede avisarte de ellos';const n=nearest(last[0],last[1]);return n?`\nYacimiento más cercano: ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1).replace('.',',')+' km'}`:''}
+function nePinta(){if(!negra)return;const d=new Date(),k=gpsEstado(),mal=!gpsOn||k==='senal'||k==='aprox';$('neHora').textContent=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  $('neTxt').textContent=(mal?'SIN GPS: ahora no hay avisos':!gpsVe?'Buscando señal GPS…':`GPS ±${Math.round(lastAcc)} m`)+(rec?`\n${paused?'Pasada en pausa':'Grabando la pasada'} · ${dur({t:rec.t})}`:'')+(gpsVe&&!mal?neYac():'');
+  $('negra').classList.toggle('mal',mal);if(mal&&!neMal)try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}neMal=mal;
+  const m=d.getMinutes();$('neCaja').style.transform=`translate(${m%5*8-16}px,${m%7*14-120}px)`} // se mueve para no marcar la pantalla
+function neEntra(){if(!gpsOn&&!gpsStart())return;closeSheets();vivoOff();negra=true;neMal=false;document.body.classList.add('ne');$('negra').style.display='flex';syncLock();nePinta();clearInterval(neT);neT=setInterval(nePinta,5000);
+  try{const q=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});q&&q.catch(()=>{})}catch(e){}}
+function neSale(){if(!negra)return;negra=false;clearInterval(neT);document.body.classList.remove('ne');$('negra').style.display='none';try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}
+  map.invalidateSize();if(gpsOn&&last&&follow)map.setView(last,map.getZoom(),{animate:false});renderTracks();sigoUI();gpsEst()}
+{const b=$('neOn'),fin=()=>{cancelAnimationFrame(neP);neP=null;b.style.setProperty('--p',0)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();fin();const t=performance.now(),f=()=>{const q=(performance.now()-t)/12;if(q>=100){fin();neSale();return}b.style.setProperty('--p',q);neP=requestAnimationFrame(f)};neP=requestAnimationFrame(f)});
+  for(const k of ['pointerup','pointercancel','pointerleave'])b.addEventListener(k,fin);b.addEventListener('contextmenu',e=>e.preventDefault())}
+document.querySelectorAll('[data-negra]').forEach(b=>b.onclick=neEntra);$('trk').onclick=()=>$('bTrack').click();
+
 /* ---- marcado a mano (bancal revisado) ---- */
 let marks=load('marks',[]);   // [{id,k:'b'|'e'|'p',w,pts:[[lat,lon],...]}] en orden; 'e' = goma
 st.mW=st.mW||4;st.mOn=st.mOn!==false;
@@ -1794,12 +1845,12 @@ function tileUrls(maxZ){
         const c=L.point(x,y);c.z=z;
         if(o.bounds&&!o.bounds.intersects(l._tileCoordsToBounds(c)))continue;
         const u=isW?l.getTileUrl(c):L.Util.template(l._url,L.Util.extend({x,y,z,s:l._getSubdomain(c),r:''},o));
-        urls.set(new URL(u,location.href).href,cors);
+        if(!hayT(u))continue;urls.set(new URL(u,location.href).href,cors);
       }
     }
   }
   // datos para "por qué puntúa" y relleno, aunque no estén en pantalla
-  const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)for(const u of tpl(x,y))urls.set(new URL(u,location.href).href,true)};
+  const add=(z,tpl)=>{const nw=map.project(b.getNorthWest(),z).divideBy(256).floor(),se=map.project(b.getSouthEast(),z).divideBy(256).floor();for(let x=nw.x;x<=se.x;x++)for(let y=nw.y;y<=se.y;y++)for(const u of tpl(x,y))if(hayT(u))urls.set(new URL(u,location.href).href,true)};
   for(const z of [12,14,15,16])add(z,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)));
   return{urls,names:names.filter(Boolean)};
 }
@@ -1837,14 +1888,14 @@ $('bDl').onclick=async()=>{
 };
 // al salir una versión con datos nuevos, los sectores guardados se ponen al día solos: solo las teselas de la app, no las fotos
 let sectBusy=false;
-async function sectAlDia(){const V=JSON.stringify([DATOS,PINTA]);if(sectBusy||dlRun||guaRun||!sectors.length||!('caches'in window)||!navigator.onLine||load('sectV','')===V)return;
+async function sectAlDia(){await TESP;const V=JSON.stringify([DATOS,PINTA]);if(sectBusy||dlRun||guaRun||!sectors.length||!('caches'in window)||!navigator.onLine||load('sectV','')===V)return;
   sectBusy=true;let nuevas=0,mal=0;try{for(const s of [...sectors]){const n='sector-'+s.id;if(!await caches.has(n))continue;const c=await caches.open(n),K=(await c.keys()).map(k=>k.url),hay=new Set(K),Q=new Map(),A={};
       for(const u of K){const m=u.startsWith(location.origin)&&u.match(/\/tiles\/([a-z0-9]+(?:\/[ab])?)\/(\d+)\/(\d+)\/(\d+)\.(\w+)(?:\?v=(\d+))?$/);if(!m)continue;const [,f,z,x,y,e,v]=m;
         if(DATOS[z]&&DATOS[z].some(d=>d.split(':')[0]===f)){(A[z]=A[z]||new Set()).add(x+'/'+y);const w=DATOS[z].find(d=>d.split(':')[0]===f).split(':')[1];if(v!==w)Q.set(u,new URL(datoU(DATOS[z].find(d=>d.split(':')[0]===f),z,x,y),location.href).href)}
         else if(PINTA[f]&&+v!==PINTA[f])Q.set(u,u.replace(/\?v=\d+$/,'?v='+PINTA[f]))}
-      const J=[...Q].map(([a,b])=>[b,a]),ya=new Set(J.map(j=>j[0]));for(const z in A)for(const k of A[z])for(const f of DATOS[z]){const u=new URL(datoU(f,z,...k.split('/')),location.href).href;if(!hay.has(u)&&!ya.has(u))J.push([u,null])}
+      const J=[...Q].map(([a,b])=>[b,a]),ya=new Set(J.map(j=>j[0]));for(const z in A)for(const k of A[z])for(const f of DATOS[z]){const u=new URL(datoU(f,z,...k.split('/')),location.href).href;if(!hay.has(u)&&!ya.has(u)&&hayT(u))J.push([u,null])}
       const w=async()=>{while(J.length){const [u,a]=J.pop();try{if(!hay.has(u)){const r=await fetch(u);if(!r.ok&&r.status!==404)throw 0;await c.put(u,r);nuevas++}if(a)await c.delete(a)}catch(e){mal++}}};await Promise.all([w(),w(),w(),w()])}
-    if(!mal)save('sectV',V);if(nuevas&&!mal){relImg.clear();toast('He puesto al día los datos de tus zonas guardadas')}}catch(e){}finally{sectBusy=false}}
+    if(!mal)save('sectV',V);if(nuevas&&!mal){relImg.clear();facImg.clear();toast('He puesto al día los datos de tus zonas guardadas')}}catch(e){}finally{sectBusy=false}}
 setTimeout(sectAlDia,12000);window.addEventListener('online',()=>setTimeout(sectAlDia,5000));
 $('dlZ').onchange=()=>{dlPlan=null;$('bDl').textContent='Calcular descarga';$('dlInfo').textContent=''};
 map.on('moveend',()=>{if(dlPlan&&!dlRun){dlPlan=null;$('bDl').textContent='Calcular descarga';$('dlInfo').textContent='Has movido el mapa: vuelve a calcular.'}});
@@ -1980,7 +2031,7 @@ async function s2At(lat,lon){const p=L.CRS.EPSG3857.project(L.latLng(lat,lon)),r
 
 /* ---- por qué puntúa (mapa de calor) y mejores zonas ---- */
 const FAC_Z=12,facImg=new Map();
-function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g)};im.onerror=()=>{facImg.delete(k);res(null)};im.src=`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=16`}));return facImg.get(k)}
+function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,pideT(`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=16`,'fac'+k).catch(()=>{facImg.delete(k);return null}));return facImg.get(k)}
 async function facAt(lat,lon){const n=2**FAC_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy),px=Math.min(255,Math.floor((fx-x)*256)),py=Math.min(255,Math.floor((fy-y)*256));
   const [a,b]=await Promise.all([facTile('a',x,y),facTile('b',x,y)]);if(!a||!b)return null;
   const p=a.getImageData(px,py,1,1).data,q=b.getImageData(px,py,1,1).data;
@@ -2107,7 +2158,7 @@ async function verTap(ll){const [v,u,c5,ab,c9,rl]=await Promise.all([veredicto(c
 // por donde pasas: a los dos lados si vas en marcha, o donde estás si vas parado
 let vivoP=null,vivoT=0,vivoN=0;
 function vivoOff(){vivoN++;vivoP=null;$('vivo').style.display='none'}
-async function vivo(){const el=$('vivo');if(!gpsOn||lastAcc>100||rec||ocupado()||st.mode==='fundido'||tmOn||$('lanebar').style.display==='flex'){vivoOff();return}
+async function vivo(){const el=$('vivo');if(!gpsOn||negra||lastAcc>100||rec||ocupado()||st.mode==='fundido'||tmOn||$('lanebar').style.display==='flex'){vivoOff();return}
   const t=Date.now();if(vivoP&&(t-vivoT<2000||Math.hypot(...toXY(last[0],last[1],vivoP[0],vivoP[1]))<15))return;vivoP=last;vivoT=t;const id=++vivoN,[la,lo]=last;
   const lado=s=>{const a=rumbo+s*Math.PI/2;return[la+60*Math.cos(a)/110574,lo+60*Math.sin(a)/(111320*Math.cos(la*Math.PI/180))]},P=rumbo===null?[['Aquí',last]]:[['A tu izquierda',lado(-1)],['A tu derecha',lado(1)]];
   const V=await Promise.all(P.map(q=>veredicto(cercaDe(...q[1]))));if(id!==vivoN||!gpsOn)return;
@@ -2810,9 +2861,9 @@ let antIdx=null;const ANTC=[['eras','posible era de 1956'],['casas','casa de map
 async function antRej(){if(antIdx)return antIdx;const d=await antLoad();if(!d)return null;const g={};for(const [k] of ANTC)for(const p of d[k]||[]){const c=Math.floor(p[0]*200)+'/'+Math.floor(p[1]*200);(g[c]=g[c]||[]).push([k,p])}return antIdx=g}
 function antCerca(la,lo){if(!antIdx)return[];const m={},y=Math.floor(la*200),x=Math.floor(lo*200);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const [k,p] of antIdx[(y+i)+'/'+(x+j)]||[]){const d=Math.hypot(...toXY(p[0],p[1],la,lo));if(d<=250&&!(m[k]<=d))m[k]=d}
   return ANTC.filter(([k])=>k in m).map(([k,n])=>n+' a '+Math.round(m[k])+' m')}
-async function todoBusca(o,km,saltar,era,cm,peq,tie){await cargaAvisos();const ant=await antRej();if(era&&!ant){toast('No se han podido cargar las eras y casas antiguas. Prueba con conexión.');return{t:Date.now(),o,km,l:[],hay:0,vis:0}}const R=km*1000,dy=R/110574,dx=R/(111320*Math.cos(o.lat*Math.PI/180)),b=[o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx],f=await lector(b,['a','b','c5','cp','us','c9','an','ti']);
+async function todoBusca(o,km,saltar,era,cm,peq,tie){await cargaAvisos();const ant=await antRej();if(era&&!ant){toast('No se han podido cargar las eras y casas antiguas. Prueba con conexión.');return{t:Date.now(),o,km,l:[],hay:0,vis:0}}const fa0=datFallos,R=km*1000,dy=R/110574,dx=R/(111320*Math.cos(o.lat*Math.PI/180)),b=[o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx],f=await lector(b,['a','b','c5','cp','us','c9','an','ti']);
   // tiles/uso (SIGPAC 2019): rojo = cultivo, azul = monte, pasto, camino, casa, agua o algo construido después. Verde = cultivo que en la foto parece abandonado. El centro y cuatro de cinco puntos tienen que ser rojos
-  let sinUso=0;const cult=(la,lo)=>{let n=0,i=0;for(const p of cercaDe(la,lo)){const u=f('us',...p);if(!u){sinUso++;return false}if(!i++&&!(u[0]>100))return false;n+=u[0]>100}return n>=4};
+  const cult=(la,lo)=>{let n=0,i=0;for(const p of cercaDe(la,lo)){const u=f('us',...p);if(!u)return false;if(!i++&&!(u[0]>100))return false;n+=u[0]>100}return n>=4};
   const visto=saltar?yaVisto():()=>false,[x0,y0]=XY(b[2],b[1],12),[x1,y1]=XY(b[0],b[3],12),C=[];let vis=0,hay=0;
   let tt=performance.now();for(let y=Math.floor(y0*256);y<=y1*256;y++){if(performance.now()-tt>40){await new Promise(r=>setTimeout(r));tt=performance.now()}for(let x=Math.floor(x0*256);x<=x1*256;x++){const [la,lo]=LL((x+.5)/256,(y+.5)/256,12),d=Math.hypot(...toXY(la,lo,o.lat,o.lon));if(d>R)continue;const A=f('a',la,lo),B=A&&f('b',la,lo);if(!B)continue;hay++;const v=facDe(A,B);if(v.s<=.3||v.t>=.66||!cult(la,lo))continue;
     let c=f('c5',la,lo);if(c&&!c[0])c=null;const q=c?cam56Q(f('cp',la,lo)):{},k=c19De(f('c9',la,lo)),aw=(z=>z?z[0]:0)(f('an',la,lo)),ti=(z=>z?z[0]:0)(f('ti',la,lo)),n=todoPt(v,c,q,null,k,aw,ti).n;if(n<4||tie&&!(ti&&ti<=TIERRA[0])||peq&&!(aw>=15&&aw<=ANCHO[0])||era&&!antCerca(la,lo).length||cm&&!(k&&k.m!==null&&k.m<=80||c&&c[2]>=100))continue;C.push({lat:la,lon:lo,v,c,q,d,k,aw,ti,o:n+Math.min(1,v.s*learnAdj(v))*.9})}}
@@ -2823,7 +2874,7 @@ async function todoBusca(o,km,saltar,era,cm,peq,tie){await cargaAvisos();const a
       const w=await veredicto(cercaDe(c.lat,c.lon));if(w.r==='Descartar')return;const t=todoPt(c.v,c.c,c.q,{rel:r.i,fijo,ar:ar&&ar.bare<=.85&&ar.n>=3?ar.n:0},c.k,c.aw,c.ti);
       out.push({lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6),an:[...(ant?antCerca(c.lat,c.lon):[]),...(c.c&&c.c[2]<100&&c.k&&c.k.m!==null?['camino de hacia 1900 que ya no existe, '+c19Dist(c.k.m)]:[])],n:t.n,w:t.w,r:w.r,ojo:w.duda.slice(0,3),o:t.n+(w.r==='Bueno'?1.5:0)+Math.min(1,c.v.s*learnAdj(c.v))*.9-c.d/R*.3})}))}
   const l=out.sort((a,b)=>b.o-a.o).slice(0,25);await Promise.all(l.map(async t=>{const a=await asfAt(t.lat,t.lon);t.as=a?a.lejos?-1:Math.round(a.d):null}));
-  return{t:Date.now(),o,km,l,hay,vis,inc:sinUso>0||undefined}}
+  return{t:Date.now(),o,km,l,hay,vis,inc:datFallos>fa0||undefined}}
 // rincones: grupos de 3 o más de la lista a menos de 600 m de uno de ellos
 function todoGrupos(l){const G=[],us=new Set();while(G.length<4){let m=null;l.forEach((t,i)=>{if(us.has(i))return;const g=l.map((q,j)=>j).filter(j=>!us.has(j)&&Math.hypot(...toXY(l[j].lat,l[j].lon,t.lat,t.lon))<=600);if(g.length>=3&&(!m||g.length>m.length))m=g});if(!m)break;m.forEach(j=>us.add(j));G.push(m)}return G}
 const encaja=(P,z)=>{follow=false;closeSheets();map.closePopup();map.fitBounds(P.map(t=>[t.lat,t.lon]),{paddingTopLeft:[40,tbH()+30],paddingBottomRight:[70,bbH()+30],maxZoom:z})};
@@ -2899,7 +2950,7 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
   try{const cap=i=>{const d=allBases().find(b=>b.id===i);if(!d)return null;const l=mk({...d},'before');l.setOpacity(0);l.addTo(map);map.removeLayer(l);l._map=map;return{l,d}};
     const hoy=cap('pnoa'),ant=cap('carm56'),caja=(la,lo,r)=>[la+r/110574,lo-r/(111320*Math.cos(la*Math.PI/180)),la-r/110574,lo+r/(111320*Math.cos(la*Math.PI/180))];
     const foto=(q,la,lo,z,r)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;U.set(wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options)),/^https:\/\/www\.ign\.es/.test(q.l._url))}};
-    const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))U.set(abs(u),true)};
+    const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))if(hayT(u))U.set(abs(u),true)};
     for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r);
       for(const z of [12,14,15,16])dato(la,lo,z,z<15?60:r,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)))}
     try{await navigator.storage?.persist?.()}catch(e){}
@@ -2925,7 +2976,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
