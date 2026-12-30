@@ -450,6 +450,21 @@ table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{bo
   <h3>4. Cierra la app del todo y ábrela</h3>
   <p>Pulsa <b>GPS</b> a cielo abierto y espera medio minuto. Dentro de casa o del coche tarda más.</p>
 </section>
+<section class="sheet" id="sSeguir" aria-label="Pasada sin terminar">
+  <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
+  <p id="sgTxt"></p>
+  <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov59" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Pasadas a salvo</b></td><td>Ya caben todas las que quieras. Si el móvil cierra la app mientras grabas, al abrirla te ofrece seguir la misma pasada</td></tr>
+  <tr><td><b>Aviso si falta sitio</b></td><td>Si algo no se puede guardar, la app te lo dice</td></tr>
+  <tr><td><b>Zonas guardadas</b></td><td>Se ponen al día solas cuando cambian los datos. Y la app abre a los pocos segundos con mala cobertura</td></tr>
+  <tr><td><b>Vías pecuarias y cauces</b></td><td>Más vías pecuarias, en naranja a rayas. Y los cauces pequeños en Capas → Caminos y agua</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov58" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -907,7 +922,7 @@ const CHECKS=['Mismas lindes que en 1956','Mismos árboles viejos en su sitio','
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem('bdm.'+k);return v?JSON.parse(v):d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem('bdm.'+k,JSON.stringify(v))}catch(e){}};
+let sinSitio=0;const save=(k,v)=>{try{localStorage.setItem('bdm.'+k,JSON.stringify(v));return true}catch(e){if(Date.now()-sinSitio>60000){sinSitio=Date.now();setTimeout(()=>{try{toast('OJO: no se ha podido guardar, falta sitio en el móvil. Haz ya una copia: Menú → Copia de seguridad',9000)}catch(x){}},50)}return false}};
 
 let st=Object.assign({before:'carm56',after:'pnoa',mode:'cortina',ratio:.5,op:60,view:[37.6257,-0.9966,14],ov:{},ovop:{},buf:200,off:{}},load('st',{}));
 st.offp=st.offp||{};
@@ -1578,11 +1593,23 @@ $('bLayers').onclick=()=>openSheet('sLayers');
 $('bMenu').onclick=()=>openSheet('sMenu');
 $('bGuide').onclick=()=>openSheet('sGuide');
 $('bLegal').onclick=()=>openSheet('sLegal');
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{t.style.display='none'},3200)}
+let tt;function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{t.style.display='none'},ms||3200)}
 
 /* ---- pasadas (recorrido cubierto) ---- */
-let tracks=load('tracks',[]);  // [{id,n,t,w,on,segs:[[[lat,lon,acc],...]]}]
-let rec=null,paused=false,lastPt=null,lastT=0,wake=null;
+// cada pasada es un registro propio en IndexedDB 'bdm-pasadas': en localStorage solo caben unos 5 MB para todo. Si IndexedDB no va, se sigue con localStorage
+let tdb=null,tdbY=null,tLS=false;
+function tDB(){return tdb||(tdb=new Promise((ok,ko)=>{const q=indexedDB.open('bdm-pasadas',1);q.onupgradeneeded=()=>q.result.createObjectStore('t',{keyPath:'id'});q.onsuccess=()=>{tdbY=q.result;tdbY.onclose=()=>{tdb=tdbY=null};ok(tdbY)};q.onerror=()=>ko(q.error)}).catch(e=>{tdb=null;throw e}))}
+const tHaz=(d,m,f)=>new Promise((ok,ko)=>{const t=d.transaction('t',m),q=f(t.objectStore('t'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ko(t.error||new Error('sin espacio'))}),tTx=(m,f)=>tdbY?tHaz(tdbY,m,f):tDB().then(d=>tHaz(d,m,f)); // con la base ya abierta se escribe en el acto
+const tPon=t=>{if(tLS)return Promise.resolve(save('tracks',tracks));return tTx('readwrite',o=>o.put(t)).then(()=>true,()=>{toast('OJO: la pasada no se ha podido guardar. Haz ya una copia: Menú → Copia de seguridad',9000);return false})};
+const tQuita=id=>{if(tLS){save('tracks',tracks);return}tTx('readwrite',o=>o.delete(id)).catch(()=>{})};
+async function tCarga(){const v=load('tracks',[]);try{
+    if(v.length){for(const t of v)await tTx('readwrite',o=>o.put(t));const n=new Set((await tTx('readonly',o=>o.getAllKeys())));if(!v.every(t=>n.has(t.id)))throw 0}
+    const T=(await tTx('readonly',o=>o.getAll())).sort((a,b)=>a.t-b.t),ids=new Set(T.map(t=>t.id));tracks=T.concat(tracks.filter(t=>!ids.has(t.id)));localStorage.removeItem('bdm.tracks');
+    const u=load('recU',null),nP=t=>t.segs.reduce((a,s)=>a+s.length,0);if(u){const i=tracks.findIndex(t=>t.id===u.id);if(i>=0&&tracks[i].viva&&nP(u)>nP(tracks[i])){tracks[i]=u;await tPon(u)}localStorage.removeItem('bdm.recU')}
+  }catch(e){tLS=true;tracks=v.length?v:tracks}
+  renderTracks();if(document.querySelector('#sTrack.open'))renderTrackList();cortada()}
+let tracks=[];  // [{id,n,t,w,on,segs:[[[lat,lon,acc],...]]}]
+let recL=null,rec=null,paused=false,lastPt=null,lastT=0,wake=null;
 st.tW=st.tW||1;st.tMax=st.tMax||3;$('tW').value=st.tW;$('tMax').value=st.tMax;
 $('tW').onchange=e=>{st.tW=Math.max(.2,+e.target.value||1);persist();if(rec){rec.w=st.tW}renderTracks()};
 $('tMax').onchange=e=>{st.tMax=Math.max(.3,+e.target.value||3);persist()};
@@ -1592,9 +1619,9 @@ const trend=L.canvas({pane:'track',padding:.3});
 function mppAt(lat){return 40075016.686*Math.cos(lat*Math.PI/180)/2**(map.getZoom()+8)}
 function renderTracks(){
   trackLayer.clearLayers();const lat=map.getCenter().lat,mpp=mppAt(lat);
-  for(const t of tracks.concat(rec?[rec]:[])){if(t.on===false&&t!==rec)continue;
+  recL=null;for(const t of tracks.filter(t=>!rec||t.id!==rec.id).concat(rec?[rec]:[])){if(t.on===false&&t!==rec)continue;
     const wpx=Math.max(2,t.w/mpp);
-    for(const sg of t.segs)if(sg.length>1)L.polyline(sg.map(p=>[p[0],p[1]]),{renderer:trend,color:'#3ddc5a',weight:wpx,opacity:.35,lineCap:'round',lineJoin:'round',interactive:false}).addTo(trackLayer);
+    for(const sg of t.segs)if(sg.length>1){const l=L.polyline(sg.map(p=>[p[0],p[1]]),{renderer:trend,color:'#3ddc5a',weight:wpx,opacity:.35,lineCap:'round',lineJoin:'round',interactive:false}).addTo(trackLayer);if(t===rec)recL={sg,l}}
     else if(sg.length===1)L.circle([sg[0][0],sg[0][1]],{renderer:trend,radius:t.w/2,stroke:false,fillColor:'#3ddc5a',fillOpacity:.35,interactive:false}).addTo(trackLayer);
   }
 }
@@ -1609,6 +1636,7 @@ function coveredArea(t){
         if(Math.hypot((cx+.5)*cell-x,(cy+.5)*cell-y)<=r)set.add(cx+','+cy)}}}
   return Math.round(set.size*cell*cell);
 }
+const areaDe=t=>{const n=t.segs.reduce((a,s)=>a+s.length,0)+'/'+t.w;if(!t.ca||t.ca[0]!==n)t.ca=[n,coveredArea(t)];return t.ca[1]};
 const dur=t=>{const m=Math.round(((t.t1||Date.now())-t.t)/60000);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
 function accLabel(a){if(a==null)return['GPS apagado',''];return a<=.1?['±'+(a*100).toFixed(0)+' cm','RTK fijo: precisión centimétrica']:a<=.6?['±'+a.toFixed(1)+' m','Alta precisión (RTK o similar): vale para ver huecos']:a<=3?['±'+a.toFixed(1)+' m','GPS normal bueno: zonas, no huecos finos']:['±'+Math.round(a)+' m','Precisión baja: los puntos se descartan si superan el límite']}
 function showAcc(){const [b,t]=accLabel(gpsOn?lastAcc:null);$('tAccBig').textContent=b;$('tAccTxt').textContent=t;
@@ -1623,29 +1651,37 @@ function trackPoint(p){
     if(dt>20||d>Math.max(15,dt*4)){rec.segs.push([]);}    // salto o corte: tramo nuevo
   }
   rec.segs[rec.segs.length-1].push(pt);lastPt=pt;lastT=p.timestamp;
-  if(rec.segs.flat().length%10===0)saveRec();
-  renderTracks();
+  if(++recN%5===0)saveRec();
+  const sg=rec.segs[rec.segs.length-1];recL&&recL.sg===sg?recL.l.addLatLng([pt[0],pt[1]]):renderTracks(); // solo se alarga la línea: redibujar todo en cada punto gastaba batería
 }
-function saveRec(){const i=tracks.findIndex(t=>t.id===rec.id);rec.t1=Date.now();i>=0?tracks[i]=rec:tracks.push(rec);save('tracks',tracks)}
+let recN=0;function saveRec(){const i=tracks.findIndex(t=>t.id===rec.id);rec.t1=Date.now();i>=0?tracks[i]=rec:tracks.push(rec);tPon(rec)}
+// si la app se oculta o se cierra, se guarda lo que haya
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guardaYa()});window.addEventListener('pagehide',guardaYa);
+function guardaYa(){if(!rec)return;saveRec();if(!tLS)try{localStorage.setItem('bdm.recU',JSON.stringify(rec))}catch(e){try{localStorage.removeItem('bdm.recU')}catch(x){}}}
+// pasada que se quedó sin terminar porque el móvil cerró la app
+let corta=null;function cortada(){for(const t of tracks)if(t.viva&&t!==rec){if(Date.now()-(t.t1||t.t)<3*36e5&&t.segs.some(s=>s.length)){if(!corta||t.t>corta.t)corta=t}else{delete t.viva;tPon(t)}}
+  if(!corta||rec||document.querySelector('.sheet.open'))return;$('sgTxt').textContent=`«${corta.n}» se quedó a medias hace ${Math.max(1,Math.round((Date.now()-corta.t1)/60000))} min. Lo que llevabas está guardado.`;openSheet('sSeguir')}
+$('sgSi').onclick=()=>{if(!corta||rec)return;if(!gpsStart())return;rec=corta;corta=null;rec.segs=rec.segs.filter(s=>s.length);rec.segs.push([]);paused=false;lastPt=null;lockScreen(true);saveRec();closeSheets();renderTracks();showAcc();toast('Sigo grabando la misma pasada')};
+$('sgNo').onclick=()=>{if(corta){delete corta.viva;tPon(corta);corta=null}closeSheets();toast('Pasada terminada')};
 async function lockScreen(on){try{if(on&&'wakeLock'in navigator){if(wake&&!wake.released)return;wake=await navigator.wakeLock.request('screen')}else if(wake){await wake.release();wake=null}}catch(e){}}
 const syncLock=()=>lockScreen(!!(rec||gpsOn)); // pantalla encendida con el GPS puesto o grabando
 document.addEventListener('visibilitychange',()=>{if((rec||gpsOn)&&document.visibilityState==='visible')lockScreen(true)});
 $('tStart').onclick=()=>{
   if(rec){paused=false;$('tPause').textContent='Pausa';showAcc();return}
   if(!gpsStart())return;
-  const d=new Date();rec={id:'t'+Date.now(),n:'Pasada '+d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),t:Date.now(),w:st.tW,on:true,segs:[[]]};
+  const d=new Date();rec={id:'t'+Date.now(),n:'Pasada '+d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),t:Date.now(),w:st.tW,on:true,viva:1,segs:[[]]};
   paused=false;lastPt=null;lockScreen(true);saveRec();closeSheets();showAcc();toast('Grabando la pasada');
 };
 $('tPause').onclick=()=>{if(!rec)return;paused=!paused;if(paused){rec.segs.push([]);lastPt=null}$('tPause').textContent=paused?'Seguir':'Pausa';saveRec();showAcc()};
-$('tStop').onclick=()=>{if(!rec)return;rec.segs=rec.segs.filter(s=>s.length);saveRec();const n=rec.n;rec=null;paused=false;syncLock();showAcc();renderTracks();renderTrackList();toast(n+' guardada')};
+$('tStop').onclick=()=>{if(!rec)return;rec.segs=rec.segs.filter(s=>s.length);delete rec.viva;saveRec();try{localStorage.removeItem('bdm.recU')}catch(e){}const n=rec.n;rec=null;paused=false;syncLock();showAcc();renderTracks();renderTrackList();toast(n+' guardada')};
 function gpx(t){return`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Bancales 1956" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(t.n)}</name>${t.segs.map(s=>`<trkseg>${s.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg>`).join('')}</trk></gpx>`}
 function renderTrackList(){
-  $('tList').innerHTML=tracks.length?[...tracks].reverse().map(t=>`<div class="cand"><input type="checkbox" data-ton="${esc(t.id)}"${t.on!==false?' checked':''} aria-label="Mostrar" style="width:22px;height:22px;min-height:0;accent-color:#3ddc5a"><span class="t">${esc(t.n)}<br><span class="small">${coveredArea(t)} m² cubiertos · ${dur(t)} · plato ${t.w} m${t.drop?` · ${t.drop} puntos descartados`:''}</span></span><button data-tgo="${esc(t.id)}">Ver</button><button data-tgpx="${esc(t.id)}">GPX</button><button data-tdel="${esc(t.id)}">✕</button></div>`).join(''):'<p class="small">Aún no hay pasadas.</p>';
+  $('tList').innerHTML=tracks.length?[...tracks].reverse().map(t=>`<div class="cand"><input type="checkbox" data-ton="${esc(t.id)}"${t.on!==false?' checked':''} aria-label="Mostrar" style="width:22px;height:22px;min-height:0;accent-color:#3ddc5a"><span class="t">${esc(t.n)}<br><span class="small">${areaDe(t)} m² cubiertos · ${dur(t)} · plato ${t.w} m${t.drop?` · ${t.drop} puntos descartados`:''}</span></span><button data-tgo="${esc(t.id)}">Ver</button><button data-tgpx="${esc(t.id)}">GPX</button><button data-tdel="${esc(t.id)}">✕</button></div>`).join(''):'<p class="small">Aún no hay pasadas.</p>';
   const f=id=>tracks.find(t=>t.id===id);
-  $('tList').querySelectorAll('[data-ton]').forEach(c=>c.onchange=()=>{f(c.dataset.ton).on=c.checked;save('tracks',tracks);renderTracks()});
+  $('tList').querySelectorAll('[data-ton]').forEach(c=>c.onchange=()=>{f(c.dataset.ton).on=c.checked;tPon(f(c.dataset.ton));renderTracks()});
   $('tList').querySelectorAll('[data-tgo]').forEach(b=>b.onclick=()=>{const pts=f(b.dataset.tgo).segs.flat();if(!pts.length)return;follow=false;map.fitBounds(pts.map(p=>[p[0],p[1]]),{maxZoom:20});closeSheets()});
   $('tList').querySelectorAll('[data-tgpx]').forEach(b=>b.onclick=()=>{const t=f(b.dataset.tgpx);download(t.n.replace(/[^\w-]+/g,'_')+'.gpx',gpx(t),'application/gpx+xml')});
-  $('tList').querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Borrar?';setTimeout(()=>{b.dataset.sure='';b.textContent='✕'},3000);return}tracks=tracks.filter(t=>t.id!==b.dataset.tdel);save('tracks',tracks);renderTracks();renderTrackList()});
+  $('tList').querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Borrar?';setTimeout(()=>{b.dataset.sure='';b.textContent='✕'},3000);return}if(rec&&rec.id===b.dataset.tdel){toast('Esa pasada se está grabando: termínala antes');return}tracks=tracks.filter(t=>t.id!==b.dataset.tdel);tQuita(b.dataset.tdel);renderTracks();renderTrackList()});
 }
 $('bTrack').onclick=()=>{openSheet('sTrack');showAcc();renderTrackList();$('tStart').textContent=rec?(paused?'Seguir':'Grabando…'):'Empezar pasada'};
 setInterval(()=>{if(rec)showAcc()},30000);
@@ -1894,7 +1930,7 @@ $('bFindLayer').onclick=()=>{showFinds=!showFinds;save('showFinds',showFinds);re
 /* ---- copia de seguridad ---- */
 $('bBackup').onclick=async()=>{
   const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('bdm.'))ls[k]=localStorage.getItem(k)}}catch(e){}
-  let fs=[];try{fs=await fAll()}catch(e){}
+  delete ls['bdm.recU'];ls['bdm.tracks']=JSON.stringify(tracks);let fs=[];try{fs=await fAll()}catch(e){}
   const data={app:'bancales',v:1,fecha:new Date().toISOString(),ls,hallazgos:fs};
   const txt=JSON.stringify(data),name=`copia-mapa-detector-${stamp()}.json`;
   const file=new File([txt],name,{type:'application/json'});
@@ -1904,11 +1940,13 @@ $('bBackup').onclick=async()=>{
 $('bRestore').onclick=()=>$('fRestore').click();
 $('fRestore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());if(d.app!=='bancales')throw new Error('no es una copia de esta app');
-    for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.cands'||k==='bdm.tracks'||k==='bdm.marks'||k==='bdm.bancs'||k==='bdm.suelo'||k==='bdm.val'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id))))}
+    let mal=false;for(const [k,v] of Object.entries(d.ls||{})){if(k==='bdm.tracks'){const ids=new Set(tracks.map(x=>x.id));for(const t of JSON.parse(v))if(!ids.has(t.id)){tracks.push(t);if(!await tPon(t))mal=true}}
+      else if(k==='bdm.cands'||k==='bdm.marks'||k==='bdm.bancs'||k==='bdm.suelo'||k==='bdm.val'){const cur=load(k.slice(4),[]),inc=JSON.parse(v),ids=new Set(cur.map(x=>x.id));if(!save(k.slice(4),cur.concat(inc.filter(x=>!ids.has(x.id)))))mal=true}
       // los yacimientos no van en la copia: se respetan los ya cargados y los que falten quedan en la lista como pendientes de cargar
       else if(k==='bdm.siteFiles'){const names=new Set(siteFiles.map(x=>x.name));siteFiles=siteFiles.concat(JSON.parse(v).filter(x=>!names.has(x.name)));save('siteFiles',siteFiles)}
       else localStorage.setItem(k,v)}
     for(const h of d.hallazgos||[])await fPut(h);
+    if(mal)throw new Error('no cabe todo en el móvil. Libera sitio en Menú → Mapas sin cobertura y vuelve a probar');
     toast('Copia restaurada. Recargando…');setTimeout(()=>location.reload(),1200);
   }catch(err){toast('No se pudo restaurar: '+err.message)}e.target.value=''};
 
@@ -2006,7 +2044,7 @@ function setRing(){st.ov.ring&&sites.length?ringLayer.addTo(map):map.removeLayer
 window.addEventListener('offline',()=>toast('Sin conexión: se usan los mapas guardados'));
 window.addEventListener('online',()=>toast('Conexión recuperada'));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
-{const lb=load('lastBackup',0);if((tracks.length||marks.length||cands.length)&&Date.now()-lb>14*864e5)setTimeout(()=>toast('Consejo: haz una copia de seguridad (Menú → Copia de seguridad)'),6000)}
+{const lb=load('lastBackup',0);if(Date.now()-lb>14*864e5)setTimeout(()=>(tracks.length||marks.length||cands.length||bancs.length||finds.length)&&toast('Consejo: haz una copia de seguridad (Menú → Copia de seguridad)'),6000)}
 
 /* ---- fases: un toque pone las capas justas y apaga el resto; otro toque en la misma vuelve a lo que tenías ---- */
 const FASES={caminos:{mode:'ahora',on:['vvpp','ramblas','cam56'],t:'Caminos principales de 1956 sin asfaltar. Verde: bancal pegado. Borde violeta: además junta rambla, vía pecuaria o camino de hacia 1900.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['tierra3'],t:'Tierra echada: rojo, naranja y rosa es donde el láser vio subir el terreno desde 2009. Toca un campo.'},
@@ -2887,8 +2925,9 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
+tCarga();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

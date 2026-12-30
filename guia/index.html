@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 45 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 46 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>30 de diciembre</h3>
 <ul>
+<li><a href="#pasadas">Pasadas a salvo</a>: caben todas las que quieras, y si el móvil cierra la app mientras grabas puedes seguir la misma pasada. Si algo no se puede guardar por falta de sitio, la app avisa.</li>
 <li><a href="#offline">Zonas guardadas al día</a>: cuando cambian los datos de la app, las zonas que tienes guardadas se actualizan solas. Ya no hay que descargarlas otra vez.</li>
 <li><a href="#malared">Abre aunque la cobertura sea mala</a>: a los pocos segundos usa lo que tiene guardado. Y la búsqueda de Los mejores ya no congela la pantalla.</li>
 <li><a href="#lineas2">Vías pecuarias, calzadas y ramblas, repasadas</a>: vías pecuarias de los planes urbanísticos que faltaban, cinco tramos más de calzada en el norte de la Región y una capa nueva de cauces pequeños. La nota no cambia.</li>
@@ -743,6 +744,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="pasadas">13. Pasadas con el detector y marcado a mano</h2>
 <h3>Pasadas por GPS</h3>
 <p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del que marques y mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
+<p><b>Si el móvil cierra la app mientras grabas</b>, ábrela otra vez: te pregunta si quieres <kbd>Seguir grabando</kbd> la misma pasada o <kbd>Darla por terminada</kbd>. Lo recorrido hasta el cierre está guardado. Lo pregunta durante las tres horas siguientes; después la da por terminada sola. Mientras la app está cerrada no se graba nada, así que ese trozo queda sin pintar.</p>
+<p><b>Si sale «No se ha podido guardar»</b>, falta sitio en el móvil. Haz una copia de seguridad en ese momento y borra algún mapa sin cobertura que no uses.</p>
 <p class="small">Un móvil normal tiene 3-5 m de error: sirve para ver zonas, no huecos de medio metro. Para eso hace falta un receptor RTK externo (ArduSimple, Emlid…) con una app NTRIP como Lefebure y la “ubicación simulada” de Android.</p>
 <figure><img src="img/h_pasadas.jpg" loading="lazy"><figcaption>Pantalla de pasadas.</figcaption></figure>
 <h3>Marcar a mano lo ya revisado</h3>
