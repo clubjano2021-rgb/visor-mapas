@@ -266,6 +266,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
   <h3>Preparar la salida</h3>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sTodo" data-d="Relleno, basura, caminos de 1956, ramblas, árboles y arado, en una sola lista">Los mejores con todo junto</button></div>
+  <div class="tiles uno" style="margin-bottom:8px"><button class="tile" data-abre="sListo" data-d="Yacimientos, mapas guardados, GPS, copia y espacio, de un vistazo">¿Lo tengo todo listo?</button></div>
   <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
   <h3>En el campo</h3>
   <div class="tiles"><button class="tile" data-negra data-d="Móvil en el bolsillo: siguen el GPS y los avisos">Pantalla negra</button><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" data-abre="sBal" data-d="Tus bancales buenos y malos, y qué decía la app">Cómo me ha ido</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
@@ -326,6 +327,13 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <h3>Ir a coordenadas</h3>
   <div class="row"><input id="goto" placeholder="666529, 4170020  ó  37.62, -0.99"><button id="bGo">Ir</button></div>
   <p class="small">Acepta UTM 30N (EPSG:25830, como tu QGIS) o latitud, longitud.</p>
+</section>
+<section class="sheet" id="sListo" aria-label="¿Lo tengo todo listo?">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>¿Lo tengo todo listo?</h2><button class="x" data-close>Cerrar</button></div>
+  <p id="liR" role="status"></p>
+  <div id="liL"></div>
+  <p class="small">Míralo en casa, con wifi, antes de salir. No comprueba permisos de Patrimonio ni del dueño: eso está en <b>Ley y permisos</b>.</p>
+  <div class="row"><button id="liOtra">Comprobar otra vez</button></div>
 </section>
 <section class="sheet" id="sSect" aria-label="Mapas sin cobertura">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Mapas sin cobertura</h2><button class="x" data-close>Cerrar</button></div>
@@ -481,6 +489,13 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov77" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>¿Lo tengo todo listo?</b></td><td>En <b>Menú</b> → Preparar la salida. Te dice de un vistazo si faltan yacimientos, mapas guardados, permiso de GPS, copia o espacio, y te lleva a arreglarlo</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov76" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -3298,6 +3313,41 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
 $('bTodoGua').onclick=()=>{if(todo)guardaCampo(todo.l.map(t=>[t.lat,t.lon]),'todo','Los mejores con todo junto',$('todoGua'),$('bTodoGua'))};
 $('bBancGua').onclick=()=>guardaCampo(bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>{const c=bCenter(b.pts);return[...c,Math.min(500,Math.max(...b.pts.map(p=>Math.hypot(...toXY(p[0],p[1],...c))))+60)]}),'bancs','Mis bancales por ver',$('bancGua'),$('bBancGua'));
 
+/* -- ¿lo tengo todo listo? repasa antes de salir; solo mira, no cambia nada -- */
+let liN=0;
+async function listo(){const n=++liN,F=[],on=navigator.onLine,add=(e,t,d,b,f)=>F.push({e,t,d,b,f});$('liR').textContent='Comprobando…';$('liL').innerHTML='';
+  const conT=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+  // 1. avisos: tu archivo y las zonas protegidas de la app
+  const act=siteFiles.filter(f=>f.on!==false),fal=act.filter(f=>f.missing);
+  if(fal.length||!sites.length)add(2,'Yacimientos',fal.length?`No puedo leer ${fal.map(f=>'«'+f.name+'»').join(', ')}. Cárgalo otra vez.`:'No hay ninguno cargado: la app no puede avisarte.','Cargar',()=>openSheet('sYac'));
+  else add(0,'Yacimientos',`${sites.length.toLocaleString('es-ES')} cargados.`,'Ver',()=>openSheet('sYac'));
+  await conT(cargaAvisos().catch(()=>{}),12000);if(!zD)add(2,'Zonas protegidas','No se han podido leer. Abre la app con conexión y comprueba otra vez.');else add(0,'Zonas protegidas','Leídas.');
+  // 2. mapas guardados
+  const sin=new Set();if('caches'in window)for(const s of sectors)if(!await caches.has('sector-'+s.id).catch(()=>true))sin.add(s.id);
+  const mal=sectors.filter(s=>sin.has(s.id)||s.falta<0||s.falta>.02*(s.count+s.falta)),nose=sectors.filter(s=>!mal.includes(s)&&s.falta===undefined),irS=()=>openSheet('sSect');
+  if(!sectors.length)add(2,'Mapas sin cobertura','No tienes ninguno guardado. Donde no haya cobertura no verás las fotos.','Guardar',irS);
+  else if(mal.length)add(2,'Mapas sin cobertura',`${mal.length===1?'Está':'Están'} a medias: ${mal.map(s=>'«'+s.n+'»').join(', ')}.`,'Completar',irS);
+  else if(nose.length)add(1,'Mapas sin cobertura',`${nose.map(s=>'«'+s.n+'»').join(', ')}: ${nose.length===1?'se guardó':'se guardaron'} con una versión antigua y no sé si ${nose.length===1?'está completo':'están completos'}. Guárdalo otra vez.`,'Ver',irS);
+  else add(0,'Mapas sin cobertura',`${sectors.length===1?'1 zona completa':sectors.length+' zonas completas'}.`,'Ver',irS);
+  // la lista o los bancales han cambiado desde que se guardaron
+  const caja=P=>JSON.stringify([[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1]))],[Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))]]),sec=i=>sectors.find(s=>s.id===i),
+    pt=todo?todo.l.map(t=>[t.lat,t.lon]):[],pb=bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>bCenter(b.pts));
+  if(pt.length&&(!sec('todo')||JSON.stringify(sec('todo').b)!==caja(pt)))add(1,'Los mejores',sec('todo')?'La lista ha cambiado desde que la guardaste.':'Tu última lista no está guardada para verla sin cobertura.','Guardar',()=>openSheet('sTodo'));
+  if(pb.length&&(!sec('bancs')||JSON.stringify(sec('bancs').b)!==caja(pb)))add(1,'Mis bancales',sec('bancs')?'Han cambiado desde que los guardaste.':'Los que te faltan por ver no están guardados para verlos sin cobertura.','Guardar',()=>{openSheet('sSit');tab('banc')});
+  // 3. móvil
+  let g='';try{g=(await navigator.permissions.query({name:'geolocation'})).state}catch(e){}
+  if(g==='denied')add(2,'GPS','La app no tiene permiso de ubicación.','Arreglarlo',()=>gpsAyuda('permiso'));else if(g==='granted')add(0,'GPS','Con permiso.');else add(1,'GPS','Aún no has dado permiso. Enciéndelo una vez aquí y pulsa Permitir.','Encender',()=>{closeSheets();gpsStart()});
+  const lb=load('lastBackup',0),di=Math.floor((Date.now()-lb)/864e5),hay=tracks.length||marks.length||cands.length||bancs.length||finds.length||suelo.length||val.length;
+  if(hay&&(!lb||di>7))add(1,'Copia de seguridad',lb?`La última es de hace ${di} días.`:'No has hecho ninguna.','Hacerla',()=>openSheet('sCopia'));else if(hay)add(0,'Copia de seguridad',di<1?'Hecha hoy.':di===1?'Hecha ayer.':`Hecha hace ${di} días.`);
+  try{const e=await navigator.storage.estimate(),l=e.quota-e.usage;if(e.quota)add(l<3e8?1:0,'Espacio en el móvil',l<3e8?`Quedan solo ${mb(l)} para la app.`:'Hay de sobra.')}catch(e){}
+  // 4. versión
+  const mia=NOV[NOV.length-1];if(on){const t=await conT(fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''),8000),v=+((t||'').match(/bancales-v(\d+)/)||[])[1];if(v>mia)add(1,'Versión de la app',`Tienes la ${mia} y ya está la ${v}. Cierra la app del todo y ábrela con wifi.`);else if(v)add(0,'Versión de la app',`La ${mia}, la última.`);else add(1,'Versión de la app',`Tienes la ${mia}. No he podido mirar si hay otra.`)}else add(1,'Conexión','Ahora no hay. Repite esto en casa con wifi.');
+  if(n!==liN)return;F.sort((a,b)=>b.e-a.e);const m=F.filter(f=>f.e===2).length,a=F.filter(f=>f.e===1).length;
+  $('liR').innerHTML=m?`<b style="color:#ff8f84">Falta algo importante.</b> Empieza por lo rojo.`:a?`<b style="color:#f0a030">Casi listo.</b> ${a===1?'Hay una cosa':'Hay '+a+' cosas'} que conviene mirar.`:'<b style="color:#6fbf5a">La app está lista.</b>';
+  $('liL').innerHTML=F.map((f,i)=>`<div class="cand"><span class="dot" style="background:${['#6fbf5a','#f0a030','#e5483b'][f.e]}"></span><span class="t"><b>${f.t}</b>${f.e?'':' · bien'}<br><span class="small">${esc(f.d)}</span></span>${f.b?`<button data-li="${i}">${f.b}</button>`:''}</div>`).join('');
+  $('liL').querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>F[+b.dataset.li].f())}
+ALABRIR.sListo=()=>{listo()};$('liOtra').onclick=()=>listo();
+
 /* -- 8. guía de cerámica -- */
 $('bCer').onclick=()=>openSheet('sCer');
 $('cerRestos').onclick=()=>$('bRestos').click();
@@ -3310,7 +3360,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
