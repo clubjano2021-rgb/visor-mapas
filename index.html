@@ -478,6 +478,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov69" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Mapas sin cobertura</b></td><td>Si la descarga se queda a medias, la lista lo dice en rojo y con Completar baja solo lo que falta. Antes parecía guardado</td></tr>
+  <tr><td><b>Guardar para el campo</b></td><td>Repite sola lo que falla y, si la foto de 1956 de la CARM no va, guarda la del IGN</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov68" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -2000,9 +2008,10 @@ function tileUrls(maxZ){
 const mb=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' GB':Math.max(1,Math.round(b/1e6))+' MB';
 async function storageInfo(){try{const e=await navigator.storage.estimate();$('sectStore').textContent=`Espacio usado por la app en el móvil: ${mb(e.usage||0)} de ${mb(e.quota||0)} disponibles.`}catch(e){}}
 function renderSectors(){
-  $('sectList').innerHTML=sectors.length?sectors.map(s=>`<div class="cand"><span class="t">${esc(s.n)}<br><span class="small">${s.count} imágenes · ${mb(s.bytes)} · zoom ${s.z} · ${esc(s.date)}<br>${esc(s.layers.join(', '))}</span>${sectSin.has(s.id)?`<br><b style="color:#ff8a80">Sus mapas no están en este móvil. ${s.suelto?'Vuelve a guardarlos desde Los mejores':'Pulsa Actualizar con cobertura'}</b>`:''}</span><button data-sgo="${s.id}">Ver</button>${s.suelto?'':`<button data-sup="${s.id}">Actualizar</button>`}<button data-sdel="${s.id}">✕</button></div>`).join(''):'<p class="small">Aún no has guardado sectores.</p>';
+  $('sectList').innerHTML=sectors.length?sectors.map(s=>`<div class="cand"><span class="t">${esc(s.n)}<br><span class="small">${s.count} imágenes · ${mb(s.bytes)} · zoom ${s.z} · ${esc(s.date)}<br>${esc(s.layers.join(', '))}</span>${sectSin.has(s.id)?`<br><b style="color:#ff8a80">Sus mapas no están en este móvil. ${s.suelto?'Vuelve a guardarlos desde Los mejores':'Pulsa Actualizar con cobertura'}</b>`:s.falta?`<br><b style="color:#ff8a80">${s.falta<0?(guaRun||dlRun?'Guardando…':'La descarga se quedó a medias'):`Faltan ${s.falta} imágenes`}</b>`:''}</span><button data-sgo="${s.id}">Ver</button>${s.falta&&!sectSin.has(s.id)?`<button class="acc" data-sco="${s.id}">Completar</button>`:''}${s.suelto?'':`<button data-sup="${s.id}">Actualizar</button>`}<button data-sdel="${s.id}">✕</button></div>`).join(''):'<p class="small">Aún no has guardado sectores.</p>';
   const f=id=>sectors.find(x=>x.id===id);
   $('sectList').querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{const s=f(b.dataset.sgo);follow=false;closeSheets();map.fitBounds(s.b);showSectors(true)});
+  $('sectList').querySelectorAll('[data-sco]').forEach(b=>b.onclick=()=>sectCompleta(b.dataset.sco));
   $('sectList').querySelectorAll('[data-sup]').forEach(b=>b.onclick=()=>{const s=f(b.dataset.sup);follow=false;map.fitBounds(s.b);$('dlZ').value=s.z;$('sectName').value=s.n;dlPlan=null;toast('Pulsa “Calcular descarga” para volver a bajar este sector con las capas que tengas puestas')});
   $('sectList').querySelectorAll('[data-sdel]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Borrar?';setTimeout(()=>{b.dataset.sure='';b.textContent='✕'},3000);return}
     try{await caches.delete('sector-'+b.dataset.sdel)}catch(e){}sectors=sectors.filter(x=>x.id!==b.dataset.sdel);save('sectors',sectors);renderSectors();showSectors(map.hasLayer(sectLayer));storageInfo()});
@@ -2010,7 +2019,7 @@ function renderSectors(){
 }
 // un sector de la lista puede no tener ya sus mapas: copia restaurada en otro móvil, o el móvil los borró por falta de sitio
 let sectSin=new Set();async function sectMira(avisa){if(!('caches'in window))return;const S=new Set();try{for(const s of sectors)if(!await caches.has('sector-'+s.id))S.add(s.id)}catch(e){return}
-  const dif=S.size!==sectSin.size||[...S].some(i=>!sectSin.has(i));sectSin=S;if(dif)renderSectors();if(avisa&&S.size)toast(`${S.size===1?'Una zona guardada ha perdido':S.size+' zonas guardadas han perdido'} sus mapas en este móvil. Vuelve a bajarla con cobertura: Menú → Mapas sin cobertura`,9000)}
+  const dif=S.size!==sectSin.size||[...S].some(i=>!sectSin.has(i));sectSin=S;if(dif)renderSectors();if(avisa&&S.size)toast(`${S.size===1?'Una zona guardada ha perdido':S.size+' zonas guardadas han perdido'} sus mapas en este móvil. Vuelve a bajarla con cobertura: Menú → Mapas sin cobertura`,9000);else if(avisa&&!guaRun&&!dlRun){const M=sectors.filter(s=>s.falta<0||s.falta>.02*(s.count+s.falta));if(M.length)toast(`${M.length===1?`La zona guardada “${M[0].n}” está`:M.length+' zonas guardadas están'} a medias. Pulsa Completar en Menú → Mapas sin cobertura`,9000)}}
 setTimeout(sectMira,3000);setTimeout(()=>sectMira(true),14000);
 function showSectors(on){sectLayer.clearLayers();sectors.forEach(s=>L.rectangle(s.b,{color:'#2f9bff',weight:2,dashArray:'4 4',fill:false,interactive:false}).bindTooltip(esc(s.n),{permanent:true,direction:'center',className:'lbl'}).addTo(sectLayer));on?sectLayer.addTo(map):map.removeLayer(sectLayer)}
 $('bSectShow').onclick=()=>{const on=!map.hasLayer(sectLayer);showSectors(on);$('bSectShow').textContent=on?'Ocultar sectores del mapa':'Ver sectores en el mapa';if(on)closeSheets()};
@@ -2022,19 +2031,36 @@ $('bDl').onclick=async()=>{
     dlPlan=m;$('dlInfo').textContent=`${n} imágenes (unos ${Math.round(n*0.035)} MB) de: ${m.names.join(', ')}. Pulsa Descargar para empezar.`;$('bDl').textContent='Descargar';return}
   dlRun=true;$('bDl').textContent='Descargando…';try{await navigator.storage?.persist?.()}catch(e){}
   const old=sectors.find(s=>s.n===($('sectName').value.trim()||'')),id=old?old.id:'s'+Date.now();
-  const c=await caches.open('sector-'+id),list=[...dlPlan.urls];let done=0,fail=0,bytes=0;
-  const work=async()=>{while(list.length){const [u,cors]=list.pop();try{const hit=await c.match(u);if(hit){bytes+=+(hit.headers.get('content-length')||35000)}else{const r=await fetch(u,{mode:cors?'cors':'no-cors'});
-    if(r.ok||r.status===404&&u.startsWith(location.origin)){const bl=await r.clone().blob();if(r.ok)bytes+=bl.size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
-    done++;if(done%10===0)$('dlInfo').textContent=`Descargadas ${done} de ${dlPlan.urls.size}…`}};
-  await Promise.all(Array.from({length:6},work));
   const d=new Date(),nm=$('sectName').value.trim()||'Sector '+d.toLocaleDateString('es-ES'),b=map.getBounds();
-  const rec={id,n:nm,b:[[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]],z:+$('dlZ').value,layers:dlPlan.names,count:done-fail,bytes,date:d.toLocaleDateString('es-ES')};
-  sectors=sectors.filter(s=>s.id!==id).concat(rec);save('sectors',sectors);renderSectors();sectMira();
-  $('dlInfo').textContent=`Sector “${nm}” guardado: ${done-fail} imágenes, ${mb(bytes)}${fail?`. ${fail} fallaron: vuelve a pulsar para reintentar`:''}.`;
+  const rec={id,n:nm,b:[[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]],z:+$('dlZ').value,layers:dlPlan.names,count:0,bytes:0,date:d.toLocaleDateString('es-ES'),falta:-1};sectPon(rec);
+  try{const R=await bajaA(id,dlPlan.urls,(a,t)=>{$('dlInfo').textContent=`Descargadas ${a} de ${t}. No cierres la app.`});sectPon({...rec,count:R.tot-R.falta,bytes:R.bytes,falta:R.falta});
+    $('dlInfo').textContent=`Sector “${nm}” guardado: ${R.tot-R.falta} imágenes, ${mb(R.bytes)}. ${sectTxt(rec,R)}`}catch(e){$('dlInfo').textContent='No he podido terminar. Pulsa Completar en la lista cuando tengas mejor conexión.'}
   dlRun=false;dlPlan=null;$('bDl').textContent='Calcular descarga';$('sectName').value='';
 };
 // al salir una versión con datos nuevos, los sectores guardados se ponen al día solos: solo las teselas de la app, no las fotos
 let sectBusy=false;
+/* bajar una lista de imágenes a un sector: cada petición tiene tiempo límite, lo que falla se repite, y la lista se guarda dentro para poder completarla otro día.
+   A la CARM se le pide de dos en dos porque con más corta. alt: otra dirección con la misma foto si la primera no va */
+const LISTA=new URL('__lista.json',location.href).href;
+async function bajaA(id,U,av,alt){const c=await caches.open('sector-'+id),T=[...U],tot=T.length;let bytes=0,hechas=0,lleno=false;const cambio=new Map();
+  await c.put(LISTA,new Response(JSON.stringify(T)));
+  const una=async([u,cors])=>{const h=await c.match(u);if(h){bytes+=+(h.headers.get('content-length')||35000);return true}
+    const r=await fetch(u,{mode:cors?'cors':'no-cors',signal:AbortSignal.timeout(25000)});
+    if(r.ok||r.status===404&&u.startsWith(location.origin)){const bl=await r.clone().blob();await c.put(u,r);if(r.ok)bytes+=bl.size;return true}
+    if(r.type==='opaque'){await c.put(u,r);bytes+=35000;return true}return r.status===404};
+  const vuelta=async L=>{const mal=[],G=new Map();for(const x of L){const h=new URL(x[0]).host;if(!G.has(h))G.set(h,[]);G.get(h).push(x)}
+    await Promise.all([...G].map(async([h,Q])=>{let seg=0;const w=async()=>{while(Q.length&&!lleno){const x=Q.pop();let ok=false;try{ok=await una(x)}catch(e){if(e&&e.name==='QuotaExceededError')lleno=true}
+        if(ok){seg=0;hechas++;if(hechas%10===0)av(hechas,tot)}else{mal.push(x);if(++seg>=8)mal.push(...Q.splice(0))}}};await Promise.all(Array.from({length:/carm\.es$/.test(h)?2:5},w));mal.push(...Q.splice(0))}));return mal};
+  let F=await vuelta(T);for(let n=0;n<2&&F.length&&!lleno;n++){if(alt)F=F.map(x=>{const a=alt.get(x[0]);if(!a)return x;cambio.set(x[0],a);return a});await new Promise(r=>setTimeout(r,2000));F=await vuelta(F)}
+  if(cambio.size)await c.put(LISTA,new Response(JSON.stringify(T.map(x=>cambio.get(x[0])||x)))).catch(()=>{});
+  return{tot,falta:F.length,bytes,lleno}}
+const sectPon=q=>{sectors=sectors.filter(s=>s.id!==q.id).concat(q);save('sectors',sectors);renderSectors();sectMira()};
+const sectTxt=(q,R)=>R.lleno?`El móvil se ha quedado sin sitio: faltan ${R.falta} de ${R.tot} imágenes. Borra otra zona o fotos del móvil y pulsa Completar en Menú → Mapas sin cobertura`:R.falta?`Faltan ${R.falta} de ${R.tot} imágenes. Pulsa Completar en Menú → Mapas sin cobertura`:'';
+async function sectCompleta(id){const s=sectors.find(x=>x.id===id);if(!s)return;if(guaRun||dlRun||sectBusy){toast('Espera, ya estoy guardando');return}if(!navigator.onLine){toast('Hace falta conexión para completar los mapas');return}
+  dlRun=true;try{const c=await caches.open('sector-'+id),l=await c.match(LISTA);if(!l){toast('De esta zona no tengo la lista de imágenes. Vuelve a guardarla');return}
+    const R=await bajaA(id,await l.json(),(a,b)=>{$('dlInfo').textContent=`Completando “${s.n}”: ${a} de ${b}. No cierres la app.`});
+    sectPon({...s,count:R.tot-R.falta,bytes:R.bytes,falta:R.falta});const t=sectTxt(s,R)||`“${s.n}” completo: ${R.tot} imágenes, ${mb(R.bytes)}.`;$('dlInfo').textContent=t;toast(t)}
+  catch(e){toast('No he podido completarlo. Prueba con mejor conexión')}finally{dlRun=false}}
 async function sectAlDia(){await TESP;const V=JSON.stringify([DATOS,PINTA]);if(sectBusy||dlRun||guaRun||!sectors.length||!('caches'in window)||!navigator.onLine||load('sectV','')===V)return;
   sectBusy=true;let nuevas=0,mal=0;try{for(const s of [...sectors]){const n='sector-'+s.id;if(!await caches.has(n))continue;const c=await caches.open(n),K=(await c.keys()).map(k=>k.url),hay=new Set(K),Q=new Map(),A={};
       for(const u of K){const m=u.startsWith(location.origin)&&u.match(/\/tiles\/([a-z0-9]+(?:\/[ab])?)\/(\d+)\/(\d+)\/(\d+)\.(\w+)(?:\?v=(\d+))?$/);if(!m)continue;const [,f,z,x,y,e,v]=m;
@@ -3131,19 +3157,16 @@ let guaRun=false;
 async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textContent='Este navegador no permite guardar mapas.';return}if(!P.length){toast('No hay sitios que guardar');return}if(guaRun||dlRun||sectBusy){toast('Espera, ya estoy guardando');return}
   if(!navigator.onLine){el.textContent='Hace falta conexión. Hazlo en casa, con wifi.';return}
   guaRun=true;const txt=btn.textContent;btn.disabled=true;btn.textContent='Guardando…';const U=new Map(),abs=u=>new URL(u,location.href).href;
-  try{const cap=i=>{const d=allBases().find(b=>b.id===i);if(!d)return null;const l=mk({...d},'before');l.setOpacity(0);l.addTo(map);map.removeLayer(l);l._map=map;return{l,d}};
-    const hoy=cap('pnoa'),ant=cap('carm56'),caja=(la,lo,r)=>[la+r/110574,lo-r/(111320*Math.cos(la*Math.PI/180)),la-r/110574,lo+r/(111320*Math.cos(la*Math.PI/180))];
-    const foto=(q,la,lo,z,r)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;U.set(wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options)),/^https:\/\/www\.ign\.es/.test(q.l._url))}};
+  try{const cap=i=>{const d=allBases().find(b=>b.id===i);if(!d)return null;const l=mk({...d},'before');l.setOpacity(0);l.addTo(map);map.removeLayer(l);l._map=map;return{l,d}},ALT=new Map();
+    const hoy=cap('pnoa'),ant=cap('carm56'),ant2=cap('ams56'),caja=(la,lo,r)=>[la+r/110574,lo-r/(111320*Math.cos(la*Math.PI/180)),la-r/110574,lo+r/(111320*Math.cos(la*Math.PI/180))];
+    const foto=(q,la,lo,z,r,q2)=>{if(!q)return;const ts=q.l.getTileSize().x,b=caja(la,lo,r),a=map.project([b[0],b[1]],z).divideBy(ts).floor(),e=map.project([b[2],b[3]],z).divideBy(ts).floor(),wms=q.l instanceof L.TileLayer.WMS;for(let x=a.x;x<=e.x;x++)for(let y=a.y;y<=e.y;y++){const c=L.point(x,y);c.z=z;const u=wms?q.l.getTileUrl(c):L.Util.template(q.l._url,L.Util.extend({x,y,z,s:q.l._getSubdomain(c),r:''},q.l.options));U.set(u,/^https:\/\/www\.ign\.es/.test(q.l._url));if(q2)ALT.set(u,[q2.l.getTileUrl(c),true])}};
     const dato=(la,lo,z,r,f)=>{const b=caja(la,lo,r),[x0,y0]=XY(b[0],b[1],z),[x1,y1]=XY(b[2],b[3],z);for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(const u of f(x,y))if(hayT(u))U.set(abs(u),true)};
-    for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r);
+    for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r,ant2);
       for(const z of [12,14,15,16])dato(la,lo,z,z<15?60:r,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)))}
     try{await navigator.storage?.persist?.()}catch(e){}
-    const c=await caches.open('sector-'+id),list=[...U],tot=list.length;let done=0,fail=0,bytes=0;
-    const w=async()=>{while(list.length){const [u,cors]=list.pop();try{let r=await c.match(u);if(r)bytes+=+(r.headers.get('content-length')||35000);else{r=await fetch(u,{mode:cors?'cors':'no-cors'});if(r.ok||r.status===404&&u.startsWith(location.origin)){if(r.ok)bytes+=(await r.clone().blob()).size;await c.put(u,r)}else if(r.type==='opaque'){bytes+=35000;await c.put(u,r)}else if(r.status!==404)fail++}}catch(e){fail++}
-      if(++done%10===0)el.textContent=`Guardando ${done} de ${tot}. No cierres la app.`}};
-    await Promise.all(Array.from({length:6},w));
-    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date();sectors=sectors.filter(s=>s.id!==id).concat({id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:done-fail,bytes,date:d.toLocaleDateString('es-ES'),suelto:1});save('sectors',sectors);renderSectors();sectMira();
-    el.textContent=fail>tot*.02?`Se ha quedado a medias: faltan ${fail} imágenes de ${tot}. Pulsa otra vez.`:`Guardado para el campo: ${P.length} sitio${P.length===1?'':'s'}, ${mb(bytes)}. Se borra en Menú → Mapas sin cobertura.`;
+    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date(),rec={id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:0,bytes:0,date:d.toLocaleDateString('es-ES'),suelto:1,falta:-1};sectPon(rec);
+    const R=await bajaA(id,U,(a,t)=>{el.textContent=`Guardando ${a} de ${t}. No cierres la app.`},ALT);sectPon({...rec,count:R.tot-R.falta,bytes:R.bytes,falta:R.falta});
+    el.textContent=R.falta?'Se ha quedado a medias. '+sectTxt(rec,R)+', o pulsa otra vez.':`Guardado para el campo: ${P.length} sitio${P.length===1?'':'s'}, ${mb(R.bytes)}. Se borra en Menú → Mapas sin cobertura.`;
   }catch(e){el.textContent='No he podido guardarlo: '+(e.name==='QuotaExceededError'?'el móvil no tiene sitio.':'prueba con mejor conexión.')}finally{guaRun=false;btn.disabled=false;btn.textContent=txt}}
 $('bTodoGua').onclick=()=>{if(todo)guardaCampo(todo.l.map(t=>[t.lat,t.lon]),'todo','Los mejores con todo junto',$('todoGua'),$('bTodoGua'))};
 $('bBancGua').onclick=()=>guardaCampo(bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>{const c=bCenter(b.pts);return[...c,Math.min(500,Math.max(...b.pts.map(p=>Math.hypot(...toXY(p[0],p[1],...c))))+60)]}),'bancs','Mis bancales por ver',$('bancGua'),$('bBancGua'));
@@ -3160,7 +3183,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
