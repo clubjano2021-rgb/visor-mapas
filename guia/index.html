@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 71 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 72 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Planos de 1898-1901</b>: los más antiguos, dibujados a mano, se ponen encima de la foto con un interruptor de <kbd>Capas</kbd>. Arriba te dice de qué año es el que ves. <a href="#planos">Cómo se usan</a>.</li>
+<li><b>Fechas corregidas</b>: los caminos morados y las casas que la app llamaba «de hacia 1900» salen de mapas de 1925 a 1948. Lo he cambiado en toda la app.</li>
 <li><b>La app aprende de ti</b>: con 10 bancales buenos y 10 malos valorados mira en qué se diferencian, y ordena tus pendientes solo si comprueba que acierta. <a href="#aprende">Cómo va</a>.</li>
 <li><b>Casas de los mapas antiguos</b>: he quitado 3.595 puntos que no eran casas, sino rayas de carretera y los puntitos rojos que las acompañan. Aún queda alguno falso: antes de fiarte, abre el mapa antiguo en la ficha.</li>
 <li><b>Árboles puestos entre 1956 y 1981</b>: ya no cuentan como algo bueno en el veredicto. Al plantarlos pudieron echar tierra.</li>
@@ -123,7 +125,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#cambio">Entre qué años cambió</a>: en Fotos por años, la app compara las fotos de 1956 a 2022 y dice entre cuáles se ve distinto el campo.</li>
 <li><a href="#satfechas">Satélite por fechas</a>: las fotos de satélite de cualquier sitio desde 2014.</li>
 <li><a href="#capas">Foto de 1999 en color</a> de la Región, en Capas, en Fotos por años y en la barra de años.</li>
-<li><a href="#antiguo">Caminos de hacia 1900</a> en los nueve municipios, trazados de nuevo y mejor colocados. En morado fuerte, los que ya no existen. Tocando el mapa, la ficha dice si tienes uno al lado.</li>
+<li><a href="#antiguo">Caminos de hacia 1930</a> en los nueve municipios, trazados de nuevo y mejor colocados. En morado fuerte, los que ya no existen. Tocando el mapa, la ficha dice si tienes uno al lado.</li>
 <li><a href="#todo">Los mejores con todo junto</a> puede enseñar solo los bancales que están junto a un camino que ya no existe.</li>
 <li><a href="#antiguo">Pozos y norias</a> de los mapas antiguos: 1.867, donde antes había 624.</li>
 <li><a href="#antiguo">Eras, casas, pozos y ventas antiguos</a> en los nueve municipios. Antes solo estaban cerca de Cartagena. Son 3.155 posibles eras y 30.633 casas de mapas antiguos.</li>
@@ -137,7 +139,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#prueba">Prueba de 15 minutos</a>: cuentas las señales buenas y la basura con dos botones grandes, y la app aprende.</li>
 <li><b>Fotos por años</b> al tocar cualquier sitio del mapa, sin tener que guardarlo antes.</li>
 <li><a href="#gpsfalla">El GPS avisa cuando falla</a>: si falta el permiso, no llega la posición o solo llega aproximada, sale una tira fija con el botón <kbd>Arreglarlo</kbd> y los pasos. Y si la posición se para, la app la vuelve a pedir sola.</li>
-<li><a href="#pistas">Pistas de paso antiguo</a>: la app dice qué bancales, además de tocar un camino de 1956 sin asfaltar, tienen al lado una rambla, una vía pecuaria o un camino que ya salía en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta.</li>
+<li><a href="#pistas">Pistas de paso antiguo</a>: la app dice qué bancales, además de tocar un camino de 1956 sin asfaltar, tienen al lado una rambla, una vía pecuaria o un camino que ya salía en el mapa de hacia 1930. Los que juntan dos o tres llevan el borde violeta.</li>
 <li>El botón <kbd>Caminos</kbd> enciende también las ramblas y las vías pecuarias, y el <a href="#filtro">Filtro a mi medida</a> tiene dos casillas nuevas.</li>
 </ul>
 <h3>28 de diciembre</h3>
@@ -345,7 +347,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ff6e00 0 25%,#8c5028 25% 50%,#dcbe5a 50% 75%,#3caa3c 75%)"></span></td><td><b>Estado del campo</b>: naranja recién labrado, marrón arado o desnudo, amarillo barbecho/rastrojo, verde cultivo.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 8px,transparent 8px 13px);height:5px"></span></td><td><b>Mis bancales</b>: los que dibujas tú, del color que elijas. Borde discontinuo = pendiente de ir o de permiso; continuo = con permiso o ya detectado; casi transparente = descartado.</td></tr>
 <tr><td><span class="sw" style="background:#c8a0dc"></span></td><td><b>Protección arqueológica (CARM)</b>: zonas protegidas del planeamiento urbanístico oficial. No detectar.</td></tr>
-<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
+<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (1925-1948) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe (apartado 7).</td></tr>
 <tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
@@ -404,11 +406,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/b_capas.jpg" loading="lazy"><figcaption>Capas: arriba, las que tienes puestas; toca una y se quita.</figcaption></figure>
 <h3>Mapas antiguos para comparar (en Comparar, desplegable izquierdo)</h3>
 <ul>
-<li><b>Planimetrías 1870-1950</b>: los mapas más antiguos del IGN.</li>
+<li><b>Planos a mano de 1898-1901</b>: los más antiguos del IGN. En parte de la zona solo se ve el de hacia 1930. <a href="#planos">Más abajo</a>.</li>
 <li><b>Ruiz de Alda 1929</b> y <b>1928 ciudad de Cartagena</b>: vuelos fotográficos antiguos (CARM).</li>
 <li><b>Americano Serie A 1945</b> (CARM).</li>
 <li><b>Americano 1956 (CARM, rápido)</b>: el que sale por defecto. <b>Americano 1956-57 (IGN)</b> es el mismo vuelo, más lento de cargar.</li>
-<li><b>Minutas MTN50 (catastrones)</b>, <b>Primera edición MTN25</b>, <b>Primera edición MTN50</b> y <b>MTN50 1ª ed. corregido</b> (el MTN50 con su desfase ya arreglado).</li>
+<li><b>Mapas de 1925-1948 (minutas MTN50)</b>, <b>Primera edición MTN25</b>, <b>Primera edición MTN50</b> y <b>MTN50 1ª ed. corregido</b> (el MTN50 con su desfase ya arreglado).</li>
 <li><b>Interministerial 1977</b> (Confederación del Segura): el campo justo antes del Trasvase (el agua llegó en 1979 y con el regadío se rehicieron muchos bancales). Si un bancal es igual en 1956, 1977 y hoy, muy buena señal.</li>
 <li><b>Región de Murcia 1999, en color</b> (Confederación del Segura): la foto en color más antigua de la app. Sirve para ver cómo estaba el campo antes de las obras de los años 2000.</li>
 <li><b>Mapa regional de 1988</b> (CARM): dibuja las lindes, los edificios, los caminos, los nombres y las cotas de hace casi 40 años. También se puede poner encima de la foto, en amarillo, con <b>Mapa de 1988 encima</b>. Si una linde de 1988 ya no está hoy, el bancal se ha rehecho después. En los campos, <b>Tc</b> y <b>F</b> son claves del tipo de cultivo.</li>
@@ -423,10 +425,25 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Sombreado del relieve (IGN)</b>.</li>
 </ul>
 <figure><img src="img/zz6_lidar_color.jpg" loading="lazy"><figcaption>LiDAR en color: relieve, edificios y vegetación.</figcaption></figure>
+<h3 id="planos">Planos a mano de 1898-1901</h3>
+<p>Los dibujaron los topógrafos del Instituto Geográfico pueblo a pueblo, antes de hacer el primer mapa. Traen caminos, casas, pozos y nombres que muchas veces ya no salen en la foto de 1956.</p>
+<ol>
+<li>Pulsa <kbd>Capas</kbd> y toca <b>Planos de 1898-1901</b>. Se ponen encima de la foto de hoy, medio transparentes.</li>
+<li>Arriba sale un letrero con <b>el año del plano que hay en la cruz</b>. Raya verde: es de 1898 a 1901. Raya naranja: ahí solo se ve otro posterior, casi siempre de hacia 1930, o no hay plano.</li>
+<li>Busca un camino o una casa del plano que hoy no esté, y compruébalo en la foto de 1956 con <kbd>Comparar</kbd>.</li>
+</ol>
+<figure><img src="img/v85_planos.jpg" loading="lazy"><figcaption>El plano encima de la foto, y arriba el letrero con el año.</figcaption></figure>
+<ul>
+<li><b>El dibujo puede estar movido unos 30 a 50 metros.</b> Un camino pintado al lado de otro de 1956 suele ser el mismo. Se corrige en Menú → <b>Corregir un mapa movido</b>.</li>
+<li>El letrero va por cuadros de un kilómetro: cerca de la unión de dos planos puede fallar. Se distinguen por el papel: cuadrícula parda en los viejos, azul en los de hacia 1930. En parte de Fuente Álamo el catálogo pone 1930, pero el papel y la letra son de 1898: ahí el letrero lo dice.</li>
+<li>Faltan trozos sin plano, sobre todo en la costa entre Mazarrón y Cartagena.</li>
+<li>Los planos vienen por internet. Para tenerlos en el campo, ponlos y guarda la zona con wifi.</li>
+<li>Que un bancal esté junto a un camino perdido <b>no está demostrado</b> como buena señal. En los bancales probados hasta ahora no separa los buenos de los malos.</li>
+</ul>
 <h3>Capas encima</h3>
 <ul>
 <li><b>Nombres y carreteras (IGN)</b>, <b>Vías pecuarias</b>, <b>Ramblas y cauces</b> (estas dos, encendidas por defecto).</li>
-<li><b>Planimetrías encima</b>, <b>MTN25 1ª edición encima</b>, <b>MTN50 1ª ed. corregido encima</b>, <b>Minutas encima</b>: el mapa antiguo transparente sobre la foto, para ver caminos y casas antiguas sobre el terreno de hoy.</li>
+<li><b>Planos a mano de 1898-1901 encima</b>, <b>MTN25 1ª edición encima</b>, <b>MTN50 1ª ed. corregido encima</b>, <b>Mapas de 1925-1948 encima</b>: el mapa antiguo transparente sobre la foto, para ver caminos y casas antiguas sobre el terreno de hoy.</li>
 <li><b>Relieve LiDAR detallado encima</b> y <b>Sombreado del relieve</b>: relieve mezclado con la foto.</li>
 <li><b>Frutales: mismos árboles</b> (apartado 10), <b>Riesgo de relleno</b> (apartado 10), <b>Mapa de calor</b> (apartado 6), <b>Estado del campo</b> e <b>Historial de arado</b> (apartado 11).</li>
 <li><b>Caminos principales de 1956 que hoy no están asfaltados, y sus bancales</b> (apartado 7).</li>
@@ -511,7 +528,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>1. Poca basura moderna:</b> lejos de carreteras, pueblos, urbanizaciones e invernaderos.</li>
 <li><b>2. Que se labre casi todos los años</b> (3 de las 5 campañas miradas, o más). El arado sube a la superficie lo que hay debajo. Solo está medido cerca de Cartagena: fuera se pone la media y no sube ni baja.</li>
 <li><b>3. Que el bancal sea pequeño:</b> hasta 50 m entre ribazos suma del todo; a partir de 120 m no suma nada. Más abajo, <a href="#tamano">cómo se mide</a>.</li>
-<li><b>4. Caminos de hacia 1900, vías pecuarias y bordes de rambla</b> cerca.</li>
+<li><b>4. Caminos de hacia 1930, vías pecuarias y bordes de rambla</b> cerca.</li>
 <li><b>5. Un camino de tierra al lado:</b> hasta 15 m suma del todo; a partir de 60 m no suma nada. Más abajo, <a href="#ctierra">cómo se mide</a>.</li>
 <li><b>6. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco.</li>
 <li><b>Cuentan muy poco:</b> que siga igual que en 1956 y los llanos donde la rambla deja material.</li>
@@ -558,7 +575,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Los demás municipios</b>: no están calculados.</li>
 <li><b>Frutales con los mismos árboles</b>: solo Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón.</li>
 <li><b>Tierra echada o quitada desde 2009</b>: solo Cartagena.</li>
-<li><b>Caminos de hacia 1900, casas, pozos, ventas y eras antiguas</b>: los nueve municipios.</li>
+<li><b>Caminos de hacia 1930, casas, pozos, ventas y eras antiguas</b>: los nueve municipios.</li>
 <li><b>Árboles de 1956, casas en pie en 1988 e historial de arado</b>: Cartagena, La Unión y la parte más cercana de Fuente Álamo, Torre-Pacheco, Mazarrón y Los Alcázares. Más lejos, que no salga nada no quiere decir que no haya.</li>
 </ul>
 <div class="box warn"><b>Ojo con los frutales modernos en caballones</b>, como muchos cítricos de Torre-Pacheco. Los caballones hacen el suelo rugoso y el relleno sale bajo aunque el campo se haya transformado. Ahí un número bajo no garantiza tierra original: compara con <kbd>Comparar</kbd>. Por eso, fuera de Cartagena y La Unión, el veredicto no da Bueno si el campo ha cambiado desde 1956.</div>
@@ -568,13 +585,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="antiguo">7. Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</h2>
 <p>En <kbd>Capas</kbd> hay seis capas sacadas de los mapas antiguos y del vuelo de 1956, para buscar sitios donde hubo gente y ya no la hay. Los puntos se ven a partir de cierto zoom.</p>
-<figure><img src="img/v47_caminos.jpg" loading="lazy"><figcaption>Morado fuerte: caminos de hacia 1900 que ya no existen. Morado claro: los que siguen. En azul, las ramblas.</figcaption></figure>
+<figure><img src="img/v47_caminos.jpg" loading="lazy"><figcaption>Morado fuerte: caminos de hacia 1930 que ya no existen. Morado claro: los que siguen. En azul, las ramblas.</figcaption></figure>
 <ul>
-<li><b>Caminos de los mapas antiguos (h. 1900-1920)</b>: los caminos dibujados con dos rayas en las Minutas del Instituto Geográfico, en los nueve municipios. En <b>morado fuerte</b>, los <b>caminos muertos</b>: en el mapa oficial no hay hoy camino ni carretera a menos de 40 m. Siglos de paso de gente y carros y ningún coche: son los que más valen. En <b>morado claro</b>, los que siguen existiendo (más paso antiguo, pero cunetas con latas).
+<li><b>Caminos de los mapas antiguos (1925-1948)</b>: los caminos dibujados con dos rayas en las Minutas del Instituto Geográfico, en los nueve municipios. En <b>morado fuerte</b>, los <b>caminos muertos</b>: en el mapa oficial no hay hoy camino ni carretera a menos de 40 m. Muchos años de paso de gente y carros y ningún coche. En <b>morado claro</b>, los que siguen existiendo (más paso antiguo, pero cunetas con latas).
 <ul class="small"><li>El mapa antiguo está algo movido. La app lo recoloca con los caminos que siguen en su sitio, pero aún puede fallar unos 20 o 30 m.</li>
 <li>Mirando 24 caminos muertos en la foto de hoy, en 20 no quedaba nada y en 4 había una pista de tierra que el mapa oficial no recoge.</li>
 <li>Los ha trazado un programa: alguna rambla o alguna letra del mapa se ha colado como camino, más o menos 1 de cada 10. Las sendas de una sola raya no salen.</li></ul></li>
-<li><span style="color:#e0533a">●</span> <b>Casas de los mapas antiguos (h. 1900-1930)</b>: casas que salen en las Minutas o en el MTN50 de 1ª edición, fuera de los pueblos. Si el punto es un <b>aro casi hueco</b>, en el mapa regional de 1988 hay un edificio en ese sitio: puede haber más basura moderna.</li>
+<li><span style="color:#e0533a">●</span> <b>Casas de los mapas antiguos (1925-1948)</b>: casas que salen en las Minutas o en el MTN50 de 1ª edición, fuera de los pueblos. Si el punto es un <b>aro casi hueco</b>, en el mapa regional de 1988 hay un edificio en ese sitio: puede haber más basura moderna.</li>
 <li><span style="color:#2f8fd8">●</span> <b>Pozos, aljibes, norias y fuentes antiguos</b>: el círculo con que las Minutas marcan los pozos y norias, y los nombres del nomenclátor. De 300 mirados a ojo, más de 9 de cada 10 eran pozos claros. Con <b>borde amarillo</b>, las <b>paradas del camino</b>: pozos junto a una vereda o camino antiguo, donde se paraba a beber y tratar. El pozo en sí es patrimonio: busca en los bancales de alrededor.</li>
 <li><span style="color:#b8730a">●</span> <b>Ventas, posadas y molinos antiguos</b>: sitios de paso y parada, por su nombre.</li>
 <li><span style="color:#e8d33a">●</span> <b>Posibles eras de trillar</b>: círculos claros detectados en el vuelo de 1956. Mirando 156 al azar en la foto, casi 9 de cada 10 eran eras claras; el resto, tejados o manchas de tierra: compruébalo en la ficha. Faltan las que en 1956 no se veían bien.</li>
@@ -610,7 +627,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ul>
 <li><b>Rambla</b> a menos de 150 m. La tienen unos 1.180 de los 2.920 bancales.</li>
 <li><b>Vía pecuaria</b> (cañada, cordel, vereda o colada del inventario oficial) a menos de 100 m. Unos 445.</li>
-<li><b>El camino ya salía en el mapa de hacia 1900.</b> Unos 1.470, en los nueve municipios.</li>
+<li><b>El camino ya salía en el mapa de hacia 1930.</b> Unos 1.470, en los nueve municipios.</li>
 </ul>
 <p>Los que juntan dos o tres, unos 790, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia: mide sobre todo que haya poca basura moderna. Mira las dos cosas, y el veredicto.</p>
 <p><b>Las calzadas romanas no cuentan como pista.</b> Un bancal junto a una calzada tiene más probabilidad de ser yacimiento, aunque no esté catalogado, y ahí no se puede detectar. Además, las de esta zona están dibujadas con un error de cientos de metros. Su capa sirve para saber dónde ir con más cuidado: si ves teja plana o cerámica roja brillante, para y avisa a Patrimonio.</p>
@@ -709,17 +726,17 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Bancal pequeño</td><td>2 hasta 50 m entre ribazos, 1 hasta 80 m</td></tr>
 <tr><td>Relleno muy bajo</td><td>1 por debajo de 20</td></tr>
 <tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2</td></tr>
-<tr><td>Si no lo hay: camino de hacia 1900 que ya no existe, a 80 m o menos, u otros caminos antiguos cerca</td><td>1</td></tr>
+<tr><td>Si no lo hay: camino de hacia 1930 que ya no existe, a 80 m o menos, u otros caminos antiguos cerca</td><td>1</td></tr>
 <tr><td>Los mismos árboles que en 1956</td><td>2</td></tr>
 <tr><td>Rambla al lado</td><td>1</td></tr>
 <tr><td>Vía pecuaria a menos de 100 m</td><td>1</td></tr>
-<tr><td>El camino ya salía hacia 1900</td><td>1</td></tr>
+<tr><td>El camino ya salía hacia 1930</td><td>1</td></tr>
 <tr><td>Se labra 3 o más de cada 5 años</td><td>1</td></tr>
 </table>
 <p><b>Era o casa antigua cerca:</b> cada sitio dice en amarillo si tiene una <a href="#antiguo">posible era, casa, pozo o venta</a> a 250 m o menos. No suma puntos, porque aún no está contrastado en el campo. Marca <b>Solo con una era de 1956 o una casa antigua cerca</b> para ver solo esos.</p>
 <p><b>Solo junto a un camino de tierra:</b> marca la casilla y salen solo los que tienen un <a href="#ctierra">camino sin asfaltar</a> a 30 m o menos. Se puede combinar con las otras casillas.</p>
 <p><b>Solo bancales pequeños:</b> marca la casilla y salen solo los de hasta 50 m entre ribazos o lindes. Más sobre el <a href="#tamano">tamaño del bancal</a>.</p>
-<p><b>Junto a un camino perdido:</b> marca <b>Solo junto a un camino que ya no existe</b> y salen los que tocan un camino de 1956 desaparecido o tienen a 80 m o menos uno de hacia 1900 que ya no está. Puede dar menos de 25.</p>
+<p><b>Junto a un camino perdido:</b> marca <b>Solo junto a un camino que ya no existe</b> y salen los que tocan un camino de 1956 desaparecido o tienen a 80 m o menos uno de hacia 1930 que ya no está. Puede dar menos de 25.</p>
 <ul>
 <li><b>Rincones</b>: arriba de la lista salen los sitios donde hay 3 o más a unos 600 m. Dejas el coche una vez y miras varios.</li>
 <li><kbd>Ver</kbd> te lleva al sitio. <kbd>Fotos</kbd> enseña ese punto desde 1929 hasta hoy: míralas siempre antes de ir.</li>

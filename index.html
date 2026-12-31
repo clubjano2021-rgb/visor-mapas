@@ -21,7 +21,7 @@
 body #coord{min-height:0;padding:2px 10px;font-size:12px}body #ctx,body #cmp,body #protB{max-width:460px}body #kmlBanner{right:auto;max-width:min(460px,calc(100% - 16px))}
 body #bLayers{bottom:calc(var(--bb) + 4px)}body #bUbi{bottom:calc(var(--bb) + 4px);right:74px}body #vivo{right:140px}body #toast{bottom:calc(var(--bb) + 4px);right:140px}}
 @media(max-height:480px) and (max-width:600px){body #fases .ic:before,body #bar .ic:before{display:none}}
-@media(max-height:480px){body.fich #ctx,body.fich #cmp,body.fich #coord,body.fich #kmlBanner,body.fich #protB,body.fich #vivo{display:none!important}}
+@media(max-height:480px){body.fich #ctx,body.fich #planE,body.fich #cmp,body.fich #coord,body.fich #kmlBanner,body.fich #protB,body.fich #vivo{display:none!important}}
 </style>
 <style>
 :root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-negra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'/%3E%3C/svg%3E");--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
@@ -37,6 +37,7 @@ select,input,textarea{background:#16130f;border:1px solid var(--line);border-rad
 #topbox{position:absolute;z-index:1000;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:grid;gap:6px;pointer-events:none}#topbox>*{pointer-events:auto}
 .ic:before{content:"";display:block;width:24px;height:24px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 #cmp{background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 2px 8px #0008}#cmp .f{display:flex;gap:6px}#cmp .f>button{padding:0 9px;font-size:14px}#cmpX{min-width:44px}
+#planE{display:none;align-self:flex-start;background:#1d1a16f2;border:1px solid var(--line);border-left:5px solid #7ddc83;border-radius:10px;padding:5px 10px;box-shadow:0 2px 8px #0008;font-size:13px;line-height:1.3;max-width:460px}#planE.no{border-left-color:#f0a030}body.sun #planE{background:#fff;border:2px solid #000;font-weight:600}
 #ctx{display:none;gap:8px;align-items:center;background:#1d1a16f2;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px #0008;font-size:13.5px;line-height:1.35}#ctx span.t{flex:1}#ctx b{font-weight:400;white-space:nowrap;margin-right:6px}#ctx i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}#ctx button{flex:none;min-height:46px;padding:0 12px;font-size:14px}
 #pruEst{display:none;gap:8px;align-items:center;background:#1f3a1a;color:#fff;border:1px solid var(--ok);border-radius:12px;padding:4px 6px 4px 12px;font-size:14.5px;line-height:1.3}#pruEst span{flex:1;font-size:14px}#pruEst button{flex:none;min-height:44px;padding:0 14px}
 #gpsEst{display:none;gap:8px;align-items:center;background:#7a4a08;color:#fff;border:1px solid #f0a63a;border-radius:12px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px #0008;font-size:14.5px;line-height:1.3}#gpsEst.mal{background:#8f1f16;border-color:#ff8a80}#gpsEst span{flex:1}#gpsEst button{flex:none;min-height:46px;padding:0 12px;background:#fff;color:#1d1a16;border:0;font-weight:700}
@@ -181,6 +182,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
     </div>
   </div>
   <div id="ctx"></div>
+  <div id="planE" role="status"></div>
   <div id="gpsEst" role="status"></div>
   <div id="pruEst"><span></span><button>Abrir</button></div>
   <div id="protB" role="status"><span>Faltan zonas protegidas por cargar. Que no se vean no quiere decir que no las haya.</span><button id="bProt">Reintentar</button></div>
@@ -306,7 +308,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <h3 id="hCam56" style="margin-top:28px">Bancales junto a caminos de 1956</h3>
   <p class="small">Campos pegados a un camino principal de 1956 que hoy no está asfaltado, sin casas ni carretera al lado. Mucho paso entonces y pocos coches ahora. Busca a 5 km de ti (o del centro del mapa) y quita los que salen en Descartar o en zona protegida.</p>
   <div class="row"><button class="acc" id="bCam56">Ver los mejores de esta zona</button><button id="bCam56P">Solo con 2 pistas o más (10 km)</button></div>
-  <p class="small"><b style="color:#d08bff">Pistas de paso antiguo:</b> rambla a menos de 150 m, vía pecuaria a menos de 100 m, y que el camino ya saliera en el mapa de hacia 1900. Los que juntan dos o tres llevan el borde violeta en el mapa.</p>
+  <p class="small"><b style="color:#d08bff">Pistas de paso antiguo:</b> rambla a menos de 150 m, vía pecuaria a menos de 100 m, y que el camino ya saliera en el mapa de hacia 1930. Los que juntan dos o tres llevan el borde violeta en el mapa.</p>
   <div id="cam56L"></div>
 </section>
 <section class="sheet" id="sTodo" aria-label="Los mejores con todo junto">
@@ -318,7 +320,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <label class="ck"><input type="checkbox" id="todoTie"><span>Solo junto a un camino de tierra<br><span class="small">A 30 m o menos de un camino que sigue sin asfaltar</span></span></label>
   <label class="ck"><input type="checkbox" id="todoPeq"><span>Solo bancales pequeños<br><span class="small">Hasta 50 m entre ribazos o lindes. Han cambiado menos desde 1956 que los grandes</span></span></label>
   <label class="ck"><input type="checkbox" id="todoEra"><span>Solo con una era de 1956 o una casa antigua cerca<br><span class="small">A 250 m o menos. Hubo gente trabajando allí. No suma puntos: está sin contrastar en el campo</span></span></label>
-  <label class="ck"><input type="checkbox" id="todoCm"><span>Solo junto a un camino que ya no existe<br><span class="small">De 1956, o de los mapas de hacia 1900 a 80 m o menos. Mucho paso entonces y ningún coche ahora</span></span></label>
+  <label class="ck"><input type="checkbox" id="todoCm"><span>Solo junto a un camino que ya no existe<br><span class="small">De 1956, o de los mapas de hacia 1930 a 80 m o menos. Mucho paso entonces y ningún coche ahora</span></span></label>
   <div class="row"><button class="acc" id="bTodo">Buscar los mejores</button><button id="bTodoMap">Poner los números en el mapa</button></div>
   <div class="row" id="todoGuaR"><button id="bTodoGua">Guardarlos para el campo (con wifi)</button></div>
   <p class="small" id="todoGua"></p>
@@ -538,6 +540,16 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov85" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Planos de 1898-1901</b></td><td>Los más antiguos, dibujados a mano. En <b>Capas</b>, un interruptor los pone encima de la foto</td></tr>
+  <tr><td><b>De qué año es</b></td><td>Arriba te dice el año del plano que hay en la cruz. En algunas zonas solo se puede ver el de hacia 1930, y te avisa</td></tr>
+  <tr><td><b>Fotos por años</b></td><td>El plano sale el primero, delante de la foto de 1929</td></tr>
+  <tr><td><b>Fechas corregidas</b></td><td>Lo que la app llamaba «hacia 1900» (caminos morados y casas) sale de mapas de 1925 a 1948. Ya lo pone bien</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov84" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -834,7 +846,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <section class="sheet" id="sNov47" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
-  <tr><td><b>Caminos de hacia 1900</b></td><td>Ahora en los nueve municipios y mejor colocados. En <b>morado fuerte</b>, los que ya no existen. Se ponen en <b>Capas</b> y salen en la ficha al tocar el mapa</td></tr>
+  <tr><td><b>Caminos de hacia 1930</b></td><td>Ahora en los nueve municipios y mejor colocados. En <b>morado fuerte</b>, los que ya no existen. Se ponen en <b>Capas</b> y salen en la ficha al tocar el mapa</td></tr>
   <tr><td><b>Los mejores con todo junto</b></td><td>Puedes pedir solo los que están junto a un camino que ya no existe</td></tr>
   <tr><td><b>Pozos y norias</b></td><td>1.867 sacados de los mapas antiguos; antes eran 624</td></tr>
   </table>
@@ -907,12 +919,12 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Banda verde</b>, apagada de serie: solo marca dónde acaba la zona de seguridad. No dice nada bueno del sitio.</td></tr>
-<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
+<tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (mapas de 1925-1948) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe.</td></tr>
 <tr><td><span class="sw" style="background:#ffd600;height:5px"></span></td><td><b>Línea amarilla con borde negro</b>: camino principal de 1956 que sigue siendo de tierra. Si está apagada, tiene casas o asfalto cerca.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#a0e678,#14be46)"></span></td><td><b>Bancal verde</b>: pegado a uno de esos caminos y sin casas ni asfalto al lado. Más oscuro, mejor nota.</td></tr>
-<tr><td><span class="sw" style="background:#14be46;box-shadow:0 0 0 3px #c040ff"></span></td><td><b>Borde violeta</b>: ese bancal junta al menos dos pistas de paso antiguo: rambla a menos de 150 m, vía pecuaria a menos de 100 m, o camino que ya salía en el mapa de hacia 1900.</td></tr>
+<tr><td><span class="sw" style="background:#14be46;box-shadow:0 0 0 3px #c040ff"></span></td><td><b>Borde violeta</b>: ese bancal junta al menos dos pistas de paso antiguo: rambla a menos de 150 m, vía pecuaria a menos de 100 m, o camino que ya salía en el mapa de hacia 1930.</td></tr>
 <tr><td><span class="sw" style="background:#e0533a;border-radius:50%"></span></td><td><b>Punto rojo</b>: casa de un mapa antiguo. Tócala para ver 1929, 1956 y hoy y marcarla: <span style="color:#d6249f">●</span> ya no está, <span style="color:#f08a24">●</span> ruina, <span style="color:#bbb">●</span> sigue. <b>Aro rojo casi hueco</b>: en el mapa de 1988 hay un edificio en ese sitio.</td></tr>
 <tr><td><span class="sw" style="background:#2f8fd8;border-radius:50%"></span></td><td><b>Punto azul</b>: pozo, aljibe, noria o fuente antiguos.</td></tr>
 <tr><td><span class="sw" style="background:#b8730a;border-radius:50%"></span></td><td><b>Punto marrón</b>: venta, posada o molino antiguos.</td></tr>
@@ -1165,13 +1177,13 @@ const CARM_ARQ='https://mapas-gis-inter.carm.es/geoserver/SIT_USU_PLA_URB_CARM/o
 const A_IGN='© IGN / CNIG';
 // g: 'antes' | 'ahora'  (grupo en los desplegables). t: wms | xyz
 const BASES=[
- {id:'plan',g:'antes',n:'Planimetrías 1870-1950 (las más antiguas)',t:'wms',u:IGN_PLAN,l:'Minutas',a:A_IGN},
+ {id:'plan',g:'antes',n:'Planos a mano de 1898-1901 (en parte, hacia 1930)',t:'wms',u:IGN_PLAN,l:'Minutas',a:A_IGN},
  {id:'carm29',g:'antes',n:'Ruiz de Alda 1929 (CARM)',t:'wms',u:CARM_ORT,l:'1929_RuizdeAlda_CHS',v:'1.1.1',a:A_CARM},
  {id:'carm28c',g:'antes',n:'Ruiz de Alda 1928 ciudad de Cartagena (CARM)',t:'wms',u:CARM_ORT,l:'1928-ruizdealda-cartagena',v:'1.1.1',a:A_CARM},
  {id:'carm45',g:'antes',n:'Americano Serie A 1945 (CARM)',t:'wms',u:CARM_ORT,l:'1945-USAF',v:'1.1.1',a:A_CARM},
  {id:'carm56',g:'antes',n:'Americano 1956 (CARM, rápido)',t:'wms',u:CARM_ORT,l:'1956-USAF',v:'1.1.1',a:A_CARM},
  {id:'ams56',g:'antes',n:'Americano 1956-57 (IGN, más lento)',t:'wms',u:IGN_HIST,l:'AMS_1956-1957',a:A_IGN},
- {id:'minutas',g:'antes',n:'Minutas MTN50 (catastrones)',t:'xyz',u:WMTS('primera-edicion-mtn','catastrones'),mz:17,a:A_IGN},
+ {id:'minutas',g:'antes',n:'Mapas de 1925-1948 (minutas MTN50)',t:'xyz',u:WMTS('primera-edicion-mtn','catastrones'),mz:17,a:A_IGN},
  {id:'mtn25',g:'antes',n:'Primera edición MTN25',t:'xyz',u:WMTS('primera-edicion-mtn','mtn25-edicion1'),mz:19,a:A_IGN},
  {id:'mtn50c',g:'antes',n:'MTN50 1ª ed. corregido',t:'xyz',u:MTN50C,mz:16,minNZ:10,b:MTN50C_B,a:A_IGN+' · georreferenciado de nuevo'},
  {id:'mtn50',g:'antes',n:'Primera edición MTN50',t:'wms',u:IGN_MTN,l:'MTN50',a:A_IGN},
@@ -1204,7 +1216,7 @@ const OVERS=[
  {id:'vvpp',n:'Vías pecuarias (cañadas, veredas, coladas)',t:'wms',u:'https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms',l:'rgvp_2024',f:'image/png',tr:1,v:'1.1.1',op:100,on:1,cls:'vp',a:'© MITECO'},
  {id:'ramblas',n:'Ramblas y cauces (IGN)',t:'wms',u:IDEE_HY,l:'HY.Network',f:'image/png',tr:1,op:100,on:1,cls:'hy',a:A_IGN},
  {id:'m88o',n:'Mapa de 1988 encima: lindes, casas y caminos',t:'wms',u:'https://ortofotos-gis.carm.es/geoserver/ows',l:'MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_CubiertaTer_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_EdiPobCons_pol,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RedViaria_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_RelieveM_lin,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_Relieve_pun,MAP_CUT_MAPA-TOPOGRAFICO-VT_CARM:1988_NomGeo_pun',f:'image/png',tr:1,v:'1.1.1',op:90,cls:'m88',a:'© CARM'},
- {id:'plano',n:'Planimetrías 1870-1950 encima',t:'wms',u:IGN_PLAN,l:'Minutas',f:'image/png',tr:1,op:55,blend:'multiply',a:A_IGN},
+ {id:'plano',n:'Planos a mano de 1898-1901 encima (en parte, hacia 1930)',t:'wms',u:IGN_PLAN,l:'Minutas',f:'image/png',tr:1,op:60,a:A_IGN},
  {id:'lrmo',n:'Relieve LiDAR detallado encima',t:'xyz',u:'tiles/lrm/{z}/{x}/{y}.webp',mz:17,minNZ:12,b:[[37.5116,-1.2327],[37.7525,-0.6823]],op:55,blend:'multiply',a:'PNOA-LiDAR © IGN'},
  {id:'relleno',n:'Riesgo de relleno (tierra echada, LiDAR)',t:'xyz',u:'tiles/relleno/{z}/{x}/{y}.png?v=6',mz:17,minNZ:12,b:[[37.42,-2.02],[38.13,-0.68]],op:70,a:'PNOA-LiDAR © IGN · cálculo propio'},
  {id:'tierra3',n:'Tierra echada o quitada: antes o después de 2016 (tres láser, Cartagena y alrededores)',t:'xyz',u:'tiles/tierra3/{z}/{x}/{y}.png?v=1',mz:15,minNZ:12,b:[[37.526,-1.231],[37.752,-0.848]],op:75,a:'Obra derivada de MDT05-cob1, MDT02-cob2 y MDT-COB3 CC-BY 4.0 scne.es'},
@@ -1218,14 +1230,14 @@ const OVERS=[
  {id:'enp',n:'Espacios naturales protegidos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:ENP',f:'image/png',tr:1,v:'1.1.1',op:45,a:'© CARM'},
  {id:'rn2000',n:'Red Natura 2000: LIC/ZEC y ZEPA (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'SIG_LUP_SITES_CARM:RN2000',f:'image/png',tr:1,v:'1.1.1',op:40,a:'© CARM'},
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
- {id:'caminos',n:'Caminos de los mapas antiguos (h. 1900-1920): fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=3',mz:15,minNZ:13,b:[[37.35,-2.04],[38.15,-0.65]],op:85,a:'Minutas © IGN · trazado propio'},
+ {id:'caminos',n:'Caminos de los mapas de 1925-1948: fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=3',mz:15,minNZ:13,b:[[37.35,-2.04],[38.15,-0.65]],op:85,a:'Minutas © IGN · trazado propio'},
  {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=3',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
  {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=16',mz:14,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
  {id:'mtn25o',n:'MTN25 1ª edición encima',t:'xyz',u:WMTS('primera-edicion-mtn','mtn25-edicion1'),mz:19,op:50,blend:'multiply',a:A_IGN},
  {id:'mtn50co',n:'MTN50 1ª ed. corregido encima',t:'xyz',u:MTN50C,mz:16,minNZ:10,b:MTN50C_B,op:55,blend:'multiply',a:A_IGN},
- {id:'minutaso',n:'Minutas MTN50 encima',t:'xyz',u:WMTS('primera-edicion-mtn','catastrones'),mz:17,op:50,blend:'multiply',a:A_IGN}
+ {id:'minutaso',n:'Mapas de 1925-1948 encima (minutas MTN50)',t:'xyz',u:WMTS('primera-edicion-mtn','catastrones'),mz:17,op:50,blend:'multiply',a:A_IGN}
 ];
 const CHECKS=['Mismas lindes que en 1956','Mismos árboles viejos en su sitio','Mismos bancales / muros de piedra','Hay era, cortijo o camino antiguo cerca','Sin plataformas ni taludes nuevos (relieve)','Sin regadío intensivo, invernadero ni balsa','Color de suelo igual que los vecinos','Fuera de cualquier zona catalogada'];
 /* ================================================= */
@@ -1254,7 +1266,7 @@ L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
 map.createPane('after').style.zIndex=200;
 map.createPane('before').style.zIndex=250;
 map.createPane('over').style.zIndex=350;
-{const bp=map.createPane('blend');bp.style.zIndex=300;bp.style.mixBlendMode='multiply';}
+{const bp=map.createPane('blend');bp.style.zIndex=300;bp.style.mixBlendMode='multiply';map.createPane('papel').style.zIndex=301;}
 
 const allBases=()=>BASES.concat(custom.filter(c=>c.role==='base'));
 const allOvers=()=>OVERS.concat(custom.filter(c=>c.role==='over'));
@@ -1328,6 +1340,7 @@ function clip(){
   c.style.clip=`rect(${nw.y}px,${x}px,${se.y}px,${nw.x}px)`;
   div.style.left=(sz.x*st.ratio)+'px';
 }
+let planYa=false;
 function applyMode(){
   if(st.mode==='fundido')$('vivo').style.display='none';
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
@@ -1341,7 +1354,7 @@ function applyMode(){
   map.getPane('after').style.display=st.mode==='antes'?'none':'';
   map.getPane('before').style.display=st.mode==='ahora'?'none':'';
   LB.setOpacity(st.mode==='fundido'?st.op/100:1);
-  clip();
+  clip();if(planYa)planPinta();
 }
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{tmOff();st.mode=b.dataset.m;st.cmp=true;faseOff();persist();applyMode()});
 $('op').value=st.op;$('op').oninput=e=>{st.op=+e.target.value;persist();applyMode()};
@@ -1370,7 +1383,7 @@ const GRUPOS=[['elegir','Elegir bancal',['calor','relleno','tierra3','lidardif',
  ['evitar','Evitar: protegido y peligroso',['zone','yacg','arq','bienes','catal','cmuni','ring','paleo','enp','rn2000','montes','ant_sucio','ant_mil']],
  ['caminos','Caminos y agua',['cam56','caminos','vvpp','roman','ramblas','vagu']],
  ['antiguo','Sitios antiguos y playas',['ant_casas','ant_agua','ant_venta','ant_eras','ant_arb','ant_ermita','docs','prensa','t73_tierra','t73_sitio','playas']],
- ['mapas','Mapas antiguos y relieve encima',['m88o','plano','minutaso','mtn25o','mtn50co','lrmo','relieve']],
+ ['mapas','Mapas antiguos y relieve encima',['plano','minutaso','m88o','mtn25o','mtn50co','lrmo','relieve']],
  ['nombres','Nombres y límites',['ignorto','towns','muni']],['otras','Mis capas y otras',[]]];
 st.grp=st.grp||{elegir:true};
 function agrupa(){const L=$('ovList'),G={};
@@ -1394,6 +1407,7 @@ const VIS=['Yacimientos y zonas protegidas',
  {k:'nod',t:'Raya naranja de 500 m',d:'Tu referencia de distancia',c:'repeating-linear-gradient(90deg,#f08a24 0 7px,transparent 7px 11px) center/100% 4px no-repeat',si:()=>sites.some(x=>x.cat==='nod'),on:()=>catOn('nod'),set:v=>{st.cats.nod=v;persist();renderSites()}},
  cap1('ofi','Zonas protegidas oficiales','Las manchas y puntos de la Región y del Ayuntamiento','#c0392b88',['yacg','arq','bienes','cmuni']),
  'Agua y caminos',cap1('ramblas','Ramblas','Líneas azules','#2f9bff',['ramblas']),cap1('vvpp','Vías pecuarias','Caminos de ganado: líneas naranjas','#ff7f00',['vvpp']),cap1('roman','Calzadas romanas','Líneas rojas a rayas, trazado aproximado','repeating-linear-gradient(90deg,#c0392b 0 8px,transparent 8px 12px) center/100% 5px no-repeat',['roman']),
+ 'Mapas antiguos',cap1('plano','Planos de 1898-1901','Dibujados a mano, encima de la foto. Arriba te dice el año del que ves','repeating-linear-gradient(0deg,#d9c9a0 0 4px,#8a7a58 4px 5px)',['plano']),
  'Lo tuyo',{k:'banc',t:'Mis bancales',d:'Verde bueno, amarillo regular, rojo malo, blanco sin valorar',c:'linear-gradient(90deg,#3ddc5a 33%,#ffd21e 33% 66%,#ff3b30 66%)',on:()=>st.bancV!==false,set:v=>{st.bancV=v;persist();bancVe()}},
  'Nombres',cap1('towns','Nombres de pueblos y parajes','Letras blancas','#fff',['towns']),cap1('muni','Límites de municipios','','#b9ad99',['muni'])];
 function visPinta(){$('visL').innerHTML=VIS.map((v,i)=>typeof v==='string'?`<div class="visG">${v}</div>`:v.si&&!v.si()?'':`<button class="vis" role="switch" data-vis="${i}" id="vis_${v.k}" aria-checked="${!!v.on()}"><i style="background:${v.c}"></i><span>${v.t}${v.d?`<small>${v.d}</small>`:''}</span><u></u></button>`).join('')+'<p class="small">Quitar el dibujo no quita los avisos: la app te avisa igual al acercarte a un yacimiento.</p>';$('visNo').textContent=st.visAnt?'Volver a ponerlo':'Quitar todo'}
@@ -1404,7 +1418,7 @@ $('visNo').onclick=()=>{if(st.visAnt){const a=st.visAnt;delete st.visAnt;Object.
   else{faseOff();const a={ov:{...st.ov},zone:st.zone,sitV:st.sitV,bancV:st.bancV,nod:st.cats.nod};st.bancV=false;bancVe();$('ovList').querySelectorAll('.lay input[type=checkbox]').forEach(c=>{st.ov[c.id.slice(3)]=false});delete st.ov.zone;st.zone=false;st.sitV=false;st.cats.nod=false;st.visAnt=a}
   capasApply();renderSites();riaPinta();visPinta();toast(st.visAnt?'Ahora ves solo la foto. Los avisos siguen':'Vuelve a estar como lo tenías')};
 $('visSer').onclick=()=>{faseOff();delete st.visAnt;st.ov={ring:false,roman:true,towns:true};st.zone=true;st.sitV=true;st.bancV=true;bancVe();delete st.cats.nod;capasApply();renderSites();riaPinta();visPinta();toast('Como viene de serie')};
-const ANTROWS=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a','toca: 1929, 1956 y hoy; aro hueco = en pie en 1988'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8',''],['venta','Ventas, posadas y molinos antiguos','#b8730a',''],['eras','Posibles eras de trillar (vuelo 1956)','#e8d33a','compruébalas'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f',''],['ermita','Ermitas y santuarios (romerías)','#ffffff',''],['sucio','Vertederos y minas: evitar','#6b4f2a',''],['mil','Zonas militares y baterías: munición','#4b5320','']];
+const ANTROWS=[['casas','Casas de los mapas de 1925-1948','#e0533a','toca: 1929, 1956 y hoy; aro hueco = en pie en 1988'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8',''],['venta','Ventas, posadas y molinos antiguos','#b8730a',''],['eras','Posibles eras de trillar (vuelo 1956)','#e8d33a','compruébalas'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f',''],['ermita','Ermitas y santuarios (romerías)','#ffffff',''],['sucio','Vertederos y minas: evitar','#6b4f2a',''],['mil','Zonas militares y baterías: munición','#4b5320','']];
 const docRow=()=>`<div class="lay"><input type="checkbox" id="ov_cmuni"${st.ov.cmuni!==false?' checked':''}><label for="ov_cmuni"><span style="color:#d9467a">●</span> Catálogo municipal de Cartagena: ermitas, aljibes, molinos, chimeneas, torres…</label><span class="small">evitar; sin cobertura también</span></div><div class="lay"><input type="checkbox" id="ov_docs"${st.ov.docs?' checked':''}><label for="ov_docs">Documentos antiguos: molinos, ventas, pozos del concejo, Madoz, mojones de 1499, costa de 1801, vías pecuarias, aeródromos de la guerra, tren militar, balsas y escombreras mineras…</label><span class="small">con fuente y error</span></div><div class="lay"><input type="checkbox" id="ov_riada"${st.ov.riada?' checked':''}><label for="ov_riada"><span style="color:#16a3b8">●</span> Lo que se inundó en septiembre de 2019, alrededor de Torre Pacheco</label><span class="small">puede haber barro encima; solo dentro de la raya</span></div>`;
 const t73Row=()=>[['tierra','Tierra sacada del casco antiguo y escombreras','#a8713a'],['sitio','Sitio de Cartagena de 1873-74: tropa y baterías','#5b7fa8']].map(([k,n,c])=>`<div class="lay"><input type="checkbox" id="ov_t73_${k}" data-t73="${k}"${st.ov['t73_'+k]?' checked':''}><label for="ov_t73_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">informativa</span></div>`).join('');
 const playRow=()=>`<div class="lay"><input type="checkbox" id="ov_playas"${st.ov.playas?' checked':''}><label for="ov_playas"><span style="color:#ffd84d">●</span> Playas de Cartagena y La Unión: historia, arena echada y dónde no se puede</label><span class="small">toca una playa; sin cobertura también</span></div>`;
@@ -1435,7 +1449,7 @@ function renderOvers(){
   $('ov_roman').onchange=e=>{st.ov.roman=e.target.checked;persist();if(typeof romanLayer!=='undefined')e.target.checked?romanLayer.addTo(map):map.removeLayer(romanLayer)};
   list.forEach(o=>{
     const on=st.ov[o.id]??!!o.on;
-    ovLayers[o.id]=mk(o,o.blend?'blend':'over',(st.ovop[o.id]??o.op??70)/100);
+    ovLayers[o.id]=mk(o,o.id==='plano'?'papel':o.blend?'blend':'over',(st.ovop[o.id]??o.op??70)/100);
     if(o.id==='vvpp')ovLayers.vvpp.on('add',()=>{if(typeof viasG!=='undefined')viasG.addTo(map)}).on('remove',()=>{if(typeof viasG!=='undefined')map.removeLayer(viasG)});
     if(on)ovLayers[o.id].addTo(map);
   });
@@ -1884,18 +1898,18 @@ function frutText(v,siempre){if(!v)return siempre?'<div class="small">Frutales: 
 /* ---- caminos principales de 1956 sin asfaltar hoy y bancales pegados (tiles/cam56f/15: R = nota*2,5, G = metros junto al camino/4, B = distancia a casas/10, +100 si ese tramo ya no existe) ---- */
 async function cam56At(lat,lon){const n=2**15,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy);
   const g=await dataTile(`tiles/cam56f/15/${x}/${y}.png?v=1`,'cm'+x+'/'+y);if(!g)return null;const px=q=>q.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data,d=px(g);if(!d[0])return null;const p=await cam56P(x,y);return cam56V(d,p&&px(p))}
-// pistas (tiles/cam56p/15): R y G = 1 + metros a la rambla y a la vía pecuaria / 2 (255 = más de 500 m), B = 1 +2 si el camino ya salía en los mapas de h. 1900 +4 si allí hay mapa trazado. Las calzadas romanas no entran: son posible yacimiento
-// caminos de h. 1900 (tiles/cam19/14): R = 1 + metros/2 al que ya no existe (hasta 150 m), G = lo mismo al que sigue (hasta 60 m), en pasos de 20 m
+// pistas (tiles/cam56p/15): R y G = 1 + metros a la rambla y a la vía pecuaria / 2 (255 = más de 500 m), B = 1 +2 si el camino ya salía en los mapas de h. 1930 +4 si allí hay mapa trazado. Las calzadas romanas no entran: son posible yacimiento
+// caminos de h. 1930 (tiles/cam19/14): R = 1 + metros/2 al que ya no existe (hasta 150 m), G = lo mismo al que sigue (hasta 60 m), en pasos de 20 m
 const c19Tile=(x,y)=>dataTile(`tiles/cam19/14/${x}/${y}.png?v=1`,'c9'+x+'/'+y);
 const c19De=d=>d&&(d[0]||d[1])?{m:d[0]?(d[0]-1)*2:null,s:d[1]?(d[1]-1)*2:null}:null;
 async function c19At(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math.floor(fy),g=await c19Tile(x,y);if(!g)return null;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4,d=pxDe(g);return c19De([d[i],d[i+1]])}
 const c19Dist=m=>m<15?'al lado':'a unos '+m+' m';
-const c19Text=c=>!c?'':c.m!==null?`<div class="small"><b style="color:#e45bd8">Camino de hacia 1900 que ya no existe:</b> ${c19Dist(c.m)}.</div>`:`<div class="small">Camino de hacia 1900 que sigue existiendo: ${c19Dist(c.s)}.</div>`;
+const c19Text=c=>!c?'':c.m!==null?`<div class="small"><b style="color:#e45bd8">Camino de hacia 1930 que ya no existe:</b> ${c19Dist(c.m)}.</div>`:`<div class="small">Camino de hacia 1930 que sigue existiendo: ${c19Dist(c.s)}.</div>`;
 const cam56P=(x,y)=>dataTile(`tiles/cam56p/15/${x}/${y}.png?v=2`,'cp'+x+'/'+y);
 const cam56Q=p=>{if(!p||!p[2])return{};const m=v=>v===255?null:(v-1)*2,r=m(p[0]),v=m(p[1]),j=!!(p[2]&2);return{pr:r,pv:v,pj:j,pz:!!(p[2]&4),w:(r!==null&&r<=150)+(v!==null&&v<=100)+j}};
 const cam56V=(d,p)=>({...cam56Q(p),n:Math.round(d[0]/2.5),m:d[1]*4,no:d[2]>=100,c:(d[2]%100)*10});
 const cam56Casa=v=>v.c>=990?'sin casas a menos de 1 km':'casa más cercana a unos '+v.c+' m';
-const cam56Pis=v=>[v.pr!=null&&v.pr<=150?(v.pr<10?'pegado a una rambla':'rambla a '+v.pr+' m'):'',v.pv!=null&&v.pv<=100?(v.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+v.pv+' m'):'',v.pj?'el camino ya salía en el mapa de hacia 1900':''].filter(Boolean);
+const cam56Pis=v=>[v.pr!=null&&v.pr<=150?(v.pr<10?'pegado a una rambla':'rambla a '+v.pr+' m'):'',v.pv!=null&&v.pv<=100?(v.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+v.pv+' m'):'',v.pj?'el camino ya salía en el mapa de hacia 1930':''].filter(Boolean);
 function cam56Text(v,siempre){if(!v)return siempre?'<div class="small">Caminos de 1956: aquí no hay ningún bancal señalado.</div>':'';
   return`<div style="margin-top:4px"><b style="color:#5fd68a">Junto a un camino principal de 1956 · nota ${v.n}/100</b><br><span class="small">${v.no?'Hoy ese camino ya no existe, o le falta un trozo.':'Hoy sigue siendo de tierra.'} Lo toca a lo largo de unos ${v.m>=1000?'1.000 m o más':v.m+' m'}; ${cam56Casa(v)}. Compruébalo con la cortina de 1956.</span>${v.w===undefined?'':v.w?`<br><b style="color:#d08bff">${v.w} pista${v.w>1?'s':''} de paso antiguo:</b> <span class="small">${cam56Pis(v).join('; ')}.</span>`:'<br><span class="small">Sin rambla a menos de 150 m ni vía pecuaria a menos de 100 m.</span>'}</div>`}
 // lista calculada en el móvil: bancales de las teselas de alrededor, sin los que caen en zona protegida, con relleno o con veredicto Descartar
@@ -2538,7 +2552,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().th
 {const lb=load('lastBackup',0);if(Date.now()-lb>14*864e5)setTimeout(()=>(tracks.length||marks.length||cands.length||bancs.length||finds.length)&&toast('Consejo: haz una copia de seguridad (Menú → Copia de seguridad)'),6000)}
 
 /* ---- fases: un toque pone las capas justas y apaga el resto; otro toque en la misma vuelve a lo que tenías ---- */
-const FASES={caminos:{mode:'ahora',on:['vvpp','ramblas','cam56'],t:'Caminos principales de 1956 sin asfaltar. Verde: bancal pegado. Borde violeta: además junta rambla, vía pecuaria o camino de hacia 1900.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['tierra3'],t:'Tierra echada: rojo, naranja y rosa es donde el láser vio subir el terreno desde 2009. Toca un campo.'},
+const FASES={caminos:{mode:'ahora',on:['vvpp','ramblas','cam56'],t:'Caminos principales de 1956 sin asfaltar. Verde: bancal pegado. Borde violeta: además junta rambla, vía pecuaria o camino de hacia 1930.'},buscar:{mode:'ahora',on:['calor'],t:'Buscar: mapa de calor sobre la foto de hoy. Toca una mancha roja.'},relleno:{mode:'ahora',on:['tierra3'],t:'Tierra echada: rojo, naranja y rosa es donde el láser vio subir el terreno desde 2009. Toca un campo.'},
   comparar:{mode:'cortina',on:[],t:'Comparar: mueve la cortina. Izquierda 1956, derecha hoy.'},campo:{mode:'ahora',on:[],gps:1,t:'Campo: foto de hoy y GPS. El mapa avanza contigo.'}};
 const CTX={buscar:['<b><i style="background:#cd1919"></i>Lo mejor</b> <b><i style="background:#ffe13c"></i>Regular</b> Toca una mancha.','Mejores zonas','bTops'],
   caminos:['<b><i style="background:#ffd600"></i>De tierra</b> <b><i style="background:#00e5ff"></i>Ya no existe</b> <b><i style="background:#14be46"></i>Bancal</b> <b><i style="background:#14be46;box-shadow:0 0 0 2px #c040ff"></i>Con pistas</b>','Los mejores','bCam56'],
@@ -2743,9 +2757,9 @@ $('laneRe').onclick=()=>{if(!lanes||!confirmSoft($('laneRe')))return;lanes.hit=l
 $('laneEnd').onclick=()=>{const h=lanes&&lanes.hit.some(h=>h.some(Boolean)),ok=laneGuarda();if(!ok){toast('No cabe en el móvil: no he podido guardar las calles hechas');return}if(h)toast('Guardado. Para seguir otro día, abre el bancal y pulsa Calles para barrer');lanes=null;save('lanes',null);drawLanes();$('lanebar').style.display='none'};
 {const l=load('lanes',null);if(l&&l.segs){lanes=l;$('lanebar').style.display='flex';drawLanes()}}
 /* -- cronología de un sitio -- */
-const CHRONO=[['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['chs99','1999'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['pnoa19','2019'],['pnoa22','2022'],['chs25','2025']];
+const CHRONO=[['plan','Plano a mano'],['carm29','1929'],['carm45','1945'],['carm56','1956'],['chs77','1977'],['carm81','1981'],['m88','1988 (mapa)'],['olistat','1997'],['chs99','1999'],['carm03','2003'],['pnoa04','2004'],['carm07','2007'],['pnoa09','2009'],['carm11','2011'],['pnoa13','2013'],['carm16','2016'],['pnoa19','2019'],['pnoa22','2022'],['chs25','2025']];
 /* -- máquina del tiempo: todo el mapa pasa de 1929 a hoy con el dedo. El mapa de 1988 no entra: son líneas, no una foto -- */
-const TM=CHRONO.filter(c=>c[0]!=='m88').map(([id,y])=>({id,y,d:BASES.find(b=>b.id===id)})).filter(o=>o.d);map.createPane('tiempo').style.zIndex=260;
+const TM=CHRONO.filter(c=>c[0]!=='m88'&&c[0]!=='plan').map(([id,y])=>({id,y,d:BASES.find(b=>b.id===id)})).filter(o=>o.d);map.createPane('tiempo').style.zIndex=260;
 let tmOn=false,tmV=2,tmPrev=null,tmT=null;const tmL=new Map();
 $('tmR').max=TM.length-1;
 function tmLayer(i){if(tmL.has(i))return;const l=mk(TM[i].d,'tiempo',0);l.setZIndex(i+1);l.falta=0;l.on('loading load',()=>{if(tmOn)tmPaintOp()});
@@ -2828,6 +2842,16 @@ function wbFig(w,C){const [a,b]=C.ll,z=C.h>220?16:17,[x0,y0]=XY(b[0],a[1],z),[x1
 async function wbVer(lat,lon,n,C){const D=$('chWb');D.innerHTML='<div class="small">Buscando fechas…</div>';
   try{const R=await wbFechas(lat,lon);if(n!==chN)return;if(!R.length)throw 0;D.innerHTML=`<p class="small">${R.length} fotos distintas de este sitio, de la más nueva a la más vieja. La fecha es la de publicación: la foto suele ser de unos meses o algún año antes.</p><div class="chg">${R.map(w=>wbFig(w,C)).join('')}</div>`}
   catch(e){if(n!==chN)return;D.innerHTML=`<div class="small">${navigator.onLine?'El servidor de Esri no contesta ahora.':'Hace falta internet.'}</div><button id="chWbR">Reintentar</button>`;$('chWbR').onclick=()=>wbVer(lat,lon,n,C)}}
+/* -- planos a mano del IGN: en cada sitio se ve uno de 1898-1901 o, si lo tapa otro posterior, el de hacia 1930 -- */
+let planD=null,planP=null,planT0=0;
+const planLoad=()=>planP=planP||fetch('planos.json',conLim(45000)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>planD=j).catch(()=>{planP=null;return null});
+function planAt(la,lo){if(!planD)return null;const x=Math.round((lo-planD.o)/planD.do),y=Math.round((la-planD.a)/planD.da);if(x<0||y<0||x>=planD.nx||y>=planD.ny)return{fuera:1};const c=planD.g.charCodeAt(y*planD.nx+x);return c===32?{no:1}:{v:planD.t[c-35][0],o:planD.t[c-35][1]}}
+const planLab=(la,lo)=>{const q=planAt(la,lo);return q&&q.v?'Plano de '+q.v:'Plano a mano'};
+const planOn=()=>!!(st.ov.plano||(st.mode!=='ahora'&&st.before==='plan')||(st.mode!=='antes'&&st.after==='plan'));
+function planPinta(){clearTimeout(planT0);planT0=setTimeout(async()=>{const e=$('planE');if(!planOn()||tmOn){e.style.display='none';return}
+  if(!planD)await planLoad();if(!planOn()||tmOn)return;const c=map.getCenter(),q=planAt(c.lat,c.lng);if(!q||q.fuera||map.getZoom()<12){e.style.display='none';return}
+  e.className=q.v&&!q.o&&parseInt(q.v)<1910?'':'no';e.innerHTML=q.no?'En la cruz no hay plano a mano. Prueba <b>Mapas de 1925-1948</b> en Capas.':q.o?`En la cruz ves el plano de <b>${q.v}</b>. El de ${q.o} queda debajo y no se puede ver aquí.`:`En la cruz ves el plano de <b>${q.v}</b>.`;e.style.display='block'},120)}
+map.on('layeradd layerremove',e=>{const o=e.layer&&e.layer.options;if(o&&(o.lid==='plano'||o.lid==='plan'))planPinta()});map.on('moveend',()=>{if(planOn())planPinta()});planYa=true;planLoad().then(planPinta);
 function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=>Math.hypot(...toXY(p[0],p[1],lat,lon))))*1.25:150;
   const c=L.CRS.EPSG3857.project(L.latLng(lat,lon)),k=1/Math.cos(lat*Math.PI/180),h=half*k,bb=[c.x-h,c.y-h,c.x+h,c.y+h];
   const poly=pts=>pts.map(p=>{const q=L.CRS.EPSG3857.project(L.latLng(p[0],p[1]));return[((q.x-bb[0])/(2*h)*100).toFixed(2),((bb[3]-q.y)/(2*h)*100).toFixed(2)].join(',')}).join(' ');
@@ -2838,7 +2862,7 @@ function chronoOpen(lat,lon,pts,title){const half=pts?Math.max(120,...pts.map(p=
     fig:(u,y)=>C.caja(`<img class="fo" src="${u}" alt="" loading="lazy" style="width:100%;aspect-ratio:1;display:block;border-radius:8px;background:#000"><button type="button" class="foE" disabled>Cargando…</button>`,y),
     marca:q=>{mk=svg(q);document.querySelectorAll('#sChrono .chm').forEach(e=>e.outerHTML=mk)}};
   $('chTitle').textContent=title||'Cronología';
-  $('chGrid').innerHTML=CHRONO.map(([id,y])=>C.fig(fotoUrl(id?BASES.find(x=>x.id===id):{u:IGN_PNOA,l:'OI.OrthoimageCoverage',v:'1.3.0'},bb,360,360),y)).join('');
+  $('chGrid').innerHTML=CHRONO.map(([id,y])=>C.fig(fotoUrl(id?BASES.find(x=>x.id===id):{u:IGN_PNOA,l:'OI.OrthoimageCoverage',v:'1.3.0'},bb,360,360),id==='plan'?planLab(lat,lon):y)).join('');
   $('chWb').innerHTML='<button class="acc" id="chWbB">Ver el satélite por fechas (2014 a hoy)</button>';$('chWbB').onclick=()=>wbVer(lat,lon,n,C);
   const f56=$('chGrid').querySelector('.fo[src*="1956-USAF"]');if(f56){if(Date.now()<carmMal)foAlt(f56);else setTimeout(()=>{if(f56.isConnected&&!(f56.complete&&f56.naturalWidth))foAlt(f56)},9000)}
   tlVer(lat,lon,pts,n,C);
@@ -2874,8 +2898,8 @@ $('bAsk').onclick=async()=>{const ce=bCenter(bEdit.pts);const t=`Hola${$('bOwner
   const ph=$('bPhone').value.replace(/\D/g,'');try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
   window.open(ph?`https://wa.me/${ph.length===9?'34'+ph:ph}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank')};
 /* -- lo antiguo: casas de mapas antiguos, pozos, ventas y molinos, eras y árboles de 1956 (antiguo.json, cálculo propio) -- */
-const ANTK=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8'],['venta','Ventas, posadas y molinos antiguos','#b8730a'],['eras','Eras de trillar (vuelo 1956)','#e8d33a'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f'],['ermita','Ermitas y santuarios','#ffffff'],['sucio','Vertederos y minas (basura y escorias)','#6b4f2a'],['mil','Zonas militares y baterías (munición)','#4b5320']];
-const ANTSRC={c:'Minutas del Instituto Geográfico (h. 1900-1920)',m:'MTN50 1ª edición (h. 1930)',n:'Nomenclátor IGN (nombre del lugar)'};
+const ANTK=[['casas','Casas de los mapas de 1925-1948','#e0533a'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8'],['venta','Ventas, posadas y molinos antiguos','#b8730a'],['eras','Eras de trillar (vuelo 1956)','#e8d33a'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f'],['ermita','Ermitas y santuarios','#ffffff'],['sucio','Vertederos y minas (basura y escorias)','#6b4f2a'],['mil','Zonas militares y baterías (munición)','#4b5320']];
+const ANTSRC={c:'Minutas del Instituto Geográfico (1925-1948)',m:'MTN50 1ª edición (h. 1930)',n:'Nomenclátor IGN (nombre del lugar)'};
 let antData=null,antMk=load('antmk',{});const antR=L.canvas({padding:.3}),antG=L.layerGroup().addTo(map);
 async function antLoad(){if(antData)return antData;try{antData=await(await fetch('antiguo.json',conLim(45000))).json();window.__antMil=antData.mil}catch(e){antData=null}return antData}
 const antKey=p=>p[0].toFixed(5)+','+p[1].toFixed(5);
@@ -2902,7 +2926,7 @@ function antThumb(id,lat,lon,half,lab){const c=L.CRS.EPSG3857.project(L.latLng(l
 function antPopup(k,p){const ll=L.latLng(p[0],p[1]);let t='',x='';
   if(k==='casas'){const m=antMk[antKey(p)];t=`<b>Casa en el mapa antiguo</b><div class="small">${ANTSRC[p[2]]||''}. El mapa antiguo puede estar desplazado unos 20-100 m: busca la casa alrededor del círculo amarillo.</div><div class="small" style="margin-top:4px"><b>En el mapa de 1988:</b> ${{s:'hay un edificio en este sitio. Puede ser la misma casa u otra posterior: espera más basura moderna.',d:'hay un edificio cerca, pero no se sabe si es esta casa.',n:'no hay edificio cerca. No prueba que se abandonara antes de 1956: compruébalo en las fotos.'}[c88(p)]||'sin dato.'}</div>`;
     x=`<div class="small" style="margin-top:6px"><b>¿En 1956 sigue ahí?</b>${m?` Marcada: ${{des:'ya no está',rui:'en ruinas',sig:'sigue'}[m]}`:''}</div><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><button data-am="des">Ya no está</button><button data-am="rui">Ruina</button><button data-am="sig">Sigue</button>${m?'<button data-am="">Quitar</button>':''}<button data-am="next">Siguiente ›</button></div>`}
-  else if(k==='agua')t=`<b>${esc(p[2]&&p[2].length>1?p[2]:'Pozo, noria o aljibe antiguo')}</b>${p[3]?'<div class="small" style="color:#f2c230"><b>Parada del camino:</b> junto a una vereda o camino antiguo. Allí se paraba a beber, descansar y tratar.</div>':''}<div class="small">${p[2]&&p[2].length>1?ANTSRC.n:'Símbolo de pozo en las Minutas (h. 1900-1920)'}. Donde había agua paraba la gente y el ganado. El pozo o aljibe en sí es patrimonio: busca en los bancales de alrededor, no junto a la construcción.</div>`;
+  else if(k==='agua')t=`<b>${esc(p[2]&&p[2].length>1?p[2]:'Pozo, noria o aljibe antiguo')}</b>${p[3]?'<div class="small" style="color:#f2c230"><b>Parada del camino:</b> junto a una vereda o camino antiguo. Allí se paraba a beber, descansar y tratar.</div>':''}<div class="small">${p[2]&&p[2].length>1?ANTSRC.n:'Símbolo de pozo en las Minutas (1925-1948)'}. Donde había agua paraba la gente y el ganado. El pozo o aljibe en sí es patrimonio: busca en los bancales de alrededor, no junto a la construcción.</div>`;
   else if(k==='venta')t=`<b>${esc(p[2])}</b><div class="small">${ANTSRC.n}. Venta, posada o molino: sitio de paso, parada y trato.</div>`;
   else if(k==='eras')t=`<b>Posible era de trillar (1956)</b><div class="small">Círculo claro de unos ${Math.round(p[2])} m detectado en el vuelo de 1956. Si en la foto de 1956 ves un círculo liso, es una era: ahí se trillaba y se perdían cosas en la paja. A veces es un tejado o una mancha de tierra.</div>`;
   else if(k==='ermita')t=`<b>${esc(p[2])}</b><div class="small">Ermita o santuario: romerías, ferias y mucha gente reunida (monedas, medallas, botones). Los caminos de llegada valen más. El entorno inmediato suele ser patrimonio: no detectes junto al edificio.</div>`;
@@ -3280,7 +3304,7 @@ async function histOpen(la,lo){map.closePopup();openSheet('sHist');$('hiQ').valu
     if(N.length)t+='<h3>Nombres de alrededor</h3>'+N.map(q=>`<div class="hiN"><b>${esc(q.x.n)}</b> <span class="small">a ${metros(q.d)}</span>${nomSig(q.x.n)?`<br><span class="small">${nomSig(q.x.n)}</span>`:''}</div>`).join('')+'<p class="small">El significado es el habitual de esa palabra. Puede que aquí venga de otra cosa.</p>'}
   if(dc){const N=[];for(const k in dc){if(k==='molinos_1995'||k==='catalogo_municipal'||k==='madoz_1845-1850')continue;for(const f of dc[k]){const g=f.geometry,p=f.properties;if(p.uso==='evitar'||!p.nombre)continue;const pts=g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:g.type==='MultiLineString'?g.coordinates.flat():[];let d=1e9;for(const c of pts)d=Math.min(d,D(c[1],c[0]));if(d<2000)N.push({p,d})}}
     N.sort((a,b)=>a.d-b.d);const u=new Set(),L1=N.filter(q=>!u.has(q.p.nombre)&&u.add(q.p.nombre)).slice(0,6);if(L1.length)t+='<h3>En documentos antiguos</h3>'+L1.map(q=>`<div class="hiN"><b>${esc(q.p.nombre)}</b> <span class="small">a ${metros(q.d)}</span><br><span class="small">${esc([q.p.tipo,q.p.notas].filter(Boolean).join('. ').slice(0,260))} (${esc(q.p.fuente||'')}, ${esc(q.p.anio||'')})</span></div>`).join('')}
-  if(an){const n=k=>(an[k]||[]).filter(p=>Math.abs(p[0]-la)<.01&&D(p[0],p[1])<1000).length,q=[[n('casas'),'casa','casas','en los mapas de 1900-1930'],[n('agua'),'pozo, aljibe o noria','pozos, aljibes o norias',''],[n('venta'),'venta o molino','ventas o molinos',''],[n('eras'),'posible era','posibles eras','en la foto de 1956']].filter(x=>x[0]);
+  if(an){const n=k=>(an[k]||[]).filter(p=>Math.abs(p[0]-la)<.01&&D(p[0],p[1])<1000).length,q=[[n('casas'),'casa','casas','en los mapas de 1925-1948'],[n('agua'),'pozo, aljibe o noria','pozos, aljibes o norias',''],[n('venta'),'venta o molino','ventas o molinos',''],[n('eras'),'posible era','posibles eras','en la foto de 1956']].filter(x=>x[0]);
     if(q.length)t+=`<h3>A menos de 1 km había</h3><p>${q.map(([c,s,pl,x])=>`${c} ${c===1?s:pl}${x?' '+x:''}`).join(', ')}.</p>`}
   $('hiAqui').innerHTML=(mu?`<p class="small">Término de ${esc(mu)}</p>`:'')+t}
 const hiCard=(p,d)=>`<div class="hiC"><div class="hiT">${esc(p.n)}${d!==undefined?` <span class="small">a ${metros(d)}</span>`:` <span class="small">${esc(p.m)}</span>`}</div>${p.s?`<p><b>El nombre:</b> ${esc(p.s)}</p>`:''}${p.h.length?`<ul>${p.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="small">Fuentes: ${p.f.map(k=>{const [t,u]=hiD.f[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(t)}</a>`:esc(t)}).join('; ')}</p></div>`;
@@ -3396,11 +3420,11 @@ function yaVisto(){const P=[],R=new Set(),k=(a,b)=>Math.round(a*2500)+','+Math.r
 function todoPt(v,c,q,x,k,aw,ti){const w=[];let n=0;const m=(k,t)=>{n+=k;w.push(t)};
   if(v.p>=.5)m(2,'se parece a 1956');else if(v.p>=.33)m(1,'se parece algo a 1956');
   if(v.t<.25)m(2,'muy poca basura moderna');else if(v.t<.4)m(1,'poca basura moderna');
-  if(c)m(2,c[2]>=100?'pegado a un camino de 1956 que ya no existe':'pegado a un camino de 1956 que sigue de tierra');else if(k&&k.m!==null&&k.m<=80)m(1,'camino de hacia 1900 que ya no existe, '+c19Dist(k.m));else if(v.c>=.5)m(1,'caminos antiguos cerca');
+  if(c)m(2,c[2]>=100?'pegado a un camino de 1956 que ya no existe':'pegado a un camino de 1956 que sigue de tierra');else if(k&&k.m!==null&&k.m<=80)m(1,'camino de hacia 1930 que ya no existe, '+c19Dist(k.m));else if(v.c>=.5)m(1,'caminos antiguos cerca');
   if(ti&&ti<=TIERRA[0])m(c&&c[2]<100?1:2,'camino de tierra '+tieDist(ti));else if(ti&&ti<=TIERRA[1])m(c&&c[2]<100?0:1,'camino de tierra '+tieDist(ti));
   if(aw>=15&&aw<=ANCHO[0])m(2,`bancal pequeño, unos ${Math.round(aw/5)*5} m de ancho`);else if(aw>=15&&aw<=ANCHO[1])m(1,`bancal mediano, unos ${Math.round(aw/5)*5} m de ancho`);
   if(q.pr!=null&&q.pr<=150)m(1,q.pr<10?'pegado a una rambla':'rambla a '+q.pr+' m');else if(v.r>=.5)m(1,'junto a rambla');
-  if(q.pv!=null&&q.pv<=100)m(1,q.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+q.pv+' m');if(q.pj)m(1,'el camino ya salía hacia 1900');
+  if(q.pv!=null&&q.pv<=100)m(1,q.pv<10?'pegado a una vía pecuaria':'vía pecuaria a '+q.pv+' m');if(q.pj)m(1,'el camino ya salía hacia 1930');
   if(x){if(x.fijo)m(2,'los mismos árboles que en 1956');const r=Math.round(x.rel*100);if(x.rel<.2)m(1,`superficie normal (relleno ${r}/100)`);else if(x.rel<.4)m(0,`relleno bajo (${r}/100)`);if(x.ar)m(1,`se labra a menudo (${x.ar} de 5 años)`)}
   return{n,w}}
 // eras, casas, pozos y ventas a 250 m o menos: índice por celdas de 0,005 grados
@@ -3421,7 +3445,7 @@ async function todoBusca(o,km,saltar,era,cm,peq,tie,av=()=>{}){await cargaAvisos
     mirados.push(...L0);av(.75+.24*Math.min(1,out.length/45));await Promise.all(L0.map(async c=>{if(avisoEn(c.lat,c.lon))return;const y=hard().length?nearest(c.lat,c.lon):null;if(y&&y.d<TODO_YAC)return;
       const [r,fr,ar]=await Promise.all([relAt(c.lat,c.lon),frutAt(c.lat,c.lon),aradoAt(c.lat,c.lon)]),fijo=!!fr&&frutFijo(fr);if(!r||r.i>=(fijo?.7:.4))return;
       const w=await veredicto(cercaDe(c.lat,c.lon));if(w.r==='Descartar')return;const pa=await apDe(c.lat,c.lon).catch(()=>null),t=todoPt(c.v,c.c,c.q,{rel:r.i,fijo,ar:ar&&ar.bare<=.85&&ar.n>=3?ar.n:0},c.k,c.aw,c.ti);
-      out.push({lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6),an:[...(ant?antCerca(c.lat,c.lon):[]),...(c.c&&c.c[2]<100&&c.k&&c.k.m!==null?['camino de hacia 1900 que ya no existe, '+c19Dist(c.k.m)]:[])],n:t.n,w:pa===null?t.w:['parecido a tus buenos: '+pa+' de 100',...t.w],r:w.r,ojo:w.duda.slice(0,3),o:t.n+(pa===null?0:(pa-50)*.08)+(w.r==='Bueno'?1.5:0)+Math.min(1,c.v.s*learnAdj(c.v))*.9-c.d/R*.3})}))}
+      out.push({lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6),an:[...(ant?antCerca(c.lat,c.lon):[]),...(c.c&&c.c[2]<100&&c.k&&c.k.m!==null?['camino de hacia 1930 que ya no existe, '+c19Dist(c.k.m)]:[])],n:t.n,w:pa===null?t.w:['parecido a tus buenos: '+pa+' de 100',...t.w],r:w.r,ojo:w.duda.slice(0,3),o:t.n+(pa===null?0:(pa-50)*.08)+(w.r==='Bueno'?1.5:0)+Math.min(1,c.v.s*learnAdj(c.v))*.9-c.d/R*.3})}))}
   const l=out.sort((a,b)=>b.o-a.o).slice(0,25);await Promise.all(l.map(async t=>{const a=await asfAt(t.lat,t.lon);t.as=a?a.lejos?-1:Math.round(a.d):null}));
   return{t:Date.now(),o,km,l,hay,vis,inc:datFallos>fa0||undefined}}
 // rincones: grupos de 3 o más de la lista a menos de 600 m de uno de ellos
@@ -3539,6 +3563,7 @@ const TOUR=[
  ['Quitar y poner cosas','La banda verde','Es solo el borde por fuera del sombreado. Ahora viene quitada y no vuelve sola.',enS('sLayers','vis_ring'),'Pruébalo si quieres.'],
  ['Quitar y poner cosas','Zonas protegidas oficiales','Manchas y puntos de la Región y del Ayuntamiento. Conviene dejarlas puestas para saber dónde no ir.',enS('sLayers','vis_ofi')],
  ['Quitar y poner cosas','Ramblas y caminos','Las líneas azules son ramblas. Las naranjas, caminos de ganado. Las rojas a rayas, calzadas romanas, con un trazado aproximado.',enS('sLayers','vis_ramblas'),'Cada una tiene su interruptor.'],
+ ['Quitar y poner cosas','Planos de 1898-1901','Los planos más antiguos, dibujados a mano, encima de la foto de hoy. Salen caminos y casas que quizá ya no están. Arriba te pone el año del plano que ves: en algunas zonas solo se puede ver el de hacia 1930.',enS('sLayers','vis_plano'),'Necesita conexión, o tener la zona guardada con esta capa puesta.'],
  ['Quitar y poner cosas','Quitar todo de golpe','Deja solo la foto. Si lo tocas otra vez, vuelve lo que tenías. <b>Como venía</b> lo deja como el primer día.',enS('sLayers','visB'),'Los avisos siguen funcionando aunque quites los dibujos.'],
  ['Quitar y poner cosas','Todas las capas','Más abajo están todas, por grupos. Lo que está puesto sale en esta fila: tócalo para quitarlo.',enS('sLayers','ovOn')],
  ['Los botones de arriba','Buscar','Pinta en rojo las zonas con mejores pistas. Vuelve a tocar el botón y quedas como estabas. Los cinco de arriba funcionan igual.',fB('buscar')],
@@ -3592,6 +3617,7 @@ const COMO=[
  ['El mapa','Quitar o poner líneas, nombres y manchas',['Pulsa <b>Capas</b>.','Cada cosa tiene su interruptor: verde es puesto, gris es quitado.','Tócalo y mira el mapa. Se queda como lo dejes.'],['sLayers'],enS('sLayers','vis_ramblas'),'capas ramblas caminos vias calzadas pueblos municipios azul naranja rojo'],
  ['El mapa','Dejar solo la foto',['Pulsa <b>Capas</b>.','Pulsa <b>Quitar todo</b>.','El mismo botón vuelve a poner lo que tenías. <b>Como venía</b> lo deja como el primer día.'],['sLayers'],enS('sLayers','visB'),'limpiar mapa quitar todo borrar'],
  ['El mapa','Poner un mapa o una capa que no está en los interruptores',['Pulsa <b>Capas</b> y baja hasta <b>Todas las capas</b>.','Toca un grupo para abrirlo y marca la casilla.','La barra de al lado la hace más o menos transparente.'],['sLayers'],enS('sLayers','ovOn'),'lidar relieve pozos eras casas transparencia mapa antiguo'],
+ ['El mapa','Ver los planos más antiguos, de 1898 a 1901',['Pulsa <b>Capas</b> y toca <b>Planos de 1898-1901</b>.','Busca caminos y casas del plano que ya no estén en la foto.','Mira arriba el año: donde hay un plano de hacia 1930, el viejo queda debajo y no se ve.','El dibujo puede estar movido 30 o 50 metros. Se corrige en <b>Menú</b> → <b>Corregir un mapa movido</b>.','En la barra de <b>Todas las capas</b> lo haces más o menos transparente.'],['sLayers','sChrono'],enS('sLayers','vis_plano'),'plano mapa antiguo 1900 1898 1901 minutas planimetria camino casa desaparecido'],
  ['El mapa','Volver al mapa normal después de Buscar, Caminos o Relleno',['Mira qué botón de arriba está en amarillo.','Tócalo otra vez. Vuelves a las capas que tenías.'],['sLayers'],fB('buscar'),'botones arriba salir rojo'],
  ['El mapa','Comparar con 1956',['Pulsa <b>Comparar</b>, arriba.','Mueve la barra con el dedo: a la izquierda 1956, a la derecha hoy.','Con <b>Años</b> pasas de una foto a otra. La ✕ lo cierra.'],['sChrono'],fB('comparar'),'cortina foto antigua vuelo americano'],
  ['El mapa','Ir a un pueblo, un paraje o una coordenada',['<b>Menú</b> → <b>Más formas de buscar</b> → <b>Ir a un lugar</b>.','Escribe el nombre y pulsa <b>Buscar</b>, o pega la coordenada y pulsa <b>Ir</b>.'],['sLugar'],enS('sLugar','qTop'),'buscar nombre pueblo'],
@@ -3684,7 +3710,7 @@ let peV=0;
 async function pendPinta(){const v=++peV,l=pendL();
   $('peNue').innerHTML=peN?`<div style="border:2px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0"><b>${peN.l.length===1?'1 bancal':peN.l.length+' bancales'} para añadir</b>${peN.t?` <span class="small">${esc(peN.t.slice(0,60))}</span>`:''}<div class="small" style="margin:6px 0">${peN.l.map(o=>esc(o.n||llT(o.p))).join('<br>')}</div><div class="row" style="margin-bottom:0"><button class="acc" id="peSi">Añadir a mi lista</button><button id="peNo">No</button></div></div>`:'';
   if(peN){$('peSi').onclick=()=>{const t=pendMete(peN.l);peN=null;pendPinta();toast(t,4500)};$('peNo').onclick=()=>{peN=null;pendPinta()}}
-  $('peTxt').textContent=l.length?`Tienes ${l.length} por ver${yo0()?', el más cercano primero':''}. Copiar guarda la coordenada para pegarla en Google Maps.`:'Aún no tienes ninguno. Añade el primero aquí abajo.';$('peMapa').parentElement.style.display=l.length?'':'none';$('peMapa').textContent=pendLayer.getLayers().length?'Quitar los números del mapa':'Ver todos en el mapa';
+  $('peTxt').textContent=l.length?`Tienes ${l.length} por ver${yo0()?', el más cercano primero':''}. Copiar guarda la coordenada para pegarla en Google Maps.`:bancs.some(b=>b.st==='hecho')?'No te queda ninguno pendiente. Los que ya has visto están en Ya idos.':'Aún no tienes ninguno. Añade el primero aquí abajo.';$('peMapa').parentElement.style.display=l.length?'':'none';$('peMapa').textContent=pendLayer.getLayers().length?'Quitar los números del mapa':'Ver todos en el mapa';
   peGuaV();
   const yo=gpsOn&&last&&!posMal()?last:null,av=pendAv;
   const fila=(b,i,l)=>{const k=peNs(l)[i],p=pDentro(b.pts),a=zD?av(b):null,no=a&&a.lvl===2;return`<div class="cand" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="suN" style="background:${bColor(b)}">${k}</span><span class="t"><b>${esc(peNom(b,k))}</b><br><span class="small">${b.pu?'solo el punto':fmtA(bArea(b.pts))}${yo?' · a '+metros(Math.hypot(...toXY(p[0],p[1],yo[0],yo[1]))):''}${b.st!=='pend'?' · '+BST[b.st].toLowerCase():''}${apr&&apV[b.id]!=null?`<br>Parecido a tus buenos: <b>${apV[b.id]} de 100</b>`:''}</span></span><button data-pe="ver" data-id="${esc(b.id)}">Ver</button></div>
@@ -3706,7 +3732,7 @@ $('sPend').addEventListener('click',e=>{const q=e.target.closest&&e.target.close
   else if(k==='x'){if(!confirmSoft(q,'¿Quitar?'))return;bancs=bancs.filter(x=>x.id!==b.id);save('bancs',bancs);renderBancs();if(pendLayer.getLayers().length)pendMapa(true);pendPinta()}});
 function pendMapa(on){pendLayer.clearLayers();if(!on)return;const vis=new Set(),N=peNs(pendL());pendL().forEach((b,i)=>{const p=pDentro(b.pts);if(b.ap){const k=b.ap.join();if(!vis.has(k)){vis.add(k);L.marker(b.ap,{icon:L.divIcon({className:'lbl',html:'<span class="suP">P</span>',iconSize:[0,0]})}).on('click',()=>openSheet('sPend')).addTo(pendLayer)}}
     L.marker(p,{icon:L.divIcon({className:'lbl',html:`<span class="suN" style="display:block;background:${bColor(b)};transform:translate(-50%,-50%);border:2px solid #14110d">${N[i]}</span>`,iconSize:[0,0]}),zIndexOffset:500}).on('click',()=>openBanc(b.id)).addTo(pendLayer)})}
-$('peMapa').onclick=()=>{if(pendLayer.getLayers().length){pendMapa(false);pendPinta();return}pendMapa(true);follow=false;closeSheets();map.fitBounds(pendL().flatMap(b=>b.pts),{maxZoom:17,paddingTopLeft:[40,tbH()+10],paddingBottomRight:[75,bbH()+30]})};
+$('peMapa').onclick=()=>{if(pendLayer.getLayers().length){pendMapa(false);pendPinta();return}if(!pendL().length){pendPinta();toast('No te queda ninguno pendiente de ir');return}pendMapa(true);follow=false;closeSheets();map.fitBounds(pendL().flatMap(b=>b.pts),{maxZoom:17,paddingTopLeft:[40,tbH()+10],paddingBottomRight:[75,bbH()+30]})};
 $('peTodas').onclick=()=>copia(pendL().map((b,i,l)=>`${peNs(l)[i]}. ${peNom(b,peNs(l)[i])}: ${llT(pDentro(b.pts))}${b.ap?`\n   Aparcar: ${llT(b.ap)}`:''}`).filter((x,i)=>{const a=pendAv(pendL()[i]);return!(a&&a.lvl===2)}).join('\n'),'Copiadas todas');
 const peLee=t=>{t=(t||'').trim();const c=coordsFromText(t);if(c&&enT(...c))return c;let m=t.match(/(\d{1,2})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([NS])[\s,]+(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([EWO])/i);if(m){const f=(a,b,c)=>+a+b/60+parseFloat(c.replace(',','.'))/3600;return[f(m[1],m[2],m[3])*(/s/i.test(m[4])?-1:1),f(m[5],m[6],m[7])*(/e/i.test(m[8])?1:-1)]}
   m=t.match(/^(-?\d{1,2}[.,]\d+)[\s,;]+(-?\d{1,3}[.,]\d+)$/);return m?[parseFloat(m[1].replace(',','.')),parseFloat(m[2].replace(',','.'))]:null};
@@ -3777,7 +3803,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
