@@ -478,6 +478,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov68" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Mis yacimientos</b></td><td>Si el archivo está cortado, la app lo dice y no lo carga a medias. De un KMZ con varios archivos dentro los lee todos. Y si se pierde uno de los que cargaste, avisa en rojo</td></tr>
+  <!--MAS-->
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov67" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -1341,7 +1349,7 @@ async function yDel(id){const d=await yDB();return new Promise((res,rej)=>{const
 const yCredit=n=>/castilla.?y.?le|cyl|[aá]vila|burgos|le[oó]n|palencia|salamanca|segovia|soria|valladolid|zamora/i.test(n)?'© Junta de Castilla y León (uso no comercial)':/galicia|coru|lugo|ourense|orense|pontevedra/i.test(n)?'© Xunta de Galicia, CC BY-SA 4.0':/pa[ií]s.?vasco|[aá]lava|bizkaia|gipuzkoa/i.test(n)?'© Gobierno Vasco, CC BY 4.0':/asturias/i.test(n)?'© Principado de Asturias, CC BY 4.0':/valencia|alicante|castell[oó]n/i.test(n)?'© Generalitat Valenciana, CC BY 4.0':/arag[oó]n|huesca|teruel|zaragoza/i.test(n)?'© Gobierno de Aragón, CC BY 4.0':/navarra/i.test(n)?'© Gobierno de Navarra, CC BY 4.0':/cantabria/i.test(n)?'© Gobierno de Cantabria':/canaria|hierro|fuerteventura|gomera|la.palma|lanzarote|tenerife/i.test(n)?'© Gobierno de Canarias':/mancha|albacete|ciudad.?real|cuenca|guadalajara|toledo/i.test(n)?'© Junta de Comunidades de Castilla-La Mancha':'';
 async function loadSiteFiles(){let all=[];
   try{const old=localStorage.getItem('bdm.sites');if(old){const a=JSON.parse(old).filter(x=>x.cat!=='prec');if(a.length){const id='f'+Date.now();await yPut({id,name:'Mis yacimientos',sites:a});siteFiles.push({id,name:'Mis yacimientos',on:true,n:a.length});save('siteFiles',siteFiles)}localStorage.removeItem('bdm.sites')}}catch(e){toast('No pude pasar tus yacimientos al nuevo almacén: '+e.message)}
-  for(const f of siteFiles){if(f.on===false)continue;try{const o=await yGet(f.id);if(o&&o.sites)all=all.concat(o.sites);else f.missing=true}catch(e){f.missing=true}}
+  for(const f of siteFiles){if(f.on===false)continue;try{const o=await yGet(f.id);if(o&&o.sites){f.missing=false;all=all.concat(o.sites.filter(x=>x&&Array.isArray(x.c)&&x.c.length))}else f.missing=true}catch(e){f.missing=true}}
   sites=all;indexSites();renderSites();renderSiteFiles();checkProx();if(typeof setRing==='function')setRing();if(typeof kmlBanner==='function')kmlBanner()}
 function renderSiteFiles(){const el=$('siteFilesList');if(!el)return;
   el.innerHTML=siteFiles.map(f=>`<div class="row" style="align-items:center;gap:8px"><label class="ck" style="flex:1;min-width:0"><input type="checkbox" data-sf="${esc(f.id)}"${f.on!==false?' checked':''}> <b>${esc(f.name)}</b> <span class="small">(${f.n})${f.missing?' NO SE GUARDÓ, vuelve a cargarlo':''}</span></label><button data-sfx="${esc(f.id)}" aria-label="Quitar ${esc(f.name)}" style="flex:0 0 auto">✕</button></div>`).join('');
@@ -1381,8 +1389,13 @@ $('buf').value=st.buf;$('buf').onchange=e=>{st.buf=Math.max(0,+e.target.value||0
 $('bClearSites').onclick=async()=>{if(!siteFiles.length)return;if(!confirmSoft($('bClearSites'),'¿Borrar todos? Pulsa otra vez'))return;for(const f of siteFiles)await yDel(f.id).catch(()=>{});siteFiles=[];save('siteFiles',siteFiles);loadSiteFiles();toast('Yacimientos borrados')};
 
 function parseCoords(t){return t.trim().split(/\s+/).map(s=>s.split(',')).filter(a=>a.length>=2).map(a=>[+a[1],+a[0]]).filter(a=>isFinite(a[0])&&isFinite(a[1]))}
+function leeXML(txt){let d=new DOMParser().parseFromString(txt,'text/xml');if(!d.getElementsByTagName('parsererror').length)return d;
+  // a veces solo falta declarar un prefijo (gx:, atom:): se arregla y se prueba otra vez
+  const fal=[...new Set((txt.match(/<([a-z][\w-]*):[A-Za-z]/g)||[]).map(x=>x.slice(1,x.indexOf(':'))))].filter(q=>!txt.includes('xmlns:'+q+'='));
+  if(fal.length){d=new DOMParser().parseFromString(txt.replace(/<kml\b/,'<kml '+fal.map(q=>`xmlns:${q}="urn:${q}"`).join(' ')),'text/xml');if(!d.getElementsByTagName('parsererror').length)return d}
+  throw new Error('cortado')}
 function parseKML(txt){
-  const doc=new DOMParser().parseFromString(txt,'text/xml'),out=[];
+  const doc=leeXML(txt),out=[];
   if(doc.getElementsByTagName('NetworkLink').length&&!doc.getElementsByTagName('Placemark').length)throw new Error('enlace');
   for(const pm of doc.getElementsByTagName('Placemark')){
     const n=pm.getElementsByTagName('name')[0]?.textContent?.trim()||'';
@@ -1391,9 +1404,11 @@ function parseKML(txt){
     let d=pm.getElementsByTagName('description')[0]?.textContent||'';
     if(d){d=new DOMParser().parseFromString(d.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|tr)>/gi,'\n'),'text/html').body.textContent.replace(/\n{3,}/g,'\n\n').trim().slice(0,2000)}
     for(const ed of pm.getElementsByTagName('Data')){const k=ed.getAttribute('name'),v=ed.getElementsByTagName('value')[0]?.textContent?.trim();if(k&&v&&!d.includes(v))d+=(d?'\n':'')+k+': '+v}
+    const n0=out.length;
     for(const g of pm.getElementsByTagName('Point'))out.push({n,cat,d,k:'pt',c:parseCoords(g.getElementsByTagName('coordinates')[0]?.textContent||'')});
     for(const g of pm.getElementsByTagName('LineString'))out.push({n,cat,d,k:'ln',c:parseCoords(g.getElementsByTagName('coordinates')[0]?.textContent||'')});
     for(const g of pm.getElementsByTagName('Polygon')){const ob=g.getElementsByTagName('outerBoundaryIs')[0]||g;out.push({n,cat,d,k:'pg',c:parseCoords(ob.getElementsByTagName('coordinates')[0]?.textContent||'')})}
+    if(!out.slice(n0).some(x=>x.c.length))sinCoords.push(n||'?');
   }
   return out.filter(s=>s.c.length);
 }
@@ -1411,6 +1426,8 @@ function parseGeoJSON(txt){
 function csvRows(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
 function coordsFromText(u){u=decodeURIComponent(u||'');let m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||u.match(/(?:search\/|[?&](?:q|ll|query|destination)=)\s*(-?\d+\.\d+)[,\s]+\+?(-?\d+\.\d+)/)||u.match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null}
 let sinCoords=[];
+// un KMZ puede llevar varios KML dentro: se leen todos y se quitan los repetidos. Los que solo son un enlace a otro se saltan
+function leeVarios(T){const out=[],hay=new Set();let enl=0;for(const t of T){let g;try{g=parseKML(t)}catch(e){if(e.message==='enlace'){enl++;continue}throw e}for(const x of g){const k=x.n+'|'+x.k+'|'+x.c.join(';');if(!hay.has(k)){hay.add(k);out.push(x)}}}if(!out.length&&enl)throw new Error('enlace');return out}
 function parseCSV(txt){const rows=csvRows(txt.replace(/^\uFEFF/,''));const h=rows.shift().map(x=>x.trim().toLowerCase());const ix=k=>h.findIndex(x=>k.includes(x));
   const iT=ix(['title','título','titulo','name','nombre']),iU=ix(['url','enlace']),iN=ix(['note','nota','comment','comentario']);const out=[];sinCoords=[];
   for(const r of rows){const n=(r[iT]||'').trim();const c=coordsFromText(r[iU])||coordsFromText(r[iN])||coordsFromText(n)||coordsFromText(r.join(','));if(c&&Math.abs(c[0])<=90)out.push({n,k:'pt',c:[c]});else sinCoords.push(n||r[iU]||'?')}
@@ -1419,20 +1436,20 @@ $('fSites').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;toast('Leyendo '+f.name+'… los archivos grandes tardan un poco');await new Promise(r=>setTimeout(r,50));
   try{
     let txt;
-    if(/\.kmz$/i.test(f.name)){const z=await JSZip.loadAsync(f);const k=Object.keys(z.files).find(n=>/\.kml$/i.test(n));if(!k)throw new Error('KMZ sin KML');txt=await z.files[k].async('string')}
+    if(/\.kmz$/i.test(f.name)){const z=await JSZip.loadAsync(f);const ks=Object.keys(z.files).filter(n=>/\.kml$/i.test(n)&&!z.files[n].dir&&!/__MACOSX/.test(n));if(!ks.length)throw new Error('KMZ sin KML');txt=await Promise.all(ks.map(k=>z.files[k].async('string')))}
     else txt=await f.text();
-    sinCoords=[];let got=/\.csv$/i.test(f.name)?parseCSV(txt):/\.(geo)?json$/i.test(f.name)?parseGeoJSON(txt):parseKML(txt);
+    sinCoords=[];let got=/\.csv$/i.test(f.name)?parseCSV(txt):/\.(geo)?json$/i.test(f.name)?parseGeoJSON(txt):Array.isArray(txt)?leeVarios(txt):parseKML(txt);
     const nPrec=got.filter(x=>x.cat==='prec').length;got=got.filter(x=>x.cat!=='prec'); // la capa de 1 km no se usa
     if(!got.length)throw new Error('vacío');
     got.forEach(x=>{x.b=sbb(x.c)});
-    const name=f.name.replace(/\.(kml|kmz|geojson|json|csv)$/i,''),old=siteFiles.find(x=>x.name===name),id=old?old.id:'f'+Date.now();
+    const name=f.name.replace(/\.(kml|kmz|geojson|json|csv)$/i,''),old=siteFiles.find(x=>x.name===name),nAnt=old&&!old.missing?old.n:0,id=old?old.id:'f'+Date.now();
     try{await yPut({id,name,sites:got})}catch(er){toast('NO se pudo guardar en el móvil ('+(er&&er.message||'sin espacio')+'). Prueba con un archivo por provincia.');return}
     if(old)Object.assign(old,{on:true,n:got.length,missing:false});else siteFiles.push({id,name,on:true,n:got.length});save('siteFiles',siteFiles);
     await loadSiteFiles();
     const bb=got.reduce((a,x)=>[Math.min(a[0],x.b[0]),Math.min(a[1],x.b[1]),Math.max(a[2],x.b[2]),Math.max(a[3],x.b[3])],[90,180,-90,-180]);
     const here=map.getBounds();if(!here.intersects([[bb[0],bb[1]],[bb[2],bb[3]]]))map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{maxZoom:15});
-    toast(`${got.length} yacimientos guardados${old?' (sustituye al archivo con el mismo nombre)':''}`+(sinCoords.length?`. ${sinCoords.length} sin coordenadas`:''));$('sitesInfo').textContent+=sinCoords.length?` Sin coordenadas en el archivo (añádelos a mano): ${sinCoords.join(', ')}`:'';checkProx();
-  }catch(err){toast(err.message==='enlace'?'Ese KML es un enlace "mantener actualizado". Expórtalo sin esa opción.':'No pude leer el archivo ('+err.message+')')}
+    toast(`${got.length} yacimientos guardados${old?nAnt>got.length?`. OJO: antes este archivo tenía ${nAnt}`:' (sustituye al archivo con el mismo nombre)':''}`+(sinCoords.length?`. ${sinCoords.length} sin coordenadas`:''));$('sitesInfo').textContent+=sinCoords.length?` Sin coordenadas en el archivo (añádelos a mano): ${sinCoords.slice(0,30).join(', ')}${sinCoords.length>30?' y '+(sinCoords.length-30)+' más':''}`:'';checkProx();
+  }catch(err){toast(err.message==='enlace'?'Ese KML es un enlace "mantener actualizado". Expórtalo sin esa opción.':err.message==='cortado'?'Ese archivo está cortado o estropeado y no lo he cargado: faltarían yacimientos. Vuelve a descargarlo o a pasarlo al móvil.':'No pude leer el archivo ('+err.message+')')}
   e.target.value='';
 };
 
@@ -2063,7 +2080,7 @@ $('bTopClear').onclick=()=>topLayer.clearLayers();
 
 /* ---- botón visible para cargar yacimientos ---- */
 $('bProt').onclick=protOtra;
-function kmlBanner(){let later=false;try{later=!!sessionStorage.getItem('kmlLater')}catch(e){}$('kmlBanner').style.display=(!sites.length&&!later)?'flex':'none'}
+function kmlBanner(){let later=false;try{later=!!sessionStorage.getItem('kmlLater')}catch(e){}const fa=siteFiles.filter(f=>f.on!==false&&f.missing);$('kmlBanner').querySelector('span').textContent=fa.length?`No he podido leer ${fa.length===1?'«'+fa[0].name+'»':fa.length+' archivos de yacimientos'}. Vuelve a cargarlo: ahora no te aviso de esos`:'Carga tu archivo de yacimientos para que la app te avise';$('kmlBanner').style.display=((!sites.length||fa.length)&&!later)?'flex':'none'}
 const pickKml=()=>$('fSites').click();
 $('bKmlNow').onclick=pickKml;$('bMenuKml').onclick=pickKml;
 $('bKmlLater').onclick=()=>{try{sessionStorage.setItem('kmlLater','1')}catch(e){}kmlBanner()};
@@ -2272,6 +2289,7 @@ async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLo
   let av=null;for(const [la,lo] of [...ps,...bordes]){const a=danger(la,lo)||docsAviso(la,lo)||__zonaAviso(la,lo,2)||__t73Aviso(la,lo)||__prensaAviso(la,lo)||__playaAviso(la,lo)||paradaEn(la,lo)||__zonaAviso(la,lo,1);if(a&&(!av||a.lvl>av.lvl))av=a;if(av&&av.lvl===2)break}
   if(av&&(av.lvl===2||av.mina)){mal.push(av.t);k+=9}else if(av){duda.push(av.t);tope=true}
   else if(hard().length&&yacCubre(ps)&&!sinAv.length)bien.push('Sin zonas protegidas de las que tiene la app');
+  if(hard().length&&siteFiles.some(f=>f.on!==false&&f.missing)){duda.push('Falta por leer uno de tus archivos de yacimientos: vuelve a cargarlo');tope=true}
   if(sinAv.length){duda.push('No he podido leer los avisos de '+sinAv.join(', ')+'. Vuelve a tocar con cobertura');tope=true}
   if(datFallos>fa0){duda.push('Parte de los datos no se ha podido descargar: vuelve a tocar con mejor cobertura');tope=true}
   if(!hard().length){duda.push('No tienes cargado tu archivo de yacimientos: no puedo comprobarlos');tope=true}
@@ -3142,7 +3160,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
