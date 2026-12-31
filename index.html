@@ -21,6 +21,7 @@
 body #coord{min-height:0;padding:2px 10px;font-size:12px}body #ctx,body #cmp,body #protB{max-width:460px}body #kmlBanner{right:auto;max-width:min(460px,calc(100% - 16px))}
 body #bLayers{bottom:calc(var(--bb) + 4px)}body #bUbi{bottom:calc(var(--bb) + 4px);right:74px}body #vivo{right:140px}body #toast{bottom:calc(var(--bb) + 4px);right:140px}}
 @media(max-height:480px) and (max-width:600px){body #fases .ic:before,body #bar .ic:before{display:none}}
+@media(max-height:480px){body.fich #ctx,body.fich #cmp,body.fich #coord,body.fich #kmlBanner,body.fich #protB,body.fich #vivo{display:none!important}}
 </style>
 <style>
 :root{--bg:#1d1a16;--panel:#26221c;--ink:#f3ece0;--mute:#b9ad99;--line:#463e33;--acc:#e0a43a;--red:#e5483b;--ok:#7fb069;color-scheme:dark;--tb:80px;--bb:140px;--i-negra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z'/%3E%3C/svg%3E");--i-calor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C11 9 10.500 6 12 3z'/%3E%3C/svg%3E");--i-camino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21 10.500 3M16 21 13.500 3M12 6v2M12 12v2M12 18v2'/%3E%3C/svg%3E");--i-tierra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19h18M5 19c2-7 4-9 7-9s5 2 7 9M12 3v4M10 5.500l2 2 2-2'/%3E%3C/svg%3E");--i-cmp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M4 6h5v12H4zM15 6h5v12h-5z'/%3E%3C/svg%3E");--i-campo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4' r='1.700'/%3E%3Cpath d='M9 21l3-6-2-3 1-5 4 3 3 1M12 15l3 6M10 8l-3 3'/%3E%3C/svg%3E");--i-gps:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4 4 11l7 2 2 7z'/%3E%3C/svg%3E");--i-pasada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0V4M14 7l3-3 3 3'/%3E%3C/svg%3E");--i-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 7.500v5M9.500 10h5'/%3E%3C/svg%3E");--i-sitios:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E");--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");--i-capas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 3 9l9 5 9-5zM4 13.500l8 4.500 8-4.500'/%3E%3C/svg%3E")}
@@ -477,6 +478,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov67" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Tus datos</b></td><td>Si un dato guardado se estropea, la app lo aparta y abre igual. Y si algún día no pudiera abrirse, sale un botón para guardar tus datos</td></tr>
+  <!--MAS-->
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov66" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -932,6 +941,17 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p class="small">La capa “Protección arqueológica (planeamiento CARM)” viene del servicio oficial de la Región de Murcia y puede no estar al día. Tu capa de yacimientos de Google My Maps solo es tan buena como los datos que hayas metido.</p>
 </section>
 
+<script>
+(function(){var er='',pon=function(){if(window.__arr||document.getElementById('noArr'))return;var d=document.createElement('div');d.id='noArr';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1d1a16;color:#f4efe6;padding:40px 20px;font:17px/1.45 sans-serif;overflow:auto';
+d.innerHTML='<h2 style="margin:0 0 12px">La app no ha podido abrirse</h2><p>Tus datos siguen en el móvil. No borres los datos de la app ni la desinstales.</p><p>Prueba primero a volver a abrir. Si sigue igual, guarda tus datos.</p>';
+var b=function(t,f){var x=document.createElement('button');x.textContent=t;x.style.cssText='display:block;width:100%;min-height:54px;margin:12px 0;border:0;border-radius:12px;background:#e0a43a;color:#1d1a16;font:700 17px sans-serif';x.onclick=f;d.appendChild(x)};
+b('Volver a abrir',function(){location.reload()});b('Guardar mis datos',async function(){var ls={},h=[],T=null;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('bdm.')===0)ls[k]=localStorage.getItem(k)}}catch(e){}
+var lee=function(n,s){return new Promise(function(ok){try{var q=indexedDB.open(n,1);q.onupgradeneeded=function(){q.transaction.abort()};q.onerror=function(){ok(null)};q.onsuccess=function(){try{var g=q.result.transaction(s).objectStore(s).getAll();g.onsuccess=function(){ok(g.result)};g.onerror=function(){ok(null)}}catch(e){ok(null)}}}catch(e){ok(null)}})};
+h=await lee('bdm-hallazgos','f');T=await lee('bdm-pasadas','t');if(T)ls['bdm.tracks']=JSON.stringify(T);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'bancales',v:1,fecha:new Date().toISOString(),ls:ls,hallazgos:h||[]})],{type:'application/json'}));a.download='copia-mapa-detector-rescate.json';a.click();
+var p=document.createElement('p');p.textContent=(h===null||T===null)?'Copia hecha, pero no he podido leer los hallazgos o las pasadas, o no tenías. No borres nada.':'Copia hecha. Está en Descargas.';d.appendChild(p)});
+var e=document.createElement('p');e.style.cssText='font-size:12px;opacity:.6';e.textContent=er;d.appendChild(e);document.body.appendChild(d)};
+addEventListener('error',function(e){if(window.__arr)return;er=er||(e.message||'')+' '+(e.lineno||'');if(e.message)setTimeout(pon,1500)});})();
+</script>
 <script src="lib/leaflet.js"></script>
 <script src="lib/jszip.min.js" defer></script>
 <script>
@@ -1019,17 +1039,20 @@ const CHECKS=['Mismas lindes que en 1956','Mismos árboles viejos en su sitio','
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem('bdm.'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const enT=(a,b)=>a!=null&&b!=null&&a!==''&&b!==''&&isFinite(a)&&isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180,ptsOk=o=>Array.isArray(o.pts)&&o.pts.every(p=>enT(p[0],p[1]));
+let rotosN=0;function sanos(k,ok){const a=load(k,[]),B=[],M=[];if(Array.isArray(a))for(const o of a){let v=false;try{v=!!o&&!!ok(o)}catch(e){}(v?B:M).push(o)}else if(a)M.push(a);
+  if(M.length){rotosN+=M.length;const q=load('rotos',[]),R=Array.isArray(q)?q:[],hay=new Set(R.map(x=>JSON.stringify(x)));for(const o of M){const x={de:k,o};if(!hay.has(JSON.stringify(x)))R.push(x)}if(save('rotos',R))save(k,B)}return B}
 let sinSitio=0;const save=(k,v)=>{try{localStorage.setItem('bdm.'+k,JSON.stringify(v));return true}catch(e){if(Date.now()-sinSitio>60000){sinSitio=Date.now();setTimeout(()=>{try{toast('OJO: no se ha podido guardar, falta sitio en el móvil. Haz ya una copia: Menú → Copia de seguridad',9000)}catch(x){}},50)}return false}};
 
 let st=Object.assign({before:'carm56',after:'pnoa',mode:'cortina',ratio:.5,op:60,view:[37.6257,-0.9966,14],ov:{},ovop:{},buf:200,off:{}},load('st',{}));
-st.offp=st.offp||{};
+if(!(Array.isArray(st.view)&&enT(st.view[0],st.view[1])&&st.view[2]>=0))st.view=[37.6257,-0.9966,14];st.offp=st.offp||{};
 if(!st.buf200){st.buf=200;st.buf200=1}
 if(st.ov.roman===undefined)st.ov.roman=true;if(st.ov.ring===undefined)st.ov.ring=true;if(st.ov.towns===undefined)st.ov.towns=true; // desfases por zona: {'url|capa':[{lat,lon,e,n}]}
 const ZONE_R=1500; // un ajuste a menos de 1,5 km se edita; más lejos crea zona nueva
-let custom=load('custom',[]);
+let custom=sanos('custom',o=>o.u&&o.id);
 let sites=[];   // [{n, k:'pt'|'ln'|'pg', c:[[lat,lon],...], b:[s,w,n,e]}] = suma de los archivos activos (IndexedDB 'bdm-yac')
 let siteFiles=load('siteFiles',[]);   // [{id,name,on,n}] solo metadatos; los datos van en IndexedDB
-let cands=load('cands',[]);   // [{id,n,s,note,ck:[],lat,lon,t}]
+let cands=sanos('cands',o=>enT(o.lat,o.lon));for(const c of cands)if(!Array.isArray(c.ck))c.ck=[];   // [{id,n,s,note,ck:[],lat,lon,t}]
 const persist=()=>save('st',st);
 
 const map=L.map('map',{zoomControl:false,maxZoom:21,attributionControl:true}).setView(st.view.slice(0,2),st.view[2]);
@@ -1740,7 +1763,7 @@ const tPon=t=>{if(tLS)return Promise.resolve(save('tracks',tracks));return tTx('
 const tQuita=id=>{if(tLS){save('tracks',tracks);return}tTx('readwrite',o=>o.delete(id)).catch(()=>{})};
 async function tCarga(){const v=load('tracks',[]);try{
     if(v.length){for(const t of v)await tTx('readwrite',o=>o.put(t));const n=new Set((await tTx('readonly',o=>o.getAllKeys())));if(!v.every(t=>n.has(t.id)))throw 0}
-    const T=(await tTx('readonly',o=>o.getAll())).sort((a,b)=>a.t-b.t),ids=new Set(T.map(t=>t.id));tracks=T.concat(tracks.filter(t=>!ids.has(t.id)));localStorage.removeItem('bdm.tracks');
+    const T=(await tTx('readonly',o=>o.getAll())).filter(t=>Array.isArray(t.segs)).sort((a,b)=>a.t-b.t),ids=new Set(T.map(t=>t.id));tracks=T.concat(tracks.filter(t=>!ids.has(t.id)));localStorage.removeItem('bdm.tracks');
     const u=load('recU',null),nP=t=>t.segs.reduce((a,s)=>a+s.length,0);if(u){const i=tracks.findIndex(t=>t.id===u.id);if(i>=0&&tracks[i].viva&&nP(u)>nP(tracks[i])){tracks[i]=u;await tPon(u)}localStorage.removeItem('bdm.recU')}
   }catch(e){tLS=true;tracks=v.length?v:tracks}
   renderTracks();if(document.querySelector('#sTrack.open'))renderTrackList();cortada()}
@@ -1840,7 +1863,7 @@ function neSale(){if(!negra)return;negra=false;clearInterval(neT);document.body.
 document.querySelectorAll('[data-negra]').forEach(b=>b.onclick=neEntra);$('trk').onclick=()=>$('bTrack').click();
 
 /* ---- marcado a mano (bancal revisado) ---- */
-let marks=load('marks',[]);   // [{id,k:'b'|'e'|'p',w,pts:[[lat,lon],...]}] en orden; 'e' = goma
+let marks=sanos('marks',ptsOk);   // [{id,k:'b'|'e'|'p',w,pts:[[lat,lon],...]}] en orden; 'e' = goma
 st.mW=st.mW||4;st.mOn=st.mOn!==false;
 let tool=null,cur=null,polyPts=[],undo=[];
 const PaintLayer=L.Layer.extend({
@@ -1934,7 +1957,7 @@ map.on('moveend',()=>{if(st.ov.vagu&&vaguD)vaguPinta()});setTimeout(()=>vaguSet(
 // teselas de datos que necesita la ficha, por zoom, con su versión. Al cambiar una versión aquí hay que cambiarla también donde se lee
 const DATOS={12:['fac/a:16','fac/b:16','asfalto:1:json'],14:['uso:3','ancho:1','ctierra:1','aradof:1','cam19:1'],15:['rellenof:6','tierra3:1','cam56f:1','cam56p:2','frutalesf:1'],16:['lidardif:1']},PINTA={calor:16,cam56:3,caminos:3,relleno:6};
 const datoU=(f,z,x,y)=>{const [n,v,e]=f.split(':');return`tiles/${n}/${z}/${x}/${y}.${e||'png'}?v=${v}`};
-let dlPlan=null,dlRun=false,sectors=load('sectors',[]);const sectLayer=L.layerGroup();
+let dlPlan=null,dlRun=false,sectors=sanos('sectors',o=>o.id&&Array.isArray(o.layers)&&enT(...o.b[0])&&enT(...o.b[1]));const sectLayer=L.layerGroup();
 const lname=l=>{const id=l.options.lid||Object.keys(ovLayers).find(k=>ovLayers[k]===l);const d=allBases().concat(allOvers()).find(x=>x.id===id)||(l===LB?allBases().find(b=>b.id===st.before):l===LA?allBases().find(b=>b.id===st.after):null);return d?d.n:'capa'};
 function tileUrls(maxZ){
   const urls=new Map(),names=[],b=map.getBounds(),z0=Math.max(10,map.getZoom()-2);
@@ -2265,7 +2288,7 @@ async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLo
 function verHtml(v,corto){const li=(a,s,c)=>a.map(x=>`<div style="margin-top:3px"><b style="color:${c}">${s}</b> ${esc(x)}</div>`).join('');
   return`<div style="border-left:6px solid ${VCOL[v.r]};padding:2px 0 4px 10px;margin:4px 0 8px"><div style="font-size:20px;font-weight:700;color:${VCOL[v.r]}">${v.r}</div><div style="font-size:14px;line-height:1.35">${li(v.mal,'✕',VCOL.Descartar)}${li(v.duda,'!',VCOL.Dudoso)}${corto?'':li(v.bien,'✓',VCOL.Bueno)}${v.falta.length?`<div class="small" style="margin-top:3px">Sin dato de: ${v.falta.join(', ')}.</div>`:''}</div>${corto?'':'<div class="small" style="margin-top:4px">Orientativo: no es un permiso. Hace falta el del dueño y, para buscar restos, el de Patrimonio.</div>'}</div>`}
 // las fichas largas caben entre las barras de arriba y de abajo; si no, se desplazan por dentro
-const popOpt=()=>({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-tbH()-bbH()-50),autoPanPaddingTopLeft:[10,tbH()],autoPanPaddingBottomRight:[10,bbH()]});
+const popOpt=()=>innerHeight<=480?{maxWidth:340,maxHeight:Math.max(130,innerHeight-165),autoPanPaddingTopLeft:[10,54],autoPanPaddingBottomRight:[10,72]}:({maxWidth:300,maxHeight:Math.max(220,map.getSize().y-tbH()-bbH()-50),autoPanPaddingTopLeft:[10,tbH()],autoPanPaddingBottomRight:[10,bbH()]});
 let habiaPop=false;map.on('preclick',()=>{habiaPop=!!(map._popup&&map.hasLayer(map._popup))});
 async function verTap(ll){const [v,u,c5,ab,c9,rl]=await Promise.all([veredicto(cercaDe(ll.lat,ll.lng)),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng),abandAt(ll.lat,ll.lng),c19At(ll.lat,ll.lng),relLiso(ll.lat,ll.lng)]);if(!v.datos)return zTap(ll);
   L.popup(popOpt()).setLatLng(ll).setContent(verHtml(v)+rl+antNear(ll.lat,ll.lng)+c19Text(c9)+(ab?'<div class="small" style="color:#f0a030">En la foto aérea parece un bancal abandonado o monte: míralo antes de ir.</div>':'')+cam56Text(c5)+frutText(u)+siteNote(ll.lat,ll.lng)+zHtml(ll)+sueloNota(ll)+accHtml(ll.lat,ll.lng)).openOn(map)}
@@ -2280,7 +2303,7 @@ async function vivo(){const el=$('vivo');if(!gpsOn||negra||lastAcc>100||rec||ocu
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=P[+b.dataset.v][1];follow=false;gpsBtn();verTap(L.latLng(...q))})}
 
 /* ---- mis bancales: dibujados a mano, con color y estado ---- */
-let bancs=load('bancs',[]);   // [{id,n,col,st,note,pts:[[lat,lon]],t}]
+let bancs=sanos('bancs',o=>ptsOk(o)&&o.pts.length>2);   // [{id,n,col,st,note,pts:[[lat,lon]],t}]
 const BCOLS=['#e5483b','#f08a24','#f2c230','#3ddc5a','#2f9bff','#a564d8','#ff6fb5','#ffffff'];
 const BST={pend:'Pendiente de ir',perm:'Pendiente de permiso',ok:'Con permiso',hecho:'Ya detectado',desc:'Descartado'};
 st.bCol=st.bCol||'#f08a24';
@@ -2754,7 +2777,7 @@ const ACC={val:(a,b)=>valOpen(a,b),banc:(a,b)=>bancAuto(a,b),suelo:(a,b)=>sueloO
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-acc]');if(!b)return;const [la,lo]=b.dataset.ll.split(',').map(Number);ACC[b.dataset.acc](la,lo)});
 
 /* -- 1. mirar el suelo: lo que se ve antes de sacar el detector -- */
-let suelo=load('suelo',[]);const sueloLayer=L.layerGroup().addTo(map);let suE=null;
+let suelo=sanos('suelo',o=>enT(o.la,o.lo)&&['sigue','prueba','vete','duda','para'].includes(o.r));const sueloLayer=L.layerGroup().addTo(map);let suE=null;
 const SRES={sigue:['Sigue','#6fbf5a'],prueba:['Haz una prueba corta','#f0a030'],vete:['Vete a otro','#c9603f'],duda:['Para y sal de dudas','#e5483b'],para:['Para: no detectes aquí','#e5483b']};
 const SUQ=[['cer','¿Cuánta cerámica ves?',[['no','Nada'],['algo','Algo'],['mucha','Mucha']]],['tipo','¿Cómo es?',[['mod','De hace 100-200 años'],['ns','No lo sé'],['ant','Antigua']]],['bas','¿Cuánta basura ves? (plástico, latas, escombro)',[['no','Nada'],['algo','Algo'],['mucha','Mucha']]]];
 const SUPR={'':'Todavía no he probado',buenas:'La prueba salió bien',basura:'Solo salió basura',nada:'No salió nada'};
@@ -2937,7 +2960,7 @@ $('bHist').onclick=()=>{const c=map.getCenter();$('hiAqui').style.display='';his
 
 /* ==== mejoras v49: cómo te ha ido en cada bancal ==== */
 /* Lista aparte: no entra en la nota, el calor, el veredicto ni en lo que la app aprende del suelo apuntado. Sirve para ver si la app acierta contigo */
-let val=load('val',[]),valE=null;const valLayer=L.layerGroup().addTo(map);
+let val=sanos('val',o=>enT(o.la,o.lo)&&['b','r','m'].includes(o.v)),valE=null;const valLayer=L.layerGroup().addTo(map);
 const VALN={b:['Bueno','#6fbf5a'],r:['Regular','#f0a030'],m:['Malo','#e5483b']},VALB={'':'','no':'sin basura','algo':'algo de basura','mucha':'mucha basura'};
 function valOpen(la,lo,id){const v=id?val.find(x=>x.id===id):val.find(x=>Math.hypot(...toXY(x.la,x.lo,la,lo))<25);valE=v?{...v}:{id:'v'+Date.now(),t:Date.now(),la:+la.toFixed(6),lo:+lo.toFixed(6),v:'',ba:'',no:''};
   $('vaNo').value=valE.no;$('vaDel').style.display=v?'':'none';$('vaPos').textContent=`${valE.la.toFixed(5)}, ${valE.lo.toFixed(5)}`;$('vaAv').innerHTML='';const e=valE;cargaAvisos().then(()=>{const a=avisoEn(e.la,e.lo);if(valE===e&&a)$('vaAv').innerHTML=`<div class="legal">${esc(a.t)}</div>`});valPinta();map.closePopup();openSheet('sVal')}
@@ -2978,7 +3001,7 @@ async function relLiso(la,lo){const P=cercaDe(la,lo),[R,D]=await Promise.all([Pr
 /* -- los mejores con todas las pistas juntas. No toca el calor ni el veredicto: es una lista aparte.
    Los yacimientos no puntúan nunca: solo quitan (a menos de 500 m). Tampoco cuentan los nombres antiguos -- */
 const TODO_YAC=500,TODO_MAX=17;
-let todo=load('todo',null);const todoLayer=L.layerGroup();
+let todo=load('todo',null);if(todo&&!(Array.isArray(todo.l)&&todo.l.every(t=>enT(t.lat,t.lon)&&Array.isArray(t.w)&&Array.isArray(t.ojo))))todo=null;const todoLayer=L.layerGroup();
 st.todo=Object.assign({km:5,visto:1},st.todo||{});
 // sitios donde ya has estado: suelo apuntado, candidatos y bancales hechos o descartados, hallazgos y pasadas
 function yaVisto(){const P=[],R=new Set(),k=(a,b)=>Math.round(a*2500)+','+Math.round(b*2000);
@@ -3119,9 +3142,10 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
-tCarga();
+tCarga();window.__arr=1;
+if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
