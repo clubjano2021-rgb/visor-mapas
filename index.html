@@ -107,7 +107,7 @@ body.tour #alert{z-index:1500}body.tour #toast{visibility:hidden}@media(max-heig
 #sGuideFull{max-height:94%;height:94%;padding:0}#sGuideFull .cab{margin:0;top:0}#sGuideFull iframe{width:100%;height:calc(100% - 70px);border:0;display:block}
 #paintbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--ok);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}
 #paintbar button{min-height:44px;padding:0 10px}#paintbar input{width:64px}#pHint{flex-basis:100%;font-size:13px;color:var(--mute)}
-#kmlBanner{position:absolute;z-index:1000;left:8px;right:8px;top:var(--tb);display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 4px 16px #000c}#kmlBanner span{flex:1;font-weight:600;font-size:15px}#kmlBanner button{background:#fff;color:#1d1a16;border:0;font-weight:700}
+#kmlBanner{position:absolute;z-index:1000;left:8px;right:8px;top:var(--tb);display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 4px 16px #000c}#kmlBanner span{flex:1;font-weight:600;font-size:15px}#kmlBanner.tres{flex-wrap:wrap}#kmlBanner.tres span{flex:1 0 100%}#kmlBanner.tres #bKmlNow,#kmlBanner.tres #bKmlQuita{flex:1}#kmlBanner button{background:#fff;color:#1d1a16;border:0;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;font-size:14px;border-radius:18px}
 .find img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .m88{filter:brightness(0) invert(1) sepia(1) saturate(9) hue-rotate(5deg) drop-shadow(0 0 1px #000)}
@@ -198,7 +198,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <div id="lanebar" role="toolbar" aria-label="Calles para barrer"><span id="laneTxt"></span><button id="laneNext">Saltar calle</button><button id="laneRe">De cero</button><button class="acc" id="laneEnd">Terminar</button></div>
 <div id="prebar" role="toolbar" aria-label="Guardar este bancal"><span id="pbTxt"></span><button id="pbNo" aria-label="Cancelar">✕</button><button class="acc" id="pbOk">Guardar</button><button id="pbFicha">Nombre y ficha</button><button id="pbMano">A mano</button></div>
 <div id="bancbar" role="toolbar" aria-label="Dibujar bancal"><button id="bbUndo">Deshacer</button><button id="bbCancel">Cancelar</button><button class="acc" id="bbClose">Cerrar bancal</button><span id="bbHint"></span></div>
-<div id="kmlBanner"><span>Carga tu archivo de yacimientos para que la app te avise</span><button id="bKmlNow">Cargar</button><button id="bKmlLater" aria-label="Ahora no" style="background:transparent;color:#fff;border:1px solid #fff">✕</button></div>
+<div id="kmlBanner"><span>Carga tu archivo de yacimientos para que la app te avise</span><button id="bKmlNow">Cargar</button><button id="bKmlQuita" style="display:none">Quitar</button><button id="bKmlLater" aria-label="Ahora no" style="background:transparent;color:#fff;border:1px solid #fff">✕</button></div>
 <div id="dragbar"><span id="dragTxt">Arrastra el mapa para mover la capa</span><button class="acc" id="bDragDone">Hecho</button></div>
 
 <button id="bUbi" aria-label="Ir a mi ubicación" title="Mi ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></button>
@@ -1516,17 +1516,33 @@ const sbb=c=>{let a=90,b=180,d=-90,e=-180;for(const p of c){if(p[0]<a)a=p[0];if(
 function indexSites(){hardL=sites.filter(s=>s.cat!=='prec'&&s.cat!=='nod');sGrid=new Map();
   for(const s of hardL){if(!s.b)s.b=sbb(s.c);for(let i=Math.floor(s.b[0]/SG);i<=Math.floor(s.b[2]/SG);i++)for(let j=Math.floor(s.b[1]/SG);j<=Math.floor(s.b[3]/SG);j++){const k=i+'|'+j;let a=sGrid.get(k);if(!a)sGrid.set(k,a=[]);a.push(s)}}}
 /* ---- archivos de yacimientos en IndexedDB (varios a la vez) ---- */
-function yDB(){return new Promise((res,rej)=>{const q=indexedDB.open('bdm-yac',1);q.onupgradeneeded=()=>q.result.createObjectStore('files',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function yPut(o){const d=await yDB();return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').put(o);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('sin espacio'))})}
-async function yGet(id){const d=await yDB();return new Promise((res,rej)=>{const q=d.transaction('files').objectStore('files').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function yDel(id){const d=await yDB();return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+// una sola conexión, que se rehace si el móvil la cierra, con límite de tiempo y con reintentos: un fallo suelto no es un archivo perdido
+let yD=null;
+const yLim=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('el móvil no contesta')),ms);p.then(x=>{clearTimeout(t);res(x)},e=>{clearTimeout(t);rej(e)})});
+function yDB(){if(yD)return yD;const p=yD=yLim(new Promise((res,rej)=>{const q=indexedDB.open('bdm-yac',1);q.onupgradeneeded=()=>q.result.createObjectStore('files',{keyPath:'id'});q.onsuccess=()=>{const d=q.result,f=()=>{if(yD===p)yD=null};d.onclose=f;d.onversionchange=()=>{d.close();f()};res(d)};q.onerror=()=>rej(q.error)}),8000);p.catch(()=>{if(yD===p)yD=null});return p}
+async function yT(modo){const d=await yDB();try{return d.transaction('files',modo)}catch(e){yD=null;return(await yDB()).transaction('files',modo)}}
+const yPide=async(f,ms)=>{const t=await yT('readonly');return yLim(new Promise((res,rej)=>{const q=f(t.objectStore('files'));q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);t.onabort=()=>rej(t.error||new Error('lectura cortada'))}),ms||15000)};
+async function yInt(f){let e;for(const w of [0,200,800]){if(w)await new Promise(r=>setTimeout(r,w));try{return await yPide(f)}catch(x){e=x;yD=null}}throw e}
+const yGet=id=>yInt(o=>o.get(id)),yKeys=()=>yInt(o=>o.getAllKeys());
+async function yPut(o){const t=await yT('readwrite');return new Promise((res,rej)=>{t.objectStore('files').put(o);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('sin espacio'))})}
+async function yDel(id){const t=await yT('readwrite');return new Promise((res,rej)=>{t.objectStore('files').delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
 const yCredit=n=>/castilla.?y.?le|cyl|[aá]vila|burgos|le[oó]n|palencia|salamanca|segovia|soria|valladolid|zamora/i.test(n)?'© Junta de Castilla y León (uso no comercial)':/galicia|coru|lugo|ourense|orense|pontevedra/i.test(n)?'© Xunta de Galicia, CC BY-SA 4.0':/pa[ií]s.?vasco|[aá]lava|bizkaia|gipuzkoa/i.test(n)?'© Gobierno Vasco, CC BY 4.0':/asturias/i.test(n)?'© Principado de Asturias, CC BY 4.0':/valencia|alicante|castell[oó]n/i.test(n)?'© Generalitat Valenciana, CC BY 4.0':/arag[oó]n|huesca|teruel|zaragoza/i.test(n)?'© Gobierno de Aragón, CC BY 4.0':/navarra/i.test(n)?'© Gobierno de Navarra, CC BY 4.0':/cantabria/i.test(n)?'© Gobierno de Cantabria':/canaria|hierro|fuerteventura|gomera|la.palma|lanzarote|tenerife/i.test(n)?'© Gobierno de Canarias':/mancha|albacete|ciudad.?real|cuenca|guadalajara|toledo/i.test(n)?'© Junta de Comunidades de Castilla-La Mancha':'';
-async function loadSiteFiles(){let all=[];
+let yN=0,yP=null,yRe=0,yRT=null;const yMem=new Map(),Y_ESP=[3,10,30,60];
+function loadSiteFiles(){return yP=yCarga(++yN)}
+// un archivo que está en el almacén con ese nombre pero suelto (sin entrada en la lista) se vuelve a enlazar
+async function yHuerf(f){const mios=new Set(siteFiles.map(x=>x.id));for(const k of await yKeys()){if(mios.has(k))continue;const o=await yGet(k);if(o&&o.sites&&o.name===f.name)return o}return null}
+function yReint(){clearTimeout(yRT);if(!siteFiles.some(f=>f.on!==false&&f.missing==='err')){yRe=0;return}if(yRe<Y_ESP.length)yRT=setTimeout(()=>{yRe++;loadSiteFiles()},Y_ESP[yRe]*1000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&siteFiles.some(f=>f.on!==false&&f.missing==='err')){yRe=Math.max(1,Math.min(yRe,2));loadSiteFiles()}});
+async function yCarga(n){let all=[];
   try{const old=localStorage.getItem('bdm.sites');if(old){const a=JSON.parse(old).filter(x=>x.cat!=='prec');if(a.length){const id='f'+Date.now();await yPut({id,name:'Mis yacimientos',sites:a});siteFiles.push({id,name:'Mis yacimientos',on:true,n:a.length});save('siteFiles',siteFiles)}localStorage.removeItem('bdm.sites')}}catch(e){toast('No pude pasar tus yacimientos al nuevo almacén: '+e.message)}
-  for(const f of siteFiles){if(f.on===false)continue;try{const o=await yGet(f.id);if(o&&o.sites){f.missing=false;all=all.concat(o.sites.filter(x=>x&&Array.isArray(x.c)&&x.c.length))}else f.missing=true}catch(e){f.missing=true}}
+  for(const f of [...siteFiles]){if(f.on===false)continue;let o=null,mal='no';
+    try{o=await yGet(f.id);if(!(o&&o.sites)){o=await yHuerf(f);if(o){f.id=o.id;f.n=o.sites.length;save('siteFiles',siteFiles)}}}catch(e){mal='err';if(yMem.has(f.id))o={sites:yMem.get(f.id)}}
+    if(n!==yN)return yP;
+    if(o&&o.sites){f.missing=false;yMem.set(f.id,o.sites);all=all.concat(o.sites.filter(x=>x&&Array.isArray(x.c)&&x.c.length))}else f.missing=mal}
+  if(n!==yN)return yP;yReint();
   sites=all;indexSites();renderSites();renderSiteFiles();checkProx();if(typeof setRing==='function')setRing();if(typeof kmlBanner==='function')kmlBanner()}
 function renderSiteFiles(){const el=$('siteFilesList');if(!el)return;
-  el.innerHTML=siteFiles.map(f=>`<div class="row" style="align-items:center;gap:8px"><label class="ck" style="flex:1;min-width:0"><input type="checkbox" data-sf="${esc(f.id)}"${f.on!==false?' checked':''}> <b>${esc(f.name)}</b> <span class="small">(${f.n})${f.missing?' NO SE GUARDÓ, vuelve a cargarlo':''}</span></label><button data-sfx="${esc(f.id)}" aria-label="Quitar ${esc(f.name)}" style="flex:0 0 auto">✕</button></div>`).join('');
+  el.innerHTML=siteFiles.map(f=>`<div class="row" style="align-items:center;gap:8px"><label class="ck" style="flex:1;min-width:0"><input type="checkbox" data-sf="${esc(f.id)}"${f.on!==false?' checked':''}> <b>${esc(f.name)}</b> <span class="small">(${f.n})${f.missing==='err'?' no se puede leer ahora, lo sigo intentando':f.missing?' NO ESTÁ EN EL MÓVIL: cárgalo otra vez o quítalo con la ✕':''}</span></label><button data-sfx="${esc(f.id)}" aria-label="Quitar ${esc(f.name)}" style="flex:0 0 auto">✕</button></div>`).join('');
   el.querySelectorAll('[data-sf]').forEach(c=>c.onchange=()=>{const f=siteFiles.find(x=>x.id===c.dataset.sf);f.on=c.checked;save('siteFiles',siteFiles);loadSiteFiles()});
   el.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=async()=>{const i=siteFiles.findIndex(x=>x.id===b.dataset.sfx);if(i<0)return;if(!confirmSoft(b))return;await yDel(siteFiles[i].id).catch(()=>{});siteFiles.splice(i,1);save('siteFiles',siteFiles);loadSiteFiles();toast('Archivo quitado')});
   const cr=[...new Set(siteFiles.filter(f=>f.on!==false).map(f=>yCredit(f.name)).filter(Boolean))];$('siteCredit')&&($('siteCredit').textContent=cr.join(' · '))}
@@ -1621,7 +1637,7 @@ $('fSites').onchange=async e=>{
     const name=f.name.replace(/\.(kml|kmz|geojson|json|csv)$/i,''),old=siteFiles.find(x=>x.name===name),nAnt=old&&!old.missing?old.n:0,id=old?old.id:'f'+Date.now();
     try{await yPut({id,name,sites:got})}catch(er){toast('NO se pudo guardar en el móvil ('+(er&&er.message||'sin espacio')+'). Prueba con un archivo por provincia.');return}
     if(old)Object.assign(old,{on:true,n:got.length,missing:false});else siteFiles.push({id,name,on:true,n:got.length});save('siteFiles',siteFiles);
-    await loadSiteFiles();
+    await loadSiteFiles();const fg=siteFiles.find(x=>x.id===id);if(fg&&fg.missing){toast('El móvil no me deja leer lo que acabo de guardar. Cierra la app del todo, ábrela y mira si sale en Mis yacimientos',9000);e.target.value='';return}
     const bb=got.reduce((a,x)=>[Math.min(a[0],x.b[0]),Math.min(a[1],x.b[1]),Math.max(a[2],x.b[2]),Math.max(a[3],x.b[3])],[90,180,-90,-180]);
     const here=map.getBounds();if(!here.intersects([[bb[0],bb[1]],[bb[2],bb[3]]]))map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{maxZoom:15});
     toast(`${got.length} yacimientos guardados${old?nAnt>got.length?`. OJO: antes este archivo tenía ${nAnt}`:' (sustituye al archivo con el mismo nombre)':''}`+(sinCoords.length?`. ${sinCoords.length} sin coordenadas`:''));$('sitesInfo').textContent+=sinCoords.length?` Sin coordenadas en el archivo (añádelos a mano): ${sinCoords.slice(0,30).join(', ')}${sinCoords.length>30?' y '+(sinCoords.length-30)+' más':''}`:'';checkProx();
@@ -2298,7 +2314,14 @@ $('bTopClear').onclick=()=>topLayer.clearLayers();
 
 /* ---- botón visible para cargar yacimientos ---- */
 $('bProt').onclick=protOtra;
-function kmlBanner(){let later=false;try{later=!!sessionStorage.getItem('kmlLater')}catch(e){}const fa=siteFiles.filter(f=>f.on!==false&&f.missing);$('kmlBanner').querySelector('span').textContent=fa.length?`No he podido leer ${fa.length===1?'«'+fa[0].name+'»':fa.length+' archivos de yacimientos'}. Vuelve a cargarlo: ahora no te aviso de esos`:'Carga tu archivo de yacimientos para que la app te avise';$('kmlBanner').style.display=((!sites.length||fa.length)&&!later)?'flex':'none'}
+function kmlBanner(){let later=false;try{later=!!sessionStorage.getItem('kmlLater')}catch(e){}
+  const on=siteFiles.filter(f=>f.on!==false),no=on.filter(f=>f.missing&&f.missing!=='err'),err=on.filter(f=>f.missing==='err'),si=on.filter(f=>!f.missing),nom=a=>a.map(f=>'«'+f.name+'»').join(', '),mil=n=>(+n||0).toLocaleString('es-ES');
+  // un fallo de lectura suelto se reintenta a los 3 s sin alarmar; si sigue, se dice
+  const sigue=si.length?` Sí te aviso con ${nom(si)} (${mil(sites.length)}).`:'',ver=no.length||err.length&&yRe>0||!on.length||!err.length&&!sites.length;
+  $('kmlBanner').querySelector('span').textContent=no.length?`${nom(no)} está en tu lista, pero no en el móvil: no te aviso de ${no.length===1&&no[0].n?'sus '+mil(no[0].n):'esos'}.${sigue} ${si.length?'Cárgalo o quítalo de la lista.':'Cárgalo otra vez.'}`:err.length?`Ahora no puedo leer ${nom(err)}: no te aviso de esos.${sigue} Lo sigo intentando. Si no se quita, cierra la app y ábrela.`:'Carga tu archivo de yacimientos para que la app te avise';
+  $('bKmlQuita').style.display=no.length&&si.length?'':'none';$('kmlBanner').classList.toggle('tres',!!(no.length&&si.length));
+  $('kmlBanner').style.display=ver&&!later?'flex':'none'}
+$('bKmlQuita').onclick=async()=>{if(!confirmSoft($('bKmlQuita')))return;siteFiles=siteFiles.filter(f=>f.on===false||!f.missing||f.missing==='err');save('siteFiles',siteFiles);await loadSiteFiles();toast('Quitado de la lista. Los demás siguen avisando')};
 const pickKml=()=>$('fSites').click();
 $('bKmlNow').onclick=pickKml;$('bMenuKml').onclick=pickKml;
 $('bKmlLater').onclick=()=>{try{sessionStorage.setItem('kmlLater','1')}catch(e){}kmlBanner()};
@@ -2521,7 +2544,7 @@ async function veredicto(ps,bordes=[]){await Promise.all([zLoad(),t73Load(),prLo
   let av=null;for(const [la,lo] of [...ps,...bordes]){const a=danger(la,lo)||docsAviso(la,lo)||__zonaAviso(la,lo,2)||__t73Aviso(la,lo)||__prensaAviso(la,lo)||__playaAviso(la,lo)||paradaEn(la,lo)||__zonaAviso(la,lo,1);if(a&&(!av||a.lvl>av.lvl))av=a;if(av&&av.lvl===2)break}
   if(av&&(av.lvl===2||av.mina)){mal.push(av.t);k+=9}else if(av){duda.push(av.t);tope=true}
   else if(hard().length&&yacCubre(ps)&&!sinAv.length)bien.push('Sin zonas protegidas de las que tiene la app');
-  if(hard().length&&siteFiles.some(f=>f.on!==false&&f.missing)){duda.push('Falta por leer uno de tus archivos de yacimientos: vuelve a cargarlo');tope=true}
+  if(hard().length&&siteFiles.some(f=>f.on!==false&&f.missing)){duda.push('Falta por leer uno de tus archivos de yacimientos: cárgalo otra vez o quítalo de la lista');tope=true}
   if(sinAv.length){duda.push('No he podido leer los avisos de '+sinAv.join(', ')+'. Vuelve a tocar con cobertura');tope=true}
   if(datFallos>fa0){duda.push('Parte de los datos no se ha podido descargar: vuelve a tocar con mejor cobertura');tope=true}
   if(!hard().length){duda.push('No tienes cargado tu archivo de yacimientos: no puedo comprobarlos');tope=true}
@@ -3550,7 +3573,7 @@ async function listo(){const n=++liN,F=[],on=navigator.onLine,add=(e,t,d,b,f)=>F
   const conT=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
   // 1. avisos: tu archivo y las zonas protegidas de la app
   const act=siteFiles.filter(f=>f.on!==false),fal=act.filter(f=>f.missing);
-  if(fal.length||!sites.length)add(2,'Yacimientos',fal.length?`No puedo leer ${fal.map(f=>'«'+f.name+'»').join(', ')}. Cárgalo otra vez.`:'No hay ninguno cargado: la app no puede avisarte.','Cargar',()=>openSheet('sYac'));
+  if(fal.length||!sites.length)add(2,'Yacimientos',fal.length?`No puedo leer ${fal.map(f=>'«'+f.name+'»').join(', ')}. Cárgalo otra vez o quítalo de la lista.`:'No hay ninguno cargado: la app no puede avisarte.','Cargar',()=>openSheet('sYac'));
   else add(0,'Yacimientos',`${sites.length.toLocaleString('es-ES')} cargados.`,'Ver',()=>openSheet('sYac'));
   await conT(cargaAvisos().catch(()=>{}),12000);if(!zD)add(2,'Zonas protegidas','No se han podido leer. Abre la app con conexión y comprueba otra vez.');else add(0,'Zonas protegidas','Leídas.');
   // 2. mapas guardados
