@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 30 de diciembre de 2026, revisión 57 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 58 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Calles para barrer</b>: lo barrido se guarda por bancal. Puedes pasar a otro y volver, o seguir otro día. Te dice si la calle queda a tu derecha o a tu izquierda según hacia dónde andas, y con el GPS impreciso no marca nada.</li>
+<li><b>Marcar a mano</b>: si pulsas <kbd>Listo</kbd> con un polígono sin cerrar, se cierra solo. Antes se perdía. Medir, marcar y dibujar un bancal ya no se mezclan: primero hay que terminar uno.</li>
+<li><b>Cómo me ha ido</b>: salen también los bancales pegados que apuntaste en <b>Mirar el suelo</b> con otro resultado.</li>
 <li><b>Cómo me fue aquí, con bancales pegados</b>: si a menos de 25 m ya hay un apunte tuyo, te lo enseña. Si estás en otro bancal, pulsa <kbd>Es otro bancal</kbd> y se guarda aparte.</li>
 <li><b>Descargas a medias</b>: en <kbd>Menú</kbd> → <b>Mapas sin cobertura</b>, una zona incompleta sale en rojo con lo que falta y el botón <kbd>Completar</kbd>, que baja solo eso. También sirve si cerraste la app a mitad. Al abrir la app te lo recuerda.</li>
 <li><b>Guardar para el campo</b>: repite sola lo que falla. Si la foto de 1956 de la CARM no va, guarda la del IGN, que es la misma. Si el móvil se llena, lo dice.</li>
@@ -852,7 +855,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3>Aviso de recién labrado</h3>
 <p>Al abrir la app (como mucho dos veces al día y con conexión) mira en el satélite tus bancales <b>pendientes de ir, de permiso o con permiso</b>. Si alguno sale recién labrado, te avisa y lo marca en la lista en naranja. También puedes pulsar <kbd>Comprobar ahora cuáles están recién labrados</kbd>.</p>
 <h3>Calles para barrer</h3>
-<p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si te desvías a la izquierda o a la derecha. <kbd>Saltar a la siguiente</kbd> y <kbd>Terminar calles</kbd>. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
+<p>En la ficha del bancal, <kbd>Calles para barrer</kbd> divide el bancal en calles paralelas del ancho de tu plato (se cambia en Pasadas), a lo largo de su lado más largo. Con el GPS, la calle que te toca sale en amarillo, las hechas en verde y las pendientes en blanco discontinuo. Abajo te dice “Calle 3 de 20”, cuántas llevas y si la calle te queda a la derecha o a la izquierda según hacia dónde andas. <kbd>Saltar calle</kbd> pasa a la siguiente. <kbd>Terminar</kbd> guarda lo hecho: para seguir otro día, abre el bancal y pulsa otra vez <kbd>Calles para barrer</kbd>. <kbd>De cero</kbd> lo borra. Si cambias el ancho del plato o las esquinas del bancal, las calles son otras y se empieza de nuevo. Si el GPS está peor que el límite de las pasadas, no marca nada. Con un GPS normal (3-5 m) sirve de guía; para ir calle a calle exacto hace falta RTK.</p>
 <figure><img src="img/zk_calles.jpg" loading="lazy"><figcaption>Calles para barrer sobre un bancal.</figcaption></figure>
 <h3 id="crono">Cronología</h3>
 <p><kbd>Cronología</kbd> (en la ficha del bancal y del candidato) y <kbd>Fotos por años</kbd> (al tocar cualquier sitio del mapa) enseñan el mismo sitio en 1929, 1945, 1956, 1977, 1981, 1988 (mapa), 1997, 1999, 2003, 2004, 2007, 2009, 2011, 2013, 2016, 2019, 2022 y 2025, con el bancal recuadrado en amarillo. Si las lindes y los árboles siguen igual en todas, el suelo es el de siempre; si cambian, ves en qué año.</p>
