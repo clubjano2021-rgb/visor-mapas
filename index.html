@@ -335,11 +335,13 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div id="peNue"></div>
   <p class="small" id="peTxt"></p>
   <div class="row"><button class="acc" id="peMapa">Ver todos en el mapa</button><button id="peTodas">Copiar todas</button></div>
+  <div class="row" id="peGuaR"><button id="peGua">Guardar sus mapas para ir sin cobertura</button></div>
+  <p class="small" id="peGuaT"></p>
   <div id="peL"></div>
   <h3>Añadir uno</h3>
   <p class="small">Desde el mapa: toca un bancal y pulsa <b>Añadir a pendientes</b>. O pega aquí su coordenada, o el enlace que te mande Claude.</p>
   <div class="row"><input id="peNom" placeholder="Nombre (si quieres)" maxlength="60"></div>
-  <div class="row"><input id="peXY" placeholder="37.60000, -0.98000" enterkeyhint="done"><button id="peAdd" class="acc">Añadir</button></div>
+  <div class="row"><input id="peXY" placeholder="37.12345, -1.12345" enterkeyhint="done"><button id="peAdd" class="acc">Añadir</button></div>
   <div class="row"><button id="peAqui">Añadir el de la cruz</button><button id="peFic">Cargar un archivo</button></div>
   <input type="file" id="peFile" accept=".kml,.kmz,.geojson,.json,*/*" style="display:none">
   <details id="peIdos"><summary style="padding:12px 0">Ya idos</summary><div id="peL2"></div></details>
@@ -506,6 +508,13 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov80" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Pendientes sin cobertura</b></td><td>En <b>Bancales pendientes de ir</b>, un botón guarda sus fotos y sus datos, y la lista dice si falta alguno</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov79" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -3333,6 +3342,10 @@ async function abandAt(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math
 
 /* -- guardar para el campo: fotos y datos de unos sitios sueltos, en un sector propio -- */
 let guaRun=false;
+const gK=p=>p[0].toFixed(4)+','+p[1].toFixed(4),porVer=()=>bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60);
+// cuántos de esos sitios faltan por guardar: quitar uno ya visto no cuenta como cambio
+function gFal(id,P){const s=sectors.find(x=>x.id===id);if(!s)return P.length;if(Array.isArray(s.k)){const S=new Set(s.k);return P.filter(p=>!S.has(gK(p))).length}
+  const la=P.map(p=>p[0]),lo=P.map(p=>p[1]);return JSON.stringify(s.b)===JSON.stringify([[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]])?0:P.length}
 async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textContent='Este navegador no permite guardar mapas.';return}if(!P.length){toast('No hay sitios que guardar');return}if(guaRun||dlRun||sectBusy){toast('Espera, ya estoy guardando');return}
   if(!navigator.onLine){el.textContent='Hace falta conexión. Hazlo en casa, con wifi.';return}
   guaRun=true;const txt=btn.textContent;btn.disabled=true;btn.textContent='Guardando…';const U=new Map(),abs=u=>new URL(u,location.href).href;
@@ -3343,12 +3356,14 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
     for(const [la,lo,r0] of P){const r=Math.max(180,r0||0);foto(hoy,la,lo,18,r);foto(hoy,la,lo,17,r+100);foto(hoy,la,lo,16,r+300);foto(hoy,la,lo,15,1200);foto(hoy,la,lo,14,2500);for(const z of [18,17,16])foto(ant,la,lo,z,r,ant2);
       for(const z of [12,14,15,16])dato(la,lo,z,z<15?60:r,(x,y)=>DATOS[z].map(f=>datoU(f,z,x,y)))}
     try{await navigator.storage?.persist?.()}catch(e){}
-    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date(),rec={id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:0,bytes:0,date:d.toLocaleDateString('es-ES'),suelto:1,falta:-1};sectPon(rec);
+    const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),d=new Date(),rec={id,n:nombre,b:[[Math.min(...la),Math.min(...lo)],[Math.max(...la),Math.max(...lo)]],z:18,layers:['foto de hoy y de 1956 alrededor de cada sitio, y los datos de sus fichas'],count:0,bytes:0,date:d.toLocaleDateString('es-ES'),suelto:1,falta:-1,k:P.map(gK)};sectPon(rec);
     const R=await bajaA(id,U,(a,t)=>{el.textContent=`Guardando ${a} de ${t}. No cierres la app.`},ALT);sectPon({...rec,count:R.tot-R.falta,bytes:R.bytes,falta:R.falta});
     el.textContent=R.falta?'Se ha quedado a medias. '+sectTxt(rec,R)+', o pulsa otra vez.':`Guardado para el campo: ${P.length} sitio${P.length===1?'':'s'}, ${mb(R.bytes)}. Se borra en Menú → Mapas sin cobertura.`;
   }catch(e){el.textContent='No he podido guardarlo: '+(e.name==='QuotaExceededError'?'el móvil no tiene sitio.':'prueba con mejor conexión.')}finally{guaRun=false;btn.disabled=false;btn.textContent=txt}}
 $('bTodoGua').onclick=()=>{if(todo)guardaCampo(todo.l.map(t=>[t.lat,t.lon]),'todo','Los mejores con todo junto',$('todoGua'),$('bTodoGua'))};
-$('bBancGua').onclick=()=>guardaCampo(bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>{const c=bCenter(b.pts);return[...c,Math.min(500,Math.max(...b.pts.map(p=>Math.hypot(...toXY(p[0],p[1],...c))))+60)]}),'bancs','Mis bancales por ver',$('bancGua'),$('bBancGua'));
+const guaBancs=(el,btn)=>guardaCampo(porVer().map(b=>{const c=bCenter(b.pts);return[...c,Math.min(500,Math.max(...b.pts.map(p=>Math.hypot(...toXY(p[0],p[1],...c))))+60)]}),'bancs','Mis bancales por ver',el,btn);
+$('bBancGua').onclick=()=>guaBancs($('bancGua'),$('bBancGua'));
+$('peGua').onclick=async()=>{await guaBancs($('peGuaT'),$('peGua'));if(navigator.onLine)peGuaV()};
 
 /* -- bancales pendientes de ir: son tus bancales en estado pendiente. Se cargan de un enlace o de un archivo, y nunca cuentan como yacimientos -- */
 const PENDS=['pend','perm','ok'],pendLayer=L.layerGroup().addTo(map),llT=p=>p[0].toFixed(6)+', '+p[1].toFixed(6),gmap=p=>'https://www.google.com/maps/search/?api=1&query='+p[0].toFixed(6)+','+p[1].toFixed(6);
@@ -3376,11 +3391,15 @@ async function copia(t,q){try{await navigator.clipboard.writeText(t)}catch(e){co
 const peNs=l=>{const u=new Set(),o=l.map(b=>{const m=/^\s*(\d{1,2})[ .)-]/.exec(b.n||''),k=m?+m[1]:0;if(!k||u.has(k))return 0;u.add(k);return k});let j=1;return o.map(k=>{if(k)return k;while(u.has(j))j++;u.add(j);return j})};
 const peNom=(b,k)=>(b.n||'').replace(new RegExp('^\\s*'+k+'[ .)-]+'),'')||'Bancal sin nombre';
 const pendAv=b=>{const p=pDentro(b.pts);for(const q of [p,...b.pts]){const a=avisoEn(...q);if(a&&a.lvl===2)return a}return avisoEn(...p)};
+// estado de los mapas de la lista: guardados, a medias o cuántos faltan
+async function peGuaV(){if(guaRun)return;const l=porVer(),s=sectors.find(x=>x.id==='bancs'),hay=s&&'caches'in window?await caches.has('sector-bancs').catch(()=>true):false,f=hay?gFal('bancs',l.map(b=>bCenter(b.pts))):l.length,med=hay&&(s.falta<0||s.falta>.02*(s.count+s.falta));if(guaRun)return;
+  $('peGuaR').style.display=l.length&&(f||med)?'':'none';$('peGuaT').textContent=!l.length?'':f?(f===l.length?'Sin guardar: donde no haya cobertura no verás sus fotos. Hazlo con wifi.':`${f===1?'Falta 1 bancal':'Faltan '+f+' bancales'} por guardar para verlos sin cobertura.`):med?'Los mapas se quedaron a medias. Pulsa para terminar.':'Sus mapas están guardados: los verás sin cobertura.'}
 let peV=0;
 async function pendPinta(){const v=++peV,l=pendL();
   $('peNue').innerHTML=peN?`<div style="border:2px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0"><b>${peN.l.length===1?'1 bancal':peN.l.length+' bancales'} para añadir</b>${peN.t?` <span class="small">${esc(peN.t.slice(0,60))}</span>`:''}<div class="small" style="margin:6px 0">${peN.l.map(o=>esc(o.n||llT(o.p))).join('<br>')}</div><div class="row" style="margin-bottom:0"><button class="acc" id="peSi">Añadir a mi lista</button><button id="peNo">No</button></div></div>`:'';
   if(peN){$('peSi').onclick=()=>{const t=pendMete(peN.l);peN=null;pendPinta();toast(t,4500)};$('peNo').onclick=()=>{peN=null;pendPinta()}}
   $('peTxt').textContent=l.length?`Tienes ${l.length} por ver. Copiar guarda la coordenada para pegarla en Google Maps.`:'Aún no tienes ninguno. Añade el primero aquí abajo.';$('peMapa').parentElement.style.display=l.length?'':'none';$('peMapa').textContent=pendLayer.getLayers().length?'Quitar los números del mapa':'Ver todos en el mapa';
+  peGuaV();
   const yo=gpsOn&&last&&!posMal()?last:null,av=pendAv;
   const fila=(b,i,l)=>{const k=peNs(l)[i],p=pDentro(b.pts),a=zD?av(b):null,no=a&&a.lvl===2;return`<div class="cand" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="suN" style="background:${b.col}">${k}</span><span class="t"><b>${esc(peNom(b,k))}</b><br><span class="small">${b.pu?'solo el punto':fmtA(bArea(b.pts))}${yo?' · a '+metros(Math.hypot(...toXY(p[0],p[1],yo[0],yo[1]))):''}${b.st!=='pend'?' · '+BST[b.st].toLowerCase():''}</span></span><button data-pe="ver" data-id="${esc(b.id)}">Ver</button></div>
   ${b.note?`<div class="small" style="margin:6px 0">${esc(b.note)}</div>`:''}${a?`<div class="small" style="margin:6px 0;color:${no?'#ff8f84':'#f0a030'}"><b>${no?'No vayas: ':'Ojo: '}</b>${esc(a.t)}</div>`:''}
@@ -3405,7 +3424,7 @@ $('peTodas').onclick=()=>copia(pendL().map((b,i,l)=>`${peNs(l)[i]}. ${peNom(b,pe
 const peLee=t=>{t=(t||'').trim();const c=coordsFromText(t);if(c&&enT(...c))return c;let m=t.match(/(\d{1,2})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([NS])[\s,]+(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([EWO])/i);if(m){const f=(a,b,c)=>+a+b/60+parseFloat(c.replace(',','.'))/3600;return[f(m[1],m[2],m[3])*(/s/i.test(m[4])?-1:1),f(m[5],m[6],m[7])*(/e/i.test(m[8])?1:-1)]}
   m=t.match(/^(-?\d{1,2}[.,]\d+)[\s,;]+(-?\d{1,3}[.,]\d+)$/);return m?[parseFloat(m[1].replace(',','.')),parseFloat(m[2].replace(',','.'))]:null};
 $('peAdd').onclick=async()=>{const t=$('peXY').value;if(/[#&]pend=/.test(t)){$('peXY').value='';pendTxt(t);return}const c=peLee(t);if(/goo\.gl/.test(t)&&!c){toast('Ese enlace corto no lleva la coordenada. En Google Maps mantén pulsado el sitio y copia los números',8000);return}
-  if(!c||!enT(...c)||c[0]<27||c[0]>44||c[1]<-19||c[1]>5){toast('No entiendo esa coordenada. Tiene que ser como 37.60000, -0.98000',6000);return}
+  if(!c||!enT(...c)||c[0]<27||c[0]>44||c[1]<-19||c[1]>5){toast('No entiendo esa coordenada. Tiene que ser como 37.12345, -1.12345',6000);return}
   const ya=enBanc(...c);if(ya){toast('Ese bancal ya lo tienes'+(PENDS.includes(ya.st)?' en la lista':': '+BST[ya.st].toLowerCase()),5000);return}
   const b=$('peAdd');b.disabled=true;const q=await Promise.race([parcelaEn(...c).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);b.disabled=false;const ok=q&&!q.grande;
   const m=pendMete([{n:$('peNom').value,note:'',pts:ok?q.pts:null,p:c,ap:null}]);$('peXY').value='';$('peNom').value='';pendPinta();toast(m+(ok?'':', solo el punto: ahí no tengo el contorno'),5000)};
@@ -3440,10 +3459,10 @@ async function listo(){const n=++liN,F=[],on=navigator.onLine,add=(e,t,d,b,f)=>F
   else if(nose.length)add(1,'Mapas sin cobertura',`${nose.map(s=>'«'+s.n+'»').join(', ')}: ${nose.length===1?'se guardó':'se guardaron'} con una versión antigua y no sé si ${nose.length===1?'está completo':'están completos'}. Guárdalo otra vez.`,'Ver',irS);
   else add(0,'Mapas sin cobertura',`${sectors.length===1?'1 zona completa':sectors.length+' zonas completas'}.`,'Ver',irS);
   // la lista o los bancales han cambiado desde que se guardaron
-  const caja=P=>JSON.stringify([[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1]))],[Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))]]),sec=i=>sectors.find(s=>s.id===i),
-    pt=todo?todo.l.map(t=>[t.lat,t.lon]):[],pb=bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>bCenter(b.pts));
-  if(pt.length&&(!sec('todo')||JSON.stringify(sec('todo').b)!==caja(pt)))add(1,'Los mejores',sec('todo')?'La lista ha cambiado desde que la guardaste.':'Tu última lista no está guardada para verla sin cobertura.','Guardar',()=>openSheet('sTodo'));
-  if(pb.length&&(!sec('bancs')||JSON.stringify(sec('bancs').b)!==caja(pb)))add(1,'Mis bancales',sec('bancs')?'Han cambiado desde que los guardaste.':'Los que te faltan por ver no están guardados para verlos sin cobertura.','Guardar',()=>{openSheet('sSit');tab('banc')});
+  const sec=i=>sectors.find(s=>s.id===i),
+    pt=todo?todo.l.map(t=>[t.lat,t.lon]):[],pb=porVer().map(b=>bCenter(b.pts));
+  if(pt.length&&gFal('todo',pt))add(1,'Los mejores',sec('todo')?'La lista ha cambiado desde que la guardaste.':'Tu última lista no está guardada para verla sin cobertura.','Guardar',()=>openSheet('sTodo'));
+  if(pb.length&&gFal('bancs',pb))add(1,'Mis bancales',sec('bancs')?'Han cambiado desde que los guardaste.':'Los que te faltan por ver no están guardados para verlos sin cobertura.','Guardar',()=>openSheet('sPend'));
   // 3. móvil
   let g='';try{g=(await navigator.permissions.query({name:'geolocation'})).state}catch(e){}
   if(g==='denied')add(2,'GPS','La app no tiene permiso de ubicación.','Arreglarlo',()=>gpsAyuda('permiso'));else if(g==='granted')add(0,'GPS','Con permiso.');else add(1,'GPS','Aún no has dado permiso. Enciéndelo una vez aquí y pulsa Permitir.','Encender',()=>{closeSheets();gpsStart()});
@@ -3470,7 +3489,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
