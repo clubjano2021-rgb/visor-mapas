@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 68 b · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 71 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,7 +51,15 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>La app aprende de ti</b>: con 10 bancales buenos y 10 malos valorados mira en qué se diferencian, y ordena tus pendientes solo si comprueba que acierta. <a href="#aprende">Cómo va</a>.</li>
+<li><b>Casas de los mapas antiguos</b>: he quitado 3.595 puntos que no eran casas, sino rayas de carretera y los puntitos rojos que las acompañan. Aún queda alguno falso: antes de fiarte, abre el mapa antiguo en la ficha.</li>
+<li><b>Árboles puestos entre 1956 y 1981</b>: ya no cuentan como algo bueno en el veredicto. Al plantarlos pudieron echar tierra.</li>
+<li><b>Verde, amarillo y rojo</b>: toca un bancal tuyo y pulsa <kbd>Bueno</kbd>, <kbd>Regular</kbd> o <kbd>Malo</kbd>. Se queda relleno de ese color en el mapa. Los que aún no has valorado salen en blanco. <a href="#semaforo">Ver</a>.</li>
+<li><b>Añadir a pendientes de ir</b>: pon la cruz en el bancal, pulsa <kbd>Marcar</kbd> y <kbd>Añadir a pendientes de ir</kbd>. Si la app no conoce el contorno guarda el punto. En la lista, <kbd>Ruta</kbd> te lleva hasta el bancal aunque no haya aparcamiento cerca. Con el GPS encendido y el mapa movido, ahora coge el de la cruz.</li>
 <li><b>Aviso rojo de «Mis yacimientos»</b>: si falla la lectura de un archivo, la app lo vuelve a intentar sola antes de avisarte. Si un archivo está en tu lista pero ya no está guardado en el móvil, te lo dice, te dice cuáles sí avisan y puedes quitarlo con <b>Quitar</b>.</li>
+<li><b>Instrucciones</b>: en <kbd>Menú</kbd>, cómo se hace cada cosa, con buscador. En cada pantalla, el botón redondo <kbd>?</kbd> explica lo de esa pantalla. <a href="#instrucciones">Ver</a>.</li>
+<li><b>Enviar mis resultados</b>: todos tus bancales valorados de una vez, para pegarlos en el chat y analizarlos. <a href="#enviar">Cómo se hace</a>.</li>
+<li><b>Pendientes de ir</b>: con el GPS puesto, sale primero el más cercano. Al valorar un bancal vuelves a la lista, y puedes decir cuánto rato estuviste.</li>
 <li><b>Enséñame la app</b>: la app se explica sola, botón por botón, la primera vez que la abres. Se repite en <kbd>Menú</kbd>. <a href="#ensename">Cómo va</a>.</li>
 <li><b>Quitar y poner cosas del mapa</b>: en <kbd>Capas</kbd> hay un interruptor para cada cosa, con palabras normales, y uno para quitarlo todo. <a href="#quitar">Ver</a>.</li>
 <li><b>Arreglado</b>: la banda verde alrededor de los yacimientos volvía sola al abrir la app si habías tocado los botones de arriba. Ahora viene quitada, y lo que quites se queda quitado.</li>
@@ -189,8 +197,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/p0_aviso_kml.jpg" loading="lazy"><figcaption>Aviso para cargar los yacimientos. La ✕ lo oculta por ahora.</figcaption></figure>
 
 <h3 id="ensename">Enséñame la app</h3>
-<p>La primera vez que la abres, la app te ofrece un recorrido de 30 pasos cortos. Ilumina cada botón y te dice para qué sirve. Puedes ir hacia atrás, elegir un tema en <kbd>Índice</kbd> o salir cuando quieras: luego sigue por donde lo dejaste. En los interruptores del mapa puedes probar allí mismo. Se abre siempre en <kbd>Menú</kbd> → <b>Enséñame la app</b>.</p>
+<p>La primera vez que la abres, la app te ofrece un recorrido de 31 pasos cortos. Ilumina cada botón y te dice para qué sirve. Puedes ir hacia atrás, elegir un tema en <kbd>Índice</kbd> o salir cuando quieras: luego sigue por donde lo dejaste. En los interruptores del mapa puedes probar allí mismo. Se abre siempre en <kbd>Menú</kbd> → <b>Enséñame la app</b>.</p>
 <figure><img src="img/v81_guia.jpg" loading="lazy"><figcaption>Un paso del recorrido.</figcaption></figure>
+
+<h3 id="instrucciones">Instrucciones dentro de la app</h3>
+<p><kbd>Menú</kbd> → <b>Instrucciones</b>. Escribe lo que quieres hacer, por ejemplo «quitar círculos» o «mandar resultados», y salen los pasos. <kbd>Enséñame dónde está</kbd> te lleva a la pantalla e ilumina el botón.</p>
+<p>Arriba de cada pantalla, el botón redondo <kbd>?</kbd> abre las instrucciones de esa pantalla.</p>
+<figure><img src="img/v82_ins.jpg" loading="lazy"><figcaption>Los pasos salen al escribir lo que quieres hacer.</figcaption></figure>
 
 <h2 id="pantalla">2. La pantalla y los botones</h2>
 <p>Arriba eliges <b>qué quieres hacer</b>. Abajo está <b>lo tuyo</b>. A la derecha, dos botones redondos: <kbd>Capas</kbd> y tu ubicación. Todo lo demás está en <kbd>Menú</kbd>.</p>
@@ -854,12 +867,18 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/i_pintar.jpg" loading="lazy"><figcaption>Dos trazos de pincel y un bancal marcado con polígono.</figcaption></figure>
 
 <h2 id="bancales">14. Mis bancales de colores</h2>
+<h3 id="semaforo">Bueno, regular o malo</h3>
+<p>Toca el bancal en el mapa. Arriba de su ficha están <kbd>Bueno</kbd>, <kbd>Regular</kbd> y <kbd>Malo</kbd>. Al tocar uno se guarda solo y el bancal queda <b>relleno de verde, amarillo o rojo</b>. Si estaba pendiente, pasa a ya detectado. Con <kbd>Añadir basura y rato</kbd> completas el apunte y con <kbd>Quitar</kbd> vuelve a quedar sin valorar.</p>
+<p>Si el bancal no está en tu lista, toca el mapa y pulsa <kbd>Cómo me fue aquí</kbd>. La app busca su contorno y lo pinta igual. Si no conoce el contorno, deja solo la letra.</p>
+<h3 id="aprende">La app aprende de lo que valoras</h3>
+<p>Cuando tengas <b>10 buenos y 10 malos</b> de sitios distintos, abre <kbd>Menú</kbd> → <b>Cómo me ha ido</b>. La app busca en qué se diferencian: relleno, basura, labrado, ancho, caminos, ramblas y árboles. Luego se examina ella sola con bancales de zonas que no ha usado para aprender. Si acierta, en <b>Bancales pendientes de ir</b> sale un botón para ponerlos por parecido a tus buenos, y <b>Los mejores con todo junto</b> también lo usa. Si no acierta mejor que a suertes, te lo dice y no cambia nada. Los yacimientos no entran en esto. Apunta también los malos: sin ellos no puede aprender.</p>
+<p>Esos tres colores son solo para tu opinión. <b>Blanco</b> es sin valorar, y a rayas, pendiente de ir. «Lo que opina la app» va aparte: es una ayuda y puede fallar. Se quitan y se ponen en <kbd>Capas</kbd> → <b>Mis bancales</b>.</p>
 <p>Para tener tus bancales elegidos marcados y en una lista de pendientes. <kbd>Marcar</kbd> → <b>Dibujar un bancal</b> (o desde la ficha de un candidato, <kbd>Dibujar y colorear este bancal</kbd>):</p>
 <ol><li>Toca las esquinas del bancal una a una (<kbd>Deshacer</kbd> quita la última, <kbd>Cancelar</kbd> lo deja).</li>
-<li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, uno de los 8 colores, estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
+<li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, un color para mientras no lo valores (blanco, azul, morado o rosa), estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
 <li><kbd>Guardar</kbd>. Tocándolo en el mapa vuelves a abrir su ficha para cambiar color o estado.</li></ol>
 <h3 id="unbancal">Guardar un bancal con un toque</h3>
-<p>Toca el bancal en el mapa y pulsa <kbd>Añadir a pendientes</kbd>. El contorno sale solo en el mapa, con su superficie. Si es ese, pulsa <kbd>Guardar</kbd>. Con <kbd>Nombre y ficha</kbd> ves antes el veredicto de todo el bancal y le pones nombre y color; con <kbd>A mano</kbd> lo dibujas tú. También está en <kbd>Marcar</kbd> y en <kbd>Mis sitios</kbd> → <b>Bancales</b>: ahí coge el de la cruz, o donde estás si llevas el GPS.</p>
+<p>Toca el bancal en el mapa y pulsa <kbd>Añadir a pendientes</kbd>. El contorno sale solo en el mapa, con su superficie. Si es ese, pulsa <kbd>Guardar</kbd>. Con <kbd>Nombre y ficha</kbd> ves antes el veredicto de todo el bancal y le pones nombre y color; con <kbd>A mano</kbd> lo dibujas tú. También está en <kbd>Marcar</kbd> y en <kbd>Mis sitios</kbd> → <b>Bancales</b>: ahí coge el de la cruz; si el mapa te va siguiendo con el GPS, el sitio donde estás.</p>
 <p>El contorno es el del SIGPAC. En una prueba con 1.400 parcelas, la superficie cuadró en unas 95 de cada 100. A veces junta dos bancales vecinos o parte uno en dos: míralo en la foto y, si no cuadra, bórralo y dibújalo a mano. Funciona en los nueve municipios.</p>
 <figure><img src="img/v45_bancal.jpg" loading="lazy"><figcaption>Un bancal guardado con un toque.</figcaption></figure>
 <h3 id="pendientes">Bancales pendientes de ir</h3>
@@ -868,12 +887,17 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ul>
 <li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. <kbd>Ver</kbd> te lleva a uno solo.</li>
 <li><b>Ir</b>: en <b>Bancal</b> y en <b>Aparcar</b>, <kbd>Copiar</kbd> guarda la coordenada para pegarla en Google Maps. <kbd>Google Maps</kbd> y <kbd>Ruta</kbd> lo abren sin copiar nada.</li>
-<li><b>Añadir uno tuyo</b>: toca el bancal en el mapa y pulsa <kbd>Añadir a pendientes</kbd>. O pega su coordenada en la lista y pulsa <kbd>Añadir</kbd>. Si la app no conoce el contorno, guarda solo el punto.</li>
+<li><b>Añadir uno tuyo</b>: deja la cruz en el bancal y pulsa <kbd>Marcar</kbd> → <kbd>Añadir a pendientes de ir</kbd>, o toca el bancal y pulsa <kbd>Añadir a pendientes</kbd>. O pega su coordenada en la lista y pulsa <kbd>Añadir</kbd>. Si la app no conoce el contorno, guarda solo el punto.</li>
 <li><b>Añadir los que te mandan</b>: abre el enlace y pulsa <kbd>Añadir a mi lista</kbd>. Si se abre en otro navegador, copia el enlace y pégalo donde la coordenada. También puedes cargar un archivo KML con <kbd>Cargar un archivo</kbd>. Los que ya tienes no se repiten.</li>
 <li><b>Sin cobertura</b>: antes de salir, con wifi, pulsa <kbd>Guardar sus mapas para ir sin cobertura</kbd>. Guarda las fotos de hoy y de 1956 y los datos de sus fichas. Si luego añades otro bancal, la lista te dice que falta. Google Maps necesita su propia descarga.</li>
-<li><b>Después de ir</b>: <kbd>Ya he ido</kbd> lo quita de pendientes y te pregunta cómo fue. Queda abajo, en <b>Ya idos</b>.</li>
+<li><b>Después de ir</b>: <kbd>Ya he ido</kbd> lo quita de pendientes y te pregunta cómo fue: Bueno, Regular o Malo. Al guardar vuelves a la lista. Queda abajo, en <b>Ya idos</b>.</li>
 </ul>
 <p>Si un bancal toca una zona protegida, sale «No vayas» en rojo y sin botones para ir. El sitio de aparcar es el asfalto más cercano en línea recta: comprueba que se puede parar. La lista está solo en tu móvil y entra en la copia de seguridad.</p>
+<h3 id="enviar">Enviar mis resultados</h3>
+<ol><li>Valora cada bancal con <kbd>Ya he ido</kbd> y <b>Bueno</b>, <b>Regular</b> o <b>Malo</b>. La basura, el rato y las notas son opcionales, pero ayudan: un malo de diez minutos no cuenta igual que uno de dos horas.</li>
+<li>Abre <kbd>Menú</kbd> → <b>Cómo me ha ido</b>, con conexión, y espera a que termine.</li>
+<li>Pulsa <kbd>Copiar</kbd> y pégalo en el chat. Si es muy largo, usa <kbd>Guardar en un archivo</kbd> y adjúntalo.</li></ol>
+<p>Va una fila por bancal: cómo te fue y lo que la app sabe de él (relleno, basura, parecido con 1956, labrado, ancho, caminos y rambla). No lleva nada de yacimientos. Sí lleva la situación exacta: mándalo solo a quien tú quieras.</p>
 <h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
@@ -1075,7 +1099,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>En <b>Menú → Cómo me ha ido</b> salen todos juntos con lo que dice la app de cada uno: veredicto, calor, relleno, basura y parecido con 1956. Así se ve si acierta contigo. También entran los sitios de <b>Mirar el suelo</b> donde apuntaste el resultado de la prueba.</p>
 <p>Con 3 buenos y 3 malos sale además <b>En qué se diferencian</b>: ancho del bancal, camino de tierra, basura, parecido con 1956, relleno, mapa de calor y años labrado. En verde, lo que más los separa. Con pocos bancales puede ser casualidad. No cambia la nota, y los yacimientos no entran en la tabla.</p>
 <ul class="small"><li><b>Apunta también los malos.</b> Con solo buenos no se puede saber qué los distingue. Con 5 y 5 ya se empieza a ver.</li>
-<li><kbd>Enviar el resumen</kbd> prepara un texto con la situación exacta de cada bancal. Mándalo solo a quien tú quieras; la app no lo envía sola.</li>
+<li><kbd>Enviar mis resultados</kbd> prepara un texto con todos y su situación exacta. <a href="#enviar">Cómo se hace</a>. Mándalo solo a quien tú quieras; la app no lo envía sola.</li>
 <li>No cambia la nota ni el calor. «Los mejores con todo junto» no vuelve a proponerte esos bancales si tienes marcado no repetir.</li>
 <li>Va en la copia de seguridad.</li></ul>
 </body></html>
