@@ -139,7 +139,7 @@ label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;acce
 .cand .t{flex:1}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tri button{padding:6px 4px;min-height:56px;line-height:1.15}.tri button[aria-pressed=true]{background:var(--acc);color:#1d1a16;font-weight:700;border-color:var(--acc)}body.sun .tri button[aria-pressed=true]{background:#b45a00;color:#fff}
 .acc41{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.acc41 button{min-height:44px;padding:4px 6px;font-size:14px;line-height:1.1}.acc41 button:first-child{grid-column:1/-1;background:var(--acc);color:#1d1a16;border-color:var(--acc);font-weight:600}body.sun .acc41 button:first-child{color:#fff}
-.suN{width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font-weight:800;color:#14110d;flex:none}.tod{align-items:flex-start;padding:12px 0}.tb{display:flex;flex-direction:column;gap:6px;flex:none}.pru{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.pru button{min-height:170px;font-size:22px;font-weight:700}.pru button b{display:block;font-size:56px;line-height:1.1}.pru #prB,body.sun .pru #prB{background:#6fbf5a;color:#14110d}.pru #prM,body.sun .pru #prM{background:#a8452a;color:#fff}.acc41 button:last-child:nth-child(even){grid-column:1/-1}
+.peR{margin:6px 0;gap:8px}.peR>button,.peR>a.btn{flex:1 1 auto;min-width:0;width:auto}.peR button{padding-left:8px;padding-right:8px;min-width:0}.suN{width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font-weight:800;color:#14110d;flex:none}.tod{align-items:flex-start;padding:12px 0}.tb{display:flex;flex-direction:column;gap:6px;flex:none}.pru{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.pru button{min-height:170px;font-size:22px;font-weight:700}.pru button b{display:block;font-size:56px;line-height:1.1}.pru #prB,body.sun .pru #prB{background:#6fbf5a;color:#14110d}.pru #prM,body.sun .pru #prM{background:#a8452a;color:#fff}.acc41 button:last-child:nth-child(even){grid-column:1/-1}
 .lbl .suM,.lbl .suP{width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;border:2px solid #fff;font-weight:800;text-shadow:none;color:#fff}.lbl .suP{width:32px;height:32px;line-height:29px;border-radius:8px;background:#2f80ed;font-size:20px}
 table.vs{border-collapse:collapse;font-size:14px;min-width:100%}.vs td,.vs th{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;min-width:84px}.vs td:first-child{color:var(--mute);min-width:96px}.vs .row>*{flex:1 1 36px;padding:0 6px;min-height:40px;font-size:13px}.vs .g{background:#2d4a26;font-weight:700}body.sun .vs .g{background:#bfe8b0}
 .hiC{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}.hiT{font-size:19px;font-weight:700}.hiC p,.hiC ul{margin:6px 0}.hiC ul{padding-left:20px}.hiN{padding:7px 0;border-bottom:1px solid var(--line)}
@@ -234,6 +234,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div data-pan="banc">
   <div id="plowMsg" class="legal" style="display:none;border-color:#ff6e00"></div>
   <p class="small">Guarda el bancal de la cruz con su contorno, o dibújalo tocando sus esquinas. Ponle color, nombre y estado, y tenlo en tu lista de pendientes. Ir abre la ruta en Google Maps hasta el asfalto más cercano. Solo se guardan en este móvil.</p>
+  <div class="row"><button data-abre="sPend">Ver los pendientes de ir</button></div>
   <div class="row"><button class="acc" id="bBancAuto">Guardar el de la cruz</button><button id="bNewBanc">Dibujar un bancal</button></div>
   <div class="chips" id="bancFilt"><button data-bf="todos" class="acc">Todos</button><button data-bf="pend">Pendientes</button><button data-bf="hecho">Ya detectados</button><button data-bf="desc">Descartados</button></div>
   <div id="bancList"></div>
@@ -265,6 +266,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Menú</h2><button class="x" data-close>Cerrar</button></div>
   <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
   <h3>Preparar la salida</h3>
+  <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sPend" data-d="Tu lista: verlos en el mapa, copiar coordenadas e ir con Google Maps">Bancales pendientes de ir</button></div>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sTodo" data-d="Relleno, basura, caminos de 1956, ramblas, árboles y arado, en una sola lista">Los mejores con todo junto</button></div>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile" data-abre="sListo" data-d="Yacimientos, mapas guardados, GPS, copia y espacio, de un vistazo">¿Lo tengo todo listo?</button></div>
   <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
@@ -327,6 +329,21 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <h3>Ir a coordenadas</h3>
   <div class="row"><input id="goto" placeholder="666529, 4170020  ó  37.62, -0.99"><button id="bGo">Ir</button></div>
   <p class="small">Acepta UTM 30N (EPSG:25830, como tu QGIS) o latitud, longitud.</p>
+</section>
+<section class="sheet" id="sPend" aria-label="Bancales pendientes de ir">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Bancales pendientes de ir</h2><button class="x" data-close>Cerrar</button></div>
+  <div id="peNue"></div>
+  <p class="small" id="peTxt"></p>
+  <div class="row"><button class="acc" id="peMapa">Ver todos en el mapa</button><button id="peTodas">Copiar todas</button></div>
+  <div id="peL"></div>
+  <h3>Añadir uno</h3>
+  <p class="small">Desde el mapa: toca un bancal y pulsa <b>Añadir a pendientes</b>. O pega aquí su coordenada, o el enlace que te mande Claude.</p>
+  <div class="row"><input id="peNom" placeholder="Nombre (si quieres)" maxlength="60"></div>
+  <div class="row"><input id="peXY" placeholder="37.60000, -0.98000" enterkeyhint="done"><button id="peAdd" class="acc">Añadir</button></div>
+  <div class="row"><button id="peAqui">Añadir el de la cruz</button><button id="peFic">Cargar un archivo</button></div>
+  <input type="file" id="peFile" accept=".kml,.kmz,.geojson,.json,*/*" style="display:none">
+  <details id="peIdos"><summary style="padding:12px 0">Ya idos</summary><div id="peL2"></div></details>
+  <p class="small">Todo se guarda solo en este móvil. Comprueba siempre el permiso del dueño y los avisos antes de detectar.</p>
 </section>
 <section class="sheet" id="sListo" aria-label="¿Lo tengo todo listo?">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>¿Lo tengo todo listo?</h2><button class="x" data-close>Cerrar</button></div>
@@ -489,6 +506,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov79" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Bancales pendientes de ir</b></td><td>En <b>Menú</b>, arriba. Tu lista, con sus números en el mapa, la coordenada para copiar y botones para abrir el bancal y el sitio de aparcar en Google Maps</td></tr>
+  <tr><td><b>Añadir uno</b></td><td>Toca un bancal en el mapa y pulsa <b>Añadir a pendientes</b>, o pega una coordenada en la lista</td></tr>
+  <tr><td><b>Ya he ido</b></td><td>Lo quita de pendientes y te pregunta cómo fue</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov78" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1533,6 +1559,7 @@ $('fSites').onchange=async e=>{
     if(/\.kmz$/i.test(f.name)){const z=await JSZip.loadAsync(f);const ks=Object.keys(z.files).filter(n=>/\.kml$/i.test(n)&&!z.files[n].dir&&!/__MACOSX/.test(n));if(!ks.length)throw new Error('KMZ sin KML');txt=await Promise.all(ks.map(k=>z.files[k].async('string')))}
     else txt=await f.text();
     sinCoords=[];let got=/\.csv$/i.test(f.name)?parseCSV(txt):/\.(geo)?json$/i.test(f.name)?parseGeoJSON(txt):Array.isArray(txt)?leeVarios(txt):parseKML(txt);
+    if(Array.isArray(txt)?txt.some(pendMarca):pendMarca(txt)){pendRecibe(pendDe(got),f.name);e.target.value='';return}
     const nPrec=got.filter(x=>x.cat==='prec').length;got=got.filter(x=>x.cat!=='prec'); // la capa de 1 km no se usa
     if(!got.length)throw new Error('vacío');
     got.forEach(x=>{x.b=sbb(x.c)});
@@ -2951,7 +2978,7 @@ const metros=d=>d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',
 const aqui=()=>gpsOn&&last?{lat:last[0],lon:last[1]}:(c=>({lat:c.lat,lon:c.lng}))(map.getCenter());
 const irA=(la,lo,f)=>{follow=false;closeSheets();map.closePopup();map.setView([la,lo],17);setTimeout(()=>f?f():verTap(L.latLng(la,lo)),450)};
 // botones que salen en las fichas del mapa
-const accHtml=(la,lo)=>`<div class="acc41">${[['suelo','Mirar el suelo'],['banc','Guardar este bancal'],['coche','Dónde aparcar'],['vs','Comparar'],['par','Parecidos'],['hist','Historia'],['anos','Fotos por años'],['val','Cómo me fue aquí']].map(([k,t])=>`<button data-acc="${k}" data-ll="${la.toFixed(6)},${lo.toFixed(6)}">${t}</button>`).join('')}</div>`;
+const accHtml=(la,lo)=>`<div class="acc41">${[['suelo','Mirar el suelo'],['banc','Añadir a pendientes'],['coche','Dónde aparcar'],['vs','Comparar'],['par','Parecidos'],['hist','Historia'],['anos','Fotos por años'],['val','Cómo me fue aquí']].map(([k,t])=>`<button data-acc="${k}" data-ll="${la.toFixed(6)},${lo.toFixed(6)}">${t}</button>`).join('')}</div>`;
 const ACC={val:(a,b)=>valOpen(a,b),banc:(a,b)=>bancAuto(a,b),suelo:(a,b)=>sueloOpen(null,a,b),coche:(a,b)=>cocheVer(a,b),vs:(a,b)=>vsAdd({la:a,lo:b}),par:(a,b)=>parOpen([[a,b]]),hist:(a,b)=>histOpen(a,b),anos:(a,b)=>{map.closePopup();chronoOpen(a,b,null,'Fotos por años')}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-acc]');if(!b)return;const [la,lo]=b.dataset.ll.split(',').map(Number);ACC[b.dataset.acc](la,lo)});
 
@@ -3145,7 +3172,7 @@ function valOpen(la,lo,id,otro){const dv=x=>Math.hypot(...toXY(x.la,x.lo,la,lo))
   $('vaNo').value=valE.no;$('vaDel').style.display=v?'':'none';$('vaPos').textContent=`${valE.la.toFixed(5)}, ${valE.lo.toFixed(5)}`;$('vaYa').innerHTML=v&&!id?`<div style="border-left:4px solid #e0a43a;padding-left:10px;margin:8px 0">Aquí al lado, a ${Math.round(dv(v))} m, ya apuntaste <b>${VALN[v.v][0]}</b>${v.no?` (${esc(v.no.slice(0,60))})`:''}. Lo que cambies ahora cambia ese apunte.<div class="row"><button id="vaOtro">Es otro bancal: apuntarlo aparte</button></div></div>`:'';if($('vaOtro'))$('vaOtro').onclick=()=>valOpen(la,lo,null,1);$('vaAv').innerHTML='';const e=valE;cargaAvisos().then(()=>{const a=avisoEn(e.la,e.lo);if(valE===e&&a)$('vaAv').innerHTML=`<div class="legal">${esc(a.t)}</div>`});valPinta();map.closePopup();openSheet('sVal')}
 function valPinta(){for(const [id,k] of [['vaV','v'],['vaB','ba']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===valE[k]))}
 for(const [id,k] of [['vaV','v'],['vaB','ba']])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{valE[k]=k==='ba'&&valE.ba===b.dataset.v?'':b.dataset.v;valPinta()});
-$('vaSave').onclick=()=>{if(!valE.v){toast('Di primero si fue bueno, regular o malo');return}valE.no=$('vaNo').value.trim();const i=val.findIndex(x=>x.id===valE.id);i>=0?val[i]=valE:val.push(valE);save('val',val);valDib();closeSheets();toast('Guardado. Está en Menú → Cómo me ha ido')};
+$('vaSave').onclick=()=>{if(!valE.v){toast('Di primero si fue bueno, regular o malo');return}valE.no=$('vaNo').value.trim();const i=val.findIndex(x=>x.id===valE.id);i>=0?val[i]=valE:val.push(valE);save('val',val);valDib();const pb=enBanc(valE.la,valE.lo),pa=pb&&PENDS.includes(pb.st);if(pa){pb.st='hecho';save('bancs',bancs);renderBancs()}closeSheets();toast(pa?'Guardado. El bancal pasa a Ya idos':'Guardado. Está en Menú → Cómo me ha ido')};
 $('vaDel').onclick=()=>{if(!confirmSoft($('vaDel')))return;val=val.filter(x=>x.id!==valE.id);save('val',val);valDib();closeSheets()};
 function valDib(){valLayer.clearLayers();for(const o of val)L.marker([o.la,o.lo],{icon:L.divIcon({className:'lbl',html:`<span class="suM" style="background:${VALN[o.v][1]};color:#14110d">${VALN[o.v][0][0]}</span>`,iconSize:[0,0]})}).on('click',()=>valOpen(0,0,o.id)).addTo(valLayer)}
 valDib();
@@ -3299,7 +3326,7 @@ async function bancAuto(la,lo){map.closePopup();const ya=enBanc(la,lo);if(ya){to
   const q=await parcelaEn(la,lo).catch(()=>null);if(!q||q.grande){toast(q?'Es una finca muy grande: dibuja solo el trozo que quieras':'Aquí no hay contorno. Dibújalo tocando las esquinas');follow=false;map.setView([la,lo],Math.max(17,map.getZoom()));startBanc();return}
   follow=false;map.fitBounds(q.pts,{paddingTopLeft:[30,tbH()],paddingBottomRight:[70,230],maxZoom:18});
   bEdit={id:'b'+Date.now(),n:'',col:st.bCol,st:'pend',note:'',pts:q.pts,t:new Date().toLocaleString('es-ES')+' · contorno automático: compruébalo con la foto'};closeSheets();bancPrev.addTo(map);L.polygon(bEdit.pts,{color:bEdit.col,weight:4,fillColor:bEdit.col,fillOpacity:.15,dashArray:'8 6',interactive:false}).addTo(bancPrev);$('pbTxt').textContent=`¿Es este? ${fmtA(bArea(bEdit.pts))}`;$('prebar').style.display='flex'}
-$('pbOk').onclick=()=>{bancs.push(bEdit);save('bancs',bancs);renderBancs();preOff();toast('Bancal guardado. Tócalo para ponerle nombre')};$('pbFicha').onclick=()=>{preOff();openBancSheet(true)};$('pbMano').onclick=()=>{preOff();startBanc()};$('pbNo').onclick=preOff;
+$('pbOk').onclick=()=>{bancs.push(bEdit);save('bancs',bancs);renderBancs();preOff();toast('Añadido a Bancales pendientes de ir. Tócalo para ponerle nombre')};$('pbFicha').onclick=()=>{preOff();openBancSheet(true)};$('pbMano').onclick=()=>{preOff();startBanc()};$('pbNo').onclick=preOff;
 $('bBancAuto').onclick=$('bBancAuto2').onclick=()=>{const c=aqui();closeSheets();bancAuto(c.lat,c.lon);avisaPos()};
 
 async function abandAt(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math.floor(fy),g=await dataTile(`tiles/uso/14/${x}/${y}.png?v=3`,'us'+x+'/'+y);if(!g)return false;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4,d=pxDe(g);return d[i+1]>100}
@@ -3322,6 +3349,79 @@ async function guardaCampo(P,id,nombre,el,btn){if(!('caches'in window)){el.textC
   }catch(e){el.textContent='No he podido guardarlo: '+(e.name==='QuotaExceededError'?'el móvil no tiene sitio.':'prueba con mejor conexión.')}finally{guaRun=false;btn.disabled=false;btn.textContent=txt}}
 $('bTodoGua').onclick=()=>{if(todo)guardaCampo(todo.l.map(t=>[t.lat,t.lon]),'todo','Los mejores con todo junto',$('todoGua'),$('bTodoGua'))};
 $('bBancGua').onclick=()=>guardaCampo(bancs.filter(b=>b.st!=='desc'&&b.st!=='hecho').slice(0,60).map(b=>{const c=bCenter(b.pts);return[...c,Math.min(500,Math.max(...b.pts.map(p=>Math.hypot(...toXY(p[0],p[1],...c))))+60)]}),'bancs','Mis bancales por ver',$('bancGua'),$('bBancGua'));
+
+/* -- bancales pendientes de ir: son tus bancales en estado pendiente. Se cargan de un enlace o de un archivo, y nunca cuentan como yacimientos -- */
+const PENDS=['pend','perm','ok'],pendLayer=L.layerGroup().addTo(map),llT=p=>p[0].toFixed(6)+', '+p[1].toFixed(6),gmap=p=>'https://www.google.com/maps/search/?api=1&query='+p[0].toFixed(6)+','+p[1].toFixed(6);
+const pendL=()=>bancs.filter(b=>PENDS.includes(b.st));let peN=null;
+// punto dentro del bancal: el centro de una tira torcida puede caer fuera
+function pDentro(pts){const c=bCenter(pts);return dentroDe(pts).map(p=>[p,Math.hypot(...toXY(p[0],p[1],...c))]).sort((a,b)=>a[1]-b[1])[0][0]}
+const pendMarca=t=>/<Data\s+name=["']bancales["']>\s*<value>\s*pendientes/i.test(t)||/<Document[^>]*>\s*<name>\s*(<!\[CDATA\[)?\s*(bancales )?pendientes/i.test(t)||/^\s*\{[^[]{0,300}"bancales"\s*:\s*"pendientes"/i.test(t);
+// lo que trae un archivo: contornos, y puntos «Aparcar N» que van con el bancal N
+function pendDe(got){const ap=[],B=[];for(const x of got){const m=x.k==='pt'&&/^\s*(?:aparcar|aparcamiento|parking)\s*(\d*)/i.exec(x.n||'');if(m)ap.push([m[1],x.c[0]]);else if(x.k==='pg'||x.k==='pt')B.push(x)}
+  return B.map((x,i)=>{const q=(/^\s*(\d+)/.exec(x.n||'')||[])[1]||String(i+1),a=ap.find(p=>p[0]===q);return{n:x.n||'',note:(x.d||'').replace(/^bancales: pendientes$/mi,'').trim(),pts:x.k==='pg'?x.c:null,p:x.c[0],ap:a?a[1]:null}})}
+// enlace #pend=…: los datos van detrás de la almohadilla, que el navegador no manda a ningún servidor
+function pendEnl(h){const m=/[#&]pend=([\w-]+)/.exec(h);if(!m)return null;const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),D=a=>{let y=0,x=0;const o=[];for(let i=0;i+1<a.length;i+=2){y+=a[i];x+=a[i+1];o.push([y/1e5,x/1e5])}return o};
+  return{t:String(j.t||''),l:j.b.map(b=>{const g=D(b[2]);return{n:String(b[0]||''),note:String(b[1]||''),pts:g.length>2?g:null,p:g[0],ap:b[3]?D(b[3])[0]:null}})}}
+const ptoCaja=p=>{const a=6/110574,b=6/(111320*Math.cos(p[0]*Math.PI/180));return[[p[0]-a,p[1]-b],[p[0]-a,p[1]+b],[p[0]+a,p[1]+b],[p[0]+a,p[1]-b]]};
+function pendRecibe(l,t){l=l.filter(o=>o.p&&enT(...o.p)&&(!o.pts||o.pts.every(p=>enT(...p)))&&(!o.ap||enT(...o.ap)));
+  if(!l.length){toast('No he encontrado bancales en ese archivo');return}
+  if(l.length>60){toast('Eso trae '+l.length+' sitios: parece un archivo de yacimientos. Cárgalo en Menú → Mis yacimientos',9000);return}
+  peN={t,l};openSheet('sPend')}
+function pendMete(l){let nu=0,ig=0;for(const o of l){const pts=(o.pts||ptoCaja(o.p)).map(p=>[+p[0].toFixed(7),+p[1].toFixed(7)]);if(pts.length>3&&pts[0].join()===pts[pts.length-1].join())pts.pop();const c=bCenter(pts),ya=bancs.find(b=>Math.hypot(...toXY(...bCenter(b.pts),...c))<8);
+    if(ya){ig++;if(o.ap)ya.ap=o.ap;if(!ya.n)ya.n=o.n.slice(0,60);if(!ya.note)ya.note=o.note.slice(0,600);continue}
+    nu++;bancs.push({id:'b'+Date.now()+'_'+nu,n:o.n.trim().slice(0,60),col:st.bCol,st:'pend',note:o.note.slice(0,600),pts,...(o.pts?{}:{pu:1}),...(o.ap?{ap:[+o.ap[0].toFixed(6),+o.ap[1].toFixed(6)]}:{}),t:new Date().toLocaleString('es-ES')})}
+  const ok=save('bancs',bancs);renderBancs();return ok?`${nu===1?'1 bancal añadido':nu+' bancales añadidos'}${ig?`. ${ig} ya ${ig===1?'lo':'los'} tenías`:''}`:'No cabe en el móvil: no he podido guardarlo'}
+async function copia(t,q){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok){toast('No se ha podido copiar. Es: '+t,9000);return}}toast(q||'Copiado: '+t+'. Pégalo en Google Maps',4500)}
+// el número del nombre («3 Tal») manda: así no baila al quitar otros
+const peNs=l=>{const u=new Set(),o=l.map(b=>{const m=/^\s*(\d{1,2})[ .)-]/.exec(b.n||''),k=m?+m[1]:0;if(!k||u.has(k))return 0;u.add(k);return k});let j=1;return o.map(k=>{if(k)return k;while(u.has(j))j++;u.add(j);return j})};
+const peNom=(b,k)=>(b.n||'').replace(new RegExp('^\\s*'+k+'[ .)-]+'),'')||'Bancal sin nombre';
+const pendAv=b=>{const p=pDentro(b.pts);for(const q of [p,...b.pts]){const a=avisoEn(...q);if(a&&a.lvl===2)return a}return avisoEn(...p)};
+let peV=0;
+async function pendPinta(){const v=++peV,l=pendL();
+  $('peNue').innerHTML=peN?`<div style="border:2px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0"><b>${peN.l.length===1?'1 bancal':peN.l.length+' bancales'} para añadir</b>${peN.t?` <span class="small">${esc(peN.t.slice(0,60))}</span>`:''}<div class="small" style="margin:6px 0">${peN.l.map(o=>esc(o.n||llT(o.p))).join('<br>')}</div><div class="row" style="margin-bottom:0"><button class="acc" id="peSi">Añadir a mi lista</button><button id="peNo">No</button></div></div>`:'';
+  if(peN){$('peSi').onclick=()=>{const t=pendMete(peN.l);peN=null;pendPinta();toast(t,4500)};$('peNo').onclick=()=>{peN=null;pendPinta()}}
+  $('peTxt').textContent=l.length?`Tienes ${l.length} por ver. Copiar guarda la coordenada para pegarla en Google Maps.`:'Aún no tienes ninguno. Añade el primero aquí abajo.';$('peMapa').parentElement.style.display=l.length?'':'none';$('peMapa').textContent=pendLayer.getLayers().length?'Quitar los números del mapa':'Ver todos en el mapa';
+  const yo=gpsOn&&last&&!posMal()?last:null,av=pendAv;
+  const fila=(b,i,l)=>{const k=peNs(l)[i],p=pDentro(b.pts),a=zD?av(b):null,no=a&&a.lvl===2;return`<div class="cand" style="display:block"><div style="display:flex;gap:10px;align-items:center"><span class="suN" style="background:${b.col}">${k}</span><span class="t"><b>${esc(peNom(b,k))}</b><br><span class="small">${b.pu?'solo el punto':fmtA(bArea(b.pts))}${yo?' · a '+metros(Math.hypot(...toXY(p[0],p[1],yo[0],yo[1]))):''}${b.st!=='pend'?' · '+BST[b.st].toLowerCase():''}</span></span><button data-pe="ver" data-id="${esc(b.id)}">Ver</button></div>
+  ${b.note?`<div class="small" style="margin:6px 0">${esc(b.note)}</div>`:''}${a?`<div class="small" style="margin:6px 0;color:${no?'#ff8f84':'#f0a030'}"><b>${no?'No vayas: ':'Ojo: '}</b>${esc(a.t)}</div>`:''}
+  ${no?'':`<div class="row peR"><span class="small" style="flex:0 0 58px;align-self:center">Bancal</span><button data-pe="cb" data-id="${esc(b.id)}">Copiar</button><a class="btn" href="${gmap(p)}" target="_blank" rel="noopener"><button style="width:100%">Google Maps</button></a></div><div class="row peR"><span class="small" style="flex:0 0 58px;align-self:center">Aparcar</span>${b.ap?`<button data-pe="ca" data-id="${esc(b.id)}">Copiar</button><a class="btn" href="${rutaA(...b.ap)}" target="_blank" rel="noopener"><button style="width:100%">Ruta</button></a>`:`<span class="small" data-peap="${esc(b.id)}" style="flex:1;align-self:center">Buscando el asfalto más cercano…</span>`}</div>`}
+  <div class="row peR"><button data-pe="ido" data-id="${esc(b.id)}">Ya he ido</button><button data-pe="fic" data-id="${esc(b.id)}">Ficha</button><button data-pe="x" data-id="${esc(b.id)}">Quitar</button></div></div>`};
+  const pon=()=>{$('peL').innerHTML=pendL().map(fila).join('');const I=bancs.filter(b=>b.st==='hecho');$('peIdos').style.display=I.length?'':'none';$('peIdos').firstElementChild.textContent=`Ya idos (${I.length})`;$('peL2').innerHTML=I.map(b=>`<div class="cand"><span class="dot" style="background:${b.col}"></span><span class="t">${esc(b.n||'Bancal sin nombre')}</span><button data-pe="val" data-id="${esc(b.id)}">Cómo me fue</button><button data-pe="vue" data-id="${esc(b.id)}">Volver a pendientes</button></div>`).join('')};pon();
+  if(!zD){await cargaAvisos().catch(()=>{});if(v!==peV)return;pon()}
+  // sin punto de aparcar: el asfalto más cercano, y se guarda para tenerlo sin cobertura
+  let ca=0;for(const b of pendL().filter(b=>!b.ap)){const a=await asfAt(...pDentro(b.pts)).catch(()=>null);if(v!==peV)return;const e=$('peL').querySelector(`[data-peap="${b.id}"]`);if(a&&!a.lejos){b.ap=[+a.la.toFixed(6),+a.lo.toFixed(6)];ca++}else if(e)e.textContent=a?'No hay asfalto a menos de 3 km.':'Sin datos de carreteras ahora mismo.'}
+  if(ca){save('bancs',bancs);const y=$('sPend').scrollTop;const t=[...$('peL').querySelectorAll('[data-peap]')].map(e=>[e.dataset.peap,e.textContent]);pon();for(const [i,x] of t){const e=$('peL').querySelector(`[data-peap="${i}"]`);if(e)e.textContent=x}$('sPend').scrollTop=y}}
+ALABRIR.sPend=()=>{pendPinta()};
+$('sPend').addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-pe]');if(!q)return;const b=bancs.find(x=>x.id===q.dataset.id),k=q.dataset.pe;if(!b)return;const p=pDentro(b.pts);
+  if(k==='cb')copia(llT(p));else if(k==='ca')copia(llT(b.ap));else if(k==='fic')openBanc(b.id);
+  else if(k==='ver'){follow=false;pendMapa(true);closeSheets();map.fitBounds(b.pts,{maxZoom:18,paddingTopLeft:[30,tbH()],paddingBottomRight:[70,bbH()+20]})}
+  else if(k==='ido'||k==='val'){if(k==='ido'){b.st='hecho';save('bancs',bancs);renderBancs();if(pendLayer.getLayers().length)pendMapa(true)}valOpen(...p);if(k==='ido')toast('Pasado a Ya idos. Di cómo fue, o cierra si no quieres',5000)}
+  else if(k==='vue'){b.st='pend';save('bancs',bancs);renderBancs();pendPinta()}
+  else if(k==='x'){if(!confirmSoft(q,'¿Quitar?'))return;bancs=bancs.filter(x=>x.id!==b.id);save('bancs',bancs);renderBancs();if(pendLayer.getLayers().length)pendMapa(true);pendPinta()}});
+function pendMapa(on){pendLayer.clearLayers();if(!on)return;const vis=new Set(),N=peNs(pendL());pendL().forEach((b,i)=>{const p=pDentro(b.pts);if(b.ap){const k=b.ap.join();if(!vis.has(k)){vis.add(k);L.marker(b.ap,{icon:L.divIcon({className:'lbl',html:'<span class="suP">P</span>',iconSize:[0,0]})}).on('click',()=>openSheet('sPend')).addTo(pendLayer)}}
+    L.marker(p,{icon:L.divIcon({className:'lbl',html:`<span class="suN" style="display:block;background:${b.col};transform:translate(-50%,-50%);border:2px solid #14110d">${N[i]}</span>`,iconSize:[0,0]}),zIndexOffset:500}).on('click',()=>openBanc(b.id)).addTo(pendLayer)})}
+$('peMapa').onclick=()=>{if(pendLayer.getLayers().length){pendMapa(false);pendPinta();return}pendMapa(true);follow=false;closeSheets();map.fitBounds(pendL().flatMap(b=>b.pts),{maxZoom:17,paddingTopLeft:[40,tbH()+10],paddingBottomRight:[75,bbH()+30]})};
+$('peTodas').onclick=()=>copia(pendL().map((b,i,l)=>`${peNs(l)[i]}. ${peNom(b,peNs(l)[i])}: ${llT(pDentro(b.pts))}${b.ap?`\n   Aparcar: ${llT(b.ap)}`:''}`).filter((x,i)=>{const a=pendAv(pendL()[i]);return!(a&&a.lvl===2)}).join('\n'),'Copiadas todas');
+const peLee=t=>{t=(t||'').trim();const c=coordsFromText(t);if(c&&enT(...c))return c;let m=t.match(/(\d{1,2})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([NS])[\s,]+(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*([\d.,]+)\s*["″”]*\s*([EWO])/i);if(m){const f=(a,b,c)=>+a+b/60+parseFloat(c.replace(',','.'))/3600;return[f(m[1],m[2],m[3])*(/s/i.test(m[4])?-1:1),f(m[5],m[6],m[7])*(/e/i.test(m[8])?1:-1)]}
+  m=t.match(/^(-?\d{1,2}[.,]\d+)[\s,;]+(-?\d{1,3}[.,]\d+)$/);return m?[parseFloat(m[1].replace(',','.')),parseFloat(m[2].replace(',','.'))]:null};
+$('peAdd').onclick=async()=>{const t=$('peXY').value;if(/[#&]pend=/.test(t)){$('peXY').value='';pendTxt(t);return}const c=peLee(t);if(/goo\.gl/.test(t)&&!c){toast('Ese enlace corto no lleva la coordenada. En Google Maps mantén pulsado el sitio y copia los números',8000);return}
+  if(!c||!enT(...c)||c[0]<27||c[0]>44||c[1]<-19||c[1]>5){toast('No entiendo esa coordenada. Tiene que ser como 37.60000, -0.98000',6000);return}
+  const ya=enBanc(...c);if(ya){toast('Ese bancal ya lo tienes'+(PENDS.includes(ya.st)?' en la lista':': '+BST[ya.st].toLowerCase()),5000);return}
+  const b=$('peAdd');b.disabled=true;const q=await Promise.race([parcelaEn(...c).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);b.disabled=false;const ok=q&&!q.grande;
+  const m=pendMete([{n:$('peNom').value,note:'',pts:ok?q.pts:null,p:c,ap:null}]);$('peXY').value='';$('peNom').value='';pendPinta();toast(m+(ok?'':', solo el punto: ahí no tengo el contorno'),5000)};
+$('peXY').addEventListener('keydown',e=>{if(e.key==='Enter')$('peAdd').click()});
+$('peAqui').onclick=()=>$('bBancAuto').click();$('peFic').onclick=()=>$('peFile').click();
+$('peFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{let T;if(/\.kmz$/i.test(f.name)){const z=await JSZip.loadAsync(f);T=await Promise.all(Object.keys(z.files).filter(n=>/\.kml$/i.test(n)&&!/__MACOSX/.test(n)).map(k=>z.files[k].async('string')))}else T=[await f.text()];
+    pendRecibe(pendDe(/\.(geo)?json$/i.test(f.name)?parseGeoJSON(T[0]):leeVarios(T)),f.name)}catch(x){toast('No he podido leer ese archivo. Tiene que ser un KML o KMZ con bancales',7000)}};
+// enlace recibido: se pregunta antes de añadir, y se quita de la barra para que no vuelva a salir
+function pendHash(){if(!/[#&]pend=/.test(location.hash))return;let j=null;try{j=pendEnl(location.hash)}catch(e){}history.replaceState(history.state,'',location.pathname+location.search);pendVa(j)}
+function pendTxt(t){let j=null;try{j=pendEnl(t)}catch(e){}pendVa(j)}
+function pendVa(j){if(!j){toast('Ese enlace de bancales está cortado. Pide que te lo manden otra vez',7000);return}pendRecibe(j.l,j.t)}
+addEventListener('hashchange',pendHash);
+// el enlace puede abrirse en el navegador con la app abierta aparte: comparten la lista, así que se vuelve a leer y ninguna pisa a la otra
+let bancK=localStorage.getItem('bdm.bancs');
+function bancLee(){const t=localStorage.getItem('bdm.bancs');if(!t||t===bancK||t===JSON.stringify(bancs)){bancK=t;return}bancK=t;if(bDraw||$('sBanc').classList.contains('open'))return;try{const j=JSON.parse(t);if(!Array.isArray(j))return;bancs=j.filter(b=>b&&ptsOk(b)&&b.pts.length>2)}catch(e){return}renderBancs();if(pendLayer.getLayers().length)pendMapa(true);if($('sPend').classList.contains('open'))pendPinta()}
+addEventListener('storage',e=>{if(e.key==='bdm.bancs')bancLee()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)bancLee()});
 
 /* -- ¿lo tengo todo listo? repasa antes de salir; solo mira, no cambia nada -- */
 let liN=0;
@@ -3370,9 +3470,9 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
-tCarga();window.__arr=1;
+tCarga();pendHash();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

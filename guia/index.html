@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 65 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 66 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -34,7 +34,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#campo">Estado del campo por satélite</a><ul class="small"><li><a href="#labcerca">Recién labrados cerca</a></li></ul></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
 <li><a href="#pasadas">Pasadas con el detector y marcado a mano</a></li>
-<li><a href="#bancales">Mis bancales de colores</a><ul class="small"><li><a href="#veredicto">Veredicto: Bueno, Dudoso o Descartar</a></li><li><a href="#aparcar">Dónde aparcar</a></li></ul></li>
+<li><a href="#bancales">Mis bancales de colores</a><ul class="small"><li><a href="#pendientes">Bancales pendientes de ir</a></li><li><a href="#veredicto">Veredicto: Bueno, Dudoso o Descartar</a></li><li><a href="#aparcar">Dónde aparcar</a></li></ul></li>
 <li><a href="#hallazgos">Mis hallazgos</a><ul class="small"><li><a href="#moneda">¿Qué moneda es?</a></li><li><a href="#escritos">Escritos para Patrimonio</a></li></ul></li>
 <li><a href="#topo">Buscar topónimos</a></li>
 <li><a href="#offline">Datos móviles y mapas sin cobertura</a></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Bancales pendientes de ir</b>: lista nueva en <kbd>Menú</kbd>, arriba del todo. Para verlos en el mapa, copiar coordenadas e ir con Google Maps. <a href="#pendientes">Cómo se usa</a>.</li>
 <li><b>Con mala cobertura</b>: la ficha de un bancal ya no se queda en «Calculando el veredicto…» para siempre. Contesta en menos de medio minuto y dice qué datos faltan. Cuando vuelva la cobertura, toca el bancal otra vez.</li>
 <li><a href="#listo">¿Lo tengo todo listo?</a>: un repaso antes de salir, en <b>Menú</b> → Preparar la salida.</li>
 <li><b>Pasadas antiguas</b>: si una lleva tramos que parecen hechos en coche, sale <kbd>Quitarlos</kbd> debajo de ella. Se pueden devolver.</li>
@@ -300,7 +301,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Historial de arado</b> o <b>Estado del campo</b>: solo ese dato.</li>
 </ul>
 <p>“Sin dato” quiere decir que ahí no se ha medido, no que esté limpio. Con <b>Lupa</b> puesta, tocar solo mueve la lupa.</p>
-<p>Al final de la ficha hay ocho botones: <kbd>Mirar el suelo</kbd>, <kbd>Guardar este bancal</kbd>, <kbd>Dónde aparcar</kbd>, <kbd>Comparar</kbd>, <kbd>Parecidos</kbd>, <kbd>Historia</kbd>, <kbd>Fotos por años</kbd> y <kbd>Cómo me fue aquí</kbd>. Todos trabajan con el punto que has tocado.</p>
+<p>Al final de la ficha hay ocho botones: <kbd>Mirar el suelo</kbd>, <kbd>Añadir a pendientes</kbd>, <kbd>Dónde aparcar</kbd>, <kbd>Comparar</kbd>, <kbd>Parecidos</kbd>, <kbd>Historia</kbd>, <kbd>Fotos por años</kbd> y <kbd>Cómo me fue aquí</kbd>. Todos trabajan con el punto que has tocado.</p>
 <figure><img src="img/zzo_ficha.jpg" loading="lazy"><figcaption>Ficha de un sitio sin capas encendidas: veredicto y motivos.</figcaption></figure>
 <h2 id="colores">3. Qué es cada línea y cada color</h2>
 <figure><img src="img/c_lineas.jpg" loading="lazy"><figcaption>Calzada romana (rojo discontinuo con franja rojiza), vía pecuaria (naranja) y ramblas (azul).</figcaption></figure>
@@ -834,9 +835,20 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Pulsa <kbd>Cerrar bancal</kbd> y en la ficha ponle nombre, uno de los 8 colores, estado (pendiente de ir, pendiente de permiso, con permiso, ya detectado, descartado) y notas. Te dice su superficie, el riesgo de relleno y si toca una zona roja.</li>
 <li><kbd>Guardar</kbd>. Tocándolo en el mapa vuelves a abrir su ficha para cambiar color o estado.</li></ol>
 <h3 id="unbancal">Guardar un bancal con un toque</h3>
-<p>Toca el bancal en el mapa y pulsa <kbd>Guardar este bancal</kbd>. El contorno sale solo en el mapa, con su superficie. Si es ese, pulsa <kbd>Guardar</kbd>. Con <kbd>Nombre y ficha</kbd> ves antes el veredicto de todo el bancal y le pones nombre y color; con <kbd>A mano</kbd> lo dibujas tú. También está en <kbd>Marcar</kbd> y en <kbd>Mis sitios</kbd> → <b>Bancales</b>: ahí coge el de la cruz, o donde estás si llevas el GPS.</p>
+<p>Toca el bancal en el mapa y pulsa <kbd>Añadir a pendientes</kbd>. El contorno sale solo en el mapa, con su superficie. Si es ese, pulsa <kbd>Guardar</kbd>. Con <kbd>Nombre y ficha</kbd> ves antes el veredicto de todo el bancal y le pones nombre y color; con <kbd>A mano</kbd> lo dibujas tú. También está en <kbd>Marcar</kbd> y en <kbd>Mis sitios</kbd> → <b>Bancales</b>: ahí coge el de la cruz, o donde estás si llevas el GPS.</p>
 <p>El contorno es el del SIGPAC. En una prueba con 1.400 parcelas, la superficie cuadró en unas 95 de cada 100. A veces junta dos bancales vecinos o parte uno en dos: míralo en la foto y, si no cuadra, bórralo y dibújalo a mano. Funciona en los nueve municipios.</p>
 <figure><img src="img/v45_bancal.jpg" loading="lazy"><figcaption>Un bancal guardado con un toque.</figcaption></figure>
+<h3 id="pendientes">Bancales pendientes de ir</h3>
+<p>Está en <kbd>Menú</kbd>, arriba, y en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Es la lista de los sitios que quieres ver.</p>
+<figure><img src="img/v79_pendientes.jpg" loading="lazy"><figcaption>La lista, con sitios de ejemplo.</figcaption></figure>
+<ul>
+<li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. <kbd>Ver</kbd> te lleva a uno solo.</li>
+<li><b>Ir</b>: en <b>Bancal</b> y en <b>Aparcar</b>, <kbd>Copiar</kbd> guarda la coordenada para pegarla en Google Maps. <kbd>Google Maps</kbd> y <kbd>Ruta</kbd> lo abren sin copiar nada.</li>
+<li><b>Añadir uno tuyo</b>: toca el bancal en el mapa y pulsa <kbd>Añadir a pendientes</kbd>. O pega su coordenada en la lista y pulsa <kbd>Añadir</kbd>. Si la app no conoce el contorno, guarda solo el punto.</li>
+<li><b>Añadir los que te mandan</b>: abre el enlace y pulsa <kbd>Añadir a mi lista</kbd>. Si se abre en otro navegador, copia el enlace y pégalo donde la coordenada. También puedes cargar un archivo KML con <kbd>Cargar un archivo</kbd>. Los que ya tienes no se repiten.</li>
+<li><b>Después de ir</b>: <kbd>Ya he ido</kbd> lo quita de pendientes y te pregunta cómo fue. Queda abajo, en <b>Ya idos</b>.</li>
+</ul>
+<p>Si un bancal toca una zona protegida, sale «No vayas» en rojo y sin botones para ir. El sitio de aparcar es el asfalto más cercano en línea recta: comprueba que se puede parar. La lista está solo en tu móvil y entra en la copia de seguridad.</p>
 <h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
