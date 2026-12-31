@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 62 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 63 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Pasadas antiguas</b>: si una lleva tramos que parecen hechos en coche, sale <kbd>Quitarlos</kbd> debajo de ella. Se pueden devolver.</li>
+<li><b>Cómo me ha ido</b>: con 3 buenos y 3 malos sale una tabla con lo que los diferencia.</li>
 <li><b>Si el móvil cierra la app</b>: al abrirla recuperas la pasada, el hallazgo a medio escribir, las calles y la prueba. Si cierras la pregunta de la pasada sin contestar, vuelve a salir al pulsar <kbd>Empezar pasada</kbd>.</li>
 <li><b>Prueba de 15 minutos</b>: se guarda sola al terminar. Puedes mirar el mapa mientras cuentas, y si cambias de bancal con una a medias te lo dice y no se mezclan.</li>
 <li><b>Pasadas en coche</b>: si vas a más de 12 km/h la pasada no pinta, y sigue sola cuando vuelves a ir a pie. Antes el camino hecho en coche salía como barrido.</li>
@@ -803,7 +805,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="pasadas">13. Pasadas con el detector y marcado a mano</h2>
 <h3>Pasadas por GPS</h3>
-<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del límite, que viene en 8 m (si llevas un receptor de precisión, bájalo): si el GPS lo pasa más de 20 segundos, la etiqueta de abajo se pone en rojo y el móvil vibra, porque ese trozo no se pinta. Tócala para cambiar el límite. A más de 12 km/h entiende que vas en coche y no pinta; a pie sigue sola en unos segundos. Si te alejas 60 m con la pasada en pausa, te avisa. La app mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
+<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del límite, que viene en 8 m (si llevas un receptor de precisión, bájalo): si el GPS lo pasa más de 20 segundos, la etiqueta de abajo se pone en rojo y el móvil vibra, porque ese trozo no se pinta. Tócala para cambiar el límite. A más de 12 km/h entiende que vas en coche y no pinta; a pie sigue sola en unos segundos. En las pasadas de antes del 31 de diciembre, si algún tramo parece hecho en coche, en la lista sale <kbd>Quitarlos</kbd>: así esos bancales vuelven a salir en Los mejores. Con <kbd>Devolverlos</kbd> queda como estaba. Si te alejas 60 m con la pasada en pausa, te avisa. La app mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
 <h3 id="negra">Pantalla negra</h3>
 <p><kbd>Menú</kbd> → <kbd>Pantalla negra</kbd>, o desde <kbd>Pasadas</kbd>. La pantalla se queda en negro con la hora, la precisión del GPS, lo que llevas de pasada y los metros al yacimiento más cercano de tu archivo. Úsala en vez de bloquear el móvil: bloqueado, el GPS se para y no hay avisos.</p>
 <ul><li>Si entras en una zona protegida sale el aviso rojo y el móvil vibra, igual que con el mapa.</li>
@@ -1026,6 +1028,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Toca en el mapa un bancal donde ya hayas detectado, aunque fuera hace años, y pulsa <kbd>Cómo me fue aquí</kbd>. Di si fue bueno, regular o malo y, si te acuerdas, cuánta basura salió. Queda en el mapa con una letra: B, R o M.</p>
 <figure><img src="img/v49_fue.jpg" loading="lazy"></figure>
 <p>En <b>Menú → Cómo me ha ido</b> salen todos juntos con lo que dice la app de cada uno: veredicto, calor, relleno, basura y parecido con 1956. Así se ve si acierta contigo. También entran los sitios de <b>Mirar el suelo</b> donde apuntaste el resultado de la prueba.</p>
+<p>Con 3 buenos y 3 malos sale además <b>En qué se diferencian</b>: ancho del bancal, camino de tierra, basura, parecido con 1956, relleno, mapa de calor y años labrado. En verde, lo que más los separa. Con pocos bancales puede ser casualidad. No cambia la nota, y los yacimientos no entran en la tabla.</p>
 <ul class="small"><li><b>Apunta también los malos.</b> Con solo buenos no se puede saber qué los distingue. Con 5 y 5 ya se empieza a ver.</li>
 <li><kbd>Enviar el resumen</kbd> prepara un texto con la situación exacta de cada bancal. Mándalo solo a quien tú quieras; la app no lo envía sola.</li>
 <li>No cambia la nota ni el calor. «Los mejores con todo junto» no vuelve a proponerte esos bancales si tienes marcado no repetir.</li>
