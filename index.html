@@ -393,6 +393,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <section class="sheet" id="sVal" aria-label="Cómo me fue aquí">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Cómo me fue aquí</h2><button class="x" data-close>Cerrar</button></div>
   <div id="vaAv"></div>
+  <div id="vaYa"></div>
   <h3>Con el detector, este bancal fue…</h3>
   <div class="tri" id="vaV" role="group" aria-label="Cómo fue"><button data-v="b">Bueno</button><button data-v="r">Regular</button><button data-v="m">Malo</button></div>
   <h3>¿Cuánta basura salió? (si te acuerdas)</h3>
@@ -477,6 +478,13 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov70" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Cómo me fue aquí</b></td><td>Si el bancal de al lado ya está apuntado y el tuyo es otro, pulsa «Es otro bancal» y se guarda aparte. Antes cambiaba el apunte del vecino</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov69" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1747,7 +1755,7 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 const stamp=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 $('bExpJson').onclick=()=>download(`candidatos-${stamp()}.geojson`,JSON.stringify({type:'FeatureCollection',features:cands.map(c=>({type:'Feature',properties:{id:c.id,name:c.n,estado:c.s,nota:c.note,senales:score(c),ck:c.ck,fecha:c.t},geometry:{type:'Point',coordinates:[c.lon,c.lat]}}))},null,1),'application/geo+json');
 $('bExpKml').onclick=()=>download(`candidatos-${stamp()}.kml`,`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Candidatos</name>${cands.map(c=>`<Placemark><name>${esc(c.n||'Candidato')}</name><description>${esc(`${STN[c.s]} · ${score(c)}/${CHECKS.length} señales. ${c.note||''}`)}</description><Point><coordinates>${c.lon},${c.lat},0</coordinates></Point></Placemark>`).join('')}</Document></kml>`,'application/vnd.google-earth.kml+xml');
-$('fCands').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;(j.features||[]).forEach(ft=>{const p=ft.properties||{},g=ft.geometry;if(!g||g.type!=='Point')return;const id=p.id||'k'+Date.now()+n;if(cands.some(c=>c.id===id))return;cands.push({id,n:p.name||'',s:p.estado||'pend',note:p.nota||'',ck:p.ck||[],lat:g.coordinates[1],lon:g.coordinates[0],t:p.fecha||''});n++});save('cands',cands);renderCands();toast(`${n} candidatos importados`)}catch(err){toast('No pude leer el archivo')}e.target.value=''};
+$('fCands').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;(j.features||[]).forEach(ft=>{const p=ft.properties||{},g=ft.geometry;if(!g||g.type!=='Point'||!Array.isArray(g.coordinates)||!enT(g.coordinates[1],g.coordinates[0]))return;const id=p.id||'k'+Date.now()+n;if(cands.some(c=>c.id===id))return;cands.push({id,n:p.name||'',s:p.estado||'pend',note:p.nota||'',ck:p.ck||[],lat:g.coordinates[1],lon:g.coordinates[0],t:p.fecha||''});n++});save('cands',cands);renderCands();toast(`${n} candidatos importados`)}catch(err){toast('No pude leer el archivo')}e.target.value=''};
 
 /* ---- hojas y avisos ---- */
 // Menú, Capas, Marcar y Mis sitios son las pantallas principales; lo que se abre desde ellas lleva “volver”
@@ -3006,8 +3014,8 @@ $('bHist').onclick=()=>{const c=map.getCenter();$('hiAqui').style.display='';his
 /* Lista aparte: no entra en la nota, el calor, el veredicto ni en lo que la app aprende del suelo apuntado. Sirve para ver si la app acierta contigo */
 let val=sanos('val',o=>enT(o.la,o.lo)&&['b','r','m'].includes(o.v)),valE=null;const valLayer=L.layerGroup().addTo(map);
 const VALN={b:['Bueno','#6fbf5a'],r:['Regular','#f0a030'],m:['Malo','#e5483b']},VALB={'':'','no':'sin basura','algo':'algo de basura','mucha':'mucha basura'};
-function valOpen(la,lo,id){const v=id?val.find(x=>x.id===id):val.find(x=>Math.hypot(...toXY(x.la,x.lo,la,lo))<25);valE=v?{...v}:{id:'v'+Date.now(),t:Date.now(),la:+la.toFixed(6),lo:+lo.toFixed(6),v:'',ba:'',no:''};
-  $('vaNo').value=valE.no;$('vaDel').style.display=v?'':'none';$('vaPos').textContent=`${valE.la.toFixed(5)}, ${valE.lo.toFixed(5)}`;$('vaAv').innerHTML='';const e=valE;cargaAvisos().then(()=>{const a=avisoEn(e.la,e.lo);if(valE===e&&a)$('vaAv').innerHTML=`<div class="legal">${esc(a.t)}</div>`});valPinta();map.closePopup();openSheet('sVal')}
+function valOpen(la,lo,id,otro){const dv=x=>Math.hypot(...toXY(x.la,x.lo,la,lo)),v=id?val.find(x=>x.id===id):otro?null:val.filter(x=>dv(x)<25).sort((a,b)=>dv(a)-dv(b))[0];valE=v?{...v}:{id:'v'+Date.now(),t:Date.now(),la:+la.toFixed(6),lo:+lo.toFixed(6),v:'',ba:'',no:''};
+  $('vaNo').value=valE.no;$('vaDel').style.display=v?'':'none';$('vaPos').textContent=`${valE.la.toFixed(5)}, ${valE.lo.toFixed(5)}`;$('vaYa').innerHTML=v&&!id?`<div style="border-left:4px solid #e0a43a;padding-left:10px;margin:8px 0">Aquí al lado, a ${Math.round(dv(v))} m, ya apuntaste <b>${VALN[v.v][0]}</b>${v.no?` (${esc(v.no.slice(0,60))})`:''}. Lo que cambies ahora cambia ese apunte.<div class="row"><button id="vaOtro">Es otro bancal: apuntarlo aparte</button></div></div>`:'';if($('vaOtro'))$('vaOtro').onclick=()=>valOpen(la,lo,null,1);$('vaAv').innerHTML='';const e=valE;cargaAvisos().then(()=>{const a=avisoEn(e.la,e.lo);if(valE===e&&a)$('vaAv').innerHTML=`<div class="legal">${esc(a.t)}</div>`});valPinta();map.closePopup();openSheet('sVal')}
 function valPinta(){for(const [id,k] of [['vaV','v'],['vaB','ba']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===valE[k]))}
 for(const [id,k] of [['vaV','v'],['vaB','ba']])$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{valE[k]=k==='ba'&&valE.ba===b.dataset.v?'':b.dataset.v;valPinta()});
 $('vaSave').onclick=()=>{if(!valE.v){toast('Di primero si fue bueno, regular o malo');return}valE.no=$('vaNo').value.trim();const i=val.findIndex(x=>x.id===valE.id);i>=0?val[i]=valE:val.push(valE);save('val',val);valDib();closeSheets();toast('Guardado. Está en Menú → Cómo me ha ido')};
@@ -3183,7 +3191,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
