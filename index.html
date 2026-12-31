@@ -479,6 +479,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov72" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Hallazgo sin guardar</b></td><td>Si pulsas atrás o el móvil cierra la app al hacer la foto, no se pierde: vuelve a salir lo que habías escrito</td></tr>
+  <tr><td><b>Sitio del hallazgo</b></td><td>La ficha dice si usa tu GPS y con cuánto error. Si la posición es mala o vieja, avisa y tienes «Poner donde estoy ahora»</td></tr>
+  <tr><td><b>GPS recién encendido</b></td><td>Ya no usa la posición de la última vez mientras busca la nueva</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov71" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -869,6 +878,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <!-- HALLAZGO -->
 <section class="sheet" id="sFind" aria-label="Hallazgo">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2 id="fTitle">Nuevo hallazgo</h2><button class="x" data-close>Cerrar</button></div>
+  <div id="fDonde"></div>
   <div class="row"><input id="fName" placeholder="Qué es (ej. moneda, botón, hebilla)"></div>
   <div class="row"><button id="fCoin">¿Es una moneda? Buscar por medidas</button></div>
   <div class="row"><select id="fMat"><option value="">Material</option><option>Cobre / bronce</option><option>Plata</option><option>Oro</option><option>Plomo</option><option>Hierro</option><option>Aluminio</option><option>Latón</option><option>Otro</option></select><select id="fEra"><option value="">Época</option><option>Moderna (s. XIX-XX)</option><option>Contemporánea reciente</option><option>Edad Moderna (s. XVI-XVIII)</option><option>Medieval</option><option>Romana</option><option>Anterior</option><option>No sé</option></select></div>
@@ -1494,9 +1504,13 @@ let fichaAb=false;map.on('popupopen',()=>{fichaAb=true;document.body.classList.a
 function pintaYo(){if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:3,fillColor:'#2f80ed',fillOpacity:1,pane:'markerPane'}).addTo(map);meAcc=L.circle(last,{radius:lastAcc,color:'#2f80ed',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
   me.setLatLng(last);meAcc.setLatLng(last).setRadius(lastAcc)}
 // el seguimiento se vuelve a pedir si deja de llegar la posición o al volver a la app: Android lo para en segundo plano y no siempre lo reanuda
+// posición de hace rato o con mucho error: lo que se apunte ahora quedaría en otro sitio
+let posT=0;const hace=t=>{const s=(Date.now()-t)/1000;return s<90?Math.round(s/10)*10+' s':s<5400?Math.round(s/60)+' min':Math.round(s/3600)+' h'};
+function posMal(){if(!gpsOn)return'';if(!last)return'El GPS aún no sabe dónde estás';if(Date.now()-posT>20000)return'Tu posición es de hace '+hace(posT);return lastAcc>25?`El GPS falla ahora ±${Math.round(lastAcc)} m`:''}
+const avisaPos=()=>{const m=posMal();if(m)toast('OJO: '+m.charAt(0).toLowerCase()+m.slice(1)+(last?'':'. Uso el centro del mapa')+'. Comprueba el sitio',6000)};
 let gpsVe=0,gpsT0=0,gpsVuelta=0,gpsMal='',gpsHtml='',sueltaP=null,gpsEspera=false;
 function gpsVigila(){if(watch!==null)navigator.geolocation.clearWatch(watch);gpsVuelta=Date.now();watch=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
-function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;gpsVe=Date.now();gpsMal='';gpsEspera=false;
+function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;posT=gpsVe=Date.now();gpsMal='';gpsEspera=false;
     last=[p.coords.latitude,p.coords.longitude];lastAcc=p.coords.accuracy;
     pintaYo();
     calcRumbo(p);
@@ -1539,7 +1553,7 @@ $('bGpsAyuda').onclick=()=>gpsAyuda(gpsEstado()||(gpsEspera?'permiso':gpsOn&&gps
 function gpsStart(){cargaAvisos().then(()=>{if(gpsOn&&!zD)toast('OJO: no se han podido leer las zonas protegidas. El GPS no te avisará de ellas hasta que abras la app con cobertura',9000)});
   if(gpsOn)return true;
   if(!navigator.geolocation){toast('Este navegador no da GPS');return false}gpsEspera=false;
-  ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
+  if(Date.now()-posT>60000)last=null;ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
   return true;
 }
 $('bGps').onclick=()=>{if(gpsOn){if(rec){toast('Para la pasada antes de apagar el GPS');return}gpsStop()}else gpsStart()};
@@ -1758,7 +1772,7 @@ $('kDel').onclick=()=>{const b=$('kDel');if(b.dataset.sure!=='1'){b.dataset.sure
   cands=cands.filter(x=>x.id!==editing.id);save('cands',cands);renderCands();closeSheets();b.dataset.sure='';b.textContent='Borrar'};
 map.on('contextmenu',e=>ocupado()||openCand(null,e.latlng.lat,e.latlng.lng));
 $('bMark').onclick=()=>openSheet('sMark');
-$('bMarkCand').onclick=()=>{const p=gpsOn&&last&&follow?{lat:last[0],lng:last[1]}:map.getCenter();openCand(null,p.lat,p.lng)};
+$('bMarkCand').onclick=()=>{const p=gpsOn&&last&&follow?{lat:last[0],lng:last[1]}:map.getCenter();openCand(null,p.lat,p.lng);if(gpsOn&&follow)avisaPos()};
 $('cross').style.display='block';
 
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -1898,7 +1912,7 @@ function nePinta(){if(!negra)return;const d=new Date(),k=gpsEstado(),mal=!gpsOn|
   const m=d.getMinutes();$('neCaja').style.transform=`translate(${m%5*8-16}px,${m%7*14-120}px)`} // se mueve para no marcar la pantalla
 function neEntra(){if(!gpsOn&&!gpsStart())return;closeSheets();vivoOff();negra=true;neMal=false;document.body.classList.add('ne');$('negra').style.display='flex';syncLock();nePinta();clearInterval(neT);neT=setInterval(nePinta,5000);
   try{const q=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});q&&q.catch(()=>{})}catch(e){}}
-function neSale(){if(!negra)return;negra=false;clearInterval(neT);document.body.classList.remove('ne');$('negra').style.display='none';try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}
+function neSale(){if(!negra)return;negra=false;drawLanes();clearInterval(neT);document.body.classList.remove('ne');$('negra').style.display='none';try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}
   map.invalidateSize();if(gpsOn&&last&&follow)map.setView(last,map.getZoom(),{animate:false});renderTracks();sigoUI();gpsEst()}
 {const b=$('neOn'),fin=()=>{cancelAnimationFrame(neP);neP=null;b.style.setProperty('--p',0)};
   b.addEventListener('pointerdown',e=>{e.preventDefault();fin();const t=performance.now(),f=()=>{const q=(performance.now()-t)/12;if(q>=100){fin();neSale();return}b.style.setProperty('--p',q);neP=requestAnimationFrame(f)};neP=requestAnimationFrame(f)});
@@ -2145,36 +2159,49 @@ const fDel=id=>db().then(d=>new Promise((ok,ko)=>{const t=d.transaction('f','rea
 const findLayer=L.layerGroup();let finds=[],fEdit=null,showFinds=load('showFinds',true);
 function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.8))};img.onerror=()=>ok(null);img.src=URL.createObjectURL(file)})}
 async function renderFinds(){
-  try{finds=(await fAll()).sort((a,b)=>b.t-a.t)}catch(e){finds=[]}
+  let mal=0;try{finds=(await fAll()).sort((a,b)=>b.t-a.t)}catch(e){try{idb=null;finds=(await fAll()).sort((a,b)=>b.t-a.t)}catch(e2){mal=1}}
   findLayer.clearLayers();
   for(const f of finds)L.marker([f.lat,f.lon],{icon:L.divIcon({className:'lbl',html:'<span style="color:#ff5ad1;font-size:22px">◆</span>',iconSize:[0,0]})}).on('click',()=>openFind(f.id)).addTo(findLayer);
   showFinds?findLayer.addTo(map):map.removeLayer(findLayer);
   $('bFindLayer').textContent=showFinds?'Ocultar del mapa':'Ver en el mapa';
-  $('findList').innerHTML=finds.length?finds.map(f=>`<div class="cand find">${f.ph&&f.ph[0]?`<img src="${f.ph[0]}" alt="">`:''}<span class="t">${esc(f.n||'Hallazgo')}<br><span class="small">${esc([f.era,f.mat,f.depth?f.depth+' cm':''].filter(Boolean).join(' · '))}<br>${new Date(f.t).toLocaleDateString('es-ES')}${f.rep?' · comunicado':''}</span></span><button data-fo="${esc(f.id)}">Ver</button></div>`).join(''):'<p class="small">Aún no hay hallazgos.</p>';
+  $('findList').innerHTML=finds.length?finds.map(f=>`<div class="cand find">${f.ph&&f.ph[0]?`<img src="${f.ph[0]}" alt="">`:''}<span class="t">${esc(f.n||'Hallazgo')}<br><span class="small">${esc([f.era,f.mat,f.depth?f.depth+' cm':''].filter(Boolean).join(' · '))}<br>${new Date(f.t).toLocaleDateString('es-ES')}${f.rep?' · comunicado':''}</span></span><button data-fo="${esc(f.id)}">Ver</button></div>`).join(''):mal?'<p style="color:#ff8f84"><b>No he podido leer tus hallazgos.</b> No se han borrado. Cierra la app del todo y ábrela otra vez.</p>':'<p class="small">Aún no hay hallazgos.</p>';
   $('findList').querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{const f=finds.find(x=>x.id===b.dataset.fo);follow=false;map.setView([f.lat,f.lon],18);openFind(f.id)});
 }
-function drawPhotos(){$('fPhotos').innerHTML=(fEdit.ph||[]).map((u,i)=>`<span style="position:relative"><img src="${u}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px"><button data-rp="${i}" style="position:absolute;top:-6px;right:-6px;min-height:28px;padding:0 8px">✕</button></span>`).join('');
-  $('fPhotos').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{fEdit.ph.splice(+b.dataset.rp,1);drawPhotos()})}
-function openFind(id,lat,lon){
-  const f=finds.find(x=>x.id===id);
-  fEdit=f?{...f,ph:[...(f.ph||[])]}:{id:'h'+Date.now(),t:Date.now(),lat,lon,ph:[]};
+function drawPhotos(){$('fPhotos').innerHTML=(fEdit.ph||[]).map((u,i)=>`<span style="position:relative;flex:0 0 72px"><img src="${u}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px"><button data-rp="${i}" style="position:absolute;top:-6px;right:-6px;min-height:28px;padding:0 8px">✕</button></span>`).join('');
+  $('fPhotos').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{fEdit.ph.splice(+b.dataset.rp,1);drawPhotos();fGuB()})}
+// borrador: la cámara puede hacer que Android cierre la app, y el botón atrás cierra la ficha. Lo escrito no se pierde
+let fNu=false,fDe='';
+function fLee(){return Object.assign(fEdit,{n:$('fName').value.trim(),mat:$('fMat').value,era:$('fEra').value,depth:$('fDepth').value,sig:$('fSig').value,note:$('fNote').value,rep:$('fRep').checked})}
+function fGuB(){if(!fEdit)return;const o={nu:fNu,de:fDe,tb:Date.now(),f:fLee()};try{localStorage.setItem('bdm.fBorr',JSON.stringify(o))}catch(e){try{localStorage.setItem('bdm.fBorr',JSON.stringify({...o,sf:1,f:{...o.f,ph:[]}}))}catch(e2){}}}
+const fNoB=()=>{try{localStorage.removeItem('bdm.fBorr')}catch(e){}};
+function fBorr(){const d=load('fBorr',null);return d&&d.f&&d.f.id&&enT(d.f.lat,d.f.lon)&&Array.isArray(d.f.ph)&&Date.now()-d.tb<2*864e5?d:null}
+function fPosP(){const [x,y]=toUTM(fEdit.lat,fEdit.lon);$('fPos').textContent=`UTM 30N ${Math.round(x)}, ${Math.round(y)} · ${new Date(fEdit.t).toLocaleString('es-ES')}`;
+  $('fDonde').innerHTML=(fDe?`<p class="small"${/^OJO/.test(fDe)?' style="color:#ff8f84"':''}>${esc(fDe)}</p>`:'')+(gpsOn?`<div class="row"><button id="fAqui">${fNu?'Poner donde estoy ahora':'Mover a donde estoy ahora'}</button></div>`:'');
+  if($('fAqui'))$('fAqui').onclick=()=>{const m=posMal();if(m){toast(m+'. Espera un poco a cielo abierto y pulsa otra vez',5000);return}if(!fNu&&!confirmSoft($('fAqui'),'¿Mover el hallazgo?'))return;fEdit.lat=last[0];fEdit.lon=last[1];fDe=`Sitio: donde estás, GPS ±${Math.round(lastAcc)} m.`;fPosP();fGuB();toast('Sitio cambiado')}}
+function fDeTxt(){const m=posMal();return!gpsOn?'Sitio: la cruz del mapa. Enciende el GPS para usar donde estás.':!last?'OJO: '+m+'. He puesto la cruz del mapa.':m?'OJO: '+m+'. Pulsa «Poner donde estoy ahora» cuando mejore.':`Sitio: donde estás, GPS ±${Math.round(lastAcc)} m.`}
+function openFind(id,lat,lon,bo){
+  const f0=finds.find(x=>x.id===id),dr=bo||fBorr(),b=dr&&(bo||(id?dr.f.id===id:dr.nu))?dr:null,f=b?(b.nu?null:b.f):f0;fNu=!f;
+  fEdit=b?{...b.f,ph:[...b.f.ph]}:f?{...f,ph:[...(f.ph||[])]}:{id:'h'+Date.now(),t:Date.now(),lat,lon,ph:[]};fDe=b?b.de||'':f?'':fDeTxt();
+  if(b)toast('Este hallazgo estaba sin guardar'+(b.sf?' (las fotos no se han podido recuperar)':'')+'. Guárdalo o bórralo',6000);
   $('fTitle').textContent=f?'Hallazgo':'Nuevo hallazgo';
   [['fName','n'],['fMat','mat'],['fEra','era'],['fDepth','depth'],['fSig','sig'],['fNote','note']].forEach(([i,k])=>$(i).value=fEdit[k]??'');$('fRep').checked=!!fEdit.rep;
-  const [x,y]=toUTM(fEdit.lat,fEdit.lon);$('fPos').textContent=`UTM 30N ${Math.round(x)}, ${Math.round(y)} · ${new Date(fEdit.t).toLocaleString('es-ES')}`;
-  $('fDel').style.display=f?'':'none';drawPhotos();openSheet('sFind');
+  fPosP();
+  $('fDel').style.display=f||b?'':'none';drawPhotos();openSheet('sFind');
 }
-$('fPhoto').onchange=async e=>{for(const file of e.target.files){const u=await shrink(file);if(u)fEdit.ph.push(u)}e.target.value='';drawPhotos()};
-$('fSave').onclick=async()=>{Object.assign(fEdit,{n:$('fName').value.trim(),mat:$('fMat').value,era:$('fEra').value,depth:$('fDepth').value,sig:$('fSig').value,note:$('fNote').value,rep:$('fRep').checked});
-  try{await fPut(fEdit);toast('Hallazgo guardado en este móvil')}catch(e){toast('No se pudo guardar: '+e.message)}closeSheets();renderFinds()};
+$('fPhoto').onchange=async e=>{for(const file of e.target.files){const u=await shrink(file);u?fEdit.ph.push(u):toast('No he podido leer una foto. Prueba a hacerla otra vez')}e.target.value='';drawPhotos();fGuB()};
+$('fPhoto').addEventListener('click',()=>fGuB());$('sFind').addEventListener('input',()=>fGuB());
+$('fSave').onclick=async()=>{fLee();
+  try{try{await fPut(fEdit)}catch(e){idb=null;await fPut(fEdit)}fNoB();toast('Hallazgo guardado en este móvil')}catch(e){fGuB();toast('No se ha podido guardar el hallazgo. No cierres la ficha: libera sitio en el móvil y pulsa Guardar otra vez',9000);return}closeSheets();renderFinds()};
 $('fDel').onclick=async()=>{const b=$('fDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{b.dataset.sure='';b.textContent='Borrar'},3000);return}
-  await fDel(fEdit.id);b.dataset.sure='';b.textContent='Borrar';closeSheets();renderFinds()};
+  await fDel(fEdit.id);const db=fBorr();if(db&&db.f.id===fEdit.id)fNoB();b.dataset.sure='';b.textContent='Borrar';closeSheets();renderFinds()};
 $('bFindNew').onclick=()=>{const p=gpsOn&&last?{lat:last[0],lng:last[1]}:map.getCenter();openFind(null,p.lat,p.lng)};
+setTimeout(()=>{const d=fBorr();if(d&&!document.querySelector('.sheet.open'))openFind(d.f.id,0,0,d)},1500);
 $('bFindLayer').onclick=()=>{showFinds=!showFinds;save('showFinds',showFinds);renderFinds()};
 
 /* ---- copia de seguridad ---- */
 $('bBackup').onclick=async()=>{
   const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('bdm.'))ls[k]=localStorage.getItem(k)}}catch(e){}
-  delete ls['bdm.recU'];ls['bdm.tracks']=JSON.stringify(tracks);let fs=[];try{fs=await fAll()}catch(e){try{idb=null;fs=await fAll()}catch(e2){$('bkInfo').textContent='No he podido leer tus hallazgos, así que no he hecho la copia. Cierra la app del todo, ábrela y prueba otra vez.';toast('Copia sin hacer: no he podido leer tus hallazgos');return}}
+  delete ls['bdm.recU'];delete ls['bdm.fBorr'];ls['bdm.tracks']=JSON.stringify(tracks);let fs=[];try{fs=await fAll()}catch(e){try{idb=null;fs=await fAll()}catch(e2){$('bkInfo').textContent='No he podido leer tus hallazgos, así que no he hecho la copia. Cierra la app del todo, ábrela y prueba otra vez.';toast('Copia sin hacer: no he podido leer tus hallazgos');return}}
   const data={app:'bancales',v:1,fecha:new Date().toISOString(),ls,hallazgos:fs};
   const txt=JSON.stringify(data),name=`copia-mapa-detector-${stamp()}.json`;
   const file=new File([txt],name,{type:'application/json'});
@@ -2475,7 +2502,7 @@ function startLanes(b,cero){const w=Math.max(.3,st.tW||1),nu=makeLanes(b,w);if(!
   save('lanes',lanes);closeSheets();$('lanebar').style.display='flex';follow=false;map.fitBounds(b.pts,{maxZoom:20,padding:[30,30]});drawLanes();if(!gpsOn)gpsStart();toast(sigue?`Sigues donde lo dejaste: ${laneN(lanes)} de ${lanes.segs.length} calles hechas`:`${lanes.segs.length} calles de ${String(w).replace('.',',')} m (ancho del plato, se cambia en Pasadas)`)}
 function laneUpdate(lat,lon,acc){if(!lanes)return;
   // con el GPS peor que el límite de las pasadas no se marca nada: daría por hechas calles que no has pisado
-  if(acc>st.tMax){drawLanes();$('laneTxt').textContent+=` · GPS impreciso (${Math.round(acc)} m): no marco calles`;return}
+  if(acc>st.tMax){if(negra)return;drawLanes();$('laneTxt').textContent+=` · GPS impreciso (${Math.round(acc)} m): no marco calles`;return}
   if(!laneP)laneP=[lat,lon];else{const m=toXY(lat,lon,laneP[0],laneP[1]);if(Math.hypot(...m)>=2){laneD=m;laneP=[lat,lon]}}
   let best=-1,bd=1e9,bt=0;
   lanes.segs.forEach((s,i)=>{const a=toXY(s[0][0],s[0][1],lat,lon),c=toXY(s[1][0],s[1][1],lat,lon),dx=c[0]-a[0],dy=c[1]-a[1],L2=dx*dx+dy*dy;let t=L2?(-a[0]*dx-a[1]*dy)/L2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(a[0]+t*dx,a[1]+t*dy);if(d<bd){bd=d;best=i;bt=t}});
@@ -2484,7 +2511,7 @@ function laneUpdate(lat,lon,acc){if(!lanes)return;
   if(lanes.hit[lanes.cur].filter(Boolean).length>=7){const n=lanes.hit.length;for(let i=1;i<n;i++){const k=(lanes.cur+i)%n;if(lanes.hit[k].filter(Boolean).length<7){lanes.cur=k;break}}}
   const s=lanes.segs[lanes.cur],a=toXY(s[0][0],s[0][1],lat,lon),c=toXY(s[1][0],s[1][1],lat,lon),side=(c[0]-a[0])*(0-a[1])-(c[1]-a[1])*(0-a[0]);
   const dx=c[0]-a[0],dy=c[1]-a[1],L2=dx*dx+dy*dy,t=Math.max(0,Math.min(1,L2?(-a[0]*dx-a[1]*dy)/L2:0)),off=Math.hypot(a[0]+t*dx,a[1]+t*dy),va=laneD?laneD[0]*dx+laneD[1]*dy:0,lado=Math.abs(va)<.5*Math.hypot(dx,dy)*Math.hypot(...(laneD||[0,0]))?'':(side>0)===(va>0)?' a tu derecha':' a tu izquierda';
-  drawLanes();if(laneN(lanes)<lanes.segs.length)$('laneTxt').textContent+=` · ${off<.3?'vas por la calle':`la calle queda a ${off.toFixed(1).replace('.',',')} m${lado}`}`;save('lanes',lanes)}
+  save('lanes',lanes);if(negra)return;drawLanes();if(laneN(lanes)<lanes.segs.length)$('laneTxt').textContent+=` · ${off<.3?'vas por la calle':`la calle queda a ${off.toFixed(1).replace('.',',')} m${lado}`}`}
 $('laneNext').onclick=()=>{if(!lanes)return;lanes.cur=(lanes.cur+1)%lanes.segs.length;save('lanes',lanes);drawLanes()};
 $('laneRe').onclick=()=>{if(!lanes||!confirmSoft($('laneRe')))return;lanes.hit=lanes.segs.map(()=>new Array(10).fill(0));lanes.cur=0;const g=load('lanesG',null)||{};delete g[lanes.bid];save('lanesG',g);save('lanes',lanes);drawLanes()};
 $('laneEnd').onclick=()=>{const h=lanes&&lanes.hit.some(h=>h.some(Boolean)),ok=laneGuarda();if(!ok){toast('No cabe en el móvil: no he podido guardar las calles hechas');return}if(h)toast('Guardado. Para seguir otro día, abre el bancal y pulsa Calles para barrer');lanes=null;save('lanes',null);drawLanes();$('lanebar').style.display='none'};
@@ -2806,7 +2833,7 @@ function coinGo(){const n=i=>parseFloat(String($(i).value).replace(',','.')),mm=
   const row=(m,i)=>`<div class="cand"><span class="t"><b>${esc(m.moneda)}</b><br><span class="small">${esc(m.epoca)} · ${esc(m.metal)} · ${num(m.mm)} mm · ${num(m.g)} g · <a href="${esc(m.fuente)}" target="_blank" rel="noopener">fuente</a></span></span>${cnF?`<button data-cn="${i}">Usar</button>`:''}</div>`,h=l.map(row);
   o.innerHTML=l.length?`<p class="small"><b>Las más parecidas.</b> Compara el dibujo y la fecha antes de darla por buena.</p>`+h.slice(0,4).join('')+(h.length>4?`<details><summary style="padding:12px 0">Otras ${h.length-4} que también encajan</summary>${h.slice(4).join('')}</details>`:''):'<p><b>No encaja con ninguna de la lista.</b> Vuelve a medir. Si sigue sin encajar, trátala como posible pieza antigua.</p>';
   o.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{const m=l[+b.dataset.cn];$('fName').value='Posible '+m.moneda+' ('+m.epoca+')';$('fMat').value=CNMAT[m.metal]||'Otro';$('fEra').value=coinEra(m.epoca);
-    const t=`Medidas: ${num(mm)} mm${g>0?', '+num(g)+' g':''}.`;if(!$('fNote').value.includes(t))$('fNote').value=($('fNote').value+' '+t).trim();openSheet('sFind')})}
+    const t=`Medidas: ${num(mm)} mm${g>0?', '+num(g)+' g':''}.`;if(!$('fNote').value.includes(t))$('fNote').value=($('fNote').value+' '+t).trim();openSheet('sFind');fGuB()})}
 $('bCoin').onclick=()=>coinOpen(false);$('fCoin').onclick=()=>coinOpen(true);$('cnGo').onclick=coinGo;$('cnRestos').onclick=()=>openSheet('sRestos');
 
 /* -- escritos para Patrimonio Cultural: solo se preparan en el móvil, nunca se envían solos -- */
@@ -2831,10 +2858,10 @@ $('eDown').onclick=()=>{download(escN+'.txt','\ufeff'+$('eTxt').value,'text/plai
 /* -- 15. He visto restos: para, guarda foto y crea zona roja -- */
 $('bRestos').onclick=()=>{closeSheets();openSheet('sRestos')};
 const fileToSmall=f=>new Promise(res=>{if(!f)return res(null);const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>res(null);im.src=URL.createObjectURL(f)});
-$('rsSave').onclick=async()=>{const pos=gpsOn&&last?last:[map.getCenter().lat,map.getCenter().lng];
+$('rsSave').onclick=async()=>{const pm=gpsOn?posMal():'Sin GPS se guarda en la cruz del mapa';if(pm&&!$('rsSave').dataset.ok)toast(pm+'. Pulsa otra vez si está bien',5000);if(pm&&!confirmSoft($('rsSave'),'¿Guardar aquí?'))return;const pos=gpsOn&&last?last:[map.getCenter().lat,map.getCenter().lng];
   const what=[...document.querySelectorAll('[data-rs]:checked')].map(c=>c.dataset.rs),foto=await fileToSmall($('rsFoto').files[0]),t=new Date();
   const s0={n:'Restos vistos '+t.toLocaleDateString('es-ES'),cat:'bic',k:'pt',c:[[+pos[0].toFixed(6),+pos[1].toFixed(6)]],d:['Visto por mí el '+t.toLocaleString('es-ES'),what.length?'Indicios: '+what.join(', '):'',$('rsNote').value?'Nota: '+$('rsNote').value:'','Comunicar a Patrimonio Cultural (Región de Murcia) en 48 h.'].filter(Boolean).join('\n'),foto};
-  const id='restos';let o=null;try{o=await yGet(id)}catch(e){}o=o||{id,name:'Restos vistos por mí',sites:[]};o.sites.push(s0);
+  const id='restos';let o=null;try{o=await yGet(id)}catch(e){toast('No he podido leer los restos que ya tenías, así que no guardo nada. Cierra la app del todo, ábrela y prueba otra vez',8000);return}o=o||{id,name:'Restos vistos por mí',sites:[]};o.sites.push(s0);
   try{await yPut(o)}catch(e){toast('No se pudo guardar: '+e.message);return}
   let f=siteFiles.find(x=>x.id===id);if(!f){f={id,name:'Restos vistos por mí',on:true,n:0};siteFiles.push(f)}f.n=o.sites.length;f.on=true;save('siteFiles',siteFiles);
   await loadSiteFiles();closeSheets();$('rsNote').value='';$('rsFoto').value='';document.querySelectorAll('[data-rs]').forEach(c=>c.checked=false);
@@ -2895,7 +2922,7 @@ function renderSuelo(){sueloLayer.clearLayers();for(const o of suelo)L.marker([o
 $('suSave').onclick=()=>{if(sueloGuarda()){closeSheets();toast('Guardado. La app aprende de lo que apuntas.')}};
 $('suDel').onclick=()=>{const b=$('suDel');if(!confirmSoft(b))return;suelo=suelo.filter(x=>x.id!==suE.id);save('suelo',suelo);renderSuelo();closeSheets()};
 $('bPru').onclick=()=>pruAbre();
-$('bSuelo').onclick=$('bSuelo2').onclick=()=>{const c=aqui();sueloOpen(null,c.lat,c.lon)};
+$('bSuelo').onclick=$('bSuelo2').onclick=()=>{const c=aqui();sueloOpen(null,c.lat,c.lon);avisaPos()};
 
 /* -- 2. aprender también de los bancales malos. Los sitios con cerámica antigua o dudosa NO cuentan: la app no aprende a buscar yacimientos -- */
 const suBien=o=>o.r!=='para'&&o.r!=='duda'&&o.tipo!=='ant'&&(o.pr==='buenas'||(o.r==='sigue'&&!o.pr&&o.tipo==='mod')),suMal=o=>o.r!=='para'&&o.r!=='duda'&&(o.pr==='nada'||o.pr==='basura'||(o.r==='vete'&&o.pr!=='buenas'));
@@ -3179,7 +3206,7 @@ async function bancAuto(la,lo){map.closePopup();const ya=enBanc(la,lo);if(ya){to
   follow=false;map.fitBounds(q.pts,{paddingTopLeft:[30,tbH()],paddingBottomRight:[70,230],maxZoom:18});
   bEdit={id:'b'+Date.now(),n:'',col:st.bCol,st:'pend',note:'',pts:q.pts,t:new Date().toLocaleString('es-ES')+' · contorno automático: compruébalo con la foto'};closeSheets();bancPrev.addTo(map);L.polygon(bEdit.pts,{color:bEdit.col,weight:4,fillColor:bEdit.col,fillOpacity:.15,dashArray:'8 6',interactive:false}).addTo(bancPrev);$('pbTxt').textContent=`¿Es este? ${fmtA(bArea(bEdit.pts))}`;$('prebar').style.display='flex'}
 $('pbOk').onclick=()=>{bancs.push(bEdit);save('bancs',bancs);renderBancs();preOff();toast('Bancal guardado. Tócalo para ponerle nombre')};$('pbFicha').onclick=()=>{preOff();openBancSheet(true)};$('pbMano').onclick=()=>{preOff();startBanc()};$('pbNo').onclick=preOff;
-$('bBancAuto').onclick=$('bBancAuto2').onclick=()=>{const c=aqui();closeSheets();bancAuto(c.lat,c.lon)};
+$('bBancAuto').onclick=$('bBancAuto2').onclick=()=>{const c=aqui();closeSheets();bancAuto(c.lat,c.lon);avisaPos()};
 
 async function abandAt(la,lo){const [fx,fy]=XY(la,lo,14),x=Math.floor(fx),y=Math.floor(fy),g=await dataTile(`tiles/uso/14/${x}/${y}.png?v=3`,'us'+x+'/'+y);if(!g)return false;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4,d=pxDe(g);return d[i+1]>100}
 
@@ -3214,7 +3241,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
