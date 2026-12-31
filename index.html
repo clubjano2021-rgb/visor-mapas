@@ -479,6 +479,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov73" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Pasadas en coche</b></td><td>Si vas a más de 12 km/h, no pinta. Cuando vuelves a ir a pie, sigue solo. Antes salía como barrido el camino hecho en coche</td></tr>
+  <tr><td><b>Pasada en pausa</b></td><td>Si te alejas 60 m y sigue en pausa, el móvil vibra y te avisa</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov72" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -1521,7 +1529,7 @@ function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;posT=gpsVe=Date.now();gpsMa
       if(d>8&&!negra)map.panTo(last,{animate:true,duration:d>25?Math.min(2,Math.max(.4,(p.timestamp-fixT)/1000||1)):.25,easeLinearity:1})}}
     fixT=p.timestamp;sigoUI();
     vivo();
-    checkProx();if(typeof zMunGps==='function')zMunGps();guerraGps();trackPoint(p);if(typeof laneUpdate==='function')laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
+    checkProx();if(typeof zMunGps==='function')zMunGps();guerraGps();trackPoint(p);if(typeof laneUpdate==='function'&&!vT&&!coche)laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
   if(uno&&lastAcc<=60)toast(`GPS funcionando (±${Math.round(lastAcc)} m)`);gpsEst();
 }
 function gpsErr(e){if(!gpsOn)return;if(e.code===1){gpsNo();return}if(e.code===2)gpsMal='pos';gpsEst()}
@@ -1857,9 +1865,16 @@ const areaDe=t=>{const n=t.segs.reduce((a,s)=>a+s.length,0)+'/'+t.w;if(!t.ca||t.
 const dur=t=>{const m=Math.round(((t.t1||Date.now())-t.t)/60000);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
 function accLabel(a){if(a==null)return['GPS apagado',''];return a<=.1?['±'+(a*100).toFixed(0)+' cm','RTK fijo: precisión centimétrica']:a<=.6?['±'+a.toFixed(1)+' m','Alta precisión (RTK o similar): vale para ver huecos']:a<=3?['±'+a.toFixed(1)+' m','GPS normal bueno: zonas, no huecos finos']:['±'+Math.round(a)+' m',a<=st.tMax?'GPS normal de móvil: vale para ver qué zonas has pasado':'Precisión baja: no se pinta mientras pase del límite de abajo']}
 function showAcc(){const [b,t]=accLabel(gpsOn?lastAcc:null);$('tAccBig').textContent=b;$('tAccTxt').textContent=t;
-  if(rec){const tr=$('trk'),no=tira&&!paused;tr.style.display='block';tr.classList.toggle('no',no);tr.textContent=no?`No se está pintando: el GPS falla ${b} y tu límite es ±${st.tMax} m. Toca para cambiarlo`:(paused?'En pausa · ':'Grabando · ')+b+' · '+dur(rec)}else $('trk').style.display='none'}
+  if(rec){const tr=$('trk'),no=tira&&!paused&&!coche;tr.style.display='block';tr.classList.toggle('no',no);tr.textContent=no?`No se está pintando: el GPS falla ${b} y tu límite es ±${st.tMax} m. Toca para cambiarlo`:(paused?'En pausa · ':coche?'En coche, no pinto · ':'Grabando · ')+b+' · '+dur(rec)}else $('trk').style.display='none'}
+// en coche no se barre: por encima de 12 km/h no se pinta ni se marcan calles, y a pie sigue solo
+let vP=null,vT=0,vR=0,coche=false,pauP=null;
+function velo(p){const c=p.coords,q=[c.latitude,c.longitude];let v=c.speed;if(v==null||!isFinite(v)){v=0;if(vP&&p.timestamp>vP[2]&&p.timestamp-vP[2]<15000){const d=Math.hypot(...toXY(q[0],q[1],vP[0],vP[1]));v=d>Math.max(c.accuracy,vP[3])*.7?d/((p.timestamp-vP[2])/1000):0}}
+  vP=[q[0],q[1],p.timestamp,c.accuracy];if(v>3.3){vR=0;if(!vT)vT=p.timestamp;if(p.timestamp-vT>=3000)coche=true}else{vT=0;if(coche){if(!vR)vR=p.timestamp;if(p.timestamp-vR>=4000){coche=false;vR=0}}}
+  return v>3.3||coche}
+function enPausa(){if(!last)return;if(!pauP){pauP=last;return}if(pauP!==1&&Math.hypot(...toXY(last[0],last[1],pauP[0],pauP[1]))>60){pauP=1;toast('La pasada sigue en pausa: no se está pintando. Pulsa Pasadas → Seguir',9000);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
 function trackPoint(p){
-  showAcc();if(!rec||paused)return;
+  const ca=coche,rap=velo(p);if(ca!==coche&&negra)nePinta();showAcc();if(!rec)return;if(paused){if(!coche)enPausa();return}pauP=null;
+  if(rap){if(coche&&rec.segs[rec.segs.length-1].length){rec.segs.push([]);lastPt=null;saveRec()}return}
   const a=p.coords.accuracy,pt=[+p.coords.latitude.toFixed(7),+p.coords.longitude.toFixed(7),+a.toFixed(2)];
   if(a>st.tMax){rec.drop=(rec.drop||0)+1;if(!tiraT)tiraT=Date.now();if(Date.now()-tiraT>20000&&!tira){tira=true;showAcc();if(negra)nePinta();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}return}
   tiraT=0;if(tira){tira=false;showAcc()}
@@ -1891,7 +1906,7 @@ $('tStart').onclick=()=>{
   paused=false;lastPt=null;lockScreen(true);saveRec();closeSheets();showAcc();toast('Grabando la pasada');
 };
 $('tPause').onclick=()=>{if(!rec)return;paused=!paused;if(paused){rec.segs.push([]);lastPt=null}$('tPause').textContent=paused?'Seguir':'Pausa';saveRec();showAcc()};
-$('tStop').onclick=()=>{if(!rec)return;rec.segs=rec.segs.filter(s=>s.length);delete rec.viva;saveRec();try{localStorage.removeItem('bdm.recU')}catch(e){}const n=rec.n;rec=null;paused=false;syncLock();showAcc();renderTracks();renderTrackList();toast(n+' guardada')};
+$('tStop').onclick=()=>{if(!rec)return;rec.segs=rec.segs.filter(s=>s.length);const va=!rec.segs.length;delete rec.viva;saveRec();try{localStorage.removeItem('bdm.recU')}catch(e){}const n=rec.n;rec=null;paused=false;syncLock();showAcc();renderTracks();renderTrackList();va?toast(n+' ha quedado vacía: no llegó ninguna posición lo bastante buena',7000):toast(n+' guardada')};
 function gpx(t){return`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Bancales 1956" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(t.n)}</name>${t.segs.map(s=>`<trkseg>${s.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"/>`).join('')}</trkseg>`).join('')}</trk></gpx>`}
 function renderTrackList(){
   $('tList').innerHTML=tracks.length?[...tracks].reverse().map(t=>`<div class="cand"><input type="checkbox" data-ton="${esc(t.id)}"${t.on!==false?' checked':''} aria-label="Mostrar" style="width:22px;height:22px;min-height:0;accent-color:#3ddc5a"><span class="t">${esc(t.n)}<br><span class="small">${areaDe(t)} m² cubiertos · ${dur(t)} · plato ${t.w} m${t.drop?` · ${t.drop} puntos descartados`:''}</span></span><button data-tgo="${esc(t.id)}">Ver</button><button data-tgpx="${esc(t.id)}">GPX</button><button data-tdel="${esc(t.id)}">✕</button></div>`).join(''):'<p class="small">Aún no hay pasadas.</p>';
@@ -1907,7 +1922,7 @@ setInterval(()=>{if(rec)showAcc()},30000);
 let neT=null,neP=null,neMal=false;
 function neYac(){if(!last||!sites.length)return sites.length?'':'\nSin archivo de yacimientos: no puede avisarte de ellos';const n=nearest(last[0],last[1]);return n?`\nYacimiento más cercano: ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1).replace('.',',')+' km'}`:''}
 function nePinta(){if(!negra)return;const d=new Date(),k=gpsEstado(),mal=!gpsOn||k==='senal'||k==='aprox';$('neHora').textContent=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  $('neTxt').textContent=(mal?'SIN GPS: ahora no hay avisos':!gpsVe?'Buscando señal GPS…':`GPS ±${Math.round(lastAcc)} m`)+(rec?`\n${paused?'Pasada en pausa':tira?'NO se pinta la pasada: GPS poco preciso':'Grabando la pasada'} · ${dur({t:rec.t})}`:'')+(gpsVe&&!mal?neYac():'');
+  $('neTxt').textContent=(mal?'SIN GPS: ahora no hay avisos':!gpsVe?'Buscando señal GPS…':`GPS ±${Math.round(lastAcc)} m`)+(rec?`\n${paused?'Pasada en pausa':coche?'En coche: no pinto':tira?'NO se pinta la pasada: GPS poco preciso':'Grabando la pasada'} · ${dur({t:rec.t})}`:'')+(gpsVe&&!mal?neYac():'');
   $('negra').classList.toggle('mal',mal);if(mal&&!neMal)try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}neMal=mal;
   const m=d.getMinutes();$('neCaja').style.transform=`translate(${m%5*8-16}px,${m%7*14-120}px)`} // se mueve para no marcar la pantalla
 function neEntra(){if(!gpsOn&&!gpsStart())return;closeSheets();vivoOff();negra=true;neMal=false;document.body.classList.add('ne');$('negra').style.display='flex';syncLock();nePinta();clearInterval(neT);neT=setInterval(nePinta,5000);
@@ -3241,7 +3256,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
 tCarga();window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);

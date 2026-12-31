@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 59 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 60 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Pasadas en coche</b>: si vas a más de 12 km/h la pasada no pinta, y sigue sola cuando vuelves a ir a pie. Antes el camino hecho en coche salía como barrido.</li>
+<li><b>Pasada en pausa</b>: si te alejas 60 m y sigue en pausa, el móvil vibra y te avisa.</li>
 <li><b>Hallazgo sin guardar</b>: si pulsas atrás o el móvil cierra la app al hacer la foto, no se pierde. Al volver sale la ficha con lo que habías escrito.</li>
 <li><b>Sitio del hallazgo</b>: la ficha dice si usa tu GPS y con cuánto error. Si la posición es mala o vieja, avisa en rojo. <kbd>Poner donde estoy ahora</kbd> la cambia.</li>
 <li><b>GPS recién encendido</b>: ya no usa tu posición de la última vez mientras busca la nueva.</li>
@@ -799,7 +801,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="pasadas">13. Pasadas con el detector y marcado a mano</h2>
 <h3>Pasadas por GPS</h3>
-<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del límite, que viene en 8 m (si llevas un receptor de precisión, bájalo): si el GPS lo pasa más de 20 segundos, la etiqueta de abajo se pone en rojo y el móvil vibra, porque ese trozo no se pinta. Tócala para cambiar el límite. La app mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
+<p><kbd>Pasadas</kbd> → pon el ancho del plato → <kbd>Empezar pasada</kbd>. La app pinta en verde la franja que cubre el plato; lo que queda sin pintar es lo que te falta. <kbd>Pausa</kbd> y <kbd>Terminar</kbd>. Descarta los puntos con más error del límite, que viene en 8 m (si llevas un receptor de precisión, bájalo): si el GPS lo pasa más de 20 segundos, la etiqueta de abajo se pone en rojo y el móvil vibra, porque ese trozo no se pinta. Tócala para cambiar el límite. A más de 12 km/h entiende que vas en coche y no pinta; a pie sigue sola en unos segundos. Si te alejas 60 m con la pasada en pausa, te avisa. La app mantiene la pantalla encendida mientras grabas. Cada sesión se guarda con su superficie cubierta y se puede ver, ocultar, borrar o exportar a GPX.</p>
 <h3 id="negra">Pantalla negra</h3>
 <p><kbd>Menú</kbd> → <kbd>Pantalla negra</kbd>, o desde <kbd>Pasadas</kbd>. La pantalla se queda en negro con la hora, la precisión del GPS, lo que llevas de pasada y los metros al yacimiento más cercano de tu archivo. Úsala en vez de bloquear el móvil: bloqueado, el GPS se para y no hay avisos.</p>
 <ul><li>Si entras en una zona protegida sale el aviso rojo y el móvil vibra, igual que con el mapa.</li>
