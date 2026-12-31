@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 67 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 68 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>31 de diciembre</h3>
 <ul>
+<li><b>Enséñame la app</b>: la app se explica sola, botón por botón, la primera vez que la abres. Se repite en <kbd>Menú</kbd>. <a href="#ensename">Cómo va</a>.</li>
+<li><b>Quitar y poner cosas del mapa</b>: en <kbd>Capas</kbd> hay un interruptor para cada cosa, con palabras normales, y uno para quitarlo todo. <a href="#quitar">Ver</a>.</li>
+<li><b>Arreglado</b>: la banda verde alrededor de los yacimientos volvía sola al abrir la app si habías tocado los botones de arriba. Ahora viene quitada, y lo que quites se queda quitado.</li>
+<li><b>Menú más corto</b>: lo que se usa menos está plegado en <b>Más formas de buscar</b> y <b>Más herramientas</b>. No falta nada.</li>
 <li><b>Pendientes sin cobertura</b>: la lista de pendientes tiene un botón para guardar sus mapas y dice si falta alguno.</li>
 <li><b>Bancales pendientes de ir</b>: lista nueva en <kbd>Menú</kbd>, arriba del todo. Para verlos en el mapa, copiar coordenadas e ir con Google Maps. <a href="#pendientes">Cómo se usa</a>.</li>
 <li><b>Con mala cobertura</b>: la ficha de un bancal ya no se queda en «Calculando el veredicto…» para siempre. Contesta en menos de medio minuto y dice qué datos faltan. Cuando vuelva la cobertura, toca el bancal otra vez.</li>
@@ -183,6 +187,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ol>
 <figure><img src="img/p0_aviso_kml.jpg" loading="lazy"><figcaption>Aviso para cargar los yacimientos. La ✕ lo oculta por ahora.</figcaption></figure>
 
+<h3 id="ensename">Enséñame la app</h3>
+<p>La primera vez que la abres, la app te ofrece un recorrido de 30 pasos cortos. Ilumina cada botón y te dice para qué sirve. Puedes ir hacia atrás, elegir un tema en <kbd>Índice</kbd> o salir cuando quieras: luego sigue por donde lo dejaste. En los interruptores del mapa puedes probar allí mismo. Se abre siempre en <kbd>Menú</kbd> → <b>Enséñame la app</b>.</p>
+<figure><img src="img/v81_guia.jpg" loading="lazy"><figcaption>Un paso del recorrido.</figcaption></figure>
+
 <h2 id="pantalla">2. La pantalla y los botones</h2>
 <p>Arriba eliges <b>qué quieres hacer</b>. Abajo está <b>lo tuyo</b>. A la derecha, dos botones redondos: <kbd>Capas</kbd> y tu ubicación. Todo lo demás está en <kbd>Menú</kbd>.</p>
 <p>Cuando abres algo desde el Menú, la flecha <kbd>‹</kbd> vuelve atrás y <kbd>Cerrar</kbd> te deja en el mapa. El botón atrás del móvil hace lo mismo que la flecha.</p>
@@ -313,7 +321,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#7cc4ff 0 6px,transparent 6px 11px);height:3px"></span></td><td><b>Cauces pequeños y vaguadas</b> (CARM). Capa apagada de serie. A rayas = vaguada.</td></tr>
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
-<tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
+<tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Banda verde</b>, quitada de serie: solo marca dónde acaba la zona de seguridad. No dice nada bueno del sitio.</td></tr>
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#f08a24 0 7px,transparent 7px 12px);height:3px"></span></td><td><b>Naranja discontinuo fino</b> alrededor de un yacimiento: tu referencia de 500 m. Solo informa, no bloquea ni avisa.</td></tr>
 <tr><td><span class="sw" style="background:#3ddc5a;opacity:.35"></span></td><td><b>Verde translúcido ancho</b>: tus pasadas con el detector y lo que has marcado a mano como revisado.</td></tr>
 <tr><td><span class="sw" style="background:linear-gradient(90deg,#ffe13c,#f06e14,#cd1919)"></span></td><td><b>Mapa de calor</b>: de amarillo (algo mejor que la media) a rojo (de los mejores). Lo que no se pinta está en la mitad mala o no es cultivo.</td></tr>
@@ -358,11 +366,25 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Ramblas:</b> la red oficial del IGN. Comparada con el inventario de cauces de la CARM, lo que faltaba son sobre todo cauces calculados con el relieve. En la foto aérea, casi ninguno de los 23 mirados se veía como una rambla de verdad. Por eso van en una capa aparte: Capas → Caminos y agua → <b>Cauces pequeños y vaguadas</b>. Se pinta al acercarse y solo cubre los nueve municipios.</li>
 </ul>
 
-<figure><img src="img/v_zonas.jpg" loading="lazy"><figcaption>Yacimientos de ejemplo: recinto y punto amarillos con su zona de bloqueo, franja verde, referencia naranja de 500 m y una calzada romana.</figcaption></figure>
+<figure><img src="img/v_zonas.jpg" loading="lazy"><figcaption>Yacimientos de ejemplo: recinto y punto amarillos con su zona de bloqueo, banda verde, referencia naranja de 500 m y una calzada romana.</figcaption></figure>
 
 <figure><img src="img/zzo_leyenda.jpg" loading="lazy"><figcaption>La leyenda dentro de la app: botón Leyenda, en el Menú y en Capas.</figcaption></figure>
 <h2 id="capas">4. Todas las capas</h2>
-<p>Pulsa el botón redondo <kbd>Capas</kbd>. Arriba salen las <b>puestas ahora</b>. Debajo están todas en seis grupos: elegir bancal, evitar, caminos y agua, sitios antiguos y playas, mapas antiguos y relieve encima, y nombres y límites. Toca un grupo para abrirlo; el número dice cuántas tiene encendidas. Cada capa se enciende con su casilla y la barra regula su transparencia.</p>
+<h3 id="quitar">Quitar y poner lo que se ve en el mapa</h3>
+<p>Pulsa el botón redondo <kbd>Capas</kbd>. Cada cosa tiene un interruptor: verde es puesto, gris es quitado.</p>
+<figure><img src="img/v81_capas.jpg" loading="lazy"><figcaption>Un interruptor para cada cosa.</figcaption></figure>
+<ul>
+<li><b>Sombreado alrededor</b>: el círculo morado, azul o rojo de cada yacimiento. Es la zona de seguridad.</li>
+<li><b>Banda verde</b>: el borde por fuera de ese sombreado. Viene quitada.</li>
+<li><b>Raya naranja de 500 m</b>: tu referencia de distancia. Solo sale si va en tu archivo.</li>
+<li><b>Mis yacimientos</b>: los puntos y manchas de tu archivo.</li>
+<li><b>Zonas protegidas oficiales</b>: lo que publican la Región y el Ayuntamiento. Conviene dejarlo puesto.</li>
+<li><kbd>Quitar todo</kbd> deja solo la foto. El mismo botón vuelve a poner lo que tenías. <kbd>Como venía</kbd> lo deja como el primer día.</li>
+</ul>
+<p>Quitar un dibujo no quita los avisos. La app te avisa igual al acercarte a un yacimiento, y el veredicto sigue mirándolos.</p>
+<p>Los botones de arriba (Buscar, Caminos, Relleno, Comparar y Campo) enseñan solo lo suyo. Al volver a tocarlos, queda lo que tenías puesto.</p>
+<h3>Todas las capas, por grupos</h3>
+<p>Más abajo, en la misma pantalla, salen las <b>puestas ahora</b>. Debajo están todas en seis grupos: elegir bancal, evitar, caminos y agua, sitios antiguos y playas, mapas antiguos y relieve encima, y nombres y límites. Toca un grupo para abrirlo; el número dice cuántas tiene encendidas. Cada capa se enciende con su casilla y la barra regula su transparencia.</p>
 <figure><img src="img/zzs_grupos.jpg" loading="lazy"><figcaption>Los grupos de Capas.</figcaption></figure>
 
 <figure><img src="img/b_capas.jpg" loading="lazy"><figcaption>Capas: arriba, las que tienes puestas; toca una y se quita.</figcaption></figure>
@@ -400,7 +422,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Espacios naturales protegidos</b>, <b>Red Natura 2000 (LIC/ZEC y ZEPA)</b> y <b>Montes públicos</b> (CARM): ahí hace falta un permiso específico o está prohibido detectar.</li>
 <li><b>Zona de seguridad alrededor de yacimientos</b>: quita o pone el dibujo de la zona roja. Los avisos al acercarte siguen funcionando aunque la quites.</li>
 <li><b>Protección arqueológica (planeamiento CARM)</b>: zonas protegidas oficiales del planeamiento urbanístico. Encendida por defecto.</li>
-<li><b>Nombres de poblaciones</b>, <b>Calzadas romanas</b> y <b>Franja de interés junto a yacimientos</b>.</li>
+<li><b>Nombres de poblaciones</b>, <b>Calzadas romanas</b> y <b>Banda verde por fuera de la zona de seguridad</b>.</li>
 </ul>
 
 <figure><img src="img/zzo_capas2.jpg" loading="lazy"><figcaption>Cada capa con su casilla, su transparencia y sus colores debajo.</figcaption></figure>
@@ -964,8 +986,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/t_capapropia.jpg" loading="lazy"><figcaption>Formulario de capa propia.</figcaption></figure>
 
 <h2 id="menu">21. Resto del menú</h2>
-<figure><img src="img/zzo_menu.jpg" loading="lazy"><figcaption>El menú, por temas.</figcaption></figure>
+<figure><img src="img/v81_menu.jpg" loading="lazy"><figcaption>El menú: lo de cada día a la vista y el resto plegado.</figcaption></figure>
 <ul>
+<li><b>Más formas de buscar</b>: mejores zonas, recién labrados, filtro a mi medida, comparar bancales e ir a un lugar.</li>
+<li><b>Más herramientas</b>: cerámica, historia del sitio, medir, monedas, modo sol y satélite de estos días.</li>
 <li><b>Cargar mis yacimientos</b>: atajo al cargador del apartado 5.</li>
 <li><b>Leyenda</b> y <b>Guía completa</b>.</li>
 <li><b>Mis bancales</b> (ver su apartado).</li>

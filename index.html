@@ -97,6 +97,11 @@ body.sun{--bg:#ffffff;--panel:#ffffff;--ink:#000000;--mute:#222222;--line:#00000
 body.sun .sheet,body.sun #coord,body.sun button,body.sun select,body.sun input,body.sun textarea{background:#fff;color:#000;border:2px solid #000;font-weight:600}
 body.sun button.acc,body.sun #modes button[aria-pressed=true]{background:#b45a00;color:#fff}body.sun .small{color:#111}
 body.sun .leaflet-popup-content-wrapper,body.sun .leaflet-popup-tip{background:#fff;color:#000}body.sun #toast{background:#fff;color:#000;border:2px solid #000}
+#tour{position:absolute;inset:0;z-index:1400;display:none;pointer-events:none}#tour .tv,#tour .tn,#tour .tc{pointer-events:auto}#tour.on{display:block}#tour .tv,#tour .tn{position:absolute;inset:0}#tour .tv{background:#000b}#tour.libre .tn{display:none}#tour .tm{position:absolute;border:3px solid var(--acc);border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #0008;transition:all .2s}
+#tour .tc{position:absolute;left:10px;right:10px;max-width:520px;margin:auto;max-height:62%;overflow:auto;background:var(--panel);border:1px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 6px 30px #000c}#tour .tc h2{margin:2px 0 6px;font-size:20px;line-height:1.2}#tour .tc p{margin:0 0 8px}#tour .tc .pr{background:#7fb06933;border-left:4px solid var(--ok);padding:7px 10px;border-radius:0 8px 8px 0}
+#tour .tk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}#tour .tk span{flex:1}#tour .tk button{min-height:40px;padding:0 12px;font-size:14px}#tour .tb0{height:4px;border-radius:2px;background:var(--line);margin:8px 0 10px}#tour .tb0 b{display:block;height:100%;border-radius:2px;background:var(--acc)}#tour .tp{display:flex;gap:8px;margin-top:10px}#tour .tp button{flex:1;min-height:50px}#tour .tp .acc{flex:2}#tour .ti{display:grid;gap:8px}#tour .ti button{text-align:left;min-height:50px}
+body.tour #alert{z-index:1500}body.tour #toast{visibility:hidden}@media(max-height:480px){#tour .tc{max-height:calc(100% - 16px);width:46%;padding:8px 12px}#tour .tc.iz{right:auto}#tour .tc.de{left:auto}}body.sun #tour .tc{border:3px solid #000}
+@media(prefers-reduced-motion:reduce){#tour .tm{transition:none}}
 #sLegend table{border-collapse:collapse;width:100%;font-size:14px}#sLegend td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.sw{display:inline-block;width:34px;height:12px;border-radius:3px;vertical-align:middle}
 #bancbar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}#bancbar button{min-height:44px;padding:0 12px}#prebar{position:absolute;z-index:1150;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 90px);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:8px;box-shadow:0 2px 10px #000a}#prebar button{min-height:44px;padding:0 12px;flex:1 1 auto}#pbTxt{flex:1 1 70%;font-size:14px}#prebar #pbNo{flex:0 0 44px;padding:0}#bbHint{flex-basis:100%;font-size:13px;color:var(--mute)}
 #sGuideFull{max-height:94%;height:94%;padding:0}#sGuideFull .cab{margin:0;top:0}#sGuideFull iframe{width:100%;height:calc(100% - 70px);border:0;display:block}
@@ -128,6 +133,11 @@ table.donde{border-collapse:collapse;width:100%;font-size:15px}.donde td{border-
 .sheet a{color:inherit;text-decoration:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .row>*{flex:1 1 140px}
+.vis{display:grid;grid-template-columns:30px 1fr 54px;gap:12px;align-items:center;width:100%;text-align:left;min-height:60px;padding:8px 2px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-weight:600;line-height:1.25}.vis small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.vis i{width:30px;height:22px;border-radius:6px;display:block}.vis u{width:54px;height:32px;border-radius:16px;background:#16130f;border:2px solid #8a7f6d;position:relative;display:block;transition:background .15s}.vis u:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#b9ad99;transition:transform .15s}
+.vis[aria-checked=true] u{background:var(--ok);border-color:var(--ok)}.vis[aria-checked=true] u:after{transform:translateX(22px);background:#fff}.visG{margin:14px 0 2px;font-size:15px;font-weight:700;color:var(--acc)}body.sun .vis u{background:#fff;border-color:#000}body.sun .vis[aria-checked=true] u{background:#1c6b1c;border-color:#1c6b1c}body.sun .visG{color:#7a4200}
+details.gm{border:1px solid var(--line);border-radius:10px;margin:8px 0 0;padding:0 10px}details.gm[open]{padding-bottom:10px}details.gm>summary{display:flex;align-items:center;min-height:54px;font-weight:600;cursor:pointer;list-style:none}details.gm>summary::-webkit-details-marker{display:none}details.gm>summary:after{content:"▾";margin-left:auto;color:var(--mute);font-size:20px}details.gm[open]>summary:after{content:"▴"}details.gm>summary small{font-weight:400;color:var(--mute);font-size:13px;display:block}
+.tiles:not(.uno)>.tile:last-child:nth-child(odd){grid-column:1/-1}
 label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
 label.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--acc)}
 .lay{display:grid;grid-template-columns:auto 1fr 90px;gap:10px;align-items:center;min-height:52px;padding:4px 0;border-top:1px solid var(--line)}.lay label{padding:8px 0}
@@ -174,11 +184,12 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div id="pruEst"><span></span><button>Abrir</button></div>
   <div id="protB" role="status"><span>Faltan zonas protegidas por cargar. Que no se vean no quiere decir que no las haya.</span><button id="bProt">Reintentar</button></div>
 </div>
-<button id="bLayers" class="ic red2" style="--i:var(--i-capas)">Capas</button>
+<button id="bLayers" class="ic red2" style="--i:var(--i-capas)" aria-label="Capas: quitar y poner cosas del mapa">Capas</button>
 <div id="tm" role="group" aria-label="Máquina del tiempo"><div class="f"><button id="tmA" aria-label="Año anterior">◀</button><div id="tmY"></div><button id="tmS" aria-label="Año siguiente">▶</button><button id="tmX" aria-label="Cerrar">✕</button></div><input id="tmR" type="range" min="0" step="0.01" aria-label="Año"></div>
 <div id="vivo" aria-label="Veredicto por donde pasas"></div>
 <div id="opbox"><label class="small" for="op">Transparencia de la capa antigua</label><input id="op" type="range" min="0" max="100" value="60"></div>
 <div id="alert" role="alert"></div>
+<div id="tour" role="dialog" aria-label="Guía paso a paso"><div class="tv"></div><div class="tn"></div><div class="tm"></div><div class="tc"></div></div>
 <div id="toast" role="status"></div>
 <div id="paintbar" role="toolbar" aria-label="Marcar a mano"><button data-tool="b">Pincel</button><button data-tool="p">Polígono</button><button data-tool="e">Goma</button><button data-tool="m">Mover</button><label class="small" for="pW">Ancho (m)</label><input id="pW" type="number" min="0.5" max="30" step="0.5" value="4"><button id="pClose" style="display:none">Cerrar</button><button id="pUndo">Deshacer</button><button class="acc" id="pDone">Listo</button><span id="pHint"></span></div>
 <div id="trk" role="button"></div>
@@ -202,11 +213,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 
 <!-- CAPAS -->
 <section class="sheet" id="sLayers" aria-label="Capas">
-  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Capas</h2><button class="x" data-close>Cerrar</button></div>
-  <h3>Puestas ahora <span class="small">(toca una para quitarla)</span></h3>
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Qué se ve en el mapa</h2><button class="x" data-close>Cerrar</button></div>
+  <p class="small">Toca para quitar o poner cada cosa. Se queda como lo dejes.</p>
+  <div class="row" id="visB"><button id="visNo">Quitar todo</button><button id="visSer">Como venía</button></div>
+  <div id="visL"></div>
+  <h3>Todas las capas</h3>
+  <p class="small">Puestas ahora. Toca una para quitarla:</p>
   <div id="ovOn" class="chips"></div>
-  <h3>Poner más</h3>
-  <div id="ovList"></div>
+  <div id="ovList" style="margin-top:10px"></div>
   <h3>Mapa de fondo</h3>
   <div class="row"><label class="small" for="selA2">Foto de hoy</label><select id="selA2" style="flex:3 1 200px"></select></div>
   <div class="row"><label class="small" for="selB2">Mapa antiguo, para comparar</label><select id="selB2" style="flex:3 1 200px"></select></div>
@@ -265,13 +279,16 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <section class="sheet" id="sMenu" aria-label="Menú">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Menú</h2><button class="x" data-close>Cerrar</button></div>
   <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
+  <div class="tiles uno" style="margin-top:8px"><button class="tile" id="bTour" data-d="Te lo explico punto por punto, sobre la propia app">Enséñame la app</button></div>
   <h3>Preparar la salida</h3>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sPend" data-d="Tu lista: verlos en el mapa, copiar coordenadas e ir con Google Maps">Bancales pendientes de ir</button></div>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile acc" data-abre="sTodo" data-d="Relleno, basura, caminos de 1956, ramblas, árboles y arado, en una sola lista">Los mejores con todo junto</button></div>
   <div class="tiles uno" style="margin-bottom:8px"><button class="tile" data-abre="sListo" data-d="Yacimientos, mapas guardados, GPS, copia y espacio, de un vistazo">¿Lo tengo todo listo?</button></div>
-  <div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
+  <details class="gm" id="gmBus"><summary><span>Más formas de buscar<small>Zonas, recién labrados, filtro, comparar, ir a un lugar</small></span></summary><div class="tiles"><button class="tile" data-abre="sMejores" data-d="Las más cercanas a ti">Mejores zonas</button><button class="tile" data-abre="sLab" data-d="Entre todos los buenos de la zona">Recién labrados cerca</button><button class="tile" id="bFil" data-d="Solo lo que cumple lo que marques">Filtro a mi medida</button><button class="tile" id="bVs" data-d="2 o 3 sitios, uno al lado de otro">Comparar bancales</button><button class="tile" data-abre="sLugar" data-d="Por nombre o coordenadas">Ir a un lugar</button></div></details>
+  <div class="tiles" style="margin-top:8px"><button class="tile" data-abre="sYac" data-d="Cargar el archivo KML y avisos">Mis yacimientos</button><button class="tile" data-abre="sSect" data-d="Guardar una zona en el móvil">Mapas sin cobertura</button></div>
   <h3>En el campo</h3>
-  <div class="tiles"><button class="tile" data-negra data-d="Móvil en el bolsillo: siguen el GPS y los avisos">Pantalla negra</button><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" data-abre="sBal" data-d="Tus bancales buenos y malos, y qué decía la app">Cómo me ha ido</button><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div>
+  <div class="tiles"><button class="tile" data-negra data-d="Móvil en el bolsillo: siguen el GPS y los avisos">Pantalla negra</button><button class="tile" id="bSuelo" data-d="¿Sigo, pruebo o me voy?">Mirar el suelo</button><button class="tile" data-abre="sBal" data-d="Tus bancales buenos y malos, y qué decía la app">Cómo me ha ido</button></div>
+  <details class="gm" id="gmHer"><summary><span>Más herramientas<small>Cerámica, historia, medir, monedas, modo sol, satélite</small></span></summary><div class="tiles"><button class="tile" id="bCer" data-d="Con fotos: de hace 100 años o antigua">Guía de cerámica</button><button class="tile" id="bHist" data-d="Qué había aquí y qué significa el nombre">Historia del sitio</button><button class="tile" id="bMeasure" data-d="Distancias y superficies">Medir</button><button class="tile" id="bCoin" data-d="Por diámetro y peso">¿Qué moneda es?</button><button class="tile" id="bSun" data-d="Para leer a pleno sol">Modo sol</button><a id="aSat" target="_blank" rel="noopener"><button class="tile" data-d="Qué campos están arados (abre otra web)">Satélite de estos días</button></a></div></details>
   <h3>Ayuda y ley</h3>
   <div class="tiles"><button class="tile" id="bLegend" data-d="Qué es cada color y cada línea">Leyenda</button><button class="tile" id="bGuideFull" data-d="Todo explicado, con fotos">Guía completa</button><button class="tile" id="bGpsAyuda" data-d="Permisos, paso a paso">El GPS no se mueve</button><button class="tile" id="bGuide" data-d="Cómo verlo a ojo">¿Tiene relleno?</button><button class="tile" id="bLegal" data-d="Qué se puede y qué no">Ley y permisos</button><button class="tile" data-abre="sNov" data-d="Qué ha cambiado de sitio">¿Dónde está cada cosa?</button></div>
   <h3>Ajustes</h3>
@@ -508,6 +525,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov81" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Enséñame la app</b></td><td>En <b>Menú</b>, arriba: la app se explica sola, botón por botón</td></tr>
+  <tr><td><b>Quitar y poner cosas del mapa</b></td><td>Botón <b>Capas</b>: un interruptor para cada cosa y otro para quitarlo todo. La banda verde ya no vuelve sola</td></tr>
+  <tr><td><b>Menú más corto</b></td><td>Lo que se usa menos está plegado: toca el título</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov80" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -854,7 +880,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <tr><td><span class="sw" style="background:repeating-linear-gradient(90deg,#7cc4ff 0 6px,transparent 6px 11px);height:3px"></span></td><td><b>Cauces pequeños y vaguadas</b> (CARM), apagada de serie. Por dónde correría el agua según el relieve; muchos no se ven en el campo. A rayas = vaguada.</td></tr>
 <tr><td><span class="sw" style="background:#fff;height:12px"></span></td><td><b>Nombres de poblaciones</b> en blanco.</td></tr>
 <tr><td><span class="sw" style="background:#f2c230"></span></td><td><b>Yacimiento</b>: punto o recinto con el color de su categoría (rojo = BIC, amarillo = Catalogado, morado = Inventariado/otros). El círculo o la banda translúcida del mismo color alrededor es la <b>zona roja de bloqueo</b> (200 m desde el borde, ajustable).</td></tr>
-<tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Franja verde</b>: de 200 a 300 m del yacimiento. Fuera de la zona roja, cerca de actividad antigua.</td></tr>
+<tr><td><span class="sw" style="background:#3ddc5a;opacity:.6"></span></td><td><b>Banda verde</b>, apagada de serie: solo marca dónde acaba la zona de seguridad. No dice nada bueno del sitio.</td></tr>
 <tr><td><span class="sw" style="background:#cd00be"></span></td><td><b>Línea morada fuerte</b>: “camino muerto”, de las Minutas (hacia 1900-1920) y sin camino ni carretera en el mapa de hoy. Mucho paso antiguo y ningún coche.</td></tr>
 <tr><td><span class="sw" style="background:#9678af"></span></td><td><b>Línea morada clara</b>: camino de las Minutas que sigue existiendo hoy.</td></tr>
 <tr><td><span class="sw" style="background:#00e5ff;height:5px"></span></td><td><b>Línea azul claro</b>: camino principal de 1956 que ya no existe.</td></tr>
@@ -1184,7 +1210,7 @@ let sinSitio=0;const save=(k,v)=>{try{localStorage.setItem('bdm.'+k,JSON.stringi
 let st=Object.assign({before:'carm56',after:'pnoa',mode:'cortina',ratio:.5,op:60,view:[37.6257,-0.9966,14],ov:{},ovop:{},buf:200,off:{}},load('st',{}));
 if(!(Array.isArray(st.view)&&enT(st.view[0],st.view[1])&&st.view[2]>=0))st.view=[37.6257,-0.9966,14];st.offp=st.offp||{};
 if(!st.buf200){st.buf=200;st.buf200=1}
-if(st.ov.roman===undefined)st.ov.roman=true;if(st.ov.ring===undefined)st.ov.ring=true;if(st.ov.towns===undefined)st.ov.towns=true; // desfases por zona: {'url|capa':[{lat,lon,e,n}]}
+if(st.ov.roman===undefined)st.ov.roman=true;if(!st.r81){st.r81=1;st.ov.ring=false;if(st.fasePrev&&st.fasePrev.ov)st.fasePrev.ov.ring=false}if(st.ov.ring===undefined)st.ov.ring=false;if(st.ov.towns===undefined)st.ov.towns=true; // desfases por zona: {'url|capa':[{lat,lon,e,n}]}
 const ZONE_R=1500; // un ajuste a menos de 1,5 km se edita; más lejos crea zona nueva
 let custom=sanos('custom',o=>o.u&&o.id);
 let sites=[];   // [{n, k:'pt'|'ln'|'pg', c:[[lat,lon],...], b:[s,w,n,e]}] = suma de los archivos activos (IndexedDB 'bdm-yac')
@@ -1327,6 +1353,25 @@ function capasOn(){const on=[];$('ovList').querySelectorAll('details.g').forEach
   $('ovOn').innerHTML=on.length?on.map(c=>`<button data-off="${esc(c.id)}">${esc(c.parentNode.querySelector('label').textContent.trim().replace(/^●+\s*/,'').replace(/^(.{14,34}?)(?: \(|:|,| alrededor| junto a).*$/,'$1'))} ✕</button>`).join(''):'<span class="small">Ninguna: ves solo la foto.</span>';
   $('ovOn').querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>$(b.dataset.off).click())}
 $('ovList').addEventListener('change',e=>{if(e.target.type==='checkbox')capasOn()});
+/* -- qué se ve en el mapa: un interruptor por cosa, con palabras normales. Usa las mismas casillas de abajo -- */
+const casilla=i=>$('ov_'+i),pulsaC=(ids,v)=>ids.forEach(i=>{const c=casilla(i);if(c&&c.checked!==v)c.click()}),algC=ids=>ids.some(i=>casilla(i)&&casilla(i).checked);
+const cap1=(k,t,d,c,ids)=>({k,t,d,c,on:()=>algC(ids),set:v=>pulsaC(ids,v)});
+const VIS=['Yacimientos y zonas protegidas',
+ {k:'sitV',t:'Mis yacimientos',d:'Los puntos y manchas de tu archivo',c:'linear-gradient(90deg,#e5483b 33%,#4f7df0 33% 66%,#1fa39a 66%)',on:()=>st.sitV!==false,set:v=>{st.sitV=v;persist();renderSites()}},
+ cap1('zone','Sombreado alrededor','Morado, azul o rojo: la zona de seguridad de cada yacimiento','#6d6be099',['zone']),
+ cap1('ring','Banda verde','El borde por fuera de ese sombreado','#3ddc5a99',['ring']),
+ {k:'nod',t:'Raya naranja de 500 m',d:'Tu referencia de distancia',c:'repeating-linear-gradient(90deg,#f08a24 0 7px,transparent 7px 11px) center/100% 4px no-repeat',si:()=>sites.some(x=>x.cat==='nod'),on:()=>catOn('nod'),set:v=>{st.cats.nod=v;persist();renderSites()}},
+ cap1('ofi','Zonas protegidas oficiales','Las manchas y puntos de la Región y del Ayuntamiento','#c0392b88',['yacg','arq','bienes','cmuni']),
+ 'Agua y caminos',cap1('ramblas','Ramblas','Líneas azules','#2f9bff',['ramblas']),cap1('vvpp','Vías pecuarias','Caminos de ganado: líneas naranjas','#ff7f00',['vvpp']),cap1('roman','Calzadas romanas','Líneas rojas a rayas, trazado aproximado','repeating-linear-gradient(90deg,#c0392b 0 8px,transparent 8px 12px) center/100% 5px no-repeat',['roman']),
+ 'Nombres',cap1('towns','Nombres de pueblos y parajes','Letras blancas','#fff',['towns']),cap1('muni','Límites de municipios','','#b9ad99',['muni'])];
+function visPinta(){$('visL').innerHTML=VIS.map((v,i)=>typeof v==='string'?`<div class="visG">${v}</div>`:v.si&&!v.si()?'':`<button class="vis" role="switch" data-vis="${i}" id="vis_${v.k}" aria-checked="${!!v.on()}"><i style="background:${v.c}"></i><span>${v.t}${v.d?`<small>${v.d}</small>`:''}</span><u></u></button>`).join('')+'<p class="small">Quitar el dibujo no quita los avisos: la app te avisa igual al acercarte a un yacimiento.</p>';$('visNo').textContent=st.visAnt?'Volver a ponerlo':'Quitar todo'}
+function visEst(){$('visL').querySelectorAll('[data-vis]').forEach(b=>b.setAttribute('aria-checked',!!VIS[b.dataset.vis].on()));$('visNo').textContent=st.visAnt?'Volver a ponerlo':'Quitar todo'}
+$('visL').addEventListener('click',e=>{const b=e.target.closest('[data-vis]');if(!b)return;const v=VIS[b.dataset.vis],q=!v.on();delete st.visAnt;v.set(q);persist();visEst()});
+$('ovList').addEventListener('change',e=>{if(e.target.type==='checkbox'&&$('sLayers').classList.contains('open'))visEst()});
+$('visNo').onclick=()=>{if(st.visAnt){const a=st.visAnt;delete st.visAnt;Object.assign(st,{ov:a.ov,zone:a.zone,sitV:a.sitV});st.cats.nod=a.nod}
+  else{faseOff();const a={ov:{...st.ov},zone:st.zone,sitV:st.sitV,nod:st.cats.nod};$('ovList').querySelectorAll('.lay input[type=checkbox]').forEach(c=>{st.ov[c.id.slice(3)]=false});delete st.ov.zone;st.zone=false;st.sitV=false;st.cats.nod=false;st.visAnt=a}
+  capasApply();renderSites();riaPinta();visPinta();toast(st.visAnt?'Ahora ves solo la foto. Los avisos siguen':'Vuelve a estar como lo tenías')};
+$('visSer').onclick=()=>{faseOff();delete st.visAnt;st.ov={ring:false,roman:true,towns:true};st.zone=true;st.sitV=true;delete st.cats.nod;capasApply();renderSites();riaPinta();visPinta();toast('Como viene de serie')};
 const ANTROWS=[['casas','Casas de los mapas antiguos (h. 1900-1930)','#e0533a','toca: 1929, 1956 y hoy; aro hueco = en pie en 1988'],['agua','Pozos, aljibes, norias y fuentes antiguos','#2f8fd8',''],['venta','Ventas, posadas y molinos antiguos','#b8730a',''],['eras','Posibles eras de trillar (vuelo 1956)','#e8d33a','compruébalas'],['arb','Árboles grandes aislados de 1956 junto a caminos','#2e9e4f',''],['ermita','Ermitas y santuarios (romerías)','#ffffff',''],['sucio','Vertederos y minas: evitar','#6b4f2a',''],['mil','Zonas militares y baterías: munición','#4b5320','']];
 const docRow=()=>`<div class="lay"><input type="checkbox" id="ov_cmuni"${st.ov.cmuni!==false?' checked':''}><label for="ov_cmuni"><span style="color:#d9467a">●</span> Catálogo municipal de Cartagena: ermitas, aljibes, molinos, chimeneas, torres…</label><span class="small">evitar; sin cobertura también</span></div><div class="lay"><input type="checkbox" id="ov_docs"${st.ov.docs?' checked':''}><label for="ov_docs">Documentos antiguos: molinos, ventas, pozos del concejo, Madoz, mojones de 1499, costa de 1801, vías pecuarias, aeródromos de la guerra, tren militar, balsas y escombreras mineras…</label><span class="small">con fuente y error</span></div><div class="lay"><input type="checkbox" id="ov_riada"${st.ov.riada?' checked':''}><label for="ov_riada"><span style="color:#16a3b8">●</span> Lo que se inundó en septiembre de 2019, alrededor de Torre Pacheco</label><span class="small">puede haber barro encima; solo dentro de la raya</span></div>`;
 const t73Row=()=>[['tierra','Tierra sacada del casco antiguo y escombreras','#a8713a'],['sitio','Sitio de Cartagena de 1873-74: tropa y baterías','#5b7fa8']].map(([k,n,c])=>`<div class="lay"><input type="checkbox" id="ov_t73_${k}" data-t73="${k}"${st.ov['t73_'+k]?' checked':''}><label for="ov_t73_${k}"><span style="color:${c}">●</span> ${n}</label><span class="small">informativa</span></div>`).join('');
@@ -1345,7 +1390,7 @@ function renderOvers(){
   $('ovList').innerHTML=list.map(o=>{const leg=o.id==='tierra3'?`<div class="small" style="margin:0 0 8px 34px">El terreno subió 30 cm o más: <span style="color:#c8141e">■</span> entre 2009 y 2016 &nbsp;<span style="color:#ff9600">■</span> entre 2016 y 2022 &nbsp;<span style="color:#e10082">■</span> en los dos<br>Bajó: <span style="color:#1432c8">■</span> antes &nbsp;<span style="color:#50b4ff">■</span> después &nbsp;<span style="color:#7846dc">■</span> en los dos · Sin color: no se movió o no se mide. Toca y te lo dice.</div>`:o.id==='lidardif'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#ffd21e">■</span><span style="color:#dc1400">■</span> el terreno subió: tierra echada, de 0,5 a 3 m o más &nbsp;<span style="color:#5ab4ff">■</span><span style="color:#0a32c8">■</span> bajó: tierra quitada · Sin color: no se ve cambio, o no se mide (balsas, zonas urbanas, laderas fuertes).</div>`:o.id==='frutales'?`<div class="small" style="margin:0 0 8px 34px">Los mismos árboles desde: <span style="color:#006837">■</span> 1956 &nbsp;<span style="color:#31b654">■</span> 1981 &nbsp;<span style="color:#b2df6e">■</span> 1997 o 2002<br><span style="color:#4292c6">■</span> hay árboles, pero son otros &nbsp;<span style="color:#9e78c8">■</span> plantado después de 1981 &nbsp;<span style="color:#999999">■</span> hoy sin árboles · toca una parcela para ver los datos</div>`:o.id==='cam56'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#00e5ff">■</span> el camino ya no existe &nbsp;<span style="color:#ffd600">■</span> sigue, pero de tierra (más apagado: con casas o asfalto cerca)<br><span style="color:#14be46">■</span> bancal pegado al camino, sin casas ni asfalto al lado: cuanto más oscuro, mejor · toca uno para ver los datos</div>`:o.id==='arado'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#783c1e">■</span> se labra casi todos los años &nbsp;<span style="color:#d7a05a">■</span> a veces &nbsp;<span style="color:#78966a">■</span> sin labrar / abandonado</div>`:o.id==='yacg'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e5483b">■</span> A: núcleo, máxima protección &nbsp;<span style="color:#7f8cf5">■</span> B: hay restos &nbsp;<span style="color:#8fdc84">■</span> C: entorno · No detectar en ninguno. Toca una zona para abrir su ficha oficial.</div>`:o.id==='catal'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#35d52b">●</span> BIC &nbsp;<span style="color:#4a5cf0">●</span> catalogado &nbsp;<span style="color:#ff8a1f">●</span> inventariado</div>`:['enp','rn2000','montes'].includes(o.id)?`<div class="small" style="margin:0 0 8px 34px">Hace falta permiso específico o está prohibido detectar.</div>`:o.id==='relleno'?`<div class="small" style="margin:0 0 8px 34px"><span style="color:#e0c23a">■</span> algo raro &nbsp;<span style="color:#f08a24">■</span> bastante &nbsp;<span style="color:#e5483b">■</span> mucho · Solo es una sospecha: campo muy liso o con escalón. Falla a menudo</div>`:'';
     const on=st.ov[o.id]??!!o.on, op=st.ovop[o.id]??o.op??70;
     return `<div class="lay"><input type="checkbox" id="ov_${esc(o.id)}" data-id="${esc(o.id)}"${on?' checked':''}><label for="ov_${esc(o.id)}">${esc(o.n)}</label><input type="range" min="10" max="100" value="${op}" data-op="${esc(o.id)}" aria-label="Opacidad ${esc(o.n)}"></div>${leg}`;
-  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+muniRow+townRow+romanRow+vaguRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Franja de interés junto a yacimientos (verde, de la zona roja a +100 m)</label><span class="small">Solo con tus datos</span></div>`;
+  }).join('')+`<div class="lay"><input type="checkbox" id="ov_s2"${st.ov.s2?' checked':''}><label for="ov_s2">Estado del campo ahora (satélite Sentinel-2)</label><span class="small">cada 5 días</span></div><div class="small" id="s2Leg" style="display:${st.ov.s2?'block':'none'};margin:0 0 8px 34px;line-height:1.8"><span style="color:#ff6e00">■</span> Recién labrado &nbsp;<span style="color:#8c5028">■</span> Suelo desnudo / arado &nbsp;<span style="color:#dcbe5a">■</span> Barbecho, rastrojo &nbsp;<span style="color:#3caa3c">■</span> Cultivo verde<br><span id="s2Info"></span></div>`+zoneRow+muniRow+townRow+romanRow+vaguRow+antRows()+`<div class="lay"><input type="checkbox" id="ov_ring"${st.ov.ring?' checked':''}><label for="ov_ring">Banda verde por fuera de la zona de seguridad (100 m)</label><span class="small">Solo con tus datos</span></div>`;
   $('ov_muni').onchange=e=>{st.ov.muni=e.target.checked;persist();if(typeof drawMuni==='function')drawMuni()};
   $('ov_towns').onchange=e=>{st.ov.towns=e.target.checked;persist();if(typeof drawTowns==='function')drawTowns()};
   $('ov_s2').onchange=e=>{st.ov.s2=e.target.checked;persist();$('s2Leg').style.display=st.ov.s2?'block':'none';if(typeof s2Layer!=='undefined'){st.ov.s2?(s2Layer.addTo(map),s2Legend()):map.removeLayer(s2Layer)}};
@@ -1490,7 +1535,7 @@ function renderSites(){
   siteLayer.clearLayers();
   const buf=st.buf,mpp=40075016*Math.cos(map.getCenter().lat*Math.PI/180)/2**(map.getZoom()+8);
   const big=sites.length>3000,vb=map.getBounds().pad(.3),S0=vb.getSouth(),W0=vb.getWest(),N0=vb.getNorth(),E0=vb.getEast();
-  const show=!big||map.getZoom()>=11;
+  const show=!big||map.getZoom()>=11,verY=st.sitV!==false;
   for(const s of (show?sites:[])){if(!s.b)s.b=sbb(s.c);if(s.b[2]<S0||s.b[0]>N0||s.b[3]<W0||s.b[1]>E0)continue;
     const k=s.cat||'otro',col=CATS[k].c;if(!catOn(k))continue;
     const pop=`<b>${esc(s.n||'Yacimiento')}</b><br><span class="small">${esc(CATS[k].n)}${k==='nod'?' · solo referencia':' · no detectar'}</span>${s.foto?`<img src="${s.foto}" alt="Foto" style="width:100%;border-radius:6px;margin-top:6px">`:''}${s.d?`<div class="small" style="margin-top:6px;max-height:220px;overflow:auto;white-space:pre-line">${esc(s.d).replace(/^([^:\n]{1,30}):/gm,'<b>$1:</b>')}</div>`:''}`;
@@ -1500,13 +1545,14 @@ function renderSites(){
       continue;
     }
     if(k==='nod'&&s.k==='pg'){L.polygon(s.c,{renderer:rend,color:col,weight:1.5,dashArray:'6 5',fill:false,interactive:false}).bindPopup(pop).addTo(siteLayer);continue}
+    if(!verY&&st.zone===false)continue;
     if(s.k==='pt'){
       if(buf&&st.zone!==false)L.circle(s.c[0],{renderer:rend,radius:buf,color:col,weight:1,fillOpacity:.15,interactive:false}).addTo(siteLayer);
-      L.circleMarker(s.c[0],{renderer:rend,radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindPopup(pop).addTo(siteLayer);
+      if(verY)L.circleMarker(s.c[0],{renderer:rend,radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindPopup(pop).addTo(siteLayer);
     }else if(s.k==='pg'){
       if(buf&&st.zone!==false)L.polygon(s.c,{renderer:rend,color:col,weight:Math.min(3000,Math.max(3,2*buf/mpp)),opacity:.25,fill:false,interactive:false}).addTo(siteLayer);
-      L.polygon(s.c,{renderer:rend,color:col,weight:2,fillOpacity:.3}).bindPopup(pop).addTo(siteLayer);
-    }else L.polyline(s.c,{renderer:rend,color:col,weight:4}).bindPopup(pop).addTo(siteLayer);
+      if(verY)L.polygon(s.c,{renderer:rend,color:col,weight:2,fillOpacity:.3}).bindPopup(pop).addTo(siteLayer);
+    }else if(verY)L.polyline(s.c,{renderer:rend,color:col,weight:4}).bindPopup(pop).addTo(siteLayer);
   }
   const cnt={};sites.forEach(x=>{const k=x.cat||'otro';cnt[k]=(cnt[k]||0)+1});
   $('catList').innerHTML=Object.keys(CATS).filter(k=>cnt[k]).map(k=>`<label class="ck"><input type="checkbox" data-cat="${k}"${catOn(k)?' checked':''}><span style="color:${CATS[k].c};font-weight:600">●</span> ${esc(CATS[k].n)} <span class="small">(${cnt[k]})</span></label>`).join('');
@@ -1885,7 +1931,7 @@ const ALABRIR={sDesf:()=>showOff(),sSect:()=>renderSectors(),sLayers:()=>{fondos
   sMark:()=>{const g=gpsOn&&last;$('mkDonde').textContent=g&&follow?'En el sitio donde estás (GPS).':g?'El sitio y el bancal, donde está la cruz. El hallazgo, donde estás tú (GPS).':'Donde está la cruz del centro del mapa.'}};
 function openSheet(id){const de=document.querySelector('.sheet.open'),s=$(id);if(!de||de.id!==id){if(de&&!RAIZ.includes(id)&&(RAIZ.includes(de.id)||(de.id==='sSuelo'&&(id==='sCer'||id==='sPru'))||(de.id==='sTodo'&&id==='sChrono')||(de.id==='sMejores'&&id==='sTodo')||(de.id==='sCer'&&id==='sSuelo'&&de.dataset.back!=='sSuelo')||(['sFind','sCand','sBanc','sRestos'].includes(de.id)&&['sCoin','sChrono','sEsc','sSuelo','sPar','sVs','sHist'].includes(id))))s.dataset.back=de.id;else if(!de||RAIZ.includes(id))delete s.dataset.back}
   closeSheets();s.classList.add('open');if(!RAIZ.includes(id))s.scrollTop=0;if(ALABRIR[id])ALABRIR[id]();let n=1,b=s.dataset.back;while(b&&n<4){n++;b=$(b).dataset.back}atras(n)}
-function volver(){const s=document.querySelector('.sheet.open');if(!s)return;s.dataset.back?openSheet(s.dataset.back):closeSheets()}
+let tourN=-1;function volver(){const s=document.querySelector('.sheet.open');if(!s)return;s.dataset.back?openSheet(s.dataset.back):closeSheets()}
 document.querySelectorAll('[data-vol]').forEach(b=>b.onclick=volver);
 document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>openSheet(b.dataset.abre));
 document.querySelectorAll('[data-pulsa]').forEach(b=>b.onclick=()=>$(b.dataset.pulsa).click());
@@ -1895,15 +1941,15 @@ $('bSit').onclick=()=>openSheet('sSit');
 // botón atrás del móvil: cierra la pantalla abierta (o vuelve a la anterior) en vez de salir de la app
 const nivel=()=>(history.state&&history.state.bdm)||0;
 function atras(n){while(nivel()<n)history.pushState({bdm:nivel()+1},'')}
-window.addEventListener('popstate',()=>{if(negra){atras(1);return}const s=document.querySelector('.sheet.open');if(s){if(s.dataset.back&&nivel()>0)volver();else closeSheets()}else if(nivel()>0)history.back()});
+window.addEventListener('popstate',()=>{if(negra){atras(1);return}if(tourN>=0){atras(1);tourN>0?tourVe(tourN-1):tourFin();return}const s=document.querySelector('.sheet.open');if(s){if(s.dataset.back&&nivel()>0)volver();else closeSheets()}else if(nivel()>0)history.back()});
 // alto real de las barras: avisos y fichas se colocan entre ellas
 const tbH=()=>$('topbox').getBoundingClientRect().bottom+8,bbH=()=>innerHeight-$('bar').getBoundingClientRect().top+8;
 {const f=()=>{const d=document.documentElement.style;d.setProperty('--tb',tbH()+'px');d.setProperty('--bb',bbH()+'px')};const ro=new ResizeObserver(f);ro.observe($('topbox'));ro.observe($('bar'));addEventListener('resize',f);f()}
 const bancPrev=L.layerGroup();function preOff(){bancPrev.clearLayers();$('prebar').style.display='none'}
-function closeSheets(){preOff();document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))}
+function closeSheets(){if(tourN<0&&document.querySelector('#sLegal.open'))setTimeout(()=>typeof tourSola==='function'&&tourSola(),500);preOff();document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'))}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
 $('bLayers').onclick=()=>openSheet('sLayers');
-$('bMenu').onclick=()=>openSheet('sMenu');
+$('bMenu').onclick=()=>openSheet('sMenu');ALABRIR.sLayers=visPinta;
 $('bGuide').onclick=()=>openSheet('sGuide');
 $('bLegal').onclick=()=>openSheet('sLegal');
 let tt;function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{t.style.display='none'},ms||3200)}
@@ -2413,7 +2459,7 @@ $('bTops').onclick=renderTops;
 $('bTopsMap').onclick=async()=>{if(map.hasLayer(topsLayer)){map.removeLayer(topsLayer);$('bTopsMap').textContent='Ponerlas en el mapa';return}
   await loadTops();topsLayer.clearLayers();topsUsable().forEach(t=>L.circleMarker([t.lat,t.lon],{radius:7,color:'#1d1a16',weight:2,fillColor:t.s>=.95?'#e5483b':'#f08a24',fillOpacity:1}).on('click',e=>{L.DomEvent.stop(e);whyHere(e.latlng)}).addTo(topsLayer));
   topsLayer.addTo(map);$('bTopsMap').textContent='Quitarlas del mapa';closeSheets()};
-/* ---- anillo de interés junto a yacimientos (solo con tus datos, en el móvil) ---- */
+/* ---- banda verde por fuera de la zona de seguridad (solo dibujo) ---- */
 const RingLayer=L.Layer.extend({
   onAdd(m){this._c=L.DomUtil.create('canvas','');this._c.style.pointerEvents='none';this._c.style.opacity=.5;m.getPane('overlayPane').appendChild(this._c);m.on('moveend zoomend resize viewreset',this.draw,this);this.draw()},
   onRemove(m){this._c.remove();m.off('moveend zoomend resize viewreset',this.draw,this)},
@@ -2451,7 +2497,7 @@ function capasApply(){persist();setBases();renderOvers();drawMuni();drawTowns();
 function fase(id){const F=FASES[id];map.closePopup();tmOff();if(filAct)filPon(false);
   if(st.fase===id){const q=st.fasePrev;st.fase=st.fasePrev=null;if(q)Object.assign(st,{mode:q.mode,before:q.before,after:q.after,ov:q.ov});capasApply();toast('Vuelves a las capas que tenías');return}
   if(!st.fase||!st.fasePrev)st.fasePrev={mode:st.mode,before:st.before,after:st.after,ov:{...st.ov}};
-  const ov={muni:false};for(const o of allOvers())ov[o.id]=F.on.includes(o.id);
+  const ov={muni:false,ring:false,roman:false,towns:false};for(const o of allOvers())ov[o.id]=F.on.includes(o.id);
   // lo protegido no se quita nunca: catálogo municipal como lo tengas y, si no hay KML cargado, la capa oficial de yacimientos
   ov.cmuni=st.fasePrev.ov.cmuni!==false;if(!hard().length)ov.yacg=true;
   Object.assign(st,{fase:id,cmp:false,mode:F.mode,before:'carm56',after:'pnoa',ov});capasApply();if(F.gps){if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last)}else gpsStart()}if(!CTX[id])toast(F.t)}
@@ -3365,6 +3411,62 @@ const guaBancs=(el,btn)=>guardaCampo(porVer().map(b=>{const c=bCenter(b.pts);ret
 $('bBancGua').onclick=()=>guaBancs($('bancGua'),$('bBancGua'));
 $('peGua').onclick=async()=>{await guaBancs($('peGuaT'),$('peGua'));if(navigator.onLine)peGuaV()};
 
+/* -- guía paso a paso sobre la propia app -- */
+const enS=(id,q,abre)=>()=>{const d=document.querySelector('.sheet.open');if(!d||d.id!==id)openSheet(id);const e=typeof q==='function'?q():$(q);const g=e&&e.closest('details');if(g&&!g.open)g.open=true;if(e)e.scrollIntoView({block:'center'});return e},fue=q=>()=>{closeSheets();map.closePopup();return typeof q==='string'?$(q):q()};
+const fB=k=>fue(()=>document.querySelector(`#fases [data-f=${k}]`)),tl=k=>()=>document.querySelector(`#sMenu [data-abre=${k}]`);
+const TOUR=[
+ ['El mapa','El mapa y la cruz','La cruz del centro es el punto que estás mirando. Muévelo con un dedo y acércalo con dos. Abajo sale la coordenada de la cruz.',fue('cross')],
+ ['El mapa','Toca un bancal','Toca cualquier bancal y sale su ficha: si es Bueno, Dudoso o para Descartar, y por qué. Desde ahí lo añades a pendientes, ves dónde aparcar o lo comparas.<br>Si dejas el dedo pulsado, guardas ese sitio.',fue('cross')],
+ ['El mapa','Dónde estoy','Este botón redondo te lleva a donde estás ahora.',fue('bUbi')],
+ ['Quitar y poner cosas','El botón Capas','Todo lo que ves pintado encima de la foto se quita y se pone aquí: círculos, sombreados, líneas y nombres.',fue('bLayers')],
+ ['Quitar y poner cosas','El sombreado morado','Es la zona de seguridad de cada yacimiento de tu archivo: ahí no se detecta. Cambia de color según el tipo.',enS('sLayers','vis_zone'),'Pruébalo: toca el interruptor para quitarlo y otra vez para ponerlo.'],
+ ['Quitar y poner cosas','La banda verde','Es solo el borde por fuera del sombreado. Ahora viene quitada y no vuelve sola.',enS('sLayers','vis_ring'),'Pruébalo si quieres.'],
+ ['Quitar y poner cosas','Zonas protegidas oficiales','Manchas y puntos de la Región y del Ayuntamiento. Conviene dejarlas puestas para saber dónde no ir.',enS('sLayers','vis_ofi')],
+ ['Quitar y poner cosas','Ramblas y caminos','Las líneas azules son ramblas. Las naranjas, caminos de ganado. Las rojas a rayas, calzadas romanas, con un trazado aproximado.',enS('sLayers','vis_ramblas'),'Cada una tiene su interruptor.'],
+ ['Quitar y poner cosas','Quitar todo de golpe','Deja solo la foto. Si lo tocas otra vez, vuelve lo que tenías. <b>Como venía</b> lo deja como el primer día.',enS('sLayers','visB'),'Los avisos siguen funcionando aunque quites los dibujos.'],
+ ['Quitar y poner cosas','Todas las capas','Más abajo están todas, por grupos. Lo que está puesto sale en esta fila: tócalo para quitarlo.',enS('sLayers','ovOn')],
+ ['Los botones de arriba','Buscar','Pinta en rojo las zonas con mejores pistas. Vuelve a tocar el botón y quedas como estabas. Los cinco de arriba funcionan igual.',fB('buscar')],
+ ['Los botones de arriba','Caminos','Los caminos principales de 1956 que hoy siguen sin asfaltar. En verde, los bancales pegados a ellos.',fB('caminos')],
+ ['Los botones de arriba','Relleno','Dónde ha subido el terreno desde 2009: rojo, naranja y rosa quieren decir tierra echada. Mejor evitarlo.',fB('relleno')],
+ ['Los botones de arriba','Comparar','Parte la pantalla: 1956 a la izquierda y hoy a la derecha. Mueve la barra con el dedo. En <b>Años</b> pasas de una foto a otra.',fB('comparar')],
+ ['Los botones de arriba','Campo','Para cuando estás allí: foto de hoy y el mapa te sigue.',fB('campo')],
+ ['Preparar la salida','El menú','Aquí está todo lo demás. Lo de cada día se ve al abrirlo y el resto está plegado: toca un título para desplegarlo.',fue('bMenu')],
+ ['Preparar la salida','Bancales pendientes de ir','Tu lista. Los ves en el mapa, copias la coordenada, los abres en Google Maps y, al volver, pulsas <b>Ya he ido</b>.',enS('sMenu',tl('sPend'))],
+ ['Preparar la salida','Los mejores con todo junto','Te busca los 25 bancales con mejores pistas a 5 o 10 km de ti. Es una ayuda para elegir. Todavía puede fallar.',enS('sMenu',tl('sTodo'))],
+ ['Preparar la salida','¿Lo tengo todo listo?','Míralo en casa, con wifi, antes de salir. Te dice qué falta: yacimientos, mapas guardados, GPS o copia.',enS('sMenu',tl('sListo'))],
+ ['Preparar la salida','Más formas de buscar','Zonas cercanas, campos recién labrados, un filtro a tu medida, comparar bancales o ir a un pueblo por su nombre.',enS('sMenu',()=>$('gmBus').firstElementChild)],
+ ['En el campo','GPS','Lo enciende y el mapa te sigue. Si te acercas a un yacimiento, sale un aviso rojo y el móvil vibra.',fue('bGps')],
+ ['En el campo','Pasadas','Graba por dónde pasas y lo pinta en verde. Así ves qué trozo del bancal te falta. Pulsa <b>Empezar pasada</b> al llegar y <b>Terminar</b> al acabar.',fue('bTrack')],
+ ['En el campo','Pantalla negra','Para llevar el móvil en el bolsillo sin gastar batería. No lo bloquees: bloqueado, el GPS se para.',enS('sMenu',()=>document.querySelector('#sMenu [data-negra]'))],
+ ['En el campo','Marcar','Para apuntar algo donde estás: el bancal, un hallazgo o cómo está el suelo.',fue('bMark')],
+ ['En el campo','He visto restos aquí','Si aparece algo que parece un yacimiento, para. Este botón marca la zona y te prepara el escrito para Patrimonio.',enS('sMenu','bRestos')],
+ ['Lo tuyo','Mis sitios','Aquí queda todo lo que guardas: candidatos, bancales, hallazgos y suelo.',fue('bSit')],
+ ['Lo tuyo','Cómo me ha ido','Tus bancales buenos y malos. Cuantos más apuntes, mejor se puede ajustar la nota.',enS('sMenu',tl('sBal'))],
+ ['Lo tuyo','Mis yacimientos','Aquí cargas tu archivo. Sin él, la app no puede avisarte de esos sitios.',enS('sMenu',tl('sYac'))],
+ ['Lo tuyo','Copia de seguridad','Todo se guarda solo en este móvil. Haz una copia de vez en cuando por si lo pierdes.',enS('sMenu',tl('sCopia'))],
+ ['Lo tuyo','Si te pierdes','<b>Leyenda</b> dice qué es cada color. <b>Guía completa</b> lo cuenta todo con fotos. Y esta guía la repites en <b>Menú → Enséñame la app</b>.',enS('sMenu','bLegend')]];
+const TOURC=[...new Set(TOUR.map(x=>x[0]))];let tourEl=null,tourT=0,tourM=0;
+const tourGua=()=>{const n=load('tour',0);return n>0&&n<TOUR.length?n:0};
+function tourPon(){const m=$('tour').querySelector('.tm'),v=$('tour').querySelector('.tv'),c=$('tour').querySelector('.tc');if(!tourEl||!tourEl.isConnected){m.style.display='none';v.style.clipPath='';c.style.top='';c.style.bottom='';c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px';return}
+  const b=tourEl.getBoundingClientRect(),g=tourEl.id==='cross'?46:5,x=Math.max(3,b.left-g),y=Math.max(3,b.top-g),X=Math.min(innerWidth-3,b.right+g),Y=Math.min(innerHeight-3,b.bottom+g);
+  Object.assign(m.style,{display:'block',left:x+'px',top:y+'px',width:X-x+'px',height:Y-y+'px'});v.style.clipPath=`path(evenodd,"M0 0H${innerWidth}V${innerHeight}H0ZM${x} ${y}H${X}V${Y}H${x}Z")`;
+  if(innerHeight<481){const de=(x+X)/2<innerWidth/2-9||X-x>innerWidth*.6;c.classList.toggle('de',de);c.classList.toggle('iz',!de);c.style.bottom='auto';c.style.top=Math.max(8,(innerHeight-c.offsetHeight)/2)+'px';return}c.classList.remove('de','iz');
+  const h=c.offsetHeight,ab=innerHeight-Y,ar=y;c.style.bottom='auto';c.style.top=(ab>=h+20?Y+12:ar>=h+20?y-h-12:ab>=ar?Math.max(8,innerHeight-h-10):8)+'px'}
+function tourVe(n){tourN=n;clearTimeout(tourT);clearInterval(tourM);save('tour',n);const [c,t,x,f,q]=TOUR[n],T=$('tour'),d=T.querySelector('.tc');tourEl=f();T.classList.toggle('libre',!!q&&tourEl&&!!tourEl.closest('.sheet'));
+  d.innerHTML=`<div class="tk"><span>${c} · ${n+1} de ${TOUR.length}</span><button data-t="i">Índice</button><button data-t="x">Salir</button></div><div class="tb0"><b style="width:${(n+1)/TOUR.length*100}%"></b></div><h2>${t}</h2><p>${x}</p>${q?`<p class="pr">${q}</p>`:''}<div class="tp">${n?'<button data-t="a">Atrás</button>':''}<button class="acc" data-t="s">${n<TOUR.length-1?'Siguiente':'Terminar'}</button></div>`;d.scrollTop=0;
+  tourPon();let k=0;tourM=setInterval(()=>{tourPon();if(++k>7)clearInterval(tourM)},70)}
+function tourInd(ini){clearInterval(tourM);tourEl=null;const g=tourGua(),d=$('tour').querySelector('.tc');$('tour').classList.remove('libre');
+  d.innerHTML=ini?`<h2>¿Te enseño la app?</h2><p>Te explico cada botón y cómo se quita y se pone cada cosa del mapa. Son ${TOUR.length} pasos cortos y puedes salir cuando quieras.</p><div class="tp" style="flex-wrap:wrap">${g?`<button class="acc" data-t="g" style="flex:1 1 100%">Seguir por el paso ${g+1}</button><button data-t="0">Desde el principio</button>`:'<button class="acc" data-t="0" style="flex:1 1 100%">Empezar</button>'}<button data-t="i">Elegir un tema</button><button data-t="x">Ahora no</button></div>`
+   :`<div class="tk"><span>¿Qué quieres ver?</span><button data-t="x">Salir</button></div><div class="ti" style="margin-top:10px">${TOURC.map(c=>`<button data-t="c${TOUR.findIndex(x=>x[0]===c)}">${c} <span class="small">(${TOUR.filter(x=>x[0]===c).length} pasos)</span></button>`).join('')}</div>`;tourPon()}
+function tourAbre(){if(negra||ocupado())return;map.closePopup();closeSheets();tourN=0;atras(1);document.body.classList.add('tour');$('tour').classList.add('on');tourInd(true)}
+function tourFin(){const fin=tourN===TOUR.length-1;clearInterval(tourM);tourN=-1;tourEl=null;$('tour').classList.remove('on','libre');document.body.classList.remove('tour');closeSheets();if(fin)save('tour',0);toast(fin?'Ya la conoces. Para repetirla: Menú → Enséñame la app':'La tienes en Menú → Enséñame la app',5000)}
+$('tour').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;
+  if(k==='x')tourFin.call(null,tourN=Math.min(tourN,TOUR.length-2));else if(k==='i')tourInd();else if(k==='a')tourVe(tourN-1);else if(k==='s')tourN<TOUR.length-1?tourVe(tourN+1):tourFin();else if(k==='g')tourVe(tourGua());else tourVe(+k.replace('c',''))});
+for(const v of ['resize','scroll'])addEventListener(v,()=>{if(tourN>=0)tourPon()},true);
+$('bTour').onclick=tourAbre;
+// la primera vez sale sola, pero nunca encima de otra cosa que haya que contestar ni con una pasada en marcha
+function tourSola(){if(load('tourV',false)||tourN>=0||rec||gpsOn||corta||!load('seenLegal',false)||document.querySelector('.sheet.open')||ocupado())return;save('tourV',true);tourAbre()}
+
 /* -- bancales pendientes de ir: son tus bancales en estado pendiente. Se cargan de un enlace o de un archivo, y nunca cuentan como yacimientos -- */
 const PENDS=['pend','perm','ok'],pendLayer=L.layerGroup().addTo(map),llT=p=>p[0].toFixed(6)+', '+p[1].toFixed(6),gmap=p=>'https://www.google.com/maps/search/?api=1&query='+p[0].toFixed(6)+','+p[1].toFixed(6);
 const pendL=()=>bancs.filter(b=>PENDS.includes(b.st));let peN=null;
@@ -3489,9 +3591,9 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
-if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){openSheet('sNov'+novU.slice(1));novV()}
-tCarga();pendHash();window.__arr=1;
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
+tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
