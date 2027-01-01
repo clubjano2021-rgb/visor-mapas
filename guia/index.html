@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 81 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 82 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>1 de enero</h3>
 <ul>
+<li><b><a href="#pendientes">El repaso de tu lista</a></b> mira también si cambiaron el campo después de 1956 y si se riega.</li>
+<li><b><a href="#malo">Algo de esto está mal</a></b>: marcas en la ficha el dato que falla y lo mandas con tus resultados.</li>
+<li><b><a href="#salirse">Aviso si te sales del bancal</a></b> mientras grabas una pasada.</li>
 <li><b><a href="#fiar">La ficha, más fiable</a></b>: miré 213 campos uno a uno en fotos de 1956 a 2022 y quité del veredicto lo que no acertaba (relleno, parecido con 1956 y basura probable). Cada dato dice ahora de qué años es y cuánto fiarte.</li>
 <li><b><a href="#lindes">¿Lo cambiaron después de 1956?</a></b>: la app busca lindes y ribazos que han desaparecido. Es lo que faltaba de antes de 2009.</li>
 <li><b><a href="#fiar">Cultivo declarado</a></b>: lo que dice el agricultor en el SIGPAC este año, y si es regadío o secano.</li>
@@ -753,6 +756,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Lo que no se sabe:</b> lleva un <b>?</b>. Antes de 2009 no hay láser: la app mira si han desaparecido <a href="#lindes">lindes</a> desde 1956. Una capa de tierra que no tocó las lindes no se ve</li>
 <li><b>¿A cuál voy andando?</b> Los de tu lista a menos de 3 km, del más cercano al más lejano. La distancia es en línea recta, y los minutos son los que tardarías sin rodeos. <kbd>Ruta a pie</kbd> abre Google Maps con el camino. Si no tienes ninguno cerca, pulsa <kbd>Buscar más a menos de 2 km</kbd>.</li>
 <li><b>Desde la cruz:</b> mira otro sitio del mapa sin estar allí. La pantalla te dice siempre desde dónde está mirando.</li>
+<li id="salirse"><b>Te has salido del bancal:</b> si empiezas una pasada dentro de un bancal de tu lista, o del que te guía, el móvil vibra al salir y pone hacia dónde queda. Espera a estar fuera unos metros, por el error del GPS. No sale con el móvil parado ni en coche.</li>
 <li><b>Guiarme:</b> elige un bancal y sale una tira arriba con los metros y la dirección, en línea recta. La flecha supone que el norte está arriba, como en el mapa. Cuando entras se pone verde, dice <b>Estás dentro</b> y el móvil vibra. Si estás en el borde, te avisa de cuánto falla el GPS. También está en <b>Pendientes de ir</b>. Se quita con la ✕.</li>
 </ul>
 <p>Es orientativo. La app no sabe si un campo tiene valla ni de quién es.</p>
@@ -989,7 +993,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/v79_pendientes.jpg" loading="lazy"><figcaption>La lista, con sitios de ejemplo.</figcaption></figure>
 <ul>
 <li><b>Vallado</b>: si un bancal tiene valla, pulsa <kbd>Vallado</kbd>. También puedes en <kbd>Marcar</kbd> → <b>Este bancal está vallado</b>, o en su ficha. Se pinta en gris con su letrero y deja de salir en la lista, en el mapa de pendientes y en las búsquedas. Si te dan permiso, abajo, en <b>Vallados</b>, pulsa <kbd>Volver a pendientes</kbd>. La app no sabe qué campos tienen valla: que no lo ponga no quiere decir que esté abierto.</li>
-<li><b>Empieza por estos</b>: dentro del repaso, los que miden 0,8 ha o menos, están a 300 m o menos de un caserío antiguo y no tienen cultivo intensivo a la vista. <b>Para el final</b> cuenta los que lo tienen en un tercio o más. Cada botón deja solo ese grupo. Es para ordenar las visitas: un bancal que no salga puede ser bueno igual.</li>
+<li><b>Empieza por estos</b>: dentro del repaso, los que miden 0,8 ha o menos, están a 300 m o menos de un caserío antiguo, no tienen <a href="#lindes">lindes borradas</a> desde 1956, ni cultivo intensivo a la vista, ni riego según el SIGPAC. <b>Para el final</b> cuenta los que cambiaron después de 1956 y los que tienen cultivo intensivo en un tercio o más. Cada botón deja solo ese grupo. Es para ordenar las visitas: un bancal que no salga puede ser bueno igual.</li>
 <li><b>Repaso de tu lista</b>: al abrir la pantalla, la app mira todos tus pendientes y dice arriba cuáles conviene quitar: los que tienen tierra echada en un tercio o más, según el láser, y los que están al lado de una escombrera o una zona protegida. <kbd>Ver los que conviene quitar</kbd> los enseña con el motivo. No quita ninguno: decides tú. La primera vez necesita internet; luego se queda guardado. Que un bancal no salga no quiere decir que esté limpio: el láser no ve nada de antes de 2009, y en algunos municipios de antes de 2016.</li>
 <li><b>Buscar uno</b>: con más de 10 sale una casilla para escribir el número de la ficha o el nombre. <kbd>Cerca de la cruz</kbd> pone primero los más cercanos al centro del mapa. Salen de 25 en 25; abajo está <kbd>Ver más</kbd>.</li>
 <li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. Si son muchos, de lejos salen como puntos: acerca el mapa. <kbd>Ver</kbd> te lleva a uno solo.</li>
@@ -1022,6 +1026,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </ul>
 <p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca.</p>
 <p><b>Cultivo declarado:</b> al tocar un campo, la ficha pregunta al SIGPAC qué cultivo ha declarado el agricultor este año y si es de regadío o de secano. Hace falta cobertura. Si pone que no se sabe, es que nadie lo ha declarado. No cuenta en el veredicto.</p>
+<h3 id="malo">Algo de esto está mal</h3>
+<p>Si en el campo ves que un dato de la ficha no es verdad, pulsa <b>Algo de esto está mal</b>, al final de la ficha. Marca lo que falla y, si quieres, escribe lo que viste. Se guarda en tu móvil. En <kbd>Menú</kbd> → <b>Cómo me ha ido</b> lo ves, lo quitas o lo copias para mandarlo. Así se sabe qué datos aciertan de verdad.</p>
 <h3 id="fiar">¿Cuánto me puedo fiar?</h3>
 <p>Debajo de cada dato pone de qué años es y cuánto acierta. Lo que lleva <b>?</b> no se sabe, que no es lo mismo que estar bien. Al final de la ficha, <b>¿Cuánto me puedo fiar?</b> abre este resumen:</p>
 <table>
