@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 77 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 78 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,9 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>1 de enero</h3>
 <ul>
+<li><b><a href="#pendientes">Bancales vallados</a></b>: los marcas con un toque y dejan de salir.</li>
+<li><b>15 escombreras y huecos rellenados más</b> en Cartagena: la app avisa al acercarte y no los da por buenos.</li>
+<li><b><a href="#caserios">Caseríos antiguos y cultivo intensivo</a></b>: 390 grupos de casas aislados en el mapa, y una búsqueda de bancales pequeños a su alrededor.</li>
 <li><b>El mapa te sigue</b>: un toque en el botón redondo de ubicación y va contigo, en coche y a pie, hasta que pulses GPS.</li>
 <li><b><a href="#pendientes">Repaso de tu lista</a></b>: Pendientes de ir te dice qué bancales conviene quitar y por qué.</li>
 <li><b><a href="#tierra3">Tierra echada en los demás municipios</a></b>: el oeste de Fuente Álamo, Murcia, Alhama de Murcia y Lorca. Ahí solo se sabe de 2016 a 2022, y la ficha lo dice.</li>
@@ -737,6 +740,29 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/v41_historia.jpg" loading="lazy"><figcaption>Historia del sitio: el nombre, las fechas y las fuentes.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
+<h3 id="caserios">Caseríos antiguos</h3>
+<p>Un caserío es un grupo de casas lejos de los pueblos. Hubo gente viviendo y trabajando allí durante generaciones, y hoy suele haber menos basura moderna que al lado de un pueblo.</p>
+<p>La app tiene <b>390</b>, en los nueve municipios. Salen de los mapas del IGN de 1925 a 1948: grupos de 3 o más casas juntas, sin pueblo ni urbanización alrededor en el mapa de hoy.</p>
+<ul>
+<li><b>Verlos:</b> <kbd>Capas</kbd> → <b>Caseríos antiguos</b>. Salen como aros rosas. <b>A rayas</b>, hoy no queda ninguna casa. Toca el punto del centro y te dice cuántas casas había y si pasaba un camino antiguo o una vía pecuaria.</li>
+<li><b>Buscar bancales a su alrededor:</b> <kbd>Menú</kbd> → <b>Los mejores con todo junto</b> → <kbd>Buscar bancales pequeños junto a caseríos antiguos</kbd>. Mira a 10 km de ti, o del centro del mapa.</li>
+<li><b>En la ficha:</b> si tocas un sitio a 300 m o menos de un caserío, te lo dice.</li>
+</ul>
+<h4>Qué suma y qué resta en esa búsqueda</h4>
+<ul>
+<li><b>Suma:</b> bancal pequeño, caserío cerca, camino antiguo que ya no existe o que sigue de tierra, y vía pecuaria. Cada pista cuenta una sola vez.</li>
+<li><b>Resta:</b> el cultivo intensivo. Si el bancal es mediano o grande y lo tiene, no sale.</li>
+<li>Una calzada romana ni suma ni resta. Los yacimientos solo quitan. Los caseríos que son bien cultural o están en zona protegida no salen ni cuentan.</li>
+</ul>
+<h4>Cómo se sabe si el cultivo es intensivo</h4>
+<p>Con fotos del satélite Sentinel-2 de 13 fechas, de agosto de 2025 a noviembre de 2026. Un secano está verde en invierno y primavera. Si un campo sin árboles está verde en verano u otoño, es que se riega, casi siempre huerta. Los invernaderos salen del mapa del IGN. En un bancal muy pequeño puede confundirse con el de al lado, porque cada punto del satélite mide 20 m.</p>
+<h4>Lo que no sabe</h4>
+<ul>
+<li>Faltan caseríos: los que salen solo en los planos de 1898-1901 y los de una o dos casas. De 48 mirados uno a uno, 46 estaban bien.</li>
+<li>El mapa antiguo puede estar movido de 20 a 100 m.</li>
+<li>Pegado a las casas suele haber más clavos y basura. Empieza a 40 m o más.</li>
+<li>La pista está comprobada con muy pocos bancales. Por eso no cambia la nota ni el mapa de calor: solo esa lista.</li>
+</ul>
 <h3 id="todo">Los mejores con todo junto</h3>
 <p>Menú → <b>Los mejores con todo junto</b>. Busca a 5 o 10 km de ti (o del centro del mapa) y te da hasta 25 sitios, de mejor a peor, con el motivo de cada uno. Es la forma más rápida de empezar.</p>
 <p><b>Para entrar en la lista</b> un sitio tiene que cumplir todo esto:</p>
@@ -755,6 +781,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <tr><td>Poca basura moderna</td><td>2 si es muy poca, 1 si es poca</td></tr>
 <tr><td>Camino de tierra al lado</td><td>2 hasta 30 m, 1 hasta 60 m. Uno menos si ya puntúa como camino de 1956 que sigue de tierra</td></tr>
 <tr><td>Bancal pequeño</td><td>2 hasta 50 m entre ribazos, 1 hasta 80 m</td></tr>
+<tr><td><a href="#caserios">Caserío antiguo</a> a 300 m o menos</td><td>3 si el bancal es pequeño, 2 si no. Uno más si por el caserío pasa un camino antiguo y el bancal no puntúa ya por el suyo, y otro si pasa una vía pecuaria</td></tr>
+<tr><td>Cultivo intensivo</td><td>Resta 3, o 1 si el bancal es pequeño</td></tr>
 <tr><td>Relleno muy bajo</td><td>1 por debajo de 20</td></tr>
 <tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2</td></tr>
 <tr><td>Si no lo hay: camino de hacia 1930 que ya no existe, a 80 m o menos, u otros caminos antiguos cerca</td><td>1</td></tr>
@@ -934,6 +962,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Está en <kbd>Menú</kbd>, arriba, y en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Es la lista de los sitios que quieres ver.</p>
 <figure><img src="img/v79_pendientes.jpg" loading="lazy"><figcaption>La lista, con sitios de ejemplo.</figcaption></figure>
 <ul>
+<li><b>Vallado</b>: si un bancal tiene valla, pulsa <kbd>Vallado</kbd>. También puedes en <kbd>Marcar</kbd> → <b>Este bancal está vallado</b>, o en su ficha. Se pinta en gris con su letrero y deja de salir en la lista, en el mapa de pendientes y en las búsquedas. Si te dan permiso, abajo, en <b>Vallados</b>, pulsa <kbd>Volver a pendientes</kbd>. La app no sabe qué campos tienen valla: que no lo ponga no quiere decir que esté abierto.</li>
 <li><b>Repaso de tu lista</b>: al abrir la pantalla, la app mira todos tus pendientes y dice arriba cuáles conviene quitar: los que tienen tierra echada en un tercio o más, según el láser, y los que están al lado de una escombrera o una zona protegida. <kbd>Ver solo esos</kbd> los enseña con el motivo. No quita ninguno: decides tú. La primera vez necesita internet; luego se queda guardado. Que un bancal no salga no quiere decir que esté limpio: el láser no ve nada de antes de 2009, y en algunos municipios de antes de 2016.</li>
 <li><b>Buscar uno</b>: con más de 10 sale una casilla para escribir el número de la ficha o el nombre. <kbd>Cerca de la cruz</kbd> pone primero los más cercanos al centro del mapa. Salen de 25 en 25; abajo está <kbd>Ver más</kbd>.</li>
 <li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. Si son muchos, de lejos salen como puntos: acerca el mapa. <kbd>Ver</kbd> te lleva a uno solo.</li>
