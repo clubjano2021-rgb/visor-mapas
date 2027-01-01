@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 80 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 81 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -30,7 +30,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><a href="#antiguo">Lo antiguo: casas, caminos, pozos, ventas, eras y árboles</a><ul class="small"><li><a href="#cam56">Caminos principales de 1956 sin asfaltar</a></li></ul></li>
 <li><a href="#docs">Documentos antiguos</a><ul class="small"><li><a href="#tierra">Tierra del casco antiguo y sitio de 1873</a></li><li><a href="#prensa">Info de prensa histórica</a></li><li><a href="#playas">Playas</a></li><li><a href="#historia">Historia del sitio</a></li></ul></li>
 <li><a href="#mejores">Mejores zonas</a> y <a href="#todo">los mejores con todo junto</a><ul class="small"><li><a href="#filtro">Filtro a mi medida</a></li><li><a href="#parecidos">Bancales parecidos a este</a></li><li><a href="#vs">Comparar bancales</a></li></ul></li>
-<li><a href="#relleno">Riesgo de relleno (tierra echada)</a><ul class="small"><li><a href="#tierra3">Tierra echada: antes o después de 2016</a></li><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
+<li><a href="#relleno">Tierra echada</a><ul class="small"><li><a href="#lindes">¿Lo cambiaron después de 1956?</a></li><li><a href="#tierra3">Tierra echada: antes o después de 2016</a></li><li><a href="#lidardif">Tierra echada o quitada desde 2009</a></li><li><a href="#frutales">Frutales con los mismos árboles</a></li></ul></li>
 <li><a href="#campo">Estado del campo por satélite</a><ul class="small"><li><a href="#labcerca">Recién labrados cerca</a></li></ul></li>
 <li><a href="#cand">Candidatos y sus listas de comprobación</a></li>
 <li><a href="#pasadas">Pasadas con el detector y marcado a mano</a></li>
@@ -51,6 +51,10 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>1 de enero</h3>
 <ul>
+<li><b><a href="#fiar">La ficha, más fiable</a></b>: miré 213 campos uno a uno en fotos de 1956 a 2022 y quité del veredicto lo que no acertaba (relleno, parecido con 1956 y basura probable). Cada dato dice ahora de qué años es y cuánto fiarte.</li>
+<li><b><a href="#lindes">¿Lo cambiaron después de 1956?</a></b>: la app busca lindes y ribazos que han desaparecido. Es lo que faltaba de antes de 2009.</li>
+<li><b><a href="#fiar">Cultivo declarado</a></b>: lo que dice el agricultor en el SIGPAC este año, y si es regadío o secano.</li>
+<li><b><a href="#alrededor">¿Qué tengo alrededor?</a></b>: los campos de al lado con lo bueno y lo malo, a cuál ir andando, y <kbd>Guiarme</kbd> hasta un bancal.</li>
 <li><b>La app se actualiza sola</b>: al volver a ella con internet busca la versión nueva, o te avisa con un botón si estás ocupado. Arriba del Menú pone qué versión llevas.</li>
 <li><b><a href="#pendientes">Por qué bancales empezar</a></b>: el repaso de tu lista separa los pequeños junto a un caserío antiguo y los de cultivo intensivo.</li>
 <li><b><a href="#pendientes">Bancales vallados</a></b>: los marcas con un toque y dejan de salir.</li>
@@ -339,7 +343,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Depende de la capa que tengas encendida:</p>
 <ul>
 <li><b>Ninguna de las de abajo</b>: el veredicto con todos sus motivos y, si los hay, el yacimiento, el bien protegido, el espacio natural y el municipio.</li>
-<li><b>Mapa de calor</b>: el veredicto, la puntuación con cada factor y todo lo demás que se sabe del sitio: relleno, cambios desde 2009, árboles, arado, lo antiguo que hay cerca y cómo está el campo ahora.</li>
+<li><b>Mapa de calor</b>: el veredicto, la nota y lo demás que se sabe del sitio: árboles, arado, lo antiguo que hay cerca y cómo está el campo ahora. En <b>De qué sale la nota</b> tienes cada factor</li>
 <li><b>Riesgo de relleno, Tierra echada o quitada, o Frutales</b>: el veredicto y los datos de tierra y árboles.</li>
 <li><b>Historial de arado</b> o <b>Estado del campo</b>: solo ese dato.</li>
 </ul>
@@ -566,13 +570,13 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>3. Que el bancal sea pequeño:</b> hasta 50 m entre ribazos suma del todo; a partir de 120 m no suma nada. Más abajo, <a href="#tamano">cómo se mide</a>.</li>
 <li><b>4. Caminos de hacia 1930, vías pecuarias y bordes de rambla</b> cerca.</li>
 <li><b>5. Un camino de tierra al lado:</b> hasta 15 m suma del todo; a partir de 60 m no suma nada. Más abajo, <a href="#ctierra">cómo se mide</a>.</li>
-<li><b>6. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco.</li>
+<li><b>6. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco. En los campos mirados uno a uno no acertó</li>
 <li><b>Cuentan muy poco:</b> que siga igual que en 1956 y los llanos donde la rambla deja material.</li>
 <li><b>No puntúan:</b> los nombres antiguos, las eras y casas antiguas, las calzadas romanas ni los yacimientos. Los nombres salen en el desglose solo como información.</li>
 <li><b>Nota 0:</b> zonas a evitar y lo que no es cultivo. El campo abandonado se queda con la mitad de puntos.</li>
 </ul>
 <p><b>La nota es la del punto que tocas.</b> Dentro de un mismo bancal puede cambiar mucho: toca varios sitios. Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en las pruebas, comparando bancales buenos con sus vecinos malos, en una zona los puso casi los primeros y en otra no los separó.</p>
-<p><b>Toca cualquier sitio</b> con la capa encendida y te da la puntuación y el desglose de cada factor, el riesgo de relleno, el estado del campo por satélite y la distancia al yacimiento más cercano.</p>
+<p><b>Toca cualquier sitio</b> con la capa encendida y te da el veredicto, la nota, el estado del campo por satélite y la distancia al yacimiento más cercano. Si la nota y el veredicto no coinciden, haz más caso al veredicto: la nota todavía usa pistas viejas.</p>
 <figure><img src="img/v50_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor, con la nota. Mira siempre también el veredicto: la nota puede ser buena y el veredicto no.</figcaption></figure>
 
 <h3 id="tamano">Tamaño del bancal</h3>
@@ -742,6 +746,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/v41_historia.jpg" loading="lazy"><figcaption>Historia del sitio: el nombre, las fechas y las fuentes.</figcaption></figure>
 
 <h2 id="mejores">9. Mejores zonas</h2>
+<h3 id="alrededor">¿Qué tengo alrededor?</h3>
+<p>Para cuando ya estás en el campo. Se abre en <kbd>Menú</kbd> → <b>¿Qué tengo alrededor?</b>, o en <b>Qué hay alrededor</b>, el recuadro de abajo que sale con el GPS puesto.</p>
+<ul>
+<li><b>Campos de aquí al lado:</b> hasta 10 campos de cultivo a menos de 250 m, de mejor a peor. Cada uno dice a cuántos metros está y hacia dónde, si es pequeño, y lo más importante a favor y en contra: tierra echada, árboles de 1956, basura, cultivo intensivo. Los vallados y los que marcaste como malos van al final.</li>
+<li><b>Lo que no se sabe:</b> lleva un <b>?</b>. Antes de 2009 no hay láser: la app mira si han desaparecido <a href="#lindes">lindes</a> desde 1956. Una capa de tierra que no tocó las lindes no se ve</li>
+<li><b>¿A cuál voy andando?</b> Los de tu lista a menos de 3 km, del más cercano al más lejano. La distancia es en línea recta, y los minutos son los que tardarías sin rodeos. <kbd>Ruta a pie</kbd> abre Google Maps con el camino. Si no tienes ninguno cerca, pulsa <kbd>Buscar más a menos de 2 km</kbd>.</li>
+<li><b>Desde la cruz:</b> mira otro sitio del mapa sin estar allí. La pantalla te dice siempre desde dónde está mirando.</li>
+<li><b>Guiarme:</b> elige un bancal y sale una tira arriba con los metros y la dirección, en línea recta. La flecha supone que el norte está arriba, como en el mapa. Cuando entras se pone verde, dice <b>Estás dentro</b> y el móvil vibra. Si estás en el borde, te avisa de cuánto falla el GPS. También está en <b>Pendientes de ir</b>. Se quita con la ✕.</li>
+</ul>
+<p>Es orientativo. La app no sabe si un campo tiene valla ni de quién es.</p>
 <h3 id="caserios">Caseríos antiguos</h3>
 <p>Un caserío es un grupo de casas lejos de los pueblos. Hubo gente viviendo y trabajando allí durante generaciones, y hoy suele haber menos basura moderna que al lado de un pueblo.</p>
 <p>La app tiene <b>390</b>, en los nueve municipios. Salen de los mapas del IGN de 1925 a 1948: grupos de 3 o más casas juntas, sin pueblo ni urbanización alrededor en el mapa de hoy.</p>
@@ -772,20 +786,19 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li>Es tierra de cultivo en el SIGPAC de 2019. Los montes, eriales, caminos y ramblas se quitan.</li>
 <li>En la foto aérea no parece abandonado. La app lo ha mirado en los nueve municipios. En las pruebas reconoce unos 87 de cada 100 trozos de monte, y marca por error como mucho 4 de cada 100 de cultivo. Al tocar uno de esos en el mapa, la ficha lo avisa. La lista es más estricta y quita también los que le dejan dudas.</li>
 <li>No hay nada construido encima: naves, casas, invernaderos, balsas o patios, según el mapa actual del IGN. Las placas solares nuevas las reconoce en la foto aérea, y puede escaparse alguna.</li>
-<li>El relleno está medido y sale por debajo de 40, o por debajo de 70 si los árboles son los mismos que en 1956.</li>
+<li>No se ven <a href="#lindes">lindes borradas</a> desde 1956 o no está claro, y sale avisado. Si los árboles son los mismos que en 1956, entra igual</li>
 <li>El veredicto no es Descartar y no está en ninguna zona a evitar.</li>
 <li>Está a 500 m o más de los yacimientos de tu archivo. Los yacimientos solo quitan: nunca dan puntos.</li>
 <li>No has estado ya: ni suelo apuntado, ni pasadas, ni hallazgos, ni marcado como detectado o descartado. Esto lo puedes apagar.</li>
 </ul>
 <table>
 <tr><th>Pista</th><th>Puntos</th></tr>
-<tr><td>Se parece a 1956</td><td>2 (1 si se parece algo)</td></tr>
-<tr><td>Poca basura moderna</td><td>2 si es muy poca, 1 si es poca</td></tr>
+<tr><td>No se ven lindes borradas desde 1956</td><td>3</td></tr>
+<tr><td>Lejos de casas, invernaderos y asfalto</td><td>2 a 100 m o más, 1 a 50 m o más</td></tr>
 <tr><td>Camino de tierra al lado</td><td>2 hasta 30 m, 1 hasta 60 m. Uno menos si ya puntúa como camino de 1956 que sigue de tierra</td></tr>
 <tr><td>Bancal pequeño</td><td>2 hasta 50 m entre ribazos, 1 hasta 80 m</td></tr>
 <tr><td><a href="#caserios">Caserío antiguo</a> a 300 m o menos</td><td>3 si el bancal es pequeño, 2 si no. Uno más si por el caserío pasa un camino antiguo y el bancal no puntúa ya por el suyo, y otro si pasa una vía pecuaria</td></tr>
 <tr><td>Cultivo intensivo</td><td>Resta 3, o 1 si el bancal es pequeño</td></tr>
-<tr><td>Relleno muy bajo</td><td>1 por debajo de 20</td></tr>
 <tr><td>Pegado a un camino principal de 1956 sin asfaltar</td><td>2</td></tr>
 <tr><td>Si no lo hay: camino de hacia 1930 que ya no existe, a 80 m o menos, u otros caminos antiguos cerca</td><td>1</td></tr>
 <tr><td>Los mismos árboles que en 1956</td><td>2</td></tr>
@@ -817,16 +830,16 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h3 id="mejcalor">Del mapa de calor</h3>
 <p>Con <kbd>Buscar</kbd> puesto, pulsa <kbd>Mejores zonas</kbd> (o Menú → <b>Mejores zonas</b> → <kbd>Ver las más cercanas</kbd>). Salen hasta 25 puntos altos del mapa de calor, a unos 10 km a tu alrededor, de más cerca a más lejos. Con el GPS puesto cuenta desde donde estás; si no, desde el centro del mapa. Así puedes mirar otro municipio desde casa.</p>
 <ul>
-<li>Cada uno lleva su nota, la distancia y el motivo: rambla, camino antiguo o poca basura moderna. Salen los que son mejores que 85 de cada 100 campos.</li>
+<li>Cada uno lleva su nota, la distancia y el motivo: rambla, camino antiguo, lejos de casas y asfalto, o sin lindes borradas. Salen los que son mejores que 85 de cada 100 campos.</li>
 <li><b>Ver</b> te lleva al sitio y abre su ficha con el veredicto.</li>
-<li>Quita solo lo que cae en tu zona roja, bienes protegidos, espacios naturales, documentos y prensa a evitar, donde el terreno subió desde 2009 y donde el relleno es de 70 o más.</li>
-<li>Si pone <b>sin dato de relleno</b>, ahí no se ha podido comprobar la tierra echada: míralo tú con 1956.</li>
-<li><b>Ponerlas en el mapa</b> pinta todos los puntos de alrededor. Esos no se filtran por el índice de relleno: toca cada uno y mira su veredicto.</li>
+<li>Quita solo lo que cae en tu zona roja, bienes protegidos, espacios naturales, documentos y prensa a evitar, donde el terreno subió desde 2009 y donde se ve que cambiaron el campo después de 1956.</li>
+<li>Si pone <b>no se sabe si lo cambiaron antes de 2009</b>, míralo tú en las fotos viejas</li>
+<li><b>Ponerlas en el mapa</b> pinta todos los puntos de alrededor. Esos no se filtran por las lindes borradas: toca cada uno y mira su veredicto.</li>
 </ul>
 <figure><img src="img/l_mejores.jpg" loading="lazy"><figcaption>Lista de mejores zonas con distancia y motivo.</figcaption></figure>
 
 <h3 id="filtro">Filtro a mi medida</h3>
-<p>Menú → <b>Filtro a mi medida</b>. Marcas lo que quieres y sale solo lo que lo cumple <b>todo</b>: sin tierra echada, igual que en 1956, poca basura moderna, cerca de caminos antiguos, pegado a un camino principal de 1956, que ese camino tenga al lado una rambla o una vía pecuaria, junto a rambla, que se labre a menudo o con los mismos árboles que en 1956.</p>
+<p>Menú → <b>Filtro a mi medida</b>. Marcas lo que quieres y sale solo lo que lo cumple <b>todo</b>: sin lindes borradas desde 1956, lejos de casas y asfalto, cerca de caminos antiguos, pegado a un camino principal de 1956, que ese camino tenga al lado una rambla o una vía pecuaria, junto a rambla, que se labre a menudo o con los mismos árboles que en 1956.</p>
 <ul>
 <li>El botón de la <b>lista</b> te da los sitios más cercanos que cumplen, con su veredicto.</li>
 <li><kbd>Pintar en el mapa</kbd> los pone en verde. Con la tira de arriba lo cambias o lo quitas.</li>
@@ -838,14 +851,25 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Si un bancal te ha ido bien, toca el mapa ahí y pulsa <kbd>Parecidos</kbd> (también está en la ficha de cada bancal). Busca a 8 km otros con parecidos caminos, ramblas, nombres antiguos, basura y cambios desde 1956, y te da el tanto por ciento de parecido.</p>
 <p>Los yacimientos no se usan para comparar, solo para descartar. Si partes de una zona protegida, no busca.</p>
 <h3 id="vs">Comparar bancales</h3>
-<p>Menú → <b>Comparar bancales</b>. Eliges dos o tres de los que tienes guardados, o tocas el mapa y pulsas <kbd>Comparar</kbd>. Sale una tabla con el veredicto, la nota, el relleno, la basura, los caminos, el arado, la distancia al asfalto y lo que viste en el suelo. En verde, el mejor de cada fila.</p>
+<p>Menú → <b>Comparar bancales</b>. Eliges dos o tres de los que tienes guardados, o tocas el mapa y pulsas <kbd>Comparar</kbd>. Sale una tabla con el veredicto, la nota, si lo cambiaron después de 1956, los metros a casas y asfalto, los caminos, el arado, la distancia al asfalto y lo que viste en el suelo. En verde, el mejor de cada fila.</p>
 <figure><img src="img/v41_comparar.jpg" loading="lazy"><figcaption>Dos bancales, fila por fila.</figcaption></figure>
 
-<h2 id="relleno">10. Riesgo de relleno (tierra echada)</h2>
-<p>Capa <b>Riesgo de relleno</b>, calculada con el LiDAR. Mira si la parcela es demasiado lisa para ser un bancal original y si tiene saltos de cota o taludes rectos en la linde. Tocando una parcela ves el índice de 0 a 100 y el motivo.</p>
-<div class="box warn"><b>Es solo una sospecha, y falla a menudo.</b> Al compararlo con rellenos medidos desde 2009, no los distinguió de los campos que nadie tocó. De los anteriores a 2009 no se ha podido comprobar. Por eso pesa poco en la nota y no descarta él solo.</div>
+<h2 id="relleno">10. Tierra echada</h2>
+<p>Hay dos cosas que mirar: lo que subió desde 2009, que lo mide el <a href="#tierra3">láser</a>, y lo que cambió antes, que solo se ve en las <a href="#lindes">fotos viejas</a>. La app mira las dos y te lo dice en la ficha.</p>
+<h3 id="lindes">¿Lo cambiaron después de 1956?</h3>
+<p>Cuando se rehace un campo, casi siempre se borran ribazos y lindes para juntar bancales. La app busca en las fotos de 1956, 1977, 1981 y 1999 las líneas que ya no están en las de 2009, 2016 y 2022. Lo dice en la ficha de cada campo de cultivo:</p>
 <ul>
-<li><b>Más de 70</b>: campo muy liso o con escalón. Sale Dudoso: míralo en <a href="#cambio">Fotos por años</a> y en el borde del campo.</li>
+<li><b>Lo cambiaron después de 1956:</b> faltan lindes. De 93 campos así mirados uno a uno, 89 habían cambiado. Sale Dudoso como poco. No dice si trajeron tierra de fuera ni cuánta.</li>
+<li><b>No está claro:</b> de cada 10 así, 6 habían cambiado algo. Míralo en <a href="#cambio">Fotos por años</a>.</li>
+<li><b>No se ven lindes borradas:</b> buena señal, no una prueba. De cada 10 así, 2 estaban rehechos del todo y 3 habían cambiado algo.</li>
+<li><b>No se sabe:</b> ahí falta alguna foto o no es campo de cultivo.</li>
+</ul>
+<div class="box warn"><b>Lo que no se puede ver desde aquí.</b> Una capa fina de tierra, o tierra echada sin tocar las lindes antes de 2009. Eso se mira en el sitio: tierra de otro color, escombro, o el bancal más alto que el de al lado.</div>
+<h3>Índice de relleno (capa antigua)</h3>
+<p>Capa <b>Riesgo de relleno</b>, calculada con el LiDAR. Mira si la parcela es demasiado lisa para ser un bancal original y si tiene saltos de cota o taludes rectos en la linde. Tocando una parcela ves el índice de 0 a 100 y el motivo.</p>
+<div class="box warn"><b>No sirve para saber si hay tierra echada.</b> En 137 campos mirados uno a uno no acertó más que a suertes, así que ya no cuenta en el veredicto. Se queda como capa porque enseña los campos muy lisos y los que tienen escalón en la linde.</div>
+<ul>
+<li><b>Más de 70</b>: campo muy liso o con escalón</li>
 <li><b>40 a 70</b>: algo raro. Un campo llano recién labrado puede dar este valor sin relleno.</li>
 <li><b>Menos de 40</b>: superficie normal. No asegura que no haya tierra echada.</li>
 </ul>
@@ -883,7 +907,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><span style="color:#9e78c8">■</span> <b>Plantados después de 1981</b>, y <span style="color:#999">■</span> <b>hoy sin árboles</b>.</li>
 </ul>
 <p>Toca una parcela y verás desde cuándo son los mismos, cuántos de los árboles de hoy ya estaban y cuántos de los antiguos quedan. Si quedan pocos, fíate menos.</p>
-<p>Si los árboles son los mismos que en 1956, el veredicto no resta por un relleno de 40 a 70, porque ahí ese número suele fallar. Con 70 o más el aviso se mantiene, pero solo como duda.</p>
+<p>Si los árboles son los mismos que en 1956, las lindes borradas no restan: es raro que echaran tierra sin quitar los árboles.</p>
 <div class="box warn"><b>Acierta unas 18 de cada 20.</b> A veces confunde matorral o rodadas con árboles. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Solo mira parcelas de frutal de 1.500 m² o más: sin color no quiere decir nada.</div>
 <figure><img src="img/zzo_frutmapa.jpg" loading="lazy"><figcaption>La capa de frutales en Fuente Álamo, con sus colores.</figcaption></figure>
 <figure><img src="img/zzn_frutales.jpg" loading="lazy"><figcaption>Una parcela con los mismos árboles que en 1956.</figcaption></figure>
@@ -916,7 +940,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Pulsa <kbd>Marcar</kbd> → <b>Guardar este sitio</b>, o mantén pulsado el mapa. Pones nombre, estado (pendiente de permiso, con permiso, ya detectado, descartado), notas y dos listas:</p>
 <ul>
 <li><b>¿Sigue igual que en 1956?</b>: 8 señales de suelo original (mismas lindes, árboles viejos, muros, era o camino cerca…).</li>
-<li><b>¿Le han echado tierra encima?</b>: el índice de relleno del LiDAR y 8 señales de campo (tierra de otro color, escombro mezclado, muros o troncos hundidos, bancal más alto que el vecino, superficie muy lisa, todo somero y moderno, lo antiguo solo muy hondo). Con 2 o más, el candidato se pone gris.</li>
+<li><b>¿Le han echado tierra encima?</b>: el índice de relleno del LiDAR y 9 señales de campo (una capa de otro color en el corte del ribazo, tierra de otro color, escombro mezclado, muros o troncos hundidos, bancal más alto que el vecino, superficie muy lisa, todo somero y moderno, lo antiguo solo muy hondo). Con 2 o más, el candidato se pone gris.</li>
 </ul>
 <p>Si el punto está en una zona roja, la ficha lo avisa arriba. La lista de candidatos está en <kbd>Mis sitios</kbd>, ordenada por puntuación, y se puede exportar a KML (Google Earth/My Maps) o GeoJSON, e importar.</p>
 <figure><img src="img/j_candidato.jpg" loading="lazy"><figcaption>Ficha de candidato.</figcaption></figure>
@@ -950,7 +974,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Toca el bancal en el mapa. Arriba de su ficha están <kbd>Bueno</kbd>, <kbd>Regular</kbd> y <kbd>Malo</kbd>. Al tocar uno se guarda solo y el bancal queda <b>relleno de verde, amarillo o rojo</b>. Si estaba pendiente, pasa a ya detectado. Con <kbd>Añadir basura y rato</kbd> completas el apunte y con <kbd>Quitar</kbd> vuelve a quedar sin valorar.</p>
 <p>Si el bancal no está en tu lista, toca el mapa y pulsa <kbd>Cómo me fue aquí</kbd>. La app busca su contorno y lo pinta igual. Si no conoce el contorno, deja solo la letra.</p>
 <h3 id="aprende">La app aprende de lo que valoras</h3>
-<p>Cuando tengas <b>10 buenos y 10 malos</b> de sitios distintos, abre <kbd>Menú</kbd> → <b>Cómo me ha ido</b>. La app busca en qué se diferencian: relleno, basura, labrado, ancho, caminos, ramblas y árboles. Luego se examina ella sola con bancales de zonas que no ha usado para aprender. Si acierta, en <b>Bancales pendientes de ir</b> sale un botón para ponerlos por parecido a tus buenos, y <b>Los mejores con todo junto</b> también lo usa. Si no acierta mejor que a suertes, te lo dice y no cambia nada. Los yacimientos no entran en esto. Apunta también los malos: sin ellos no puede aprender.</p>
+<p>Cuando tengas <b>10 buenos y 10 malos</b> de sitios distintos, abre <kbd>Menú</kbd> → <b>Cómo me ha ido</b>. La app busca en qué se diferencian: lindes borradas, metros a casas y asfalto, labrado, ancho, caminos, ramblas y árboles. Luego se examina ella sola con bancales de zonas que no ha usado para aprender. Si acierta, en <b>Bancales pendientes de ir</b> sale un botón para ponerlos por parecido a tus buenos, y <b>Los mejores con todo junto</b> también lo usa. Si no acierta mejor que a suertes, te lo dice y no cambia nada. Los yacimientos no entran en esto. Apunta también los malos: sin ellos no puede aprender.</p>
 <p>Esos tres colores son solo para tu opinión. <b>Blanco</b> es sin valorar, y a rayas, pendiente de ir. «Lo que opina la app» va aparte: es una ayuda y puede fallar. Se quitan y se ponen en <kbd>Capas</kbd> → <b>Mis bancales</b>.</p>
 <p>Para tener tus bancales elegidos marcados y en una lista de pendientes. <kbd>Marcar</kbd> → <b>Dibujar un bancal</b> (o desde la ficha de un candidato, <kbd>Dibujar y colorear este bancal</kbd>):</p>
 <ol><li>Toca las esquinas del bancal una a una (<kbd>Deshacer</kbd> quita la última, <kbd>Cancelar</kbd> lo deja).</li>
@@ -980,25 +1004,43 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <ol><li>Valora cada bancal con <kbd>Ya he ido</kbd> y <b>Bueno</b>, <b>Regular</b> o <b>Malo</b>. La basura, el rato y las notas son opcionales, pero ayudan: un malo de diez minutos no cuenta igual que uno de dos horas.</li>
 <li>Abre <kbd>Menú</kbd> → <b>Cómo me ha ido</b>, con conexión, y espera a que termine.</li>
 <li>Pulsa <kbd>Copiar</kbd> y pégalo en el chat. Si es muy largo, usa <kbd>Guardar en un archivo</kbd> y adjúntalo.</li></ol>
-<p>Va una fila por bancal: cómo te fue y lo que la app sabe de él (relleno, basura, parecido con 1956, labrado, ancho, caminos y rambla). No lleva nada de yacimientos. Sí lleva la situación exacta: mándalo solo a quien tú quieras.</p>
+<p>Va una fila por bancal: cómo te fue y lo que la app sabe de él (lindes borradas, metros a casas y asfalto, labrado, ancho, caminos y rambla). No lleva nada de yacimientos. Sí lleva la situación exacta: mándalo solo a quien tú quieras.</p>
 <h3 id="veredicto">Veredicto: Bueno, Dudoso o Descartar</h3>
 <p>Al tocar uno de tus bancales, su ficha empieza con el veredicto y los motivos. Mira varios puntos repartidos por dentro. También sale al tocar cualquier sitio del mapa, y entonces mira solo ese punto y unos 15 m alrededor.</p>
 <ul>
-<li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, el láser vio que el terreno subió desde 2009, o se juntan varias dudas.</li>
-<li><b style="color:#f0a030">Dudoso</b>: se ve muy distinto a 1956, hay mucha basura moderna probable, el relleno sale entre 40 y 70 (salvo que los árboles sean los mismos que en 1956), es espacio natural, faltan datos o no has cargado tus yacimientos.</li>
-<li><b style="color:#6fbf5a">Bueno</b>: nada de lo anterior, o solo una pega pequeña.</li>
+<li><b style="color:#e5483b">Descartar</b>: hay una zona protegida o a evitar, el láser vio que el terreno subió desde 2009.</li>
+<li><b style="color:#f0a030">Dudoso</b>: lo cambiaron después de 1956 o no está claro, un trozo subió, tiene casas o asfalto pegados, es espacio natural, faltan datos o no has cargado tus yacimientos</li>
+<li><b style="color:#6fbf5a">Bueno</b>: no le veo pegas, o solo una pequeña. No quiere decir que vaya a salir algo, ni que no le echaran tierra antes de 2009</li>
 </ul>
-<p><b>Cómo se suma.</b> Cada pega da puntos: de 0 a 1 sale Bueno, 2 o 3 Dudoso, y 4 o más Descartar.</p>
+<p><b>Cómo se suma.</b> Cada pega da puntos: de 0 a 1 sale Bueno, y 2 o más Dudoso. Descartar solo sale con un motivo firme, nunca por sumar dudas.</p>
 <ul>
 <li><b>Descartar directo</b>: zona protegida o a evitar, o terreno que subió desde 2009.</li>
-<li><b>3 puntos</b>: relleno de 70 o más donde no hay láser de varias fechas, donde solo mide una parte o donde ve que el terreno se movió.</li>
-<li><b>2 puntos</b>: relleno de 70 o más donde el láser no ve que subiera desde 2009, puede que subiera unos 30 cm o más, mucha basura moderna probable, le quitaron tierra, un trozo subió, o suelo casi siempre desnudo.</li>
-<li><b>1 punto</b>: relleno de 40 a 70, algo de basura moderna probable, o distinto de 1956, sea algo o mucho.</li>
-<li><b>Nunca pasa de Dudoso</b>: sin tu archivo de yacimientos, si tu archivo no llega hasta ahí, en un espacio natural, si se ve muy distinto a 1956 (o algo distinto, fuera de Cartagena y La Unión), con relleno de 40 o más, o si falta el dato de relleno o el parecido con 1956.</li>
+<li><b>3 puntos</b>: lo cambiaron después de 1956.</li>
+<li><b>2 puntos</b>: un trozo subió, puede que subiera unos 30 cm o más, le quitaron tierra, dos cosas a la vez entre casa, invernadero y asfalto al lado, o suelo casi siempre desnudo.</li>
+<li><b>1 punto</b>: no está claro si lo cambiaron, los árboles son de antes de 1981 pero no los de 1956, o una sola cosa al lado: casa o invernadero a 30 m o menos, o asfalto a 20 m o menos.</li>
+<li><b>Nunca pasa de Dudoso</b>: lo cambiaron o no está claro, replantaron los árboles después de 1956, falta el láser o las fotos viejas, no has cargado tu archivo de yacimientos o no llega hasta ahí, o es espacio natural.</li>
 </ul>
-<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca. “Se ve muy distinto a 1956” puede ser solo otro cultivo: compruébalo con <kbd>Comparar</kbd>.</p>
+<p>El arado se dice en los motivos, pero solo resta si el suelo está casi siempre desnudo, como un camino o roca.</p>
+<p><b>Cultivo declarado:</b> al tocar un campo, la ficha pregunta al SIGPAC qué cultivo ha declarado el agricultor este año y si es de regadío o de secano. Hace falta cobertura. Si pone que no se sabe, es que nadie lo ha declarado. No cuenta en el veredicto.</p>
+<h3 id="fiar">¿Cuánto me puedo fiar?</h3>
+<p>Debajo de cada dato pone de qué años es y cuánto acierta. Lo que lleva <b>?</b> no se sabe, que no es lo mismo que estar bien. Al final de la ficha, <b>¿Cuánto me puedo fiar?</b> abre este resumen:</p>
+<table>
+  <tr><td><b style="color:#4fb878">Fiable</b><br>Tierra echada desde 2009</td><td>Lo mide el láser. De 28 campos con aviso, en 22 se ven obras en las fotos. No nota menos de 30 cm. En algunos municipios solo mide desde 2016, y la ficha te lo dice.</td></tr>
+  <tr><td><b style="color:#4fb878">Fiable</b><br>Lo cambiaron después de 1956</td><td>Busca lindes y ribazos que han desaparecido. Cuando avisa, 9 de cada 10 habían cambiado. No dice si trajeron tierra de fuera ni cuánta.</td></tr>
+  <tr><td><b style="color:#4fb878">Fiable</b><br>Los mismos árboles que en 1956</td><td>Acierta 18 de 20.</td></tr>
+  <tr><td><b style="color:#4fb878">Fiable</b><br>Cultivo intensivo, visto por satélite</td><td>Acierta 9 de cada 10, pero solo habla de 2025 y 2026.</td></tr>
+  <tr><td><b style="color:#f0a030">A medias</b><br>Cultivo declarado</td><td>Es lo que el agricultor declara en el SIGPAC este año. Más o menos la mitad de los bancales no declaran nada: eso es que no se sabe, no que sea secano.</td></tr>
+  <tr><td><b style="color:#4fb878">Fiable</b><br>Metros a casas, invernaderos y carreteras</td><td>Son medidas sobre el mapa. Puede faltar una casa nueva o una calle recién asfaltada.</td></tr>
+  <tr><td><b style="color:#f0a030">A medias</b><br>No se ven lindes borradas</td><td>Buena señal, no prueba. De cada 10 así, 2 estaban rehechos del todo y 3 habían cambiado algo.</td></tr>
+  <tr><td><b style="color:#f0a030">A medias</b><br>Tamaño del bancal</td><td>Pequeño, mediano o grande: acierta 3 de cada 4. Cuando falla, casi siempre es por un escalón.</td></tr>
+  <tr><td><b style="color:#f0a030">A medias</b><br>Veces que se labra</td><td>Lo ve el satélite. No se ha comprobado en el campo.</td></tr>
+  <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Si va a salir algo</td><td>«Bueno» quiere decir que no le veo pegas, nada más. De los bancales ya probados en el campo con «Bueno», más de la mitad salieron malos.</td></tr>
+  <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Una capa fina de tierra, o tierra echada sin tocar las lindes antes de 2009</td><td>No la ve ni el láser ni las fotos. Hay que mirarlo en el sitio: mira el corte del ribazo o de una zanja. Mala señal: una capa de otro color encima, o plástico y ladrillo hondos.</td></tr>
+  <tr><td><b style="color:#f26d5f">No se puede saber</b><br>La basura que hay dentro</td><td>Solo se sabe lo que hay al lado. Prueba 15 minutos y decide.</td></tr>
+  <tr><td><b style="color:#f26d5f">Quitado</b><br>Índice de relleno, parecido con 1956 y basura probable</td><td>No acertaban. Ya no cuentan en el veredicto.</td></tr>
+  </table>
 <div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
-<figure><img src="img/zzk_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
+<figure><img src="img/v94_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
 <h3>Permiso</h3>
 <p>En la ficha de cada bancal apuntas el <b>dueño</b>, su <b>teléfono</b> y las fechas del permiso (<b>desde</b> y <b>hasta</b>). En la lista avisa cuando el permiso caduca en 15 días o menos, y cuando ya ha caducado. <kbd>Texto para pedir permiso</kbd> prepara un mensaje educado con la ubicación de la finca y lo abre para enviarlo por WhatsApp (al teléfono del dueño si lo has puesto) o por la app que elijas.</p>
 <figure><img src="img/zj_permiso.jpg" loading="lazy"><figcaption>Datos del permiso en la ficha del bancal.</figcaption></figure>
@@ -1132,7 +1174,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <h2 id="flujo">23. Cómo usarlo todo junto para elegir un bancal</h2>
 <ol>
 <li><b>En casa:</b> Menú → <b>Los mejores con todo junto</b>. Si quieres mirar tú, enciende el mapa de calor y toca las zonas rojas para leer el desglose.</li>
-<li>Descarta donde <b>el terreno subió</b>, y mira con cuidado lo que tenga el relleno por encima de 70. Descarta también mucha <b>basura moderna</b>, o que caiga en <b>espacios protegidos</b> o <b>bienes culturales</b>.</li>
+<li>Descarta donde <b>el terreno subió</b>, y mira con cuidado donde ponga que <b>lo cambiaron después de 1956</b>. Descarta también lo que tenga <b>casas o asfalto pegados</b>, o que caiga en <b>espacios protegidos</b> o <b>bienes culturales</b>.</li>
 <li>Compara con la <b>cortina</b> o la <b>lupa</b> 1956/hoy, la <b>cronología</b> y el <b>relieve LiDAR</b>: mismas lindes, árboles y muros, sin taludes rectos nuevos.</li>
 <li>Enciende <b>lo antiguo</b> (casas, caminos, eras, pozos, ventas) y repasa las casas con <kbd>Siguiente ›</kbd>.</li>
 <li>Pon <b>Estado del campo</b> (mejor recién labrado) y el <b>Historial de arado</b> (los que se labran cada año suben material).</li>
@@ -1179,8 +1221,8 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 </main><h3 id="comofue">Cómo me fue aquí</h3>
 <p>Toca en el mapa un bancal donde ya hayas detectado, aunque fuera hace años, y pulsa <kbd>Cómo me fue aquí</kbd>. Di si fue bueno, regular o malo y, si te acuerdas, cuánta basura salió. Queda en el mapa con una letra: B, R o M.</p>
 <figure><img src="img/v49_fue.jpg" loading="lazy"></figure>
-<p>En <b>Menú → Cómo me ha ido</b> salen todos juntos con lo que dice la app de cada uno: veredicto, calor, relleno, basura y parecido con 1956. Así se ve si acierta contigo. También entran los sitios de <b>Mirar el suelo</b> donde apuntaste el resultado de la prueba.</p>
-<p>Con 3 buenos y 3 malos sale además <b>En qué se diferencian</b>: ancho del bancal, camino de tierra, basura, parecido con 1956, relleno, mapa de calor y años labrado. En verde, lo que más los separa. Con pocos bancales puede ser casualidad. No cambia la nota, y los yacimientos no entran en la tabla.</p>
+<p>En <b>Menú → Cómo me ha ido</b> salen todos juntos con lo que dice la app de cada uno: veredicto, calor, labrado y lo demás. Así se ve si acierta contigo. También entran los sitios de <b>Mirar el suelo</b> donde apuntaste el resultado de la prueba.</p>
+<p>Con 3 buenos y 3 malos sale además <b>En qué se diferencian</b>: ancho del bancal, camino de tierra, metros a casas y asfalto, lindes borradas, mapa de calor y años labrado. En verde, lo que más los separa. Con pocos bancales puede ser casualidad. No cambia la nota, y los yacimientos no entran en la tabla.</p>
 <ul class="small"><li><b>Apunta también los malos.</b> Con solo buenos no se puede saber qué los distingue. Con 5 y 5 ya se empieza a ver.</li>
 <li><kbd>Enviar mis resultados</kbd> prepara un texto con todos y su situación exacta. <a href="#enviar">Cómo se hace</a>. Mándalo solo a quien tú quieras; la app no lo envía sola.</li>
 <li>No cambia la nota ni el calor. «Los mejores con todo junto» no vuelve a proponerte esos bancales si tienes marcado no repetir.</li>
