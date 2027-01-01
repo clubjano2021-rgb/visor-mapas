@@ -14,7 +14,8 @@
 #fases,#bar,#cmp,.tabs,#bLayers,.leaflet-control{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sheet button,.sheet .small,.sheet label,.sheet h2,.sheet h3,.sheet p,.sheet b{overflow-wrap:break-word;min-width:0}
 .sheet .row button{hyphens:auto}
-#protB{display:none;background:#5a1a14;color:#fff;border:1px solid #ff8a80;border-radius:12px;padding:8px 10px;gap:8px;align-items:center;font-size:14px;line-height:1.25}#protB span{flex:1}#protB button{min-height:44px}
+#verB{display:none;background:#26231c;color:#fff;border:1px solid var(--acc,#e0a33a);border-radius:12px;padding:8px 10px;gap:8px;align-items:center;font-size:14px;line-height:1.25;max-width:460px}#verB span{flex:1}#verB button{min-height:44px}body.ne #verB{display:none!important}
+#verL{display:flex;align-items:center;gap:10px;margin:6px 0 10px}#verL span{flex:1}#protB{display:none;background:#5a1a14;color:#fff;border:1px solid #ff8a80;border-radius:12px;padding:8px 10px;gap:8px;align-items:center;font-size:14px;line-height:1.25}#protB span{flex:1}#protB button{min-height:44px}
 .foE{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:8px;display:flex;align-items:flex-end;justify-content:center;text-align:center;line-height:1.25;background:none;border:0;color:#e8e2d6;font-size:13px;white-space:normal}.fo:not([src]){visibility:hidden}figure:has(>.foE:enabled) .chm{display:none}figure:has(>.foE:enabled) .fo{opacity:0}figure:has(>.foE){background:#000;border-radius:8px}.foE:disabled{opacity:.75}body.sun .foE{background:none;color:#e8e2d6}
 /* pantalla baja: móvil tumbado o partido en dos */
 @media(max-height:480px){body #fases .ic,body #bar .ic{min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px}body #fases .ic:before,body #bar .ic:before{flex:none;margin:0;width:18px;height:18px}
@@ -186,6 +187,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div id="planE" role="status"></div>
   <div id="gpsEst" role="status"></div>
   <div id="pruEst"><span></span><button>Abrir</button></div>
+  <div id="verB" role="status"><span>Hay una versión nueva de la app.</span><button id="verSi">Actualizar</button><button id="verNo">Luego</button></div>
   <div id="protB" role="status"><span>Faltan zonas protegidas por cargar. Que no se vean no quiere decir que no las haya.</span><button id="bProt">Reintentar</button></div>
 </div>
 <button id="bLayers" class="ic red2" style="--i:var(--i-capas)" aria-label="Capas: quitar y poner cosas del mapa">Capas</button>
@@ -282,6 +284,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 <!-- MENÚ -->
 <section class="sheet" id="sMenu" aria-label="Menú">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Menú</h2><button class="x" data-close>Cerrar</button></div>
+  <div id="verL" class="small"><span id="verT"></span><button id="verBu">Buscar actualización</button></div>
   <div class="tiles uno"><button class="tile rojo" id="bRestos" data-d="Crea una zona roja de 200 m y prepara el escrito">He visto restos aquí: parar</button></div>
   <div class="tiles" style="margin-top:8px"><button class="tile" data-abre="sIns" data-d="Cómo se hace cada cosa, paso a paso">Instrucciones</button><button class="tile" id="bTour" data-d="Te la explico botón por botón">Enséñame la app</button></div>
   <h3>Preparar la salida</h3>
@@ -547,6 +550,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov93" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Se actualiza sola</b></td><td>Al volver a la app con internet, mira si hay una versión nueva. Si estás con el GPS o haciendo algo, te avisa con un botón y espera</td></tr>
+  <tr><td><b>Qué versión llevas</b></td><td>Lo pone arriba del <b>Menú</b></td></tr>
+  <tr><td><b>Punto azul</b></td><td>Si no estás justo en la cruz, el punto azul se ve siempre</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov92" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1777,7 +1789,7 @@ function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);watc
 // el botón dice qué hará: GPS (encender o apagar) o Centrar (volver a seguirte después de mover el mapa con el dedo)
 function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.classList.toggle('acc',gpsOn);b.textContent=gpsOn&&!follow?'Centrar':'GPS';sigoUI()}
 // mientras te sigue, tu punto se queda quieto en la cruz y es el mapa el que se desliza por debajo, como en un navegador
-function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){const q=map.latLngToContainerPoint(last),z=map.getSize();s=Math.hypot(q.x-z.x/2,q.y-z.y/2)<90}
+function sigoUI(){let s=gpsOn&&follow&&!!last&&!!me&&!ocupado()&&!pinza;if(s){const q=map.latLngToContainerPoint(last),z=map.getSize();s=Math.hypot(q.x-z.x/2,q.y-z.y/2)<(map._panAnim&&map._panAnim._inProgress?90:20)}
   $('cross').classList.toggle('sigo',s);if(me)me.setStyle({opacity:s?0:1,fillOpacity:s?0:1});if(flecha)flecha.setOpacity(s?0:1);$('yo').classList.toggle('va',rumbo!==null);if(rumbo!==null)$('yo').querySelector('i').style.transform=`rotate(${rumbo*180/Math.PI}deg)`}
 const ocupado=()=>tool||bDraw||measOn||dragL;let gpsZoom=false,flecha=null,rumbo=null,rumboP=null,rumboT=0,pinza=0,fixT=0;
 // con una ficha abierta el mapa no te sigue (se iba de la pantalla mientras la leías) y se apartan los botones que la tapaban; al cerrarla vuelve a ti
@@ -1803,7 +1815,7 @@ function gpsFix(p){if(!gpsOn)return;posT=gpsVe=Date.now();gpsMal='';gpsEspera=fa
     fixT=p.timestamp;sigoUI();
     vivo();
     checkProx();if(typeof zMunGps==='function')zMunGps();guerraGps();trackPoint(p);if(typeof laneUpdate==='function'&&!vT&&!coche)laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
-  if(!gpsAvi&&lastAcc<=60){gpsAvi=true;toast(`GPS funcionando (±${Math.round(lastAcc)} m). El mapa te sigue`)}gpsEst();
+  if(!gpsAvi&&lastAcc<=60){gpsAvi=true;toast(`GPS funcionando (±${Math.round(lastAcc)} m). ${follow?'El mapa te sigue':'Tú eres el punto azul'}`)}gpsEst();
 }
 function gpsErr(e){if(!gpsOn)return;if(e.code===1){gpsNo();return}if(e.code===2)gpsMal='pos';gpsEst()}
 // sin permiso: se apaga (el botón no puede quedarse azul sin hacer nada), se para la pasada y salen los pasos
@@ -3692,6 +3704,7 @@ const TOUR=[
  ['Lo tuyo','Mis yacimientos','Aquí cargas tu archivo. Sin él, la app no puede avisarte de esos sitios.',enS('sMenu',tl('sYac'))],
  ['Lo tuyo','Copia de seguridad','Todo se guarda solo en este móvil. Haz una copia de vez en cuando por si lo pierdes.',enS('sMenu',tl('sCopia'))],
  ['Lo tuyo','Instrucciones','Cómo se hace cada cosa, paso a paso. Escribe lo que quieres hacer, por ejemplo «quitar círculos». Y en cada pantalla, el botón redondo <b>?</b> te explica lo de esa pantalla.',enS('sMenu',tl('sIns'))],
+ ['Lo tuyo','Qué versión llevas','Arriba del <b>Menú</b> lo pone. La app se actualiza sola, y si te pilla ocupado te avisa con un botón.',enS('sMenu','verL')],
  ['Lo tuyo','Si te pierdes','<b>Leyenda</b> dice qué es cada color. <b>Guía completa</b> lo cuenta todo con fotos. Y esta guía la repites en <b>Menú → Enséñame la app</b>.',enS('sMenu','bLegend')]];
 const TOURC=[...new Set(TOUR.map(x=>x[0]))];let tourEl=null,tourT=0,tourM=0;
 const tourGua=()=>{const n=load('tour',0);return n>0&&n<TOUR.length?n:0};
@@ -3764,7 +3777,7 @@ const COMO=[
  ['El mapa','Ver la historia de un sitio',['Toca el sitio en el mapa y pulsa <b>Historia</b> en su ficha.','También puedes buscar un pueblo por su nombre en esa pantalla.'],['sHist'],enS('sHist',()=>document.querySelector('#sHist input')),'pueblo nombre antiguo'],
  ['El mapa','Arreglar un mapa antiguo que sale movido',['<b>Menú</b> → <b>Corregir un mapa movido</b> y elige el mapa.','Pulsa <b>Arrastrar la capa con el dedo</b> y muévela hasta que un cruce o una casa coincida con la foto.','Pulsa <b>Hecho</b>. Vale para esa zona.'],['sDesf'],enS('sDesf','bDragLayer'),'desfase desplazado encajar'],
  ['El mapa','Añadir una capa de QGIS',['<b>Menú</b> → <b>Añadir una capa propia</b>.','Copia de QGIS la dirección y el nombre de la capa.','Pulsa <b>Añadir capa</b>. Se queda en <b>Capas</b>.'],['sPropia'],enS('sPropia','bAddLayer'),'wms xyz'],
- ['Guardar cosas','Actualizar la app',['Con internet, cierra la app del todo.','Ábrela, espera un momento, ciérrala y ábrela otra vez.','En <b>¿Lo tengo todo listo?</b> ves si tienes la última.'],['sListo'],enS('sMenu',tl('sListo')),'version nueva']];
+ ['Guardar cosas','Actualizar la app',['La app se pone al día sola: al abrirla con internet mira si hay una versión nueva.','Si te sale <b>Hay una versión nueva de la app</b>, pulsa <b>Actualizar</b>. No se borra nada de lo tuyo.','Con el GPS puesto te avisa y espera. Grabando una pasada no te dice nada hasta que termines.','Arriba del <b>Menú</b> pone qué versión llevas.'],['sMenu'],()=>$('verL'),'actualizar version nueva vieja al dia']];
 const comoHtml=c=>`<div class="como"><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><button data-como="${COMO.indexOf(c)}">Enséñame dónde está</button></div>`;
 const llano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,'');
 function insPinta(){const q=llano($('inQ').value).split(/[^a-z0-9ñ]+/).filter(w=>w.length>2&&!['como','que','los','las','del','para','una','con','por','quiero','puedo','hacer'].includes(w)).map(w=>w.length>4?w.replace(/(es|s|r)$/,''):w);
@@ -3925,7 +3938,7 @@ async function listo(){const n=++liN,F=[],on=navigator.onLine,add=(e,t,d,b,f)=>F
   if(hay&&(!lb||di>7))add(1,'Copia de seguridad',lb?`La última es de hace ${di} días.`:'No has hecho ninguna.','Hacerla',()=>openSheet('sCopia'));else if(hay)add(0,'Copia de seguridad',di<1?'Hecha hoy.':di===1?'Hecha ayer.':`Hecha hace ${di} días.`);
   try{const e=await navigator.storage.estimate(),l=e.quota-e.usage;if(e.quota)add(l<3e8?1:0,'Espacio en el móvil',l<3e8?`Quedan solo ${mb(l)} para la app.`:'Hay de sobra.')}catch(e){}
   // 4. versión
-  const mia=NOV[NOV.length-1];if(on){const t=await conT(fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''),8000),v=+((t||'').match(/bancales-v(\d+)/)||[])[1];if(v>mia)add(1,'Versión de la app',`Tienes la ${mia} y ya está la ${v}. Cierra la app del todo y ábrela con wifi.`);else if(v)add(0,'Versión de la app',`La ${mia}, la última.`);else add(1,'Versión de la app',`Tienes la ${mia}. No he podido mirar si hay otra.`)}else add(1,'Conexión','Ahora no hay. Repite esto en casa con wifi.');
+  const mia=NOV[NOV.length-1];if(on){const t=await conT(fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''),8000),v=+((t||'').match(/bancales-v(\d+)/)||[])[1];if(v>mia)add(1,'Versión de la app',`Tienes la ${mia} y ya está la ${v}. Ponla al día aquí.`,'Actualizar',()=>{openSheet('sMenu');verMira(true)});else if(v)add(0,'Versión de la app',`La ${mia}, la última.`);else add(1,'Versión de la app',`Tienes la ${mia}. No he podido mirar si hay otra.`)}else add(1,'Conexión','Ahora no hay. Repite esto en casa con wifi.');
   if(n!==liN)return;F.sort((a,b)=>b.e-a.e);const m=F.filter(f=>f.e===2).length,a=F.filter(f=>f.e===1).length;
   $('liR').innerHTML=m?`<b style="color:#ff8f84">Falta algo importante.</b> Empieza por lo rojo.`:a?`<b style="color:#f0a030">Casi listo.</b> ${a===1?'Hay una cosa':'Hay '+a+' cosas'} que conviene mirar.`:'<b style="color:#6fbf5a">La app está lista.</b>';
   $('liL').innerHTML=F.map((f,i)=>`<div class="cand"><span class="dot" style="background:${['#6fbf5a','#f0a030','#e5483b'][f.e]}"></span><span class="t"><b>${f.t}</b>${f.e?'':' · bien'}<br><span class="small">${esc(f.d)}</span></span>${f.b?`<button data-li="${i}">${f.b}</button>`:''}</div>`).join('');
@@ -3945,11 +3958,33 @@ loadSiteFiles();
 setTimeout(gpsSolo,1200);
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92,93],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* -- la app se pone al día sola --
+   Chrome puede tener la pestaña abierta días sin volver a cargarla. Al volver a la app se pregunta por version.json; si hay otra más nueva se baja entera por detrás y solo entonces
+   se cambia: sola si acabas de volver y no estás haciendo nada, y si no, con un aviso. Con el GPS puesto o grabando nunca se cambia sola. */
+const verYo=+novU.slice(1);let verN=0,verLi=false,verOc=false,verUlt=0,verVe=Date.now(),verFu=0,verLu=false,verTx='';
+const verHaz=()=>!!(rec||corta||gpsOn||negra||ocupado()||fichaAb||tourN>=0||document.querySelector('.sheet.open')||(a=>a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))(document.activeElement));
+function verPon(){$('verT').innerHTML=`<b>Versión ${verYo}</b>${verLi?` · hay una nueva, la ${verN}`:verTx?' · '+verTx:''}`;$('verBu').textContent=verLi?'Actualizar':'Buscar actualización';$('verB').style.display=verLi&&!verLu&&!rec?'flex':'none'}
+function verCambia(){if(rec){toast('Termina antes la pasada. La versión nueva te espera en el Menú',6000);return}save('verR',verN);persist();location.reload()}
+// baja la versión nueva completa. Devuelve true cuando ya está instalada y lista
+async function verBaja(v){const g=await navigator.serviceWorker.getRegistration();if(!g)return false;await g.update();const n=g.installing||g.waiting;
+  if(n&&n.state!=='activated')await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('tarda')),180000);n.addEventListener('statechange',()=>{if(n.state==='activated'){clearTimeout(t);ok()}else if(n.state==='redundant'){clearTimeout(t);no(Error('no baja'))}})});
+  return caches.has('bancales-v'+v)}
+async function verMira(ya){if(verLi){verPon();return}if(verOc||!('serviceWorker' in navigator)||location.protocol!=='https:')return;if(!ya&&(navigator.onLine===false||Date.now()-verUlt<600000))return;verOc=true;verUlt=Date.now();if(ya){verTx='buscando…';verPon()}
+  try{const q=await fetch('version.json?t='+Date.now(),{cache:'no-store',...conLim(15000)});if(!q.ok)throw Error(q.status);const v=+(await q.json()).v;
+    if(!(v>verYo))verTx='es la última';else{verTx='bajando la '+v+'…';verPon();if(await verBaja(v)){verN=v;verLi=true;verTx='';
+      // sola: recién vuelto a la app, sin haber tocado nada, y una vez por versión
+      if(!ya&&Date.now()-verVe<20000&&toqT<verVe&&load('verR',0)!==v&&!verHaz()&&document.visibilityState==='visible'){verCambia();return}}
+      else{verTx='hay una nueva, pero aún no se ha podido bajar';verUlt=Date.now()-480000}}}
+  catch(e){verTx=ya?'no he podido mirarlo, hace falta internet':'';verUlt=Date.now()-540000}finally{verOc=false;verPon()}}
+$('verSi').onclick=verCambia;$('verNo').onclick=()=>{verLu=true;verPon();toast('Cuando quieras: Menú → Actualizar')};$('verBu').onclick=()=>verLi?verCambia():verMira(true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){verFu=Date.now();return}verVe=Date.now();if(verFu&&Date.now()-verFu>600000)verLu=false;verMira()});addEventListener('online',()=>verMira());
+setInterval(()=>{if(document.visibilityState==='visible')verMira()},60000);verPon();setTimeout(verMira,2500);
+if(load('verR',0)===verYo){save('verR',0);setTimeout(()=>toast('App actualizada a la versión '+verYo),1500)}
 }
 </script>
 </body>

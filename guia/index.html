@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 79 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 80 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -51,6 +51,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
 <h3>1 de enero</h3>
 <ul>
+<li><b>La app se actualiza sola</b>: al volver a ella con internet busca la versión nueva, o te avisa con un botón si estás ocupado. Arriba del Menú pone qué versión llevas.</li>
 <li><b><a href="#pendientes">Por qué bancales empezar</a></b>: el repaso de tu lista separa los pequeños junto a un caserío antiguo y los de cultivo intensivo.</li>
 <li><b><a href="#pendientes">Bancales vallados</a></b>: los marcas con un toque y dejan de salir.</li>
 <li><b>15 escombreras y huecos rellenados más</b> en Cartagena: la app avisa al acercarte y no los da por buenos.</li>
@@ -210,7 +211,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Instalar:</b> abre la web en Chrome del móvil, menú ⋮ → <b>Añadir a pantalla de inicio → Instalar</b>. Se abre como una app, sin barra del navegador.</li>
 <li><b>Ubicación:</b> la primera vez que pulses <kbd>GPS</kbd> o el botón redondo de ubicación, acepta el permiso de ubicación (“Mientras se usa la app”) y elige <b>Precisa</b> si te lo pregunta. Si no se mueve, mira <a href="#gpsfalla">El GPS no se mueve</a>.</li>
 <li><b>Cargar tus yacimientos:</b> mientras no los cargues sale un aviso rojo arriba. Pulsa <kbd>Cargar</kbd> y elige tu archivo KML/KMZ de My Maps (también vale CSV de Takeout o GeoJSON). Se guardan solo en tu móvil: nunca se suben a la web.</li>
-<li><b>Actualizar:</b> cuando se publica una versión nueva, cierra la app del todo y vuelve a abrirla.</li>
+<li><b>Actualizar:</b> la app se pone al día sola al abrirla o al volver a ella con internet. Si sale <b>Hay una versión nueva de la app</b>, pulsa <kbd>Actualizar</kbd>. Arriba del Menú pone qué versión llevas. Solo si llevas la 92 o una anterior tienes que cerrar la app del todo y volver a abrirla.</li>
 </ol>
 <figure><img src="img/p0_aviso_kml.jpg" loading="lazy"><figcaption>Aviso para cargar los yacimientos. La ✕ lo oculta por ahora.</figcaption></figure>
 
@@ -1064,7 +1065,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="offline">17. Datos móviles y mapas sin cobertura</h2>
 <h3 id="malared">Abrir la app con mala cobertura</h3>
-<p>Cada vez que la abres busca la última versión. Si no hay red, o tarda más de 3 segundos, abre con lo que tiene guardado en el móvil. Para eso tiene que haberse abierto antes, una vez, con buena conexión. Si una actualización se queda a medias por falta de cobertura, sigue funcionando la versión anterior.</p>
+<p>Cada vez que la abres o vuelves a ella busca la última versión. La baja entera por detrás y cambia cuando está completa: sola si no estás haciendo nada, o con el botón <kbd>Actualizar</kbd> si tienes el GPS puesto o algo a medias. Mientras grabas una pasada no te dice nada. Tus bancales, hallazgos y pasadas no se tocan. Si no hay red, o tarda más de 3 segundos, abre con lo que tiene guardado en el móvil. Para eso tiene que haberse abierto antes, una vez, con buena conexión. Si una actualización se queda a medias por falta de cobertura, sigue funcionando la versión anterior.</p>
 <p>La app funciona igual con <b>datos móviles</b> que con wifi. Para gastar lo mínimo:</p>
 <ul><li><b>Automático:</b> lo que consultas queda guardado en el móvil. Al volver a esa zona, los mapas salen de la memoria y apenas se gastan datos.</li>
 <li><b>Sectores:</b> en Menú → <b>Mapas sin cobertura</b>. Acerca el mapa a la zona que vas a recorrer, deja puestas las capas que quieras, ponle nombre (por ejemplo “Rambla del Albujón”), elige el detalle (zoom 16 a 19) y pulsa <kbd>Calcular descarga</kbd> y luego <kbd>Descargar</kbd>. Se guardan también los datos del mapa de calor, del relleno y de los frutales de esa zona, para que la ficha y el veredicto salgan sin cobertura. Así funciona aunque no haya cobertura.</li>
