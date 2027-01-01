@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 72 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 73 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -49,6 +49,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="novedades">Novedades de diciembre</h2>
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
+<h3>1 de enero</h3>
+<ul>
+<li><b>Pendientes de ir con listas largas</b>: se abre al momento aunque tengas cientos, se busca por número o nombre y los números del 100 en adelante ya coinciden con tus fichas. <a href="#pendientes">Cómo se usa</a>.</li>
+<li><b>Mapas sin cobertura de todos tus pendientes</b>: se guardan de 60 en 60, empezando por los más cercanos a la cruz, y también los planos de 1898-1901.</li>
+<li><b>Recién labrados</b>: con muchos pendientes los mira por turnos, 30 cada vez, y lo pone en la lista.</li>
+</ul>
 <h3>31 de diciembre</h3>
 <ul>
 <li><b>Planos de 1898-1901</b>: los más antiguos, dibujados a mano, se ponen encima de la foto con un interruptor de <kbd>Capas</kbd>. Arriba te dice de qué año es el que ves. <a href="#planos">Cómo se usan</a>.</li>
@@ -437,7 +443,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>El dibujo puede estar movido unos 30 a 50 metros.</b> Un camino pintado al lado de otro de 1956 suele ser el mismo. Se corrige en Menú → <b>Corregir un mapa movido</b>.</li>
 <li>El letrero va por cuadros de un kilómetro: cerca de la unión de dos planos puede fallar. Se distinguen por el papel: cuadrícula parda en los viejos, azul en los de hacia 1930. En parte de Fuente Álamo el catálogo pone 1930, pero el papel y la letra son de 1898: ahí el letrero lo dice.</li>
 <li>Faltan trozos sin plano, sobre todo en la costa entre Mazarrón y Cartagena.</li>
-<li>Los planos vienen por internet. Para tenerlos en el campo, ponlos y guarda la zona con wifi.</li>
+<li>Los planos vienen por internet. Para tenerlos en el campo, guarda con wifi los mapas de tus pendientes, o ponlos y guarda la zona.</li>
 <li>Que un bancal esté junto a un camino perdido <b>no está demostrado</b> como buena señal. En los bancales probados hasta ahora no separa los buenos de los malos.</li>
 </ul>
 <h3>Capas encima</h3>
@@ -902,11 +908,12 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p>Está en <kbd>Menú</kbd>, arriba, y en <kbd>Mis sitios</kbd> → <b>Bancales</b>. Es la lista de los sitios que quieres ver.</p>
 <figure><img src="img/v79_pendientes.jpg" loading="lazy"><figcaption>La lista, con sitios de ejemplo.</figcaption></figure>
 <ul>
-<li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. <kbd>Ver</kbd> te lleva a uno solo.</li>
+<li><b>Buscar uno</b>: con más de 10 sale una casilla para escribir el número de la ficha o el nombre. <kbd>Cerca de la cruz</kbd> pone primero los más cercanos al centro del mapa. Salen de 25 en 25; abajo está <kbd>Ver más</kbd>.</li>
+<li><b>Verlos</b>: <kbd>Ver todos en el mapa</kbd> pone un número en cada uno y una P azul donde aparcar. Si son muchos, de lejos salen como puntos: acerca el mapa. <kbd>Ver</kbd> te lleva a uno solo.</li>
 <li><b>Ir</b>: en <b>Bancal</b> y en <b>Aparcar</b>, <kbd>Copiar</kbd> guarda la coordenada para pegarla en Google Maps. <kbd>Google Maps</kbd> y <kbd>Ruta</kbd> lo abren sin copiar nada.</li>
 <li><b>Añadir uno tuyo</b>: deja la cruz en el bancal y pulsa <kbd>Marcar</kbd> → <kbd>Añadir a pendientes de ir</kbd>, o toca el bancal y pulsa <kbd>Añadir a pendientes</kbd>. O pega su coordenada en la lista y pulsa <kbd>Añadir</kbd>. Si la app no conoce el contorno, guarda solo el punto.</li>
 <li><b>Añadir los que te mandan</b>: abre el enlace y pulsa <kbd>Añadir a mi lista</kbd>. Si se abre en otro navegador, copia el enlace y pégalo donde la coordenada. También puedes cargar un archivo KML con <kbd>Cargar un archivo</kbd>. Los que ya tienes no se repiten.</li>
-<li><b>Sin cobertura</b>: antes de salir, con wifi, pulsa <kbd>Guardar sus mapas para ir sin cobertura</kbd>. Guarda las fotos de hoy y de 1956 y los datos de sus fichas. Si luego añades otro bancal, la lista te dice que falta. Google Maps necesita su propia descarga.</li>
+<li><b>Sin cobertura</b>: antes de salir, con wifi, pulsa <kbd>Guardar sus mapas para ir sin cobertura</kbd>. Guarda las fotos de hoy y de 1956, el plano de 1898-1901 y los datos de sus fichas. Si tienes más de 60, pon antes la cruz en la zona a la que vas: guarda los 60 más cercanos, y puedes repetir para guardar otros 60. Si luego añades otro bancal, la lista te dice que falta. Google Maps necesita su propia descarga.</li>
 <li><b>Después de ir</b>: <kbd>Ya he ido</kbd> lo quita de pendientes y te pregunta cómo fue: Bueno, Regular o Malo. Al guardar vuelves a la lista. Queda abajo, en <b>Ya idos</b>.</li>
 </ul>
 <p>Si un bancal toca una zona protegida, sale «No vayas» en rojo y sin botones para ir. El sitio de aparcar es el asfalto más cercano en línea recta: comprueba que se puede parar. La lista está solo en tu móvil y entra en la copia de seguridad.</p>
