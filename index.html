@@ -543,6 +543,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
 </section>
+<section class="sheet" id="sNov87" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Si te paran</b></td><td>Más completo: qué llevar, qué hacer si levantan acta o se llevan el detector, y qué pasa después. Menú → Ley y permisos</td></tr>
+  <tr><td><b>Casas antiguas</b></td><td>Fuera 1.524 puntos que no eran casas</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
+</section>
 <section class="sheet" id="sNov86" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
@@ -1148,14 +1156,22 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
     <p style="margin-bottom:0"><b>Hallazgos.</b> Si aparece algo con interés arqueológico, para. Comunícalo a Patrimonio Cultural en 48 horas; si para sacarlo hay que remover tierra, déjalo en su sitio (Ley 4/2007 de Murcia, art. 58; Ley 16/1985, art. 44). Usa el botón del menú “He visto restos aquí”.</p>
   </div>
   <h3 id="hParan">Si te paran</h3>
+  <p class="small" style="margin:4px 0"><b>Lleva encima:</b> DNI, permiso del dueño por escrito con el polígono y la parcela, y la respuesta de Patrimonio si la tienes.</p>
+  <p class="small" style="margin:10px 0 0"><b>En el momento</b></p>
   <ul class="small" style="padding-left:20px;margin-top:4px">
     <li>Apaga el detector y atiende. Si te mandan parar, para, aunque no estés de acuerdo: lo discutes después por escrito.</li>
-    <li>Enseña el permiso del dueño y la respuesta de Patrimonio, si la tienes. Si no la tienes, dilo tal cual.</li>
-    <li>Explica qué haces y dónde. Puedes enseñar en la app que tienes cargados los yacimientos y que te mantienes lejos.</li>
-    <li>Enseña lo que has sacado si te lo piden. No escondas nada. Si llevas algo que pueda ser antiguo, dilo en ese momento.</li>
-    <li>Pregunta con educación qué norma se aplica y pide copia de la denuncia, si la hay. Apunta el día, la hora y el sitio.</li>
-    <li>La ley de Murcia no nombra el detector, pero eso no es un permiso: lo que exige autorización es buscar restos.</li>
+    <li>Identifícate. Si no lo haces, te pueden llevar a dependencias para identificarte, seis horas como máximo.</li>
+    <li>Di qué haces y dónde, sin inventar nada. Si no tienes respuesta de Patrimonio, dilo tal cual.</li>
+    <li>Enseña lo que has sacado si te lo piden. Si llevas algo que pueda ser antiguo, dilo en ese momento.</li>
+    <li>Pregunta qué norma se aplica. Apunta día, hora, sitio y de qué cuerpo son.</li>
   </ul>
+  <p class="small" style="margin:10px 0 0"><b>Si levantan acta o se llevan el detector</b></p>
+  <ul class="small" style="padding-left:20px;margin-top:4px">
+    <li>Lee el acta antes de firmar y pide copia. Si no firmas, lo hacen constar y el acta vale igual.</li>
+    <li>Si se llevan algo, que el acta diga qué es, con marca y modelo. La ley permite quitar los aparatos como medida cautelar.</li>
+    <li>Una denuncia todavía no es una multa. Si abren expediente, te lo notifican y puedes contestar y aportar papeles. Mira el plazo en la carta y busca un abogado: las cantidades son altas.</li>
+  </ul>
+  <p class="small">La ley de Murcia no nombra el detector, pero eso no es un permiso: lo que exige autorización es buscar restos.</p>
   <div class="row"><button class="acc" id="bConsulta">Preparar la consulta a Patrimonio</button></div>
   <p class="small">La capa “Protección arqueológica (planeamiento CARM)” viene del servicio oficial de la Región de Murcia y puede no estar al día. Tu capa de yacimientos de Google My Maps solo es tan buena como los datos que hayas metido.</p>
 </section>
@@ -3829,7 +3845,7 @@ const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="mar
 loadSiteFiles();
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
