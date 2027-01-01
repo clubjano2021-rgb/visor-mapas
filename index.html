@@ -359,6 +359,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p class="small" id="peGuaT"></p>
   <div class="row" id="peOrdR" style="display:none"><button id="peOrd">Poner por parecido a mis buenos</button></div>
   <div class="row" id="peBus" style="display:none"><input id="peQ" placeholder="Número o nombre" enterkeyhint="search" aria-label="Buscar en la lista"><button id="peCru" aria-pressed="false">Cerca de la cruz</button></div>
+  <div id="peRep"></div>
   <div id="peL"></div>
   <div class="row" id="peMasR" style="display:none"><button id="peMas">Ver más</button></div>
   <h3>Añadir uno</h3>
@@ -542,6 +543,14 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="cab"><h2>Pasada sin terminar</h2><button class="x" data-close>Cerrar</button></div>
   <p id="sgTxt"></p>
   <div class="row"><button class="acc" id="sgSi">Seguir grabando</button><button id="sgNo">Darla por terminada</button></div>
+</section>
+<section class="sheet" id="sNov90" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>El mapa te sigue</b></td><td>Pulsa una vez el botón redondo de ubicación y el mapa va contigo, en coche y a pie, también con los bancales puestos. Si lo mueves con el dedo, otro toque te centra, y si sigues avanzando vuelve solo. Para apagarlo, <b>GPS</b></td></tr>
+  <tr><td><b>Repaso de tu lista</b></td><td>En <b>Pendientes de ir</b>, la app mira sola todos tus bancales y te dice cuáles conviene quitar y por qué. No quita ninguno: decides tú</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov89" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1739,7 +1748,7 @@ $('fSites').onchange=async e=>{
 /* ---- GPS y avisos ---- */
 let gpsOn=false,watch=null,me=null,meAcc=null,follow=true,last=null,lastBuzz=0;
 let lastAcc=null;
-function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);watch=null;gpsOn=false;gpsEst();syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}gpsBtn()}
+function gpsStop(){if(!gpsOn)return;navigator.geolocation.clearWatch(watch);watch=null;gpsOn=false;gpsG=0;save('gpsEn',0);gpsEst();syncLock();vivoOff();if(flecha){map.removeLayer(flecha);flecha=null}gpsBtn()}
 // el botón dice qué hará: GPS (encender o apagar) o Centrar (volver a seguirte después de mover el mapa con el dedo)
 function gpsBtn(){const b=$('bGps');b.setAttribute('aria-pressed',gpsOn);b.classList.toggle('acc',gpsOn);b.textContent=gpsOn&&!follow?'Centrar':'GPS';sigoUI()}
 // mientras te sigue, tu punto se queda quieto en la cruz y es el mapa el que se desliza por debajo, como en un navegador
@@ -1755,12 +1764,12 @@ function pintaYo(){if(!me){me=L.circleMarker(last,{radius:8,color:'#fff',weight:
 let posT=0;const hace=t=>{const s=(Date.now()-t)/1000;return s<90?Math.round(s/10)*10+' s':s<5400?Math.round(s/60)+' min':Math.round(s/3600)+' h'};
 function posMal(){if(!gpsOn)return'';if(!last)return'El GPS aún no sabe dónde estás';if(Date.now()-posT>20000)return'Tu posición es de hace '+hace(posT);return lastAcc>25?`El GPS falla ahora ±${Math.round(lastAcc)} m`:''}
 const avisaPos=()=>{const m=posMal();if(m)toast('OJO: '+m.charAt(0).toLowerCase()+m.slice(1)+(last?'':'. Uso el centro del mapa')+'. Comprueba el sitio',6000)};
-let gpsVe=0,gpsT0=0,gpsVuelta=0,gpsMal='',gpsHtml='',sueltaP=null,gpsEspera=false;
+let gpsAvi=false,gpsVe=0,gpsT0=0,gpsVuelta=0,gpsMal='',gpsHtml='',sueltaP=null,gpsEspera=false;
 function gpsVigila(){if(watch!==null)navigator.geolocation.clearWatch(watch);gpsVuelta=Date.now();watch=navigator.geolocation.watchPosition(gpsFix,gpsErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
-function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;posT=gpsVe=Date.now();gpsMal='';gpsEspera=false;
+function gpsFix(p){if(!gpsOn)return;posT=gpsVe=Date.now();gpsMal='';gpsEspera=false;
     last=[p.coords.latitude,p.coords.longitude];lastAcc=p.coords.accuracy;
     pintaYo();
-    calcRumbo(p);
+    calcRumbo(p);gpsAnota();vuelveSolo();
     // el mapa avanza contigo y respeta el zoom que pongas; solo se acerca solo al encender el GPS
     if(follow&&!fichaAb&&!ocupado()&&Date.now()-pinza>4000){if(gpsZoom&&!negra){gpsZoom=false;map.setView(last,Math.max(map.getZoom(),17))}else{
       // mover el mapa es lo que más batería gasta: parado o casi, el mapa se queda quieto; a pie da pasos cortos; en coche, seguido
@@ -1769,7 +1778,7 @@ function gpsFix(p){if(!gpsOn)return;const uno=!gpsVe;posT=gpsVe=Date.now();gpsMa
     fixT=p.timestamp;sigoUI();
     vivo();
     checkProx();if(typeof zMunGps==='function')zMunGps();guerraGps();trackPoint(p);if(typeof laneUpdate==='function'&&!vT&&!coche)laneUpdate(p.coords.latitude,p.coords.longitude,p.coords.accuracy);
-  if(uno&&lastAcc<=60)toast(`GPS funcionando (±${Math.round(lastAcc)} m)`);gpsEst();
+  if(!gpsAvi&&lastAcc<=60){gpsAvi=true;toast(`GPS funcionando (±${Math.round(lastAcc)} m). El mapa te sigue`)}gpsEst();
 }
 function gpsErr(e){if(!gpsOn)return;if(e.code===1){gpsNo();return}if(e.code===2)gpsMal='pos';gpsEst()}
 // sin permiso: se apaga (el botón no puede quedarse azul sin hacer nada), se para la pasada y salen los pasos
@@ -1782,7 +1791,7 @@ function gpsAyuda(k){neSale();$('gpsHost').textContent=location.hostname;$('gpsD
 function gpsEstado(){const t=Date.now();if(!gpsOn)return'';const q=t-(gpsVe||gpsT0);
   if(!gpsVe)return gpsMal||q>20000?'senal':'';if(q>30000)return'senal';if(lastAcc>=500&&t-gpsT0>15000)return'aprox';if(lastAcc>60&&t-gpsT0>15000)return'floja';return''}
 // tira fija bajo los botones: solo sale cuando algo falla o el mapa se ha quedado atrás
-function gpsEst(k){const e=$('gpsEst'),t=Date.now();k=k||gpsEstado()||(gpsEspera?'permiso':'');let h='',mal=true;
+function gpsEst(k){$('bUbi').classList.toggle('busca',gpsOn&&!gpsVe);const e=$('gpsEst'),t=Date.now();k=k||gpsEstado()||(gpsEspera?'permiso':'');let h='',mal=true;
   if(k==='permiso')h='<span><b>GPS sin permiso.</b> No sé dónde estás.</span><button data-g="permiso">Arreglarlo</button><button data-g="x" aria-label="Quitar el aviso">✕</button>';
   else if(k==='senal')h=`<span><b>${gpsVe?'GPS parado':'Sin señal GPS'}.</b> ${gpsVe?'Sin posición nueva desde hace '+(t-gpsVe<120000?Math.round((t-gpsVe)/10000)*10+' s':Math.round((t-gpsVe)/60000)+' min')+'.':'Sigo buscando.'}</span><button data-g="senal">Qué hago</button>`;
   else if(k==='aprox')h=`<span><b>Ubicación aproximada</b> (±${lastAcc>=1000?(lastAcc/1000).toFixed(1).replace('.',',')+' km':Math.round(lastAcc)+' m'}). No se moverá contigo.</span><button data-g="aprox">Arreglarlo</button>`;
@@ -1800,32 +1809,25 @@ $('bGpsAyuda').onclick=()=>gpsAyuda(gpsEstado()||(gpsEspera?'permiso':gpsOn&&gps
 function gpsStart(){cargaAvisos().then(()=>{if(gpsOn&&!zD)toast('OJO: no se han podido leer las zonas protegidas. El GPS no te avisará de ellas hasta que abras la app con cobertura',9000)});
   if(gpsOn)return true;
   if(!navigator.geolocation){toast('Este navegador no da GPS');return false}gpsEspera=false;
-  if(Date.now()-posT>60000)last=null;ubiFin();gpsOn=true;follow=true;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
+  if(Date.now()-posT>60000)last=null;gpsOn=true;follow=true;gpsAvi=false;toqP=null;gpsZoom=true;rumbo=rumboP=null;gpsVe=0;gpsT0=gpsVuelta=Date.now();gpsMal='';syncLock();gpsBtn();gpsVigila();gpsEst();
   return true;
 }
 $('bGps').onclick=()=>{if(gpsOn){if(rec){toast('Para la pasada antes de apagar el GPS');return}gpsStop()}else gpsStart()};
 $('bGps').addEventListener('click',e=>{if(gpsOn&&!follow){e.stopImmediatePropagation();follow=true;gpsBtn();if(last)map.panTo(last);gpsEst()}},true);
-// Mi ubicación: un toque lleva la cruz a donde estás. No enciende el seguimiento; si el GPS ya estaba puesto, vuelve a centrarte. Nunca lo apaga.
-let ubiW=null,ubiT=null,ubiBest=0,ubiAviso=false;
-function ubiFin(){if(ubiW===null)return;navigator.geolocation.clearWatch(ubiW);clearTimeout(ubiT);ubiW=null;$('bUbi').classList.remove('busca')}
-function ubiListo(){ubiFin();map.panTo(last);const a=Math.round(lastAcc);toast(a>50?`Ubicación poco precisa (±${a} m). A cielo abierto mejora: vuelve a pulsar`:`Estás en la cruz (±${a} m)`)}
-$('bUbi').onclick=()=>{
-  if(!navigator.geolocation){toast('Este navegador no da GPS');return}
-  if(gpsOn){follow=true;gpsBtn();if(last)map.panTo(last);if(!gpsVe||Date.now()-gpsVe>30000)toast('Buscando señal GPS…');gpsEst();return}
-  ubiFin();ubiBest=0;$('bUbi').classList.add('busca');toast('Buscando tu ubicación…');
-  const falla=()=>{ubiFin();gpsAyuda('senal')};
-  ubiT=setTimeout(falla,25000);
-  ubiW=navigator.geolocation.watchPosition(p=>{
-    if(ubiW===null)return;const a=p.coords.accuracy,uno=!ubiBest;
-    // la primera posición suele ser de antenas o wifi: se va afinando unos segundos
-    if(uno||a<=Math.max(ubiBest,20)){ubiBest=uno?a:Math.min(ubiBest,a);last=[p.coords.latitude,p.coords.longitude];lastAcc=a;pintaYo();ubiAviso=true;checkProx();
-      if(uno)map.setView(last,Math.max(map.getZoom(),17));else if(!pinza)map.panTo(last)}
-    if(a<=10)ubiListo();else if(uno){clearTimeout(ubiT);ubiT=setTimeout(ubiListo,12000);toast(`Afinando tu ubicación… (±${Math.round(a)} m)`)}
-  },e=>{if(ubiW===null)return;if(e.code===1){ubiFin();gpsAyuda('permiso')}else if(!ubiBest)falla()},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-};
-// al irte a mirar otro sitio se deja de afinar y se quita el aviso de donde estabas
-map.on('dragstart',()=>{ubiFin();if(ubiAviso&&!gpsOn)$('alert').style.display='none';ubiAviso=false});
-map.on('dragstart',()=>{follow=false;gpsBtn()});map.on('moveend',gpsBtn);map.on('zoomstart',()=>{pinza=Date.now();sigoUI()});map.on('zoomend',()=>{pinza=0});
+// Mi ubicación: enciende el GPS y el mapa te sigue, como en Google Maps. Si moviste el mapa, vuelve a centrarte. Nunca lo apaga: eso lo hace el botón GPS.
+$('bUbi').onclick=()=>{if(!gpsOn){if(gpsStart())toast('Buscando tu ubicación…');return}map.closePopup();follow=true;gpsBtn();if(last)map.getZoom()<14?map.setView(last,16):map.panTo(last);if(!gpsVe||Date.now()-gpsVe>30000)toast('Buscando señal GPS…');gpsEst()};
+// si el GPS estaba puesto y Android cierra la app de fondo, al abrirla otra vez se enciende solo (hasta 3 horas después)
+let gpsG=0;const gpsAnota=()=>{if(Date.now()-gpsG>60000){gpsG=Date.now();save('gpsEn',gpsG)}};
+async function gpsSolo(){const t=load('gpsEn',0);if(gpsOn||!(Date.now()-t<10800000))return;const q=await navigator.permissions.query({name:'geolocation'}).catch(()=>null);if(q&&q.state==='granted'&&!gpsOn)gpsStart()}
+// el mapa vuelve a ti solo: si abriste una ficha y ya te has ido 40 m, o si lo moviste (o miraste un bancal) y llevas 30 s sin tocar la pantalla y 100 m andados o en coche
+let toqT=Date.now(),toqP=null;for(const e of['pointerdown','pointerup','touchmove','keydown','wheel'])document.addEventListener(e,()=>{toqT=Date.now();toqP=null},{capture:true,passive:true});
+function vuelveSolo(){if(follow&&!fichaAb){toqP=null;return}if(!toqP||lastAcc>60){if(lastAcc<=60)toqP=last;return}
+  const q=Date.now()-toqT,d=Math.hypot(...toXY(last[0],last[1],toqP[0],toqP[1])),a=document.activeElement;if(negra||ocupado()||tourN>=0||$('lanebar').style.display==='flex'||document.querySelector('.sheet.open')||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  if(follow?q<8000||d<40:q<30000||d<100)return;
+  toqP=null;if(!follow)toast('El mapa vuelve a seguirte');follow=true;fichaAb=false;document.body.classList.remove('fich');map.closePopup();if(map.getZoom()<14)map.setView(last,15);gpsBtn()}
+// pellizcar o tocar dos veces para acercar no suelta el seguimiento: con el mapa siguiéndote, el zoom se hace sobre ti
+const sueltoEn={t:0};document.getElementById('map').addEventListener('touchstart',e=>{const s=gpsOn&&(follow||e.touches.length>1&&Date.now()-sueltoEn.t<350);if(s&&!follow&&last){follow=true;gpsBtn()}map.options.touchZoom=map.options.doubleClickZoom=s&&last?'center':true},{capture:true,passive:true});
+map.on('dragstart',()=>{if(follow)sueltoEn.t=Date.now();follow=false;gpsBtn()});map.on('moveend',gpsBtn);map.on('zoomstart',()=>{pinza=Date.now();sigoUI()});map.on('zoomend',()=>{pinza=0});
 // rumbo por el propio recorrido: el del móvil falla cuando vas despacio
 function calcRumbo(p){const v=p.coords.speed;if(!rumboP){rumboP=last;rumboT=p.timestamp;return}
   const [x,y]=toXY(last[0],last[1],rumboP[0],rumboP[1]),d=Math.hypot(x,y);
@@ -3607,7 +3609,7 @@ const fB=k=>fue(()=>document.querySelector(`#fases [data-f=${k}]`)),tl=k=>()=>do
 const TOUR=[
  ['El mapa','El mapa y la cruz','La cruz del centro es el punto que estás mirando. Muévelo con un dedo y acércalo con dos. Abajo sale la coordenada de la cruz.',fue('cross')],
  ['El mapa','Toca un bancal','Toca cualquier bancal y sale su ficha: si es Bueno, Dudoso o para Descartar, y por qué. Desde ahí lo añades a pendientes, ves dónde aparcar o lo comparas.<br>Si dejas el dedo pulsado, guardas ese sitio.',fue('cross')],
- ['El mapa','Dónde estoy','Este botón redondo te lleva a donde estás ahora.',fue('bUbi')],
+ ['El mapa','Dónde estoy','Este botón redondo te lleva a donde estás, y el mapa te sigue mientras te mueves.',fue('bUbi')],
  ['Quitar y poner cosas','El botón Capas','Todo lo que ves pintado encima de la foto se quita y se pone aquí: círculos, sombreados, líneas y nombres.',fue('bLayers')],
  ['Quitar y poner cosas','El sombreado morado','Es la zona de seguridad de cada yacimiento de tu archivo: ahí no se detecta. Cambia de color según el tipo.',enS('sLayers','vis_zone'),'Pruébalo: toca el interruptor para quitarlo y otra vez para ponerlo.'],
  ['Quitar y poner cosas','La banda verde','Es solo el borde por fuera del sombreado. Ahora viene quitada y no vuelve sola.',enS('sLayers','vis_ring'),'Pruébalo si quieres.'],
@@ -3682,6 +3684,7 @@ const COMO=[
  ['Pendientes de ir','Añadir un bancal a mi lista',['Mueve el mapa hasta dejar la cruz en el bancal.','Pulsa <b>Marcar</b> → <b>Añadir a pendientes de ir</b>.','Mira el contorno y pulsa <b>Guardar</b>.','También puedes tocar el bancal y pulsar <b>Añadir a pendientes</b> en su ficha.','También puedes pegar su coordenada en la lista y pulsar <b>Añadir</b>.'],['sPend','sBanc','sMark'],enS('sMark','bBancAuto2'),'guardar apuntar nuevo coordenada'],
  ['Pendientes de ir','Cargar los bancales que me mandan',['Si es un enlace: ábrelo y pulsa <b>Añadir a mi lista</b>.','Si es un archivo: descárgalo, entra en <b>Pendientes de ir</b> y pulsa <b>Cargar un archivo</b>.','Elige el archivo y pulsa <b>Añadir a mi lista</b>. Los que ya tenías no se repiten.'],['sPend'],enS('sPend','peFic'),'kml archivo enlace claude 50'],
  ['Pendientes de ir','Encontrar un bancal en una lista larga',['<b>Menú</b> → <b>Bancales pendientes de ir</b>.','Escribe su número, o parte del nombre, en <b>Número o nombre</b>.','<b>Cerca de la cruz</b> pone primero los más cercanos al centro del mapa. Con el GPS puesto ya salen primero los más cercanos a ti.','Salen de 25 en 25: abajo, <b>Ver más</b>.'],['sPend'],enS('sPend',()=>$('peQ').offsetParent?$('peQ'):$('peTxt')),'buscar numero ficha 320 ordenar'],
+ ['Pendientes de ir','Saber qué bancales de mi lista conviene quitar',['<b>Menú</b> → <b>Bancales pendientes de ir</b>.','Arriba sale <b>Repaso de tu lista</b>. La primera vez hace falta internet y tarda un poco.','<b>Ver solo esos</b> te los enseña con el motivo: tierra echada, escombrera o zona protegida.','La app no quita ninguno: decides tú con <b>Quitar</b>.'],['sPend'],enS('sPend',()=>$('peRep').firstElementChild||$('peTxt')),'repaso tierra echada relleno malo borrar descartar escombrera'],
  ['Pendientes de ir','Ir a un bancal con Google Maps',['<b>Menú</b> → <b>Bancales pendientes de ir</b>.','En <b>Aparcar</b>, pulsa <b>Ruta</b>: te lleva en coche hasta el asfalto más cercano.','En <b>Bancal</b>, pulsa <b>Google Maps</b> para verlo a pie, o <b>Copiar</b> para llevarte la coordenada.'],['sPend'],enS('sMenu',tl('sPend')),'llegar navegar coche aparcar coordenadas copiar'],
  ['Pendientes de ir','Ver los bancales sin cobertura',['En casa, con wifi, abre <b>Bancales pendientes de ir</b>.','Si tienes más de 60, pon antes la cruz del mapa en la zona a la que vas.','Pulsa <b>Guardar los mapas</b> y espera sin cerrar la app. Guarda los 60 más cercanos.','Repite si quieres más. Lo guardado antes no se pierde.'],['sPend','sSect','sListo'],enS('sMenu',tl('sPend')),'offline descargar mapas internet datos'],
  ['Tus resultados','Decir si un bancal fue bueno, regular o malo',['<b>Menú</b> → <b>Bancales pendientes de ir</b>.','Busca el bancal y pulsa <b>Ya he ido</b>.','Toca <b>Bueno</b>, <b>Regular</b> o <b>Malo</b>. La basura, el rato y las notas ayudan, pero no son obligatorias.','Pulsa <b>Guardar</b>. Vuelves a la lista, a por el siguiente.'],['sPend','sVal','sBal'],enS('sMenu',tl('sPend')),'valorar calificar puntuar ya he ido resultado'],
@@ -3689,7 +3692,7 @@ const COMO=[
  ['Tus resultados','Cambiar o borrar una valoración',['<b>Menú</b> → <b>Cómo me ha ido</b>.','Pulsa <b>Ver</b> en el bancal.','Cambia lo que quieras y pulsa <b>Guardar</b>, o pulsa <b>Borrar</b>.'],['sBal','sVal'],enS('sMenu',tl('sBal')),'corregir equivocado'],
  ['Tus resultados','Enviar todos mis resultados a Claude',['<b>Menú</b> → <b>Cómo me ha ido</b>. Con conexión.','Espera a que termine de mirar tus bancales.','Pulsa <b>Copiar</b>.','Abre el chat, deja el dedo pulsado donde se escribe, toca <b>Pegar</b> y envía.','Si no se deja pegar, usa <b>Guardar en un archivo</b> y adjúntalo.'],['sBal','sPend'],enS('sMenu',tl('sBal')),'mandar analizar 50 resumen exportar'],
  ['En el campo','Preparar la salida en casa',['<b>Menú</b> → <b>¿Lo tengo todo listo?</b>','Lo que salga en rojo o naranja, arréglalo con su botón.','Hazlo con wifi.'],['sListo'],enS('sMenu',tl('sListo')),'domingo comprobar'],
- ['En el campo','Encender el GPS y que el mapa me siga',['Pulsa <b>GPS</b>, abajo a la izquierda.','Si pregunta, da permiso y elige <b>Precisa</b>.','Si mueves el mapa con el dedo, el botón pasa a <b>Centrar</b>: tócalo para volver a ti.'],['sGps','sTrack'],fue('bGps'),'ubicacion no se mueve posicion'],
+ ['En el campo','Encender el GPS y que el mapa me siga',['Pulsa el <b>botón redondo azul</b>, a la derecha, o <b>GPS</b>. Los dos hacen lo mismo.','Si pregunta, da permiso y elige <b>Precisa</b>.','Si mueves el mapa con el dedo, deja de seguirte: toca otra vez el botón redondo. Si no, vuelve solo cuando has avanzado 100 m y llevas medio minuto sin tocar.','Para apagarlo, pulsa <b>GPS</b>.'],['sGps','sTrack'],fue('bUbi'),'ubicacion no se mueve posicion coche seguir google maps centrar parada cruz'],
  ['En el campo','Grabar por dónde paso',['Pulsa <b>Pasadas</b>, abajo.','Pulsa <b>Empezar pasada</b>.','Lo que pisas se pinta de verde. Al acabar, <b>Pasadas</b> → <b>Terminar</b>.'],['sTrack'],enS('sTrack','tStart'),'verde recorrido pasada detector'],
  ['En el campo','Llevar el móvil en el bolsillo',['Con el GPS puesto, pulsa <b>Menú</b> → <b>Pantalla negra</b>.','No bloquees el móvil: bloqueado, el GPS se para.','Para salir, mantén pulsado el botón de la pantalla negra.'],['sTrack'],enS('sMenu',()=>document.querySelector('#sMenu [data-negra]')),'bateria bloquear'],
  ['En el campo','Pintar a mano lo que ya he mirado',['<b>Pasadas</b> → <b>Pintar en el mapa</b>.','Colorea con el dedo o toca las esquinas.','Con la goma quitas lo que sobre.'],['sTrack'],enS('sTrack','mOpen'),'marcar revisado'],
@@ -3763,20 +3766,35 @@ const yo0=()=>gpsOn&&last&&!posMal();
 let peV=0,peTop=25,peCz=false,avV=0;
 // los avisos de lo que se ve, de pocos en pocos para que la pantalla no se quede parada
 async function avRel(ve,fila,v){const n=++avV,F=ve.filter(([b])=>!avHay(b));let t=performance.now();for(const [b,k] of F){pendAv(b);const e=$('peL').querySelector(`[data-fila="${b.id}"]`);if(e)e.outerHTML=fila(b,k);if(performance.now()-t>40){await new Promise(r=>setTimeout(r));if(n!==avV||v!==peV)return;t=performance.now()}}}
+// repaso: cuánto del bancal subió o bajó según el láser. Se guarda con el bancal, así que vale sin cobertura. TIV cambia cuando cambian las teselas de tierra3
+const TIV=3,tiK=b=>bCenter(b.pts).map(x=>x.toFixed(6)).join(),tiOk=b=>b.ti&&b.ti.v===TIV&&b.ti.k===tiK(b),tiMal=b=>tiOk(b)&&b.ti.u>=.3,tiTxt=b=>{if(!tiOk(b))return'';const t=b.ti,c=x=>x>=.7?'casi todo el bancal':x>=.45?'medio bancal':x>=.25?'un tercio del bancal':'un trozo';return t.u>=.1?`${t.u>=.3?'Conviene quitarlo: ':'Ojo: '}el terreno subió en ${c(t.u)} ${T3C[t.c]||'entre 2009 y 2022'}. Probable tierra echada`:t.l>=.3?'Ojo: puede que subiera unos 30 cm después de 2016. Míralo en «Fotos por años»':t.d>=.25?`Ojo: el terreno bajó en ${c(t.d)}. Probable tierra quitada`:''};
+async function tiMide(b){const f0=datFallos,G=dentroDe(b.pts),n=Math.min(36,G.length),ps=b.pu?[pDentro(b.pts)]:Array.from({length:n},(_,i)=>G[Math.floor((i+.5)*G.length/n)]),D=await Promise.all(ps.map(p=>difAt(...p).catch(()=>{datFallos++;return null})));if(datFallos>f0)return false;
+  const Q=D.filter(d=>d&&!d.nm),N=ps.length||1,c={};for(const d of Q)if(d.d>0&&d.c)c[d.c]=(c[d.c]||0)+1;const q=x=>+(x/N).toFixed(2);b.ti={v:TIV,k:tiK(b),u:q(Q.filter(d=>d.d>0).length),d:q(Q.filter(d=>d.d<0).length),l:q(Q.filter(d=>d.leve||d.d>0).length),m:q(Q.length),c:+(Object.entries(c).sort((x,y)=>y[1]-x[1])[0]||[0])[0]};return true}
+let peRe=false,reN=0;const peMalo=b=>tiMal(b)||zD&&avHay(b)&&(a=>!!a&&a.lvl===2)(pendAv(b));
+function reDi(fin,de,k){const l=pendL(),N=peNs(l),M=l.map((b,i)=>[b,N[i]]).filter(([b])=>peMalo(b)).map(x=>x[1]),e=$('peRep');if(!l.length){e.innerHTML='';return}
+  e.innerHTML=`<div style="border:1px solid var(--line,#5a5044);border-radius:12px;padding:10px 12px;margin:8px 0"><b>Repaso de tu lista</b><div class="small" style="margin:4px 0 0">${fin===0?`Mirando ${k} de ${de}…`:fin<0?'No he podido mirar si han echado tierra en todos: hace falta internet.':''} ${M.length?`Conviene quitar ${M.length===1?'el':'estos '+M.length+':'} <b>${M.slice(0,40).join(', ')}${M.length>40?'…':''}</b>, por tierra echada o por estar al lado de algo que hay que evitar.`:fin>0?'Ninguno tiene tierra echada a la vista del láser ni está en una zona a evitar.':''}</div>${M.length?`<div class="row" style="margin:8px 0 0"><button id="peReB" aria-pressed="${peRe}">${peRe?'Ver toda la lista':'Ver solo '+(M.length===1?'ese':'esos')}</button></div>`:''}</div>`;
+  if(M.length)$('peReB').onclick=()=>{peRe=!peRe;peTop=25;pendPinta()}}
+async function peRepasa(v,cam){const n=++reN,l=pendL(),vale=()=>n===reN&&v===peV;let mal=false,ca=0,t=performance.now();reDi(l.every(b=>tiOk(b)&&(!zD||avHay(b)))?1:0,l.length,l.filter(tiOk).length);
+  for(let i=0;i<l.length;i+=4){const L=l.slice(i,i+4),F=L.filter(b=>!tiOk(b));if(F.length&&!mal){const R=await Promise.all(F.map(b=>tiMide(b).catch(()=>false)));if(!vale()){if(ca||R.some(Boolean))save('bancs',bancs);return}if(R.includes(false))mal=true;F.forEach((b,j)=>{if(R[j]){ca++;if(tiTxt(b))cam(b)}})}
+    if(zD)for(const b of L){pendAv(b);if(performance.now()-t>40){await new Promise(r=>setTimeout(r));if(!vale()){if(ca)save('bancs',bancs);return}t=performance.now()}}
+    if(i%40===0&&l.length>20&&(F.length||i))reDi(0,l.length,i+L.length)}
+  if(ca)save('bancs',bancs);if(vale())reDi(mal?-1:1,l.length,l.length)}
 async function pendPinta(){const v=++peV,l=pendL();
   $('peNue').innerHTML=peN?`<div style="border:2px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0"><b>${peN.l.length===1?'1 bancal':peN.l.length+' bancales'} para añadir</b>${peN.t?` <span class="small">${esc(peN.t.slice(0,60))}</span>`:''}<div class="small" style="margin:6px 0">${peN.l.map(o=>esc(o.n||llT(o.p))).join('<br>')}</div><div class="row" style="margin-bottom:0"><button class="acc" id="peSi">Añadir a mi lista</button><button id="peNo">No</button></div></div>`:'';
   if(peN){$('peSi').onclick=()=>{const t=pendMete(peN.l);peN=null;pendPinta();toast(t,4500)};$('peNo').onclick=()=>{peN=null;pendPinta()}}
   $('peTxt').textContent=l.length?`Tienes ${l.length} por ver${yo0()?', el más cercano primero':peCz?', el más cercano a la cruz primero':''}. Copiar guarda la coordenada para pegarla en Google Maps.`:bancs.some(b=>b.st==='hecho')?'No te queda ninguno pendiente. Los que ya has visto están en Ya idos.':'Aún no tienes ninguno. Añade el primero aquí abajo.';$('peMapa').parentElement.style.display=l.length?'':'none';$('peMapa').textContent=pendLayer.getLayers().length?'Quitar los números del mapa':'Ver todos en el mapa';
   peGuaV();
   const yo=gpsOn&&last&&!posMal()?last:null,av=pendAv;
-  const fila=(b,i)=>{const k=i,p=pDentro(b.pts),sa=!zD||avHay(b),a=zD&&sa?av(b):null,no=!sa||a&&a.lvl===2;return`<div class="cand" style="display:block" data-fila="${esc(b.id)}"><div style="display:flex;gap:10px;align-items:center"><span class="suN" style="background:${bColor(b)}">${k}</span><span class="t"><b>${esc(peNom(b,k))}</b><br><span class="small">${b.pu?'solo el punto':fmtA(bArea(b.pts))}${yo?' · a '+metros(Math.hypot(...toXY(p[0],p[1],yo[0],yo[1]))):''}${b.st!=='pend'?' · '+BST[b.st].toLowerCase():''}${apr&&apV[b.id]!=null?`<br>Parecido a tus buenos: <b>${apV[b.id]} de 100</b>`:''}</span></span><button data-pe="ver" data-id="${esc(b.id)}">Ver</button></div>
-  ${b.campo&&/recién labrado/.test(b.campo.txt)&&Date.now()-b.campo.t<30*864e5?`<div class="small" style="margin:6px 0;color:#ff9a4d"><b>Recién labrado</b> según el satélite, mirado el ${new Date(b.campo.t).toLocaleDateString('es-ES')}</div>`:''}${b.note?`<div class="small" style="margin:6px 0">${esc(b.note)}</div>`:''}${sa?'':'<div class="small" style="margin:6px 0">Mirando si hay algo protegido al lado…</div>'}${a?`<div class="small" style="margin:6px 0;color:${no?'#ff8f84':'#f0a030'}"><b>${no?'No vayas: ':'Ojo: '}</b>${esc(a.t)}</div>`:''}
+  const fila=(b,i)=>{const k=i,p=pDentro(b.pts),sa=!zD||avHay(b),a=zD&&sa?av(b):null,no=!sa||a&&a.lvl===2;return`<div class="cand" style="display:block" data-fila="${esc(b.id)}"><div style="display:flex;gap:10px;align-items:center"><span class="suN" style="background:${bColor(b)}${k>99?';font-size:12px':''}">${k}</span><span class="t"><b>${esc(peNom(b,k))}</b><br><span class="small">${b.pu?'solo el punto':fmtA(bArea(b.pts))}${yo?' · a '+metros(Math.hypot(...toXY(p[0],p[1],yo[0],yo[1]))):''}${b.st!=='pend'?' · '+BST[b.st].toLowerCase():''}${apr&&apV[b.id]!=null?`<br>Parecido a tus buenos: <b>${apV[b.id]} de 100</b>`:''}</span></span><button data-pe="ver" data-id="${esc(b.id)}">Ver</button></div>
+  ${b.campo&&/recién labrado/.test(b.campo.txt)&&Date.now()-b.campo.t<30*864e5?`<div class="small" style="margin:6px 0;color:#ff9a4d"><b>Recién labrado</b> según el satélite, mirado el ${new Date(b.campo.t).toLocaleDateString('es-ES')}</div>`:''}${b.note?`<div class="small" style="margin:6px 0">${esc(b.note)}</div>`:''}${tiTxt(b)?`<div class="small" style="margin:6px 0;color:${tiMal(b)?'#ff8f84':'#f0a030'}"><b>${esc(tiTxt(b))}</b></div>`:''}${sa?'':'<div class="small" style="margin:6px 0">Mirando si hay algo protegido al lado…</div>'}${a?`<div class="small" style="margin:6px 0;color:${no?'#ff8f84':'#f0a030'}"><b>${no?'No vayas: ':'Ojo: '}</b>${esc(a.t)}</div>`:''}
   ${no?'':`<div class="row peR"><span class="small" style="flex:0 0 58px;align-self:center">Bancal</span><button data-pe="cb" data-id="${esc(b.id)}">Copiar</button><a class="btn" href="${gmap(p)}" target="_blank" rel="noopener"><button style="width:100%">Google Maps</button></a><a class="btn" href="${rutaA(...p)}" target="_blank" rel="noopener"><button style="width:100%">Ruta</button></a></div><div class="row peR"><span class="small" style="flex:0 0 58px;align-self:center">Aparcar</span>${b.ap?`<button data-pe="ca" data-id="${esc(b.id)}">Copiar</button><a class="btn" href="${rutaA(...b.ap)}" target="_blank" rel="noopener"><button style="width:100%">Ruta</button></a>`:`<span class="small" data-peap="${esc(b.id)}" style="flex:1;align-self:center">Buscando el asfalto más cercano…</span>`}</div>`}
   <div class="row peR"><button data-pe="ido" data-id="${esc(b.id)}">Ya he ido</button><button data-pe="fic" data-id="${esc(b.id)}">Ficha</button><button data-pe="x" data-id="${esc(b.id)}">Quitar</button></div></div>`};
   const pon=()=>{const par=apr&&st.peOrd==='par';$('peOrdR').style.display=apr?'':'none';$('peOrd').textContent=par?'Poner por cercanía':'Poner por parecido a mis buenos';{const l=pendL(),N=peNs(l),cz=peCz&&!par?map.getCenter():null,de=cz?[cz.lat,cz.lng]:yo,qq=llano($('peQ').value.trim());let o=l.map((b,i)=>[b,N[i],par?-(b.id in apV?apV[b.id]:-1):de?Math.hypot(...toXY(...bCenter(b.pts),de[0],de[1])):i]).sort((a,b)=>a[2]-b[2]);
     $('peBus').style.display=l.length>10?'':'none';$('peCru').setAttribute('aria-pressed',!!cz);if(l.length>10&&qq)o=o.filter(([b,k])=>/^\d+$/.test(qq)?String(k)===qq:llano(b.n||'').includes(qq));
+    if(peRe){const m=o.filter(([b])=>peMalo(b));if(m.length)o=m;else peRe=false}
     const ve=o.slice(0,peTop);$('peL').innerHTML=ve.length||!l.length?ve.map(([b,k])=>fila(b,k)).join(''):'<p>No hay ninguno con ese número o nombre.</p>';$('peMasR').style.display=o.length>ve.length?'':'none';$('peMas').textContent=`Ver más (quedan ${o.length-ve.length})`;if(zD)avRel(ve,fila,v)}$('peEnv').style.display=val.length?'':'none';const I=bancs.filter(b=>b.st==='hecho');$('peIdos').style.display=I.length?'':'none';$('peIdos').firstElementChild.textContent=`Ya idos (${I.length})`;$('peL2').innerHTML=I.map(b=>`<div class="cand"><span class="dot" style="background:${bColor(b)}"></span><span class="t">${esc(b.n||'Bancal sin nombre')}${(v=>v?`<br><span class="small" style="color:${VALN[v.v][1]}">${VALN[v.v][0]}</span>`:'<br><span class="small">Sin valorar</span>')(valDe(b))}</span><button data-pe="val" data-id="${esc(b.id)}">Cómo me fue</button><button data-pe="vue" data-id="${esc(b.id)}">Volver a pendientes</button></div>`).join('')};pon();
   if(!zD){await cargaAvisos().catch(()=>{});if(v!==peV)return;pon()}
+  peRepasa(v,b=>{const e=$('peL').querySelector(`[data-fila="${b.id}"]`);if(e){const l=pendL();e.outerHTML=fila(b,peNs(l)[l.indexOf(b)])}});
   if(apr){const l=pendL();for(let i=0;i<l.length;i+=6){await Promise.all(l.slice(i,i+6).map(async b=>{const x=await apDe(...pDentro(b.pts)).catch(()=>null);if(x!==null)apV[b.id]=x}));if(v!==peV)return}pon()}
   // sin punto de aparcar: el asfalto más cercano, y se guarda para tenerlo sin cobertura
   let ca=0;for(const b of pendL().filter(b=>!b.ap)){const a=await asfAt(...pDentro(b.pts)).catch(()=>null);if(v!==peV)return;const e=$('peL').querySelector(`[data-peap="${b.id}"]`);if(a&&!a.lejos){b.ap=[+a.la.toFixed(6),+a.lo.toFixed(6)];ca++}else if(e)e.textContent=a?'No hay asfalto a menos de 3 km. Usa la Ruta de arriba.':'No sé dónde aparcar. Usa la Ruta de arriba.'}
@@ -3860,9 +3878,10 @@ renderSuelo();
 const sueloNota=ll=>{const o=sueloCerca(ll.lat,ll.lng);return o?`<div style="margin-top:6px"><b style="color:${SRES[o.r][1]}">Tu nota del suelo: ${SRES[o.r][0]}</b><br><span class="small">${esc(sueloTxt(o))}</span></div>`:''};
 /* ---- arranque ---- */
 loadSiteFiles();
+setTimeout(gpsSolo,1200);
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
