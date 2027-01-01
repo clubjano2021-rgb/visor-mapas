@@ -269,7 +269,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="row"><button class="acc" id="bFindNew">Nuevo hallazgo aquí</button><button id="bFindLayer">Ver en el mapa</button></div>
   <div id="findList"></div>
   <h3>Aprender de mis hallazgos</h3>
-  <p class="small">Con 8 o más hallazgos, la app mira en qué se parecen los sitios donde encuentras (ramblas, caminos, nombres antiguos, parecido con 1956, basura) y ajusta el mapa de calor a tu experiencia. Los hallazgos modernos recientes no cuentan. Todo se calcula en tu móvil.</p>
+  <p class="small">Con 8 o más hallazgos, la app mira en qué se parecen los sitios donde encuentras (ramblas, caminos, nombres antiguos, lindes borradas, casas cerca) y ajusta el mapa de calor a tu experiencia. Los hallazgos modernos recientes no cuentan. Todo se calcula en tu móvil.</p>
   <div class="row"><button class="acc" id="bLearn">Ajustar con mis hallazgos</button><button id="bLearnOff">Quitar ajuste</button></div>
   <p class="small" id="learnInfo"></p>
   </div>
@@ -514,7 +514,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
 </section>
 <section class="sheet" id="sPar" aria-label="Bancales parecidos">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Bancales parecidos a este</h2><button class="x" data-close>Cerrar</button></div>
-  <p class="small">Busca a 8 km otros sitios con los mismos caminos, ramblas, basura y parecido con 1956. Lo que haya de yacimientos cerca no se usa para comparar, solo para descartar.</p>
+  <p class="small">Busca a 8 km otros sitios con los mismos caminos y ramblas, las mismas casas cerca y los mismos cambios desde 1956. Lo que haya de yacimientos cerca no se usa para comparar, solo para descartar.</p>
   <p id="parRef"></p>
   <div class="row"><button class="acc" id="bPar">Buscar otra vez</button></div>
   <div id="parList"></div>
@@ -583,9 +583,9 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Si va a salir algo</td><td>«Bueno» quiere decir que no le veo pegas, nada más. De los bancales ya probados en el campo con «Bueno», más de la mitad salieron malos.</td></tr>
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Una capa fina de tierra, o tierra echada sin tocar las lindes antes de 2009</td><td>No la ve ni el láser ni las fotos. Hay que mirarlo en el sitio: mira el corte del ribazo o de una zanja. Mala señal: una capa de otro color encima, o plástico y ladrillo hondos.</td></tr>
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>La basura que hay dentro</td><td>Solo se sabe lo que hay al lado. Prueba 15 minutos y decide.</td></tr>
-  <tr><td><b style="color:#f26d5f">Quitado</b><br>Índice de relleno, parecido con 1956 y basura probable</td><td>No acertaban. Ya no cuentan en el veredicto.</td></tr>
+  <tr><td><b style="color:#f26d5f">Quitado</b><br>Índice de relleno, parecido con 1956 y basura probable</td><td>No acertaban. Ya no cuentan en el veredicto ni, desde la versión 96, en la nota.</td></tr>
   </table>
-  <p class="small">La nota de 0 a 100 del mapa de calor sigue saliendo de pistas viejas. Haz más caso al veredicto.</p>
+  <p class="small"><b>La nota de 0 a 100 del mapa de calor</b> se ha rehecho sin esas pistas. En 41 bancales ya probados en el campo, la de antes ponía delante al malo más veces que al bueno. La nueva pone delante al bueno o regular en casi 7 de cada 10 parejas. Son pocos bancales: sirve para elegir por dónde empezar, no asegura nada.</p>
 </section>
 <section class="sheet" id="sMal" aria-label="Esto está mal">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Esto está mal</h2><button class="x" data-close>Cerrar</button></div>
@@ -594,6 +594,15 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <div class="row"><textarea id="maT" rows="2" placeholder="¿Qué has visto tú? (si quieres)" aria-label="Qué has visto"></textarea></div>
   <p class="small">Se guarda en tu móvil. Lo mandas desde <b>Menú</b> → <b>Cómo me ha ido</b>.</p>
   <div class="row foot"><button class="acc" id="maG">Guardar</button></div>
+</section>
+<section class="sheet" id="sNov96" aria-label="Novedades">
+  <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
+  <table class="donde">
+  <tr><td><b>Nota nueva en el mapa de calor</b></td><td>Ya no usa las pistas que no acertaban. Ahora cuentan las casas de los mapas antiguos, las lindes borradas y los metros a casas y asfalto. Muchas notas cambian</td></tr>
+  <tr><td><b>De qué sale la nota</b></td><td>Toca un campo con <b>Buscar</b> puesto: sale lo que suma y lo que no, de más a menos peso</td></tr>
+  <tr><td><b>Mala cobertura</b></td><td>Las lindes y los metros a casas salen al momento si ya habías mirado esa zona</td></tr>
+  </table>
+  <div class="row"><button class="acc" data-close>Entendido</button></div>
 </section>
 <section class="sheet" id="sNov95" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
@@ -1226,7 +1235,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
     <li>Entorno de carreteras, autovías y urbanizaciones posteriores.</li>
   </ol>
   <h3>Mapa de calor de parcelas prometedoras</h3>
-  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia. La nota va de 0 a 100 y dice de cuántos campos de cada 100 es mejor. Donde el láser ve que el terreno subió desde 2009, la nota se hunde. En lo demás, por orden de peso: que haya poca basura moderna (carreteras, casas, invernaderos), que se labre casi todos los años, que el bancal sea pequeño (hasta unos 50 m entre ribazos), que tenga un camino de tierra al lado, que haya caminos antiguos o vías pecuarias cerca y que la superficie no sea rara. Las ramblas y que siga igual que en 1956 cuentan muy poco. El labrado solo está medido cerca de Cartagena; fuera se pone la media. No cuentan los nombres antiguos, las calzadas romanas ni los yacimientos. Solo se pinta la tierra de cultivo que está en la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores. Toca el mapa con la capa activa para ver el desglose. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
+  <p>Capas → “Mapa de calor”. Cubre Cartagena, La Unión, Fuente Álamo, Torre-Pacheco, Mazarrón, Murcia, Los Alcázares, Lorca y Alhama de Murcia. La nota va de 0 a 100 y dice de cuántos campos de cada 100 es mejor. Donde el láser ve que el terreno subió desde 2009, la nota se hunde. En lo demás, por orden de peso: que haya cerca casas de los mapas antiguos, que se labre casi todos los años, que no falten lindes desde 1956, que el bancal sea pequeño (hasta unos 50 m entre ribazos), que esté lejos de casas, invernaderos y asfalto, que haya caminos antiguos o vías pecuarias cerca y que tenga un camino de tierra al lado. Las ramblas cuentan muy poco y el cultivo intensivo resta un 20 %. El labrado solo está medido cerca de Cartagena; fuera se pone la media. No cuentan los nombres antiguos, las calzadas romanas ni los yacimientos. Solo se pinta la tierra de cultivo que está en la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores. Toca el mapa con la capa activa para ver el desglose. Es orientativo: compruébalo con la cortina 1956/hoy.</p>
   <h3>Comparar con más fechas</h3>
   <p>Si dudas, compara también con <b>OLISTAT 1997-98</b>, <b>PNOA 2004</b>, <b>2009</b> y <b>2013</b>: te dicen cuándo empezó el cambio. Una parcela que no cambia en ninguna fecha es la mejor candidata.</p>
   <h3>Cómo exportar tus yacimientos de Google My Maps</h3>
@@ -1389,7 +1398,7 @@ const OVERS=[
  {id:'montes',n:'Montes públicos (CARM)',t:'wms',u:'https://mapas-gis-inter.carm.es/geoserver/ows',l:'PFO_ZOR_DMVP_CARM:MONTES',f:'image/png',tr:1,v:'1.1.1',op:50,a:'© CARM'},
  {id:'caminos',n:'Caminos de los mapas de 1925-1948: fuerte = ya no existe',t:'xyz',u:'tiles/caminos/{z}/{x}/{y}.png?v=3',mz:15,minNZ:13,b:[[37.35,-2.04],[38.15,-0.65]],op:85,a:'Minutas © IGN · trazado propio'},
  {id:'cam56',n:'Caminos principales de 1956 que hoy no están asfaltados, y sus bancales',t:'xyz',u:'tiles/cam56/{z}/{x}/{y}.png?v=3',mz:16,minNZ:11,b:[[37.35,-2.04],[38.15,-0.65]],op:90,a:'Vuelo 1956-57 y PNOA © IGN · red viaria © SCNE · cálculo propio'},
- {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=18',mz:14,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
+ {id:'calor',n:'Mapa de calor: parcelas prometedoras',t:'xyz',u:'tiles/calor/{z}/{x}/{y}.png?v=19',mz:14,minNZ:10,b:[[37.40,-2.04],[38.14,-0.70]],op:60,a:'Cálculo propio'},
  {id:'relieve',n:'Sombreado del relieve',t:'xyz',u:IDEE_REL,mz:17,op:60,blend:'multiply',a:A_IGN},
  {id:'arq',n:'Protección arqueológica (planeamiento CARM)',t:'wms',u:CARM_ARQ,l:'SIT_USU_PLA_URB_CARM:plu_prot_arq_pol',f:'image/png',tr:1,v:'1.1.1',op:70,on:1,a:'© CARM'},
  {id:'mtn25o',n:'MTN25 1ª edición encima',t:'xyz',u:WMTS('primera-edicion-mtn','mtn25-edicion1'),mz:19,op:50,blend:'multiply',a:A_IGN},
@@ -2396,7 +2405,7 @@ map.on('moveend',()=>{if(st.ov.vagu&&vaguD)vaguPinta()});setTimeout(()=>vaguSet(
 
 /* ---- sectores guardados sin conexión: cada sector en su propia caché ---- */
 // teselas de datos que necesita la ficha, por zoom, con su versión. Al cambiar una versión aquí hay que cambiarla también donde se lee
-const DATOS={12:['fac/a:18','fac/b:18','asfalto:1:json'],14:['uso:3','cerca:1','ancho:1','ctierra:1','intens:1','aradof:1','cam19:1'],15:['rellenof:6','lindes:1','tierra3:3','cam56f:1','cam56p:2','frutalesf:1'],16:['lidardif:1']},PINTA={calor:18,cam56:3,caminos:3,relleno:6};
+const DATOS={12:['fac/a:19','fac/b:19','asfalto:1:json'],14:['uso:3','cerca:1','ancho:1','ctierra:1','intens:1','aradof:1','cam19:1'],15:['rellenof:6','lindes:1','tierra3:3','cam56f:1','cam56p:2','frutalesf:1'],16:['lidardif:1']},PINTA={calor:19,cam56:3,caminos:3,relleno:6};
 const datoU=(f,z,x,y)=>{const [n,v,e]=f.split(':');return`tiles/${n}/${z}/${x}/${y}.${e||'png'}?v=${v}`};
 let dlPlan=null,dlRun=false,sectors=sanos('sectors',o=>o.id&&Array.isArray(o.layers)&&enT(...o.b[0])&&enT(...o.b[1]));const sectLayer=L.layerGroup();
 const lname=l=>{const id=l.options.lid||Object.keys(ovLayers).find(k=>ovLayers[k]===l);const d=allBases().concat(allOvers()).find(x=>x.id===id)||(l===LB?allBases().find(b=>b.id===st.before):l===LA?allBases().find(b=>b.id===st.after):null);return d?d.n:'capa'};
@@ -2647,23 +2656,34 @@ async function s2At(lat,lon){const p=L.CRS.EPSG3857.project(L.latLng(lat,lon)),r
 
 /* ---- por qué puntúa (mapa de calor) y mejores zonas ---- */
 const FAC_Z=12,facImg=new Map();
-function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,pideT(`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=18`,'fac'+k).catch(()=>{facImg.delete(k);return null}));return facImg.get(k)}
+function facTile(set,x,y){const k=set+'/'+x+'/'+y;if(!facImg.has(k))facImg.set(k,pideT(`tiles/fac/${set}/${FAC_Z}/${x}/${y}.png?v=19`,'fac'+k).catch(()=>{facImg.delete(k);return null}));return facImg.get(k)}
 async function facAt(lat,lon){const n=2**FAC_Z,fx=(lon+180)/360*n,fy=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n,x=Math.floor(fx),y=Math.floor(fy),px=Math.min(255,Math.floor((fx-x)*256)),py=Math.min(255,Math.floor((fy-y)*256));
   const [a,b]=await Promise.all([facTile('a',x,y),facTile('b',x,y)]);if(!a||!b)return null;
   const p=a.getImageData(px,py,1,1).data,q=b.getImageData(px,py,1,1).data;
-  return{s:p[0]/255,p:Math.min(1,p[1]/255/.35),t:p[2]/255,r:q[0]/255,c:q[1]/255,n:q[2]/255}}
+  return{s:p[0]/255,p:p[1]/255,t:p[2]/255,r:q[0]/255,c:q[1]/255,n:q[2]/255}}
 const lvl=v=>v>=.66?'alto':v>=.33?'medio':'bajo';
 const bar=(v,good=true)=>`<span style="display:inline-block;width:70px;height:8px;border-radius:4px;background:#3a342c;vertical-align:middle;margin-right:6px"><span style="display:block;height:8px;border-radius:4px;width:${Math.round(v*100)}%;background:${good?(v>=.5?'#7fb069':'#e0a43a'):(v>=.5?'#e5483b':'#7fb069')}"></span></span>`;
 function siteNote(lat,lon){if(!hard().length)return'';const n=nearest(lat,lon);if(!n)return'';
   if(n.d<=st.buf)return`<div style="color:#ff8a80;font-weight:600">Zona roja: a ${Math.round(n.d)} m de un yacimiento. No detectar.</div>`;
   if(n.d<TODO_YAC)return`<div style="color:#f0a030;font-weight:600">A ${Math.round(n.d)} m de un yacimiento: demasiado cerca. Mejor a 500 m o más.</div>`;
   return`<div class="small">Yacimiento más cercano a ${n.d<1000?Math.round(n.d)+' m':(n.d/1000).toFixed(1)+' km'}</div>`}
+// las mismas cuentas con las que se calculó la nota (nota96.py), para enseñar qué suma y qué no en este punto
+const casAnt=(la,lo)=>{let m=null;for(const p of(antData&&antData.casas)||[]){if(Math.abs(p[0]-la)>.0033||Math.abs(p[1]-lo)>.0042)continue;const d=Math.hypot(...toXY(p[0],p[1],la,lo));if(m===null||d<m)m=d}return m};
+function notaFil(ll,f,ar,aw,ti,iv){const ca=casAnt(ll.lat,ll.lng),ra=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a))),F=[
+  [ca===null?0:1-ra(ca,100,350),ca===null?'Ninguna casa de los mapas antiguos a menos de 350 m':'Casa de los mapas antiguos a '+metros(ca)],
+  [ar?Math.min(1,ar.n/5*4/3):null,ar?'Labrado '+ar.n+' de 5 campañas':'Labrado: aquí no está medido, ni suma ni resta'],
+  [f.p,f.p>=.66?'No se ven lindes borradas desde 1956':f.p>=.33?'No está claro si lo cambiaron después de 1956':'Lo cambiaron después de 1956: faltan lindes'],
+  [aw?(1-ra(aw,50,120))*(aw<14?.5:1):null,aw?'Ancho: unos '+Math.round(aw)+' m':'Ancho: no está medido, ni suma ni resta'],
+  [1-f.t,f.t>=.66?'Casas o asfalto al lado':f.t>=.15?'Casas o asfalto cerca':'Lejos de casas y asfalto'],
+  [f.c,'Caminos antiguos, cañadas y bordes de rambla: '+lvl(f.c)],
+  [ti?1-ra(ti,15,60):0,ti?'Camino de tierra a '+Math.round(ti)+' m':'Sin camino de tierra a menos de 150 m'],
+  [f.r,'Rambla y depósitos de riada: '+lvl(f.r)+' (cuenta muy poco)']];
+  return'De lo que más pesa a lo que menos:<br>'+F.map(([v,t])=>(v===null?'<span style="display:inline-block;width:76px"></span>':bar(v))+esc(t)).join('<br>')+(iv>1?'<br>Cultivo intensivo: resta un 20 %':'')}
 async function whyHere(ll){const [iv,ti,aw,f,rv,ar,df,fr,c5]=await Promise.all([intAt(ll.lat,ll.lng),tieAt(ll.lat,ll.lng),anchoAt(ll.lat,ll.lng),facAt(ll.lat,ll.lng),relAt(ll.lat,ll.lng),aradoAt(ll.lat,ll.lng),difAt(ll.lat,ll.lng),frutAt(ll.lat,ll.lng),cam56At(ll.lat,ll.lng)]);if(f&&(st.learn||sueloVale())){f.adj=learnAdj(f);f.s=Math.min(1,f.s*f.adj)}
   await antLoad();const a8=f&&adj88(ll.lat,ll.lng);if(a8)f.s*=a8.k;
   const ve=await veredicto(cercaDe(ll.lat,ll.lng));
   const html=f?`${verHtml(ve,true)}<b>Nota ${Math.round(f.s*100)}</b> <span class="small">${f.s<.01?'zona a evitar, o no es tierra de cultivo':'mejor que '+Math.round(f.s*100)+' de cada 100 campos. Es la de este punto: dentro del bancal cambia'}</span>${f.adj?`<span class="small"> · ajustada a lo que has encontrado y apuntado (×${f.adj.toFixed(2).replace('.',',')})</span>`:''}${siteNote(ll.lat,ll.lng)}${(x=>x?`<div style="color:#ff8a80;font-weight:600">${esc(x.t)}</div>`:'')(docsAviso(ll.lat,ll.lng)||(window.__prensaAviso?window.__prensaAviso(ll.lat,ll.lng):null))}${difText(df)}<details class="small"><summary style="padding:8px 0;cursor:pointer">De qué sale la nota</summary><div class="small" style="line-height:1.9;margin-top:4px">
-   ${bar(f.p)}La foto de hoy se parece a la de 1956: ${lvl(f.p)} (poco fiable)<br>${bar(f.t,false)}Zonas claras, balsas y carreteras cerca: ${lvl(f.t)} (poco fiable)<br>
-   ${bar(f.r)}Rambla y depósitos de riada: ${lvl(f.r)}<br>${bar(f.c)}Caminos antiguos, cañadas y bordes de rambla: ${lvl(f.c)}<br>${bar(f.n)}Sitios y nombres antiguos cerca: ${lvl(f.n)} (no puntúa)</div>${relText(rv,ll.lat,ll.lng)}</details>
+   ${notaFil(ll,f,ar,aw,ti,iv)}</div>${relText(rv,ll.lat,ll.lng)}</details>
    ${a8?`<div class="small">Casa que seguía en pie en el mapa de 1988, o marcada por ti como que sigue, a ${Math.round(a8.d)} m: resta un 10 % por basura moderna.</div>`:''}${frutText(fr,ovLayers.frutales&&map.hasLayer(ovLayers.frutales))}${anchoTxt(aw)}${tieTxt(ti)}${culHtml(ll.lat,ll.lng)}${intTxt(iv)}${aradoTxt(ar)}${typeof antNear==='function'?antNear(ll.lat,ll.lng):''}${typeof zHtml==='function'?zHtml(ll):''}<div class="small">Orientativo. Confírmalo con la cortina 1956/hoy.</div>${cam56Text(c5)}`:'<span class="small">Fuera de la zona calculada o sin conexión.</span>';
   const pp=L.popup(popOpt()).setLatLng(ll).setContent(html+olvNote(ll.lat,ll.lng)+'<div class="small" id="whyS2">Estado del campo: mirando el satélite…</div>'+(f?sueloNota(ll)+accHtml(ll.lat,ll.lng):'')).openOn(map);
   s2At(ll.lat,ll.lng).then(t=>{const el=document.getElementById('whyS2');if(el)el.innerHTML='<b>Estado del campo ahora:</b> '+esc(t||'sin dato')})}
@@ -3082,7 +3102,9 @@ async function aradoAt(lat,lon){const n=2**14,fx=(lon+180)/360*n,fy=(1-Math.asin
   const g=await dataTile(`tiles/aradof/14/${x}/${y}.png?v=1`,'ar'+x+'/'+y);if(!g)return null;const d=g.getImageData(Math.floor((fx-x)*256),Math.floor((fy-y)*256),1,1).data;if(!d[0])return null;return{n:Math.round((d[0]-1)/40),bare:d[1]/255}}
 const aradoTxt=a=>!a?'':a.bare>.85?'<div class="small">Historial: casi siempre desnudo (camino, roca o construido)</div>':`<div class="small"><b>Historial de arado:</b> labrado ${a.n} de 5 campañas${a.n>=4?' (se labra casi todos los años: remueve y sube material; suma en la nota)':a.n<=1?' (abandonado o sin labrar)':''}</div>`;
 /* -- aprender de tus hallazgos -- */
-const FK=[['p','parecido con 1956'],['t','basura moderna'],['r','ramblas y riadas'],['c','caminos antiguos'],['n','nombres antiguos']];
+// en la v96 cambiaron dos datos de la nota: lo aprendido con los de antes ya no vale y se vuelve a calcular
+const fkN=st.fkV!==96;if(fkN){st.fkV=96;delete st.learn;persist()}
+const FK=[['p','sin lindes borradas desde 1956'],['t','casas y asfalto cerca'],['r','ramblas y riadas'],['c','caminos antiguos'],['n','nombres antiguos']];
 async function learnFinds(){let fs=[];try{fs=await fAll()}catch(e){}fs=fs.filter(f=>f.lat&&!/Contemporánea reciente/.test(f.era||''));
   if(fs.length<8){$('learnInfo').textContent=`Necesito al menos 8 hallazgos con posición (tienes ${fs.length}). Los modernos recientes no cuentan.`;return}
   $('learnInfo').textContent='Calculando…';const at=[],rnd=[];
@@ -3380,6 +3402,7 @@ function sueloGuarda(){const r=sueloRes(suE);if(!r){toast('Contesta las pregunta
   if(suE.cer==='no')suE.tipo='';Object.assign(suE,{r:r[0],pr:$('suPr').value,note:$('suNote').value.trim()});const i=suelo.findIndex(x=>x.id===suE.id);i>=0?suelo[i]=suE:suelo.push(suE);save('suelo',suelo);
   sueloFac();renderSuelo();return true}
 // sin cobertura no hay datos del mapa de calor: se completan al volver la conexión o al abrir la app
+if(fkN&&suelo.some(o=>o.f)){suelo.forEach(o=>{delete o.f});save('suelo',suelo)}
 async function sueloFac(){let n=0;for(const o of suelo.filter(o=>!o.f)){const f=await Promise.resolve(facAt(o.la,o.lo)).catch(()=>null);if(f){o.f={p:f.p,t:f.t,r:f.r,c:f.c,n:f.n};n++}}if(n){save('suelo',suelo);renderSuelo()}}
 addEventListener('online',()=>setTimeout(sueloFac,3000));setTimeout(sueloFac,4000);
 // un sitio parado por cerámica antigua no se vuelve a proponer
@@ -3416,7 +3439,7 @@ const CAPD={a:[12,(x,y)=>facTile('a',x,y)],b:[12,(x,y)=>facTile('b',x,y)],li:[15
 async function lector(b,ks,en,av){const M={};let jN=0,jH=0;await Promise.all(ks.map(async k=>{const [z,f]=CAPD[k],m=M[k]=new Map(),[x0,y0]=XY(b[2],b[1],z),[x1,y1]=XY(b[0],b[3],z),J=[];
     for(let x=Math.floor(x0);x<=Math.floor(x1);x++)for(let y=Math.floor(y0);y<=Math.floor(y1);y++)if(!en||en(x,y,z)){jN++;J.push(f(x,y).then(g=>{if(g)m.set(x+'/'+y,pxDe(g));if(av)av(++jH/jN)}))}await Promise.all(J)}));
   return(k,la,lo)=>{const [fx,fy]=XY(la,lo,CAPD[k][0]),x=Math.floor(fx),y=Math.floor(fy),d=M[k].get(x+'/'+y);if(!d)return null;const i=(Math.floor((fy-y)*256)*256+Math.floor((fx-x)*256))*4;return[d[i],d[i+1],d[i+2]]}}
-const facDe=(A,B)=>({s:A[0]/255,p:Math.min(1,A[1]/255/.35),t:A[2]/255,r:B[0]/255,c:B[1]/255,n:B[2]/255});
+const facDe=(A,B)=>({s:A[0]/255,p:A[1]/255,t:A[2]/255,r:B[0]/255,c:B[1]/255,n:B[2]/255});
 
 /* -- 4. filtro a medida -- */
 const FIL=[['rel','Sin lindes borradas desde 1956','O con los mismos árboles que entonces. La lista quita también donde subió el terreno desde 2009; el mapa, no',['li','fr']],['bas','Lejos de casas y asfalto','A 50 m o más de casas, invernaderos y carreteras asfaltadas',['ce']],['cam','Cerca de caminos antiguos','Caminos viejos, cañadas y bordes de rambla',[]],['c56','Pegado a un camino principal de 1956','Que hoy no esté asfaltado',['c5']],['c56r','Camino de 1956 junto a rambla','El bancal toca el camino y tiene una rambla a menos de 150 m',['cp']],['c56v','Camino de 1956 junto a vía pecuaria','El bancal toca el camino y tiene una cañada, vereda o colada a menos de 100 m',['cp']],['ram','Junto a rambla','Donde las riadas dejaron tierra',[]],['ara','Se labra a menudo','3 o más de las 5 últimas campañas. Solo hay datos de Cartagena y alrededores',['ar']],['fru','Mismos árboles que en 1956','Frutales viejos. No hay datos en Murcia, Los Alcázares, Lorca ni Alhama',['fr']]];
@@ -3553,7 +3576,7 @@ let vcN=0;async function valCont(){const n=++vcN;let ca=0;for(const o of [...val
 const valTodos=()=>[...val,...suelo.filter(o=>o.pr&&!val.some(q=>{const d=Math.hypot(...toXY(q.la,q.lo,o.la,o.lo));return d<12||d<25&&q.v===(o.pr==='buenas'?'b':'m')})).map(o=>({id:o.id,su:1,t:o.t,la:o.la,lo:o.lo,v:o.pr==='buenas'?'b':'m',ba:o.bas,no:[o.px?pruTxt(o.px):'',o.note].filter(Boolean).join('. ')}))].sort((a,b)=>'brm'.indexOf(a.v)-'brm'.indexOf(b.v)||b.t-a.t);
 async function valMide(o){const [w,f,r,d,a,u,c,an,ti,k9,lz,ce]=await Promise.all([veredicto(cercaDe(o.la,o.lo)),facAt(o.la,o.lo),relAt(o.la,o.lo),difAt(o.la,o.lo),aradoAt(o.la,o.lo),frutAt(o.la,o.lo),cam56At(o.la,o.lo),anchoAt(o.la,o.lo).catch(()=>null),tieAt(o.la,o.lo).catch(()=>null),c19At(o.la,o.lo).catch(()=>null),linAt(o.la,o.lo).catch(()=>0),cerAt(o.la,o.lo).catch(()=>null)]),z=avisoEn(o.la,o.lo);
   return{k9,lz,ce,w,f,r,d,a,u,c,an,ti,z,sin:!w.datos||(!f&&!r)}}
-const valLin=m=>[m.f?`calor ${Math.round(m.f.s*100)}`:'',m.r?`relleno ${Math.round(m.r.i*100)}`:'',m.f?`basura ${Math.round(m.f.t*100)}`:'',m.f?`parecido a 1956 ${Math.round(m.f.p*100)}`:'',m.a?`labrado ${m.a.n} de 5`:'',m.an?`ancho ${Math.round(m.an)} m`:'',m.ti?`camino de tierra ${m.ti} m`:m.ti===0?'sin camino de tierra a 150 m':''].filter(Boolean).join(' · ');
+const valLin=m=>[m.f?`calor ${Math.round(m.f.s*100)}`:'',m.r?`relleno ${Math.round(m.r.i*100)}`:'',m.f?`casas y asfalto ${Math.round(m.f.t*100)}`:'',m.f?`sin lindes borradas ${Math.round(m.f.p*100)}`:'',m.a?`labrado ${m.a.n} de 5`:'',m.an?`ancho ${Math.round(m.an)} m`:'',m.ti?`camino de tierra ${m.ti} m`:m.ti===0?'sin camino de tierra a 150 m':''].filter(Boolean).join(' · ');
 // en qué se diferencian tus buenos de tus malos. Solo informa: no toca la nota. Los yacimientos no entran nunca
 const BALF=[['Ancho del bancal',m=>m.an||null,v=>Math.round(v)+' m'],['Camino de tierra',m=>m.ti===null||m.ti===undefined?null:m.ti||160,v=>v>150?'más de 150 m':Math.round(v)+' m'],['Casa, invernadero o asfalto más cerca',m=>m.ce?Math.min(...m.ce):null,v=>v>=300?'300 m o más':Math.round(v)+' m'],['Lindes borradas desde 1956',m=>m.lz?m.lz/2.55:null,v=>Math.round(v)+'/100'],['Mapa de calor',m=>m.f?m.f.s*100:null,v=>Math.round(v)+'/100'],['Años labrado, de 5',m=>m.a?m.a.n:null,v=>String(Math.round(v))]];
 function balDif(B,X){const md=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
@@ -3565,7 +3588,7 @@ const balN0=v=>v===null||v===undefined||Number.isNaN(v)?'':v,balLimpia=t=>String
 function balNota(m){if(!m.f||!m.r)return'';const fijo=!!m.u&&frutFijo(m.u);return todoPt(m.f,m.c?[0,0,m.c.no?100:0]:null,m.c||{},{lc:linC(m.lz),ce:m.ce&&Math.min(...m.ce),fijo,ar:m.a&&m.a.bare<=.85&&m.a.n>=3?m.a.n:0},m.k9,m.an||0,m.ti).n}
 const balContra=m=>m.w.mal.concat(m.w.duda).filter(x=>!/yacimiento|protegid|arqueol|BIC/i.test(x));
 const BALC=[['n',(o,m,i)=>i+1],['resultado',o=>VALN[o.v][0]],['basura_salio',o=>o.ba||''],['rato',o=>o.ra||''],['fecha',o=>o.t?new Date(o.t).toLocaleDateString('es-ES'):''],['nombre',(o,m,i,b)=>b&&b.n],['lat',o=>o.la.toFixed(6)],['lon',o=>o.lo.toFixed(6)],['m2',(o,m,i,b)=>b&&!b.pu?Math.round(bArea(b.pts)):''],
- ['app_dice',(o,m)=>m.w.r],['puntos_app',(o,m)=>balNota(m)],['calor',(o,m)=>m.f&&Math.round(m.f.s*100)],['relleno',(o,m)=>m.r&&Math.round(m.r.i*100)],['basura_app',(o,m)=>m.f&&Math.round(m.f.t*100)],['como_1956',(o,m)=>m.f&&Math.round(m.f.p*100)],['cambio_tras_1956',(o,m)=>['','no se ve','no claro','si'][linC(m.lz)]],['casa_invernadero_asfalto_m',(o,m)=>m.ce&&m.ce.join('/')],['rambla_0_100',(o,m)=>m.f&&Math.round(m.f.r*100)],['caminos_0_100',(o,m)=>m.f&&Math.round(m.f.c*100)],
+ ['app_dice',(o,m)=>m.w.r],['puntos_app',(o,m)=>balNota(m)],['calor',(o,m)=>m.f&&Math.round(m.f.s*100)],['relleno',(o,m)=>m.r&&Math.round(m.r.i*100)],['casas_asfalto_0_100',(o,m)=>m.f&&Math.round(m.f.t*100)],['sin_lindes_borradas_0_100',(o,m)=>m.f&&Math.round(m.f.p*100)],['cambio_tras_1956',(o,m)=>['','no se ve','no claro','si'][linC(m.lz)]],['casa_invernadero_asfalto_m',(o,m)=>m.ce&&m.ce.join('/')],['rambla_0_100',(o,m)=>m.f&&Math.round(m.f.r*100)],['caminos_0_100',(o,m)=>m.f&&Math.round(m.f.c*100)],
  ['tierra_2009_2022',(o,m)=>m.d?m.d.nm?'sin medir':m.d.d>0?'subió':m.d.d<0?'bajó':m.d.leve?'subió poco':m.d.s16?'igual desde 2016':'igual':''],['labrado_de_5',(o,m)=>m.a&&m.a.n],['ancho_m',(o,m)=>m.an?Math.round(m.an):''],['camino_tierra_m',(o,m)=>m.ti===0?'mas de 150':m.ti],['camino_1956',(o,m)=>m.c?m.c.no?'ya no existe':'de tierra':'no'],['camino_1900_perdido_m',(o,m)=>m.k9&&m.k9.m],['via_pecuaria_m',(o,m)=>m.c&&m.c.pv],['rambla_m',(o,m)=>m.c&&m.c.pr],['arboles',(o,m)=>m.u?FRUT[m.u.c][1]:''],
  ['en_contra',(o,m)=>balContra(m).join(' / ')],['notas',o=>o.no]];
 function balCsv(L){return BALC.map(c=>c[0]).join(';')+'\n'+L.map(({o,m},i)=>{const b=enBanc(o.la,o.lo),s=!m||m.sin;return BALC.map(([k,f],j)=>{if(s&&j>8&&k!=='notas')return k==='app_dice'?'sin datos':'';let v='';try{v=f(o,m,i,b)}catch(e){}return balLimpia(balN0(v===false?'':v))}).join(';')}).join('\n')}
@@ -4147,7 +4170,7 @@ loadSiteFiles();
 setTimeout(gpsSolo,1200);
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92,93,94,95],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92,93,94,95,96],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);

@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid
 kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weight:600}
 </style></head><body><main>
 <h1>Guía de Mapa detector</h1>
-<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 82 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
+<p class="small">Versión de la app: 31 de diciembre de 2026, revisión 83 · Web: clubjano2021-rgb.github.io/visor-mapas · Las capturas usan yacimientos de ejemplo, no los tuyos.</p>
 
 <div class="toc"><b>Índice</b><p style="margin:6px 0"><a href="#novedades"><b>Novedades de diciembre</b></a></p><ol>
 <li><a href="#inicio">Primeros pasos</a></li>
@@ -49,6 +49,11 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 
 <h2 id="novedades">Novedades de diciembre</h2>
 <p>Lo nuevo de los últimos días. Toca cada nombre para ir a su explicación.</p>
+<h3>2 de enero</h3>
+<ul>
+<li><b><a href="#calor">Nota nueva en el mapa de calor</a></b>: fuera las pistas que no acertaban (relleno, parecido con 1956 y basura probable). Entran las casas de los mapas antiguos, las lindes borradas y los metros a casas y asfalto. Muchas notas cambian.</li>
+<li><b>Con mala cobertura</b>, la ficha enseña antes las lindes borradas y los metros a casas si ya habías mirado esa zona.</li>
+</ul>
 <h3>1 de enero</h3>
 <ul>
 <li><b><a href="#pendientes">El repaso de tu lista</a></b> mira también si cambiaron el campo después de 1956 y si se riega.</li>
@@ -568,18 +573,19 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p><b>Qué quiere decir la nota.</b> Va de 0 a 100 y compara cada campo con toda la tierra de cultivo de esos municipios: 80 es mejor que 80 de cada 100 campos. Solo se pinta la mitad buena: amarillo, algo mejor que la media; rojo, de los mejores.</p>
 <ul>
 <li><b>Tierra echada, lo primero.</b> Donde el láser ve que el terreno subió desde 2009, la nota se hunde. Está medido <a href="#tierra3">en estos municipios</a>.</li>
-<li><b>1. Poca basura moderna:</b> lejos de carreteras, pueblos, urbanizaciones e invernaderos.</li>
+<li><b>1. Casas de los mapas antiguos cerca</b> (1925-1948), sigan en pie o no: a 100 m o menos suma del todo; a partir de 350 m no suma nada. De todo lo mirado, es lo que más separó los bancales que salieron bien de los malos.</li>
 <li><b>2. Que se labre casi todos los años</b> (3 de las 5 campañas miradas, o más). El arado sube a la superficie lo que hay debajo. Solo está medido cerca de Cartagena: fuera se pone la media y no sube ni baja.</li>
-<li><b>3. Que el bancal sea pequeño:</b> hasta 50 m entre ribazos suma del todo; a partir de 120 m no suma nada. Más abajo, <a href="#tamano">cómo se mide</a>.</li>
-<li><b>4. Caminos de hacia 1930, vías pecuarias y bordes de rambla</b> cerca.</li>
-<li><b>5. Un camino de tierra al lado:</b> hasta 15 m suma del todo; a partir de 60 m no suma nada. Más abajo, <a href="#ctierra">cómo se mide</a>.</li>
-<li><b>6. Que la superficie no sea rara:</b> el <a href="#relleno">índice de relleno</a>. Pesa poco. En los campos mirados uno a uno no acertó</li>
-<li><b>Cuentan muy poco:</b> que siga igual que en 1956 y los llanos donde la rambla deja material.</li>
-<li><b>No puntúan:</b> los nombres antiguos, las eras y casas antiguas, las calzadas romanas ni los yacimientos. Los nombres salen en el desglose solo como información.</li>
+<li><b>3. Que no falten <a href="#lindes">lindes</a> desde 1956.</b> Si no está medido, se pone la media.</li>
+<li><b>4. Que el bancal sea pequeño:</b> hasta 50 m entre ribazos suma del todo; a partir de 120 m no suma nada. Más abajo, <a href="#tamano">cómo se mide</a>.</li>
+<li><b>5. Lejos de casas, invernaderos y asfalto de hoy:</b> a partir de 80 m suma del todo.</li>
+<li><b>6. Caminos de hacia 1930, vías pecuarias y bordes de rambla</b> cerca.</li>
+<li><b>7. Un camino de tierra al lado:</b> hasta 15 m suma del todo; a partir de 60 m no suma nada. Más abajo, <a href="#ctierra">cómo se mide</a>.</li>
+<li><b>El cultivo intensivo</b> resta un 20 %. Los llanos donde la rambla deja material cuentan muy poco.</li>
+<li><b>No puntúan:</b> los nombres antiguos, las eras, las calzadas romanas ni los yacimientos. Tampoco, desde la versión 96, el <a href="#relleno">índice de relleno</a>, el parecido con 1956 ni la basura probable: no acertaban.</li>
 <li><b>Nota 0:</b> zonas a evitar y lo que no es cultivo. El campo abandonado se queda con la mitad de puntos.</li>
 </ul>
-<p><b>La nota es la del punto que tocas.</b> Dentro de un mismo bancal puede cambiar mucho: toca varios sitios. Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en las pruebas, comparando bancales buenos con sus vecinos malos, en una zona los puso casi los primeros y en otra no los separó.</p>
-<p><b>Toca cualquier sitio</b> con la capa encendida y te da el veredicto, la nota, el estado del campo por satélite y la distancia al yacimiento más cercano. Si la nota y el veredicto no coinciden, haz más caso al veredicto: la nota todavía usa pistas viejas.</p>
+<p><b>La nota es la del punto que tocas.</b> Dentro de un mismo bancal puede cambiar mucho: toca varios sitios. Los factores se suman, así que un dato malo baja la nota pero no la deja en cero. <b>La nota sirve para elegir por dónde empezar, no asegura nada:</b> en 41 bancales ya probados en el campo, pone delante al bueno o regular en casi 7 de cada 10 parejas; la nota de antes ponía delante al malo. Son pocos bancales, y para separar los buenos de los regulares no sirve.</p>
+<p><b>Toca cualquier sitio</b> con la capa encendida y te da el veredicto, la nota, el estado del campo por satélite y la distancia al yacimiento más cercano. Si la nota y el veredicto no coinciden, haz más caso al veredicto. En <b>De qué sale la nota</b> ves lo que suma y lo que no en ese punto.</p>
 <figure><img src="img/v50_calor.jpg" loading="lazy"><figcaption>Desglose al tocar el mapa de calor, con la nota. Mira siempre también el veredicto: la nota puede ser buena y el veredicto no.</figcaption></figure>
 
 <h3 id="tamano">Tamaño del bancal</h3>
@@ -613,7 +619,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <p class="small">* Falta una franja en el borde oeste y sur de Lorca.</p>
 
 <ul>
-<li><b>La Unión, Mazarrón, Torre-Pacheco, Fuente Álamo, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>: mapa de calor y riesgo de relleno, como en Cartagena. El calor ya descuenta el relleno.</li>
+<li><b>La Unión, Mazarrón, Torre-Pacheco, Fuente Álamo, Murcia, Los Alcázares, Lorca y Alhama de Murcia</b>: mapa de calor y riesgo de relleno, como en Cartagena. Donde el láser ve tierra echada, la nota se hunde.</li>
 <li><b>Borde oeste y sur de Lorca</b>: queda una franja sin medir el relleno. Ahí la ficha dice “sin dato LiDAR”, la puntuación no lo descuenta y el veredicto nunca sale Bueno.</li>
 <li><b>Los demás municipios</b>: no están calculados.</li>
 <li><b>Frutales con los mismos árboles</b>: solo Cartagena, La Unión, Fuente Álamo, Torre-Pacheco y Mazarrón.</li>
@@ -672,7 +678,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <li><b>Vía pecuaria</b> (cañada, cordel, vereda o colada del inventario oficial) a menos de 100 m. Unos 445.</li>
 <li><b>El camino ya salía en el mapa de hacia 1930.</b> Unos 1.470, en los nueve municipios.</li>
 </ul>
-<p>Los que juntan dos o tres, unos 790, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia: mide sobre todo que haya poca basura moderna. Mira las dos cosas, y el veredicto.</p>
+<p>Los que juntan dos o tres, unos 790, llevan el <span style="color:#a030e0">■</span> <b>borde violeta</b>. Para verlos en lista: <kbd>Caminos</kbd> → <kbd>Los mejores</kbd> → <kbd>Solo con 2 pistas o más (10 km)</kbd>. La nota no cambia por eso. Mira las dos cosas, y el veredicto.</p>
 <p><b>Las calzadas romanas no cuentan como pista.</b> Un bancal junto a una calzada tiene más probabilidad de ser yacimiento, aunque no esté catalogado, y ahí no se puede detectar. Además, las de esta zona están dibujadas con un error de cientos de metros. Su capa sirve para saber dónde ir con más cuidado: si ves teja plana o cerámica roja brillante, para y avisa a Patrimonio.</p>
 <div class="box warn"><b>Los ha buscado un programa mirando las fotos, y falla algunas veces.</b> De 16 bancales al azar comprobados a ojo, en 13 el camino se veía claro en la foto de 1956 y 3 eran dudosos: junto a una rambla, algún cauce o borde se confunde con un camino. Muchos caminos azules acabaron dentro de plantaciones modernas, donde han rehecho el terreno: en general, los amarillos son más de fiar. Antes de ir, compruébalo con <kbd>Comparar</kbd>. Que no salga un camino no quiere decir que no lo hubiera. Y la capa calcula dónde es probable que haya menos basura: no la ha medido.</div>
 <figure><img src="img/zzp_cam56.jpg" loading="lazy"><figcaption>Botón Caminos: en amarillo y azul claro los caminos de 1956 sin asfaltar, en verde los bancales pegados y con borde violeta los que juntan dos pistas o más.</figcaption></figure>
@@ -1043,7 +1049,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Si va a salir algo</td><td>«Bueno» quiere decir que no le veo pegas, nada más. De los bancales ya probados en el campo con «Bueno», más de la mitad salieron malos.</td></tr>
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>Una capa fina de tierra, o tierra echada sin tocar las lindes antes de 2009</td><td>No la ve ni el láser ni las fotos. Hay que mirarlo en el sitio: mira el corte del ribazo o de una zanja. Mala señal: una capa de otro color encima, o plástico y ladrillo hondos.</td></tr>
   <tr><td><b style="color:#f26d5f">No se puede saber</b><br>La basura que hay dentro</td><td>Solo se sabe lo que hay al lado. Prueba 15 minutos y decide.</td></tr>
-  <tr><td><b style="color:#f26d5f">Quitado</b><br>Índice de relleno, parecido con 1956 y basura probable</td><td>No acertaban. Ya no cuentan en el veredicto.</td></tr>
+  <tr><td><b style="color:#f26d5f">Quitado</b><br>Índice de relleno, parecido con 1956 y basura probable</td><td>No acertaban. Ya no cuentan en el veredicto ni, desde la versión 96, en la nota.</td></tr>
   </table>
 <div class="box warn"><b>Bueno no es un permiso.</b> Es un cálculo orientativo con los mapas. Hace falta el permiso del dueño y, para buscar restos, el de Patrimonio.</div>
 <figure><img src="img/v94_veredicto.jpg" loading="lazy"><figcaption>Veredicto en la ficha de un bancal de ejemplo.</figcaption></figure>
@@ -1104,7 +1110,7 @@ kbd{background:#3d362d;border-radius:5px;padding:1px 6px;font:inherit;font-weigh
 <figure><img src="img/zza_escrito.jpg" loading="lazy"><figcaption>Escrito para comunicar un hallazgo, con datos de ejemplo.</figcaption></figure>
 <figure><img src="img/zzs_hallazgos.jpg" loading="lazy"><figcaption>Mis sitios, pestaña Hallazgos.</figcaption></figure>
 <h3>Aprender de mis hallazgos</h3>
-<p>En <kbd>Mis sitios</kbd> → <b>Hallazgos</b>. Con 8 o más hallazgos con posición, <kbd>Ajustar con mis hallazgos</kbd> compara los sitios donde encuentras con los de alrededor y ve qué te da más: ramblas, caminos antiguos, nombres antiguos, parecido con 1956 o poca basura. Te lo dice (por ejemplo “ramblas y riadas ×1,4”) y desde entonces el desglose del mapa de calor y las Mejores zonas usan ese ajuste. Los hallazgos modernos recientes no cuentan. <kbd>Quitar ajuste</kbd> lo deshace. Todo se calcula en tu móvil.</p>
+<p>En <kbd>Mis sitios</kbd> → <b>Hallazgos</b>. Con 8 o más hallazgos con posición, <kbd>Ajustar con mis hallazgos</kbd> compara los sitios donde encuentras con los de alrededor y ve qué te da más: ramblas, caminos antiguos, nombres antiguos, lindes borradas o casas cerca. Te lo dice (por ejemplo “ramblas y riadas ×1,4”) y desde entonces el desglose del mapa de calor y las Mejores zonas usan ese ajuste. Los hallazgos modernos recientes no cuentan. <kbd>Quitar ajuste</kbd> lo deshace. Todo se calcula en tu móvil.</p>
 
 <h2 id="topo">16. Buscar topónimos</h2>
 <p>Menú → <b>Ir a un lugar</b>: 39.000 nombres del IGN de toda la Región de Murcia. Escribe una palabra o toca un botón rápido (venta, molino, era, aljibe…). Los resultados salen ordenados por cercanía y con <kbd>Ver resultados en el mapa</kbd> se pintan como puntos amarillos.</p>
