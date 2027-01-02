@@ -597,7 +597,7 @@ body.sun .leaflet-popup-content a{color:#0b4fae}body.sun #cmp select{background:
   <p class="small">Se guarda en tu móvil. Lo mandas desde <b>Menú</b> → <b>Cómo me ha ido</b>.</p>
   <div class="row foot"><button class="acc" id="maG">Guardar</button></div>
 </section>
-<section class="sheet" id="sNov100" aria-label="Novedades">
+<section class="sheet" id="sNov101" aria-label="Novedades">
   <div class="cab"><button class="vol" data-vol aria-label="Volver">‹</button><h2>Novedades</h2><button class="x" data-close>Cerrar</button></div>
   <table class="donde">
   <tr><td><b>¿Está verde ahora?</b></td><td>En <b>Pendientes de ir</b>, los de «Empieza por estos» dicen si ahora están verdes, recién labrados o con la tierra desnuda, con el satélite de estas semanas</td></tr>
@@ -4038,7 +4038,7 @@ const COMO=[
  ['El mapa','Ver la historia de un sitio',['Toca el sitio en el mapa y pulsa <b>Historia</b> en su ficha.','También puedes buscar un pueblo por su nombre en esa pantalla.'],['sHist'],enS('sHist',()=>document.querySelector('#sHist input')),'pueblo nombre antiguo'],
  ['El mapa','Arreglar un mapa antiguo que sale movido',['<b>Menú</b> → <b>Corregir un mapa movido</b> y elige el mapa.','Pulsa <b>Arrastrar la capa con el dedo</b> y muévela hasta que un cruce o una casa coincida con la foto.','Pulsa <b>Hecho</b>. Vale para esa zona.'],['sDesf'],enS('sDesf','bDragLayer'),'desfase desplazado encajar'],
  ['El mapa','Añadir una capa de QGIS',['<b>Menú</b> → <b>Añadir una capa propia</b>.','Copia de QGIS la dirección y el nombre de la capa.','Pulsa <b>Añadir capa</b>. Se queda en <b>Capas</b>.'],['sPropia'],enS('sPropia','bAddLayer'),'wms xyz'],
- ['Guardar cosas','Actualizar la app',['Se pone al día sola al abrirla con internet. Lo tuyo no se borra.','Si sale <b>Hay una versión nueva</b>, pulsa <b>Actualizar</b>.','Aquí arriba pone qué versión llevas.'],['sMenu'],()=>$('verL'),'actualizar version nueva vieja al dia']];
+ ['Guardar cosas','Actualizar la app',['Se pone al día sola al abrirla con internet. Lo tuyo no se borra.','Si sale <b>Hay una versión nueva</b>, pulsa <b>Actualizar</b>.','Aquí arriba pone qué versión llevas.'],['sMenu'],enS('sMenu','verL'),'actualizar version nueva vieja al dia']];
 const comoHtml=c=>`<div class="como"><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><button data-como="${COMO.indexOf(c)}">Enséñame dónde está</button></div>`;
 const llano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,'');
 function insPinta(){const q=llano($('inQ').value).split(/[^a-z0-9ñ]+/).filter(w=>w.length>2&&!['como','que','los','las','del','para','una','con','por','quiero','puedo','hacer'].includes(w)).map(w=>w.length>4?w.replace(/(es|s|r)$/,''):w);
@@ -4242,7 +4242,7 @@ loadSiteFiles();
 setTimeout(gpsSolo,1200);
 window.bdmDbg={get sites(){return sites},get siteFiles(){return siteFiles},hard,danger,nearest,siteLayer,map,get antData(){return antData}};
 refreshAll();renderSites();setRing();if(st.ov.s2){s2Layer.addTo(map);s2Legend()}renderCands();showCoord();renderTracks();renderFinds();kmlBanner();
-const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
+const NOV=[40,41,44,45,46,47,48,49,50,52,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101],novU='v'+NOV[NOV.length-1],novV=()=>NOV.forEach(n=>save('v'+n,true));
 if(!load('seenLegal',false)){openSheet('sLegal');save('seenLegal',true);novV()}else if(!load(novU,false)){if(load('tourV',false))openSheet('sNov'+novU.slice(1));novV()}
 tCarga();pendHash();setTimeout(tourSola,1200);window.__arr=1;
 if(rotosN)setTimeout(()=>toast(`${rotosN===1?'Había un dato guardado estropeado y lo he apartado':'Había '+rotosN+' datos guardados estropeados y los he apartado'}. Lo demás está bien. No se ha borrado: va en la copia de seguridad`,9000),2500);
